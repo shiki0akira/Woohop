@@ -41,7 +41,7 @@ const OUT = path.resolve('dist');
 // 不給 Google 收錄、不放進 sitemap 的頁面。帶領指南列表 2026-11-24 起開放（老闆：有兩篇文章、列表改成一排一篇，可以做 SEO 了）
 const NOINDEX = new Set([]);
 // 改了 assets/ 底下的檔案要換這個版本號，瀏覽器才會抓新的（檔名後面的 ?v=）
-const ASSET_VERSION = '2026-12-01a';
+const ASSET_VERSION = '2026-12-01b';
 // 分享縮圖改版時加一：LINE、Facebook 認圖片網址快取，檔名不變的話會一直顯示舊圖（2026-10-23 改成置中版 → 2）
 const OG_VERSION = 2;
 
@@ -401,10 +401,33 @@ ${scripts(s, lang, 'games', ['games.js'])}
 /* ---------- 特別企劃（2026-12-01 取代破冰組合）：跟著節日、聚會場合的遊戲，一檔一段 ---------- */
 const specialsGameUrl = (key, lang) => (key === 'gift-auction' ? `/gift/auction/${lang}/` : `/${key}/${lang}/`);
 
+// 聖誕檔期大卡的底：上面一串三角旗、飄雪、下面雪丘＋幾棵小樹、星星。
+// 跟遊戲主畫面同一套聖誕色，向量色塊不描線（老闆 11/28：聖誕圖示用色塊不要線條）。卡片寬度會變，所以分成上緣、左下、右下三塊各自貼邊
+function xmasDeco() {
+  const flags = Array.from({ length: 40 }, (_, i) => {
+    const x = i * 30, c = ['#d9473a', '#3fa37f', '#ffc628'][i % 3];
+    return `<path d="M${x + 4} 6L${x + 26} 6L${x + 15} 26Z" fill="${c}"/>`;
+  }).join('');
+  const tree = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})">
+      <rect x="-5" y="40" width="10" height="14" fill="#9a6b3f"/>
+      <path d="M0 0L26 44H-26Z" fill="#3fa37f"/><path d="M0 0L26 44H0Z" fill="#348c6c"/>
+      <path d="M0 -14L20 18H-20Z" fill="#4fb59a"/><path d="M0 -14L20 18H0Z" fill="#43a086"/>
+      <path d="M0 -26l3 6 7 .6-5 4.6 1.4 6.8-6.4-3.4-6.4 3.4 1.4-6.8-5-4.6 7-.6z" fill="#ffc628"/></g>`;
+  const snow = [[8, 30, 3], [22, 64, 2], [44, 18, 2.5], [70, 48, 3], [86, 22, 2], [96, 70, 2.5], [60, 80, 2], [34, 88, 3], [78, 92, 2], [52, 36, 2]]
+    .map(([x, y, r]) => `<circle cx="${x}%" cy="${y}%" r="${r}" fill="#fff" opacity=".85"/>`).join('');
+  return `<div class="xmas-deco" aria-hidden="true">
+            <svg class="xd-flags" viewBox="0 0 1200 30" preserveAspectRatio="xMinYMin slice"><path d="M0 6H1200" stroke="#8a5a2b" stroke-width="2" opacity=".5"/>${flags}</svg>
+            <svg class="xd-snow" width="100%" height="100%">${snow}</svg>
+            <svg class="xd-hill" viewBox="0 0 1200 60" preserveAspectRatio="none"><path d="M0 34Q150 8 320 30T640 26T960 22T1200 30V60H0Z" fill="#fff" opacity=".75"/></svg>
+            <svg class="xd-trees" viewBox="0 0 200 90">${tree(40, 36, .8)}${tree(100, 26, 1)}${tree(160, 40, .7)}</svg>
+          </div>`;
+}
+
 // 首頁和特別企劃頁共用的大卡：當季主打的遊戲（珊瑚色，跟阿瓦隆的靛藍、幸福模擬器的薄荷綠分開）
 function specialsFeature(s, lang, key, headTag = 'h3') {
   const [name, desc] = s.games[key];
-  return `<div class="feature coral">
+  const xmas = key === 'gift-auction'; // 聖誕檔期：底換成聖誕裝飾
+  return `<div class="feature coral${xmas ? ' is-xmas' : ''}">
             <div class="art-box" data-art="${key}"></div>
             <div>
               <${headTag}>${esc(name)}</${headTag}>
@@ -412,7 +435,7 @@ function specialsFeature(s, lang, key, headTag = 'h3') {
               <div class="row" style="margin-top:12px">${s.specialsBadges.map((b) => `<span class="badge b-new">${esc(b)}</span>`).join('')}</div>
             </div>
             <a class="btn btn-lg g-coral" href="${specialsGameUrl(key, lang)}" data-special="${key}">${esc(s.specialsCta)}</a>
-            <svg class="w-row" viewBox="0 0 354 48" aria-hidden="true" data-w-row="#EE7B6A"></svg>
+            ${xmas ? xmasDeco() : '<svg class="w-row" viewBox="0 0 354 48" aria-hidden="true" data-w-row="#EE7B6A"></svg>'}
           </div>`;
 }
 
