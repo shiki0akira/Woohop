@@ -613,3 +613,5 @@
   :root[data-theme="dark"] .xd-hill path, :root[data-theme="dark"] .xd-snow circle { opacity: .25; }
   @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .xd-hill path, :root:not([data-theme="light"]) .xd-snow circle { opacity: .25; } }
   @media (max-width: 759px) { .xd-trees { display: none; } }
+  /* 主打大卡的按鈕：日文、法文、西文的字長，限制寬度讓它斷成兩行，不擠壓中間的說明（老闆 12/01） */
+  .feature.coral > .btn { height: auto; min-height: var(--h); max-width: 220px; padding: 10px 22px; white-space: normal; text-wrap: balance; word-break: auto-phrase; text-align: center; line-height: 1.35; }
