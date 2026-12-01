@@ -6,9 +6,9 @@
 export default {
   htmlLang: 'fr',
   ogLocale: 'fr_FR',
-  seoTitle: 'Enchères de cadeaux | Jeu d\'échange de cadeaux : enchérissez en secret sur votre téléphone - Woohop',
+  seoTitle: 'Enchères de cadeaux | Échange de cadeaux, aussi en ligne : enchérissez en secret sur votre téléphone - Woohop',
   seoDesc:
-    'L\'échange de cadeaux de Noël version enchères : l\'animateur ouvre une salle sur un ordinateur et l\'affiche au projecteur, tout le monde rejoint en scannant un QR code. Chacun reçoit autant de jetons, les cadeaux sont présentés puis mis aux enchères un par un, et on enchérit anonymement sur son téléphone. 15 secondes sans nouvelle offre : adjugé ; égalité : duel à la roue. 3 à 40 joueurs, sans appli ni inscription.',
+    'L\'échange de cadeaux de Noël version enchères : l\'animateur ouvre une salle sur un ordinateur et l\'affiche au projecteur, tout le monde rejoint en scannant un QR code. Chacun reçoit autant de jetons, les cadeaux sont présentés puis mis aux enchères un par un, et on enchérit anonymement sur son téléphone. 15 secondes sans nouvelle offre : adjugé ; égalité : duel à la roue. 3 à 40 joueurs, sans appli ni inscription. Ça marche aussi en visio : partagez votre écran pour un échange de cadeaux en ligne.',
   navTitle: 'Enchères de cadeaux',
   navRules: 'Règles du jeu',
   heroTitle: 'Enchères de cadeaux : enchérissez en secret sur votre téléphone !',
@@ -384,6 +384,7 @@ export default {
   ],
   rulesFaqHeading: 'Questions fréquentes',
   rulesFaq: [
+    ["Peut-on jouer en ligne ?", "Oui. En visio, l’animateur partage l’écran de la salle et chacun rejoint sur son téléphone avec le code. Après les enchères, on envoie chaque cadeau à son gagnant."],
     ['Faut-il un projecteur ?', 'Non. On peut jouer seulement sur téléphones — celui de l\'animateur a Retour et Suivant en bas. Un grand écran rend juste la partie plus festive.'],
     ['L\'argent des enchères est-il réel ?', 'Non. Ce sont des jetons fictifs, tout le monde en a autant, et ils décident seulement qui reçoit quel cadeau.'],
     ['Pas de stylo pour les numéros ?', 'Un post-it, un ruban comme repère ou une photo de votre cadeau pour retenir le numéro. En Sur scène, pas besoin de numéros.'],

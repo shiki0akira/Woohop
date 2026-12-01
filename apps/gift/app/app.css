@@ -1047,3 +1047,6 @@ button.pick-card:hover, button.pick-card:focus-visible { z-index: 2; }
 .sl-info .sl-settings { border-radius: 16px; text-align: center; max-width: 100%; }
 .sl-info .sl-how, .sl-info .sl-wait { text-wrap: balance; }
 .sl-ribbon { max-width: calc(100% - 24px); }
+
+/* 玩法頁最後：連到交換禮物玩法文章 */
+.rules-guide { margin: 4px 0 16px; text-align: center; font-weight: 800; font-size: 16px; }

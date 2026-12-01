@@ -6,9 +6,9 @@
 export default {
   htmlLang: 'en',
   ogLocale: 'en_US',
-  seoTitle: 'Gift Auction | Gift Exchange Game: Bid Anonymously on Your Phone - Woohop',
+  seoTitle: 'Gift Auction | Online Gift Exchange Game: Bid Anonymously on Your Phone - Woohop',
   seoDesc:
-    'A gift exchange auction for Christmas parties: the host opens a room on a laptop and puts it on the big screen, everyone joins by scanning a QR code. Everyone gets the same play money, gifts come up one by one, and you bid anonymously on your phone — nobody sees who bid. 15 seconds with no new bid and it\'s sold; ties go to a spin-the-wheel duel. 3–40 players, no app, no sign-up. A fun White Elephant alternative.',
+    'A gift exchange auction for Christmas parties: the host opens a room on a laptop and puts it on the big screen, everyone joins by scanning a QR code. Everyone gets the same play money, gifts come up one by one, and you bid anonymously on your phone — nobody sees who bid. 15 seconds with no new bid and it\'s sold; ties go to a spin-the-wheel duel. 3–40 players, no app, no sign-up. Works on video calls too: share your screen for a virtual gift exchange. A fun White Elephant alternative.',
   navTitle: 'Gift Auction',
   navRules: 'How to play',
   heroTitle: 'Gift Auction: bid anonymously from your phone!',
@@ -384,6 +384,7 @@ export default {
   ],
   rulesFaqHeading: 'FAQ',
   rulesFaq: [
+    ["Can we play online?", "Yes. On a video call, the host shares the room screen and everyone joins on their phone with the room code. After the auction, mail each gift to the winner."],
     ['Do we need a projector?', 'No. You can play on phones only — the host\'s phone has Back and Next at the bottom. A big screen just makes it more fun.'],
     ['Is the bidding money real?', 'No. It\'s play money — everyone gets the same amount, and it only decides who gets which gift.'],
     ['No pen to number the gifts?', 'Use a sticky note, tie a ribbon as a marker, or take a photo of your gift to remember the number. With Show & Tell you don\'t need numbers at all.'],

@@ -150,12 +150,12 @@
       "permanent": true
     },
     {
-      "source": "/:lang(zh-TW|en|de|fr|ja|ko|es|zh-CN)/guides/:slug(no-props-indoor-icebreakers|big-group-icebreakers)",
+      "source": "/:lang(zh-TW|en|de|fr|ja|ko|es|zh-CN)/guides/:slug(no-props-indoor-icebreakers|big-group-icebreakers|gift-exchange-games)",
       "destination": "/:lang/guides/:slug/",
       "permanent": true
     },
     {
-      "source": "/:lang(zh-TW|en|de|fr|ja|ko|es|zh-CN)/guides/:slug(no-props-indoor-icebreakers|big-group-icebreakers)/index.html",
+      "source": "/:lang(zh-TW|en|de|fr|ja|ko|es|zh-CN)/guides/:slug(no-props-indoor-icebreakers|big-group-icebreakers|gift-exchange-games)/index.html",
       "destination": "/:lang/guides/:slug/",
       "permanent": true
     },
@@ -723,7 +723,7 @@
       "destination": "/:lang/tools/:tool/index.html"
     },
     {
-      "source": "/:lang(zh-TW|en|de|fr|ja|ko|es|zh-CN)/guides/:slug(no-props-indoor-icebreakers|big-group-icebreakers)/",
+      "source": "/:lang(zh-TW|en|de|fr|ja|ko|es|zh-CN)/guides/:slug(no-props-indoor-icebreakers|big-group-icebreakers|gift-exchange-games)/",
       "destination": "/:lang/guides/:slug/index.html"
     },
     {

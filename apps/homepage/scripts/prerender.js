@@ -41,13 +41,13 @@ const OUT = path.resolve('dist');
 // 不給 Google 收錄、不放進 sitemap 的頁面。帶領指南列表 2026-11-24 起開放（老闆：有兩篇文章、列表改成一排一篇，可以做 SEO 了）
 const NOINDEX = new Set([]);
 // 改了 assets/ 底下的檔案要換這個版本號，瀏覽器才會抓新的（檔名後面的 ?v=）
-const ASSET_VERSION = '2026-12-01d';
+const ASSET_VERSION = '2026-12-01f';
 // 分享縮圖改版時加一：LINE、Facebook 認圖片網址快取，檔名不變的話會一直顯示舊圖（2026-10-23 改成置中版 → 2）
 const OG_VERSION = 2;
 
 const fmt = (s, v) => s.replace(/\{(\w+)\}/g, (_, k) => (k in v ? v[k] : ''));
 const url = (lang, page) => `${SITE}/${lang}/${PAGES[page]}`;
-const gameUrl = (lang, key) => (key === 'avalon' ? `/avalon/${lang}` : `/${key}/${lang}/`);
+const gameUrl = (lang, key) => (key === 'avalon' ? `/avalon/${lang}` : key === 'gift-auction' ? `/gift/auction/${lang}/` : `/${key}/${lang}/`); // 特例要跟 assets/site.js 的 gameUrl 一致
 // JSON 嵌進 <script>：把 < 跳成 <，文案裡萬一有 </script> 才不會提早關掉標籤
 const jsonForScript = (data) => JSON.stringify(data).replace(/</g, '\\u003c');
 
@@ -499,15 +499,22 @@ const resolveHref = (href, lang) => {
 const inline = (p, lang, chev = false) => rich(p).replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, t, href) => `<a class="link" href="${resolveHref(href, lang)}">${t}${chev ? CHEV : ''}</a>`);
 const anchor = (i) => `s${i + 1}`;
 
+// 人數・時間・熱鬧程度・準備：用「・」分開，一段一個標籤；有星星的那段標成黃色（老闆 12/01：標籤要明顯）
+const needTags = (need) => `<p class="need">${need.split('・').map((x) => `<span class="need-tag${/★/.test(x) ? ' is-stars' : ''}">${esc(x.trim())}</span>`).join('')}</p>`;
+// 遊戲／玩法區塊的「怎麼玩」步驟（有寫 steps 才出現）
+const steps = (b, lang) => (b.steps ? `<ol class="guide-steps">${b.steps.map((x) => `<li>${inline(x, lang)}</li>`).join('')}</ol>` : '');
+
 function articleBlock(s, lang, ui, b, i) {
   if (b.h2) return `<h2 id="${anchor(i)}">${esc(b.h2)}</h2>`;
+  if (b.h3) return `<h3 class="guide-h3">${esc(b.h3)}</h3>`;
   if (typeof b.p === 'string' && !b.game) return `<p>${inline(b.p, lang)}</p>`;
   if (b.ul) return `<ul>${b.ul.map((x) => `<li>${inline(x, lang)}</li>`).join('')}</ul>`;
   if (b.table) {
-    // 每一列第一格是遊戲代號：名稱用該語言的遊戲名，連到遊戲頁
+    // 每一列第一格是遊戲代號：名稱用該語言的遊戲名，連到遊戲頁；不是我們的遊戲（例如交換禮物的抽籤）就照字面顯示
     const { head: th, rows } = b.table;
+    const rowHead = (key) => (s.games[key] ? `<a class="link" href="${gameUrl(lang, key)}">${esc(s.games[key][0])}${CHEV}</a>` : esc(key));
     return `<div class="table-wrap"><table><thead><tr>${th.map((x) => `<th scope="col">${esc(x)}</th>`).join('')}</tr></thead><tbody>${rows
-      .map(([key, ...cells]) => `<tr><th scope="row"><a class="link" href="${gameUrl(lang, key)}">${esc(s.games[key][0])}${CHEV}</a></th>${cells.map((x) => `<td>${esc(x)}</td>`).join('')}</tr>`)
+      .map(([key, ...cells]) => `<tr><th scope="row">${rowHead(key)}</th>${cells.map((x) => `<td>${esc(x)}</td>`).join('')}</tr>`)
       .join('')}</tbody></table></div>`;
   }
   if (b.game) {
@@ -515,10 +522,21 @@ function articleBlock(s, lang, ui, b, i) {
     const href = gameUrl(lang, b.game);
     return `<div class="guide-game" id="${b.game}">
             <h3><a class="link" href="${href}">${esc(name)}${CHEV}</a></h3>
-            <p class="need">${esc(b.need)}</p>
+            ${needTags(b.need)}
             ${b.p.map((x) => `<p>${inline(x, lang)}</p>`).join('')}
+            ${steps(b, lang)}
             <p class="tip"><strong>${esc(ui.tip)}</strong>${inline(b.tip, lang)}</p>
             <a class="guide-link" href="${href}"><span class="art" data-art="${b.game}" aria-hidden="true"></span><span class="txt"><b>${esc(name)}${CHEV}</b><span>${esc(desc)}</span></span></a>
+          </div>`;
+  }
+  if (b.method) {
+    // 不是 Woohop 遊戲的玩法（例如交換禮物的抽籤、白大象）：跟遊戲區塊同樣排版，但標題不連結；badge 是標題旁的小標籤（例如「線上版製作中」）
+    return `<div class="guide-game" id="m${i}">
+            <h3>${esc(b.method)}${b.badge ? ` <span class="badge b-new badge-soon">${esc(b.badge)}</span>` : ''}</h3>
+            ${needTags(b.need)}
+            ${b.p.map((x) => `<p>${inline(x, lang)}</p>`).join('')}
+            ${steps(b, lang)}
+            ${b.tip ? `<p class="tip"><strong>${esc(ui.tip)}</strong>${inline(b.tip, lang)}</p>` : ''}
           </div>`;
   }
   if (b.faq) return `<div class="faq">${faqHtml(faqItems(b.faq))}</div>`;

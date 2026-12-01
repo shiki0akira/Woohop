@@ -706,6 +706,22 @@
         '<path d="M268 52q10 -6 8 -18M276 66q12 -2 14 -14" fill="none" stroke="#FFC628" stroke-width="4" stroke-linecap="round"/>' +
         person(338, 78, 17, '#4FB59A', 'happy', 'up') + person(392, 84, 15, '#F3A4FB', 'tongue', 'up');
     },
+    // 交換禮物玩法：中間一個大禮物盒，左邊一顆骰子和小禮物，右邊木槌和小禮物，旁邊小星星
+    'gift-exchange-games': function () {
+      var box = function (x, y, w, h, c, rib) {
+        return body('<rect x="' + x + '" y="' + (y + h * 0.22) + '" width="' + w + '" height="' + (h * 0.78) + '" rx="4"/>', c, '', false) +
+          body('<rect x="' + (x - 4) + '" y="' + y + '" width="' + (w + 8) + '" height="' + (h * 0.26) + '" rx="4"/>', c, '', false) +
+          '<rect x="' + (x + w / 2 - 5) + '" y="' + (y + 2) + '" width="10" height="' + (h - 4) + '" fill="' + rib + '"/>' +
+          line('M' + (x + w / 2) + ' ' + y + 'q-14 -16 -20 -4q-2 6 20 4q14 -16 20 -4q2 6 -20 4');
+      };
+      var die = body('<rect x="44" y="76" width="40" height="40" rx="8" transform="rotate(-12 64 96)"/>', '#fff', '', false) +
+        W.dot(56, 86, '#22222c', 3.5) + W.dot(64, 96, '#22222c', 3.5) + W.dot(72, 106, '#22222c', 3.5);
+      var gavel = '<g transform="rotate(-30 372 70)">' + body('<rect x="352" y="40" width="44" height="22" rx="6"/>', '#9a6b3f', '', false) +
+        body('<rect x="369" y="60" width="10" height="44" rx="4"/>', '#c48b55', '', false) + '</g>';
+      return line('M14 118h412') +
+        box(180, 30, 80, 88, '#EE7B6A', '#FFC628') + box(100, 78, 44, 40, '#4FB59A', '#fff') + box(298, 80, 42, 38, '#7489E6', '#FFC628') +
+        die + gavel + W.burst(152, 26, '#FFC628') + W.plus(290, 30, '#4FB59A') + W.ring(30, 40, '#F3A4FB') + W.dot(412, 30, '#FFC628', 4);
+    },
     // 30 人以上：上面一塊大螢幕顯示排名，下面兩排擠滿大家的頭，有人舉手
     'big-group-icebreakers': function () {
       var screen = body('<rect x="146" y="6" width="148" height="66" rx="8"/>', '#aebcf3') +

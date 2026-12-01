@@ -6,9 +6,9 @@
 export default {
   htmlLang: 'de',
   ogLocale: 'de_DE',
-  seoTitle: 'Wichtel-Auktion | Wichtelspiel: anonym per Handy bieten, für die Weihnachtsfeier - Woohop',
+  seoTitle: 'Wichtel-Auktion | Wichtelspiel, auch online: anonym per Handy bieten, für die Weihnachtsfeier - Woohop',
   seoDesc:
-    'Wichteln mal anders – als Auktion: Die Spielleitung öffnet einen Raum am Laptop und wirft ihn an den Beamer, alle scannen den QR-Code mit dem Handy. Jeder bekommt gleich viel Spielgeld, die Geschenke werden einzeln vorgestellt und versteigert. Geboten wird anonym am eigenen Handy. 15 Sekunden kein neues Gebot – verkauft; Gleichstand geht ans Glücksrad-Duell. 3–40 Personen, ohne App, ohne Anmeldung.',
+    'Wichteln mal anders – als Auktion: Die Spielleitung öffnet einen Raum am Laptop und wirft ihn an den Beamer, alle scannen den QR-Code mit dem Handy. Jeder bekommt gleich viel Spielgeld, die Geschenke werden einzeln vorgestellt und versteigert. Geboten wird anonym am eigenen Handy. 15 Sekunden kein neues Gebot – verkauft; Gleichstand geht ans Glücksrad-Duell. 3–40 Personen, ohne App, ohne Anmeldung. Auch zum Online-Wichteln im Videocall: einfach den Bildschirm teilen.',
   navTitle: 'Wichtel-Auktion',
   navRules: 'Spielregeln',
   heroTitle: 'Wichtel-Auktion: Anonym per Handy bieten!',
@@ -384,6 +384,7 @@ export default {
   ],
   rulesFaqHeading: 'Häufige Fragen',
   rulesFaq: [
+    ["Geht das auch online?", "Ja. Im Videocall teilt die Spielleitung den Raum-Bildschirm, alle treten mit dem Raumcode am Handy bei. Nach der Auktion werden die Geschenke an die Gewinner verschickt."],
     ['Brauchen wir einen Beamer?', 'Nein. Ihr könnt nur mit Handys spielen – die Spielleitung hat Zurück und Weiter unten am Handy. Mit großem Bildschirm macht es nur noch mehr Spaß.'],
     ['Ist das Geld echt?', 'Nein. Es ist Spielgeld, alle haben gleich viel, und es entscheidet nur, wer welches Geschenk bekommt.'],
     ['Kein Stift für die Nummern?', 'Klebezettel, ein Bändchen als Markierung oder ein Foto vom Geschenk, um dir die Nummer zu merken. Bei „Auf die Bühne“ braucht ihr gar keine Nummern.'],

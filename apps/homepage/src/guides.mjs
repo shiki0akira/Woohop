@@ -1,4 +1,4 @@
-// 帶領指南的文章（8 語）。網址 /{lang}/guides/{slug}/，scripts/prerender.js 的 articlePage 依這裡產生靜態 HTML、放進 sitemap（互相帶 hreflang）。
+// 活動攻略的文章（2026-12-01 前叫「帶領指南」）（8 語）。網址 /{lang}/guides/{slug}/，scripts/prerender.js 的 articlePage 依這裡產生靜態 HTML、放進 sitemap（互相帶 hreflang）。
 //
 // 每篇文章一個 slug（8 語共用），每個語言一個內容檔 src/guides/{slug}.{lang}.mjs。
 // 外語版不是逐句翻譯：遊戲名稱、口令、例子都照該語言遊戲頁的說法（例如英文的竹筍是 Pop-Up Count、喊「Green light!」），
@@ -10,10 +10,13 @@
 // 內容檔欄位：min（幾分鐘讀完）、title／desc（列表卡片）、h1、seoTitle、seoDesc、lead（開頭段落）、blocks。
 // blocks 一個區塊一種型別：
 //   { h2 }                     小標（右側章節列表會列出來）
+//   { h3 }                     h2 底下的小小標（不進章節列表），一個玩法一段時用
 //   { p: '…' }                 段落；**粗體**、[文字](game:代號)、[文字](page:games)、[文字](guide:另一篇的slug) 會轉成連結（網址自動帶當頁語言）
 //   { ul: ['…', …] }           條列
 //   { table: { head, rows } }  表格：每列第一格放遊戲代號，自動換成該語言的遊戲名＋連結
 //   { game, need, p: [], tip } 一個遊戲：標題（該語言遊戲名）連到遊戲頁，人數／時間／準備、說明、帶的時候的小撇步，最後一塊連結
+//   { game, need, p: [], steps: [], tip }  steps（選填）＝怎麼玩的步驟，條列成 1、2、3
+//   { method, badge, need, p: [], steps: [], tip }  不是我們遊戲的玩法（交換禮物的抽籤等）：同樣排版、標題不連結
 //   { faq: [[問, 答], …] }     常見問題（也輸出 FAQPage 結構化資料）
 
 import { LANGS } from './locales.mjs';
@@ -28,6 +31,7 @@ const load = async (slug) => Object.fromEntries(await Promise.all(LANGS
 // 分享縮圖：node scripts/og-image.mjs guide:{slug} → og/guides/{slug}/{lang}.png（有這個檔案，文章頁的 og:image 才會用它）
 export const ARTICLES = [
   { slug: 'no-props-indoor-icebreakers', type: 'scene', published: '2026-11-23', updated: '2026-11-23', color: '#4FB59A', langs: await load('no-props-indoor-icebreakers') },
+  { slug: 'gift-exchange-games', type: 'scene', published: '2026-12-01', updated: '2026-12-01', color: '#EE7B6A', langs: await load('gift-exchange-games') },
   { slug: 'big-group-icebreakers', type: 'scene', published: '2026-11-23', updated: '2026-11-23', color: '#FF9419', langs: await load('big-group-icebreakers') },
 ];
 

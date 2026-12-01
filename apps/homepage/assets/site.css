@@ -521,7 +521,13 @@
 .guide-article .chev { width: .8em; height: .8em; margin-left: 3px; vertical-align: -.05em; transform: scaleX(-1); flex: none; }
 .guide-game { margin: 32px 0 0; padding-top: 28px; border-top: 2px dashed var(--edge-n); scroll-margin-top: 110px; }
 .guide-game h3 { margin: 0 0 6px; font-size: 20px; }
-.guide-game .need { font-size: 14px; font-weight: 700; color: var(--muted); }
+.guide-h3 { margin: 28px 0 8px; font-size: 20px; }
+.guide-steps { margin: 0 0 12px; padding-left: 1.4em; line-height: 1.85; color: var(--text-body); }
+.guide-steps li { margin-bottom: 4px; }
+.guide-game h3 .badge-soon { font-size: 12px; vertical-align: middle; margin-left: 6px; }
+.guide-game .need { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 14px; }
+.guide-game .need-tag { display: inline-flex; align-items: center; padding: 4px 12px; border: 2px solid var(--edge-strong); border-bottom-width: 4px; border-radius: 999px; background: var(--surface); color: var(--text-body); font-size: 14px; font-weight: 800; line-height: 1.4; }
+.guide-game .need-tag.is-stars { background: color-mix(in srgb, var(--yellow-face) 60%, var(--surface)); color: var(--yellow-text); letter-spacing: .04em; }
 /* 底色：黃色和卡片底色各半，原本的 --yellow-face 整塊太深 */
 .guide-game .tip { padding: 12px 16px; border-radius: var(--r-md); background: color-mix(in srgb, var(--yellow-face) 50%, var(--surface)); color: var(--yellow-text); }
 /* 每個遊戲介紹完的連結塊：左邊小插圖、右邊名稱＋說明（最多兩行） */

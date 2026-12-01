@@ -30,6 +30,10 @@ import { AVATARS } from '../app/avatars.js';
 import { STRINGS as SITE_STRINGS } from '../../homepage/src/locales.mjs';
 import { navbar, footer, gameBar, THEME_HEAD } from '../../homepage/src/chrome.mjs';
 
+// 玩法頁最後連到首頁的交換禮物玩法文章（apps/homepage/src/guides/gift-exchange-games.*）。文章有哪個語言就加哪個語言（12/01 只有繁中）
+const RULES_GUIDE = {
+  'zh-TW': ['/zh-TW/guides/gift-exchange-games/', '還有哪些交換禮物玩法？10 種玩法比一比'],
+};
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
 const outBase = join(dist, BASE_PATH.replace(/^\//, ''));
@@ -52,6 +56,7 @@ const RAW_TOKENS = new Set([
   'rulesSpecialList',
   'rulesFaqList',
   'rulesFaqJson',
+  'rulesGuideHtml',
   'hreflang',
   'stringsJson',
   'avatarsJson',
@@ -201,6 +206,7 @@ function tokensFor(lang, page, assetVersion) {
     rulesSpecialList: strings.rulesSpecial.map(([k, v]) => `<li><b>${escapeHtml(k)}</b>${escapeHtml(v)}</li>`).join('\n          '),
     rulesFaqList: strings.rulesFaq.map(([q, a]) => `<details class="faq-item"><summary>${escapeHtml(q)}</summary><p>${escapeHtml(a)}</p></details>`).join('\n        '),
     rulesFaqJson: toScriptJson({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: strings.rulesFaq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }),
+    rulesGuideHtml: RULES_GUIDE[lang] ? `<p class="rules-guide"><a class="link" href="${RULES_GUIDE[lang][0]}">${escapeHtml(RULES_GUIDE[lang][1])}</a></p>` : '',
     sayLabel: SITE_STRINGS[lang].sayLabel,
     crumbHome: SITE_STRINGS[lang].home,
     crumbGames: SITE_STRINGS[lang].navGames,

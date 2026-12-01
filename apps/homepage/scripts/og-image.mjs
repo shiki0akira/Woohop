@@ -275,7 +275,12 @@ if (which.startsWith('guide:')) {
       out: path.join(ROOT, 'og', 'guides', slug),
       langs: Object.keys(a.langs),
       // 數字和後面的字黏在一起（中文「10 個…」不會把 10 單獨擠成一行）
-      title: (lang) => [a.langs[lang].title.replace(/(d) /g, '$1 '), splitTitle(a.langs[lang].h1)[1]],
+      // 標題是「問句？後半句」（例如「交換禮物怎麼玩？10 種玩法比一比」）就在問號後斷開：問句大字、後半句小字，免得中文斷在詞中間
+      title: (lang) => {
+        const t = a.langs[lang].title.replace(/(d) /g, '$1 ');
+        const q = t.match(/^(.+?[？?])s*(.+)$/);
+        return q ? [q[1], q[2]] : [t, splitTitle(a.langs[lang].h1)[1]];
+      },
       scripts: [], art: 'window.Woohop.guideSceneInner(' + JSON.stringify(slug) + ')', viewBox: '0 0 440 130', artWidth: 520, centerWidth: 540, stroke: 5, cjkBreak: true,
     };
   };

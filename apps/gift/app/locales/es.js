@@ -6,9 +6,9 @@
 export default {
   htmlLang: 'es',
   ogLocale: 'es_ES',
-  seoTitle: 'Subasta de regalos | Juego de intercambio de regalos: puja en secreto desde el móvil - Woohop',
+  seoTitle: 'Subasta de regalos | Intercambio de regalos, también online: puja en secreto desde el móvil - Woohop',
   seoDesc:
-    'El intercambio de regalos de Navidad en modo subasta: quien organiza abre una sala en el portátil y la proyecta, y todos se unen escaneando un código QR. Cada uno recibe las mismas monedas, los regalos se presentan y se subastan uno a uno, y se puja de forma anónima desde el móvil. 15 segundos sin nueva puja y se vende; si hay empate, duelo con ruleta. De 3 a 40 personas, sin app ni registro. Una alternativa divertida al amigo invisible.',
+    'El intercambio de regalos de Navidad en modo subasta: quien organiza abre una sala en el portátil y la proyecta, y todos se unen escaneando un código QR. Cada uno recibe las mismas monedas, los regalos se presentan y se subastan uno a uno, y se puja de forma anónima desde el móvil. 15 segundos sin nueva puja y se vende; si hay empate, duelo con ruleta. De 3 a 40 personas, sin app ni registro. También por videollamada: comparte pantalla y haced el intercambio de regalos online. Una alternativa divertida al amigo invisible.',
   navTitle: 'Subasta de regalos',
   navRules: 'Cómo se juega',
   heroTitle: 'Subasta de regalos: ¡puja en secreto desde tu móvil!',
@@ -384,6 +384,7 @@ export default {
   ],
   rulesFaqHeading: 'Preguntas frecuentes',
   rulesFaq: [
+    ["¿Se puede jugar online?", "Sí. En una videollamada, quien organiza comparte la pantalla de la sala y todos se unen desde el móvil con el código. Después de la subasta, se envía cada regalo a quien lo ganó."],
     ['¿Hace falta proyector?', 'No. Se puede jugar solo con móviles: el de quien organiza tiene Atrás y Siguiente abajo. Una pantalla grande simplemente lo hace más festivo.'],
     ['¿El dinero de la puja es real?', 'No. Son monedas de juego, todos tienen las mismas y solo deciden quién se lleva cada regalo.'],
     ['¿Sin bolígrafo para los números?', 'Un pósit, un lazo como marca o una foto de tu regalo para recordar el número. En Al escenario no hacen falta números.'],
