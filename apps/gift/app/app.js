@@ -1550,6 +1550,38 @@
   // 轉盤：一格一格跳、越來越慢，停在伺服器抽到的那一個
   // 對決開場的拉霸：轉 6 圈左右，停在伺服器抽到的遊戲（人多不會有拉炮，就不放進輪子）
   var duelSlotSig = '';
+  // 轉盤上的遊戲名字：太長就在空格斷成兩行，再縮字到放得進那一塊扇形（老闆 12/01：英文 Party Popper Roulette 超出去）
+  function escapeXml(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function fitWheelLabels(disc, n) {
+    var fit = function () {
+      disc.querySelectorAll('text.wheel-label').forEach(function (t) {
+        var full = t.textContent;
+        var room = function (r) { return 2 * r * Math.sin(Math.PI / n) * 0.82; }; // 這個半徑上扇形的寬度，留一點邊
+        var width = function () { return t.getComputedTextLength(); };
+        if (!width()) return; // 還沒畫出來（隱藏中）就先不動
+        var size = 15;
+        if (width() > room(58)) {
+          var words = full.split(' ');
+          if (words.length > 1) {
+            // 找讓兩行長度最接近的斷點
+            var best = 1, diff = Infinity;
+            for (var w = 1; w < words.length; w += 1) { var d = Math.abs(words.slice(0, w).join(' ').length - words.slice(w).join(' ').length); if (d < diff) { diff = d; best = w; } }
+            t.textContent = '';
+            [words.slice(0, best).join(' '), words.slice(best).join(' ')].forEach(function (line, li) {
+              var ts = document.createElementNS('http://www.w3.org/2000/svg', 'tspan');
+              ts.setAttribute('x', '0'); ts.setAttribute('dy', li ? '1.1em' : '-0.55em'); ts.textContent = line; t.appendChild(ts);
+            });
+          }
+        }
+        // 兩行的話上面那行離圓心比較近、比較窄，用內側半徑算
+        var limit = t.querySelector('tspan') ? room(50) : room(58);
+        var widest = function () { var ts = t.querySelectorAll('tspan'); if (!ts.length) return width(); var m = 0; ts.forEach(function (x) { m = Math.max(m, x.getComputedTextLength()); }); return m; };
+        while (size > 9 && widest() > limit) { size -= 0.5; t.setAttribute('font-size', String(size)); }
+      });
+    };
+    fit();
+    requestAnimationFrame(fit);
+  }
   function spinWheel(duel) {
     var sig = duel.type + '|' + duel.players.join() + '|' + duel.at; // 每一場對決都要重轉（同樣的人、同樣的遊戲再來一次也要轉）
     if (duelSlotSig === sig) return;
@@ -1564,13 +1596,14 @@
       var large = a1 - a0 > Math.PI ? 1 : 0;
       svg += '<path d="M0 0L' + (R * Math.cos(a0)).toFixed(2) + ' ' + (R * Math.sin(a0)).toFixed(2) + 'A' + R + ' ' + R + ' 0 ' + large + ' 1 ' + (R * Math.cos(a1)).toFixed(2) + ' ' + (R * Math.sin(a1)).toFixed(2) + 'Z" fill="' + colors[i % colors.length] + '" stroke="#22222c" stroke-width="3"/>';
       var mid = (a0 + a1) / 2, deg = mid * 180 / Math.PI + 90;
-      svg += '<text x="0" y="0" transform="rotate(' + deg.toFixed(1) + ') translate(0 -58)" text-anchor="middle" dominant-baseline="middle" font-size="15" font-weight="900" fill="' + (i % colors.length < 2 ? '#ffffff' : '#22222c') + '">' + T[DUEL_KEYS[k][0]] + '</text>';
+      svg += '<text class="wheel-label" x="0" y="0" transform="rotate(' + deg.toFixed(1) + ') translate(0 -58)" text-anchor="middle" dominant-baseline="middle" font-size="15" font-weight="900" fill="' + (i % colors.length < 2 ? '#ffffff' : '#22222c') + '">' + escapeXml(T[DUEL_KEYS[k][0]]) + '</text>';
     });
     svg += '<circle r="100" fill="none" stroke="#22222c" stroke-width="5"/>';
     for (var b = 0; b < 16; b += 1) { var ba = b / 16 * Math.PI * 2; svg += '<circle cx="' + (92 * Math.cos(ba)).toFixed(1) + '" cy="' + (92 * Math.sin(ba)).toFixed(1) + '" r="3.2" fill="' + (b % 2 ? '#ffffff' : '#ffe58a') + '" stroke="#22222c" stroke-width="1.2"/>'; }
     svg += '</svg>';
     var disc = el['duel-reel'];
     disc.innerHTML = svg;
+    fitWheelLabels(disc, n);
     // 停在伺服器抽到的遊戲：那一塊的中心轉到最上面（指針在上面），多轉 6 圈
     var idx = slices.indexOf(duel.type);
     if (opts.length === 2 && Math.random() < 0.5) idx += 2;
@@ -1935,7 +1968,14 @@
       if (!card.clientHeight) return;
       var k = 1;
       card.style.setProperty('--k', '1');
-      while (k > 0.45 && card.scrollHeight > card.clientHeight + 1) { k -= 0.05; card.style.setProperty('--k', k.toFixed(2)); }
+      // 不能只看 scrollHeight：內容擠進下方 padding 時 scrollHeight 不會變大（12/01 法文提示貼到卡片底邊），改量最後一個看得到的元素有沒有超過內容區
+      var over = function () {
+        var box = card.getBoundingClientRect(), pb = parseFloat(getComputedStyle(card).paddingBottom) || 0;
+        var kids = Array.prototype.filter.call(card.children, function (c) { return c.offsetParent; });
+        var last = kids[kids.length - 1];
+        return card.scrollHeight > card.clientHeight + 1 || (last && last.getBoundingClientRect().bottom > box.bottom - pb + 1);
+      };
+      while (k > 0.45 && over()) { k -= 0.05; card.style.setProperty('--k', k.toFixed(2)); }
     };
     requestAnimationFrame(fit);
     if (!lobbyFitBound) { lobbyFitBound = true; window.addEventListener('resize', function () { requestAnimationFrame(fit); }); }

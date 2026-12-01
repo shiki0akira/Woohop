@@ -61,7 +61,7 @@ export default {
   screenRibbon: '크리스마스 특별 기획',
   screenJoined: '{n}명 참가',
   screenWaitHost: '다 모이면 진행자가 경매를 시작해요',
-  screenWaitSelf: '진행자도 하려면 휴대폰으로 QR 코드를 찍어 참가하세요. 다 모이면 오른쪽 아래 ‘게임 시작’',
+  screenWaitSelf: '진행자도 하려면 휴대폰으로 참가하세요. 다 모이면 오른쪽 아래 ‘게임 시작’을 누르세요',
   musicOn: '♪ 음악: 켬',
   musicOff: '♪ 음악: 끔',
   musicTap: '화면을 한 번 클릭하면 재생돼요',

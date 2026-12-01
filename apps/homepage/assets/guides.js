@@ -32,6 +32,13 @@
         a.classList.toggle('is-active', i === cur);
         if (i === cur) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
       });
+      // 章節列表比畫面高時（寬螢幕、會自己捲），把目前這一項捲到看得到的地方；只捲列表本身，不動整頁
+      const act = links[cur];
+      if (act && wide.matches && toc.scrollHeight > toc.clientHeight) {
+        const top = act.getBoundingClientRect().top - toc.getBoundingClientRect().top + toc.scrollTop, bottom = top + act.offsetHeight;
+        if (top < toc.scrollTop + 40) toc.scrollTop = Math.max(0, top - 40);
+        else if (bottom > toc.scrollTop + toc.clientHeight - 40) toc.scrollTop = bottom - toc.clientHeight + 40;
+      }
     };
     addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(mark); } }, { passive: true });
     mark();

@@ -62,7 +62,7 @@ export default {
   screenRibbon: 'クリスマス特別企画',
   screenJoined: '{n} 人参加中',
   screenWaitHost: '全員そろったら幹事がオークションを始めます',
-  screenWaitSelf: '幹事も遊ぶなら、スマホでQRコードを読んで参加してください。全員そろったら右下の「ゲーム開始」を',
+  screenWaitSelf: '幹事も遊ぶならスマホで参加。全員そろったら右下の「ゲーム開始」を押してね',
   musicOn: '♪ 音楽：オン',
   musicOff: '♪ 音楽：オフ',
   musicTap: '画面をクリックすると流れます',
