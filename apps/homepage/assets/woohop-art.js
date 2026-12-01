@@ -315,6 +315,20 @@
       ${body('<circle cx="96" cy="80" r="34"/>', '#EE7B6A', '<path d="M118 50a38 38 0 0 1-28 66h40z" fill="#d4685a"/>')}${makeFace('cool', 96, 84, 2)}
       ${body('<path d="M76 54l5-22h30l5 22z"/>', '#3a3f5c', '', false)}
       ${body('<rect x="62" y="50" width="68" height="10" rx="5"/>', '#3a3f5c', '', false)}`,
+    // 交換禮物拍賣會（2026-12-01）：一個紅色禮物盒（金緞帶、有表情）＋右上一支敲下去的木槌，旁邊冒「砰」的星星。
+    // 跟福杯、俄羅斯輪盤分得開：主角是禮物盒；槌子點出「拍賣」
+    'gift-auction': () => `
+      ${ground}${burst(28, 26, '#FFC628')}${ring(18, 78, '#4FB59A')}${dot(150, 98, '#F3A4FB', 4)}${plus(146, 16, '#7489E6')}
+      ${body('<rect x="34" y="66" width="68" height="50" rx="7"/>', '#EE7B6A', '<path d="M84 60h26v60H84z" fill="#d4685a"/>')}
+      ${body('<rect x="28" y="52" width="80" height="18" rx="6"/>', '#EE7B6A', '<path d="M88 46h26v28H88z" fill="#d4685a"/>')}
+      ${body('<rect x="61" y="52" width="14" height="64"/>', '#FFC628', '', false)}
+      <path d="M68 52q-20-20-24-6t24 6q20-20 24-6t-24 6" fill="#FFC628" ${K}/>
+      ${makeFace('happy', 50, 92, 1.4)}
+      <g transform="rotate(-35 128 50)">
+        ${body('<rect x="124" y="44" width="9" height="46" rx="4"/>', '#c98a4b', '', false)}
+        ${body('<rect x="110" y="28" width="38" height="20" rx="6"/>', '#a86b34', '', false)}
+      </g>
+      <path d="M116 64l9-5M118 76l10 1M114 88l8 6" fill="none" stroke="#7489E6" stroke-linecap="round" vector-effect="non-scaling-stroke" style="stroke-width:var(--ill-sw, 4px)"/>`,
     // 數字默契排排站（2026-11-20）：三張牌從矮到高站成一排（3、42、97），最高那張有表情。
     // 跟動作抽卡、抽題目的「一疊卡」和終極密碼的鎖分得開：這裡是排排站、由小到大
     lineup: () => {

@@ -136,7 +136,7 @@ export default {
         '**Montez le son** : pour L’ascenseur et Catégories en rythme, il faut entendre le rythme. Avec un grand groupe, branchez le téléphone sur une petite enceinte ou approchez un micro.',
         '**Jouez une manche avant d’expliquer** : expliquer trois fois les règles marche moins bien que de jouer une fois soi-même. La page de règles de chaque jeu propose un court texte à lire à voix haute.',
         '**Des gages légers** : le perdant n’a pas forcément besoin de gage. Si vous en voulez un, la plupart des jeux proposent la machine action ou vérité, vous n’avez rien à inventer.',
-        '**Du assis au debout** : si vous enchaînez deux ou trois jeux, commencez par un jeu assis pour vous échauffer, puis un jeu en rythme, et terminez par un jeu où l’on bouge. Pour un ordre tout prêt, essayez le [combo brise-glace](page:combo) : indiquez votre temps et il associe un échauffement à un jeu pour faire connaissance – avec quoi dire à chaque étape.',
+        '**Du assis au debout** : si vous enchaînez deux ou trois jeux, commencez par un jeu assis pour vous échauffer, puis un jeu en rythme, et terminez par un jeu où l’on bouge. D’autres jeux sans matériel vous attendent dans [Trouver un jeu](page:games).',
       ],
     },
 

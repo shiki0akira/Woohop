@@ -136,7 +136,7 @@ export default {
         '**Lauter stellen**: Bei Fahrstuhl und Kategorien-Klatschen müssen alle den Takt hören. Bei größeren Gruppen das Handy an einen kleinen Lautsprecher anschließen oder ein Mikrofon daneben halten.',
         '**Erst vormachen, dann erklären**: Die Regeln dreimal zu erklären bringt weniger, als einmal selbst zu spielen. Auf der Spielregel-Seite jedes Spiels steht ein kurzer Text zum Vorlesen.',
         '**Strafen locker halten**: Wer verliert, braucht überhaupt keine Strafe. Wenn ihr eine wollt, gibt es bei den meisten Spielen den Wahrheit-oder-Pflicht-Automaten, du musst dir also nichts ausdenken.',
-        '**Vom Sitzen zum Stehen**: Wenn ihr zwei oder drei Spiele spielt, beginnt mit einem Spiel im Sitzen, dann ein Takt-Spiel, und zum Schluss eins, bei dem sich alle bewegen. Für eine fertige Reihenfolge probier die [Eisbrecher-Kombi](page:combo): Zeit wählen, und sie stellt ein Aufwärm- und ein Kennenlern-Spiel zusammen – samt allem, was du sagen kannst.',
+        '**Vom Sitzen zum Stehen**: Wenn ihr zwei oder drei Spiele spielt, beginnt mit einem Spiel im Sitzen, dann ein Takt-Spiel, und zum Schluss eins, bei dem sich alle bewegen. Weitere Spiele ohne Requisiten findest du unter [Spiele finden](page:games).',
       ],
     },
 

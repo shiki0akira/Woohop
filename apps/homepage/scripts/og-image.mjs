@@ -171,6 +171,16 @@ const TARGETS = {
       scripts: [], art: 'window.Woohop.art.lineup()', viewBox: '0 0 160 128', artWidth: 500,
     };
   },
+  // 交換禮物拍賣會（apps/gift/app/strings.js 的 LANGS；網址 /gift/auction/，縮圖輸出到 public/og）
+  'gift-auction': async () => {
+    const { STRINGS: Gi, LANGS: GIL } = await import(pathToFileURL(path.join(ROOT, '..', 'gift', 'app', 'strings.js')).href);
+    return {
+      out: path.join(ROOT, '..', 'gift', 'public', 'og'),
+      langs: GIL,
+      title: (lang) => splitTitle(Gi[lang].heroTitle),
+      scripts: [], art: "window.Woohop.art['gift-auction']()", viewBox: '0 0 160 128', artWidth: 500,
+    };
+  },
   // 福杯滿溢（apps/warmup/games/cup/app/strings.js 的 LANGS）
   cup: async () => {
     const { STRINGS: Cu, LANGS: CUL } = await import(pathToFileURL(path.join(ROOT, '..', 'warmup', 'games', 'cup', 'app', 'strings.js')).href);

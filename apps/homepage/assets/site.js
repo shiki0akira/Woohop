@@ -1,7 +1,7 @@
 /*
  * Woohop 首頁（正式版）的共用程式：導覽列、語言切換、頁尾、遊戲卡片、推薦器、破冰組合、GA。
  * 由 design/site.js（設計稿）改來：文案改讀 window.WOOHOP.t（建置時嵌進來的當頁語言），
- * 網址改成正式路徑（/{lang}/、/{lang}/games/、/{lang}/combo/）。
+ * 網址改成正式路徑（/{lang}/、/{lang}/games/、/{lang}/specials/）。
  * 依賴 woohop-art.js（插圖、表情、W）。
  */
 (() => {
@@ -25,10 +25,11 @@
   remember(lang);
 
   /* ================= 網址 ================= */
-  const PATHS = { home: '', games: 'games/', combo: 'combo/', tools: 'tools/', guides: 'guides/' };
+  const PATHS = { home: '', games: 'games/', specials: 'specials/', tools: 'tools/', guides: 'guides/' };
   const pageUrl = (p, l = lang) => `/${l}/${PATHS[p]}`;
   const gameLangs = window.WOOHOP.gameLangs || {};
-  const gameUrl = key => (key === 'avalon' ? `/avalon/${lang}` : key === 'happy' ? '/happiness/zh-TW/' : `/${key}/${lang}/`);
+  // 交換禮物拍賣會在 /gift/auction/（/gift/ 留給之後的交換禮物遊戲總頁）
+  const gameUrl = key => (key === 'avalon' ? `/avalon/${lang}` : key === 'happy' ? '/happiness/zh-TW/' : key === 'gift-auction' ? `/gift/auction/${lang}/` : `/${key}/${lang}/`);
 
   /* ================= GA4 ================= */
   const track = (name, params) => { if (typeof gtag === 'function') gtag('event', name, params); };
@@ -78,6 +79,8 @@
     { key: 'sneaky-artist', players: [2, 8], minutes: 10, phones: 'each', purpose: ['warmup', 'sit'], color: '#7489E6', added: '2026-11-04' },
     // 兩真一假：房間型、每人一支手機（玩法頁也寫了不用手機也能玩，但篩選照網站實際玩法標 each，老闆 11/12）
     { key: 'truths', players: [2, 15], minutes: 15, phones: 'each', purpose: ['know', 'sit'], color: '#F3A4FB', added: '2026-11-12' },
+    // 交換禮物拍賣會：房間型、每人一支手機，可以多一台電腦／平板當主畫面（特別企劃・聖誕）
+    { key: 'gift-auction', players: [4, 40], minutes: 30, phones: 'each', purpose: ['know', 'sit'], color: '#EE7B6A', added: '2026-12-01' },
   ].map(g => ({
     ...g, rank: RANK.includes(g.key) ? RANK.indexOf(g.key) : RANK.length,
     name: t.games[g.key][0], desc: t.games[g.key][1], url: gameUrl(g.key),
@@ -230,50 +233,11 @@
     render();
   };
 
-  /* ================= 破冰組合：暖場＋認識，總長 10／15／20 分鐘 ================= */
-  const combo = (root, { onPick } = {}) => {
-    root.innerHTML = `
-      <div class="row" style="justify-content:space-between">
-        <div class="segmented" role="group" aria-label="${esc(t.comboTimeLabel)}" data-time>
-          ${[10, 15, 20].map(n => `<button type="button" aria-pressed="${n === 15}" data-v="${n}">${esc(fmt(t.minutes, { n }))}</button>`).join('')}
-        </div>
-        <button class="btn btn-secondary btn-sm" type="button" data-shuffle><svg><use href="#i-dice"/></svg>${esc(t.shuffle)}</button>
-      </div>
-      <div class="plan-steps" data-steps></div>
-      <div class="plan-total" data-total></div>`;
-    const shuffle = a => a.map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map(v => v[1]);
-    const build = () => {
-      const total = +root.querySelector('[data-time] [aria-pressed="true"]').dataset.v;
-      const pool = GAMES.filter(g => !g.soon && !g.boardgame);
-      // 找出加起來最接近總時間的一組（暖場一個＋認識一個），差不多長的隨機挑。
-      // 時長都是估計值，容許超出 1 分鐘：不然 10 分鐘的「認識」只排得進定時炸彈（喜好二選一 8 分＋最短暖場 3 分＝11）
-      const OVER = 1;
-      const pairs = [];
-      for (const a of pool.filter(g => g.purpose.includes('warmup')))
-        for (const b of pool.filter(g => g.purpose.includes('know') && g !== a))
-          if (a.minutes + b.minutes <= total + OVER) pairs.push([a, b]);
-      const best = Math.max(0, ...pairs.map(([a, b]) => a.minutes + b.minutes));
-      const pick = shuffle(pairs.filter(([a, b]) => a.minutes + b.minutes >= best - 3))[0];
-      const stages = [[t.stageWarm, 's1'], [t.stageKnow, 's2']];
-      root.querySelector('[data-steps]').innerHTML = pick
-        ? pick.map((g, i) => `<a class="plan-step ${stages[i][1]}" href="${g.url}" data-key="${g.key}"><div class="mini">${artSvg(g.key)}</div><div><span class="stage-label">${i + 1}．${esc(stages[i][0])}</span><h4>${esc(g.name)}</h4><span class="min">${esc(fmt(t.approx, { n: g.minutes }))}・${esc(t.tagPhones[g.phones])}</span></div></a>`).join('<span class="plan-arrow" aria-hidden="true">→</span>')
-        : `<div class="plan-step is-empty"><div class="mini">${W('#d4d4dc')}</div><div><h4>${esc(t.notEnough)}</h4><span class="min">${esc(t.notEnoughHint)}</span></div></div>`;
-      const sum = pick ? pick[0].minutes + pick[1].minutes : 0;
-      root.querySelector('[data-total]').textContent = pick ? fmt(t.comboTotal, { n: sum }) : '';
-      if (onPick) onPick(pick);
-    };
-    root.addEventListener('click', e => {
-      const b = e.target.closest('[data-time] button');
-      if (b) { b.parentElement.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); build(); }
-      if (e.target.closest('[data-shuffle]')) { track('combo_shuffle', { source: page }); build(); }
-    });
-    build();
-  };
 
   /* ================= 導覽列（分頁置中，放不下的收進「更多」）、語言選單、手機選單 ================= */
   // 小工具頁（tools/metronome/ 等）在導覽列標成「桌遊助手」
   const navPage = window.WOOHOP.navPage || page;
-  const NAV = [[t.navGames, pageUrl('games'), 'games'], [t.navCombo, pageUrl('combo'), 'combo'], [t.navBoardgame, pageUrl('tools'), 'tools'], [t.navGuides, pageUrl('guides'), 'guides']];
+  const NAV = [[t.navGames, pageUrl('games'), 'games'], [t.navSpecials, pageUrl('specials'), 'specials'], [t.navBoardgame, pageUrl('tools'), 'tools'], [t.navGuides, pageUrl('guides'), 'guides']];
   const nav = () => {
     const host = document.getElementById('site-nav');
     const links = host.querySelector('.nav-links');
@@ -367,5 +331,5 @@
   const today = new Date().toISOString().slice(0, 10);
   document.querySelectorAll('[data-new-until]').forEach(el => { el.hidden = today > el.dataset.newUntil; });
 
-  window.Site = { GAMES, card, artSvg, finder, combo, nav, track, fmt, esc, pageUrl };
+  window.Site = { GAMES, card, artSvg, finder, nav, track, fmt, esc, pageUrl };
 })();

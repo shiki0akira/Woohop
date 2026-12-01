@@ -97,7 +97,7 @@ export default {
         '**Internet prüfen**: Alle Handys brauchen Internet. In Kellern oder großen Hallen mit schlechtem Empfang vorher klären, ob das WLAN funktioniert, und Netzwerkname und Passwort gleich mit einblenden.',
         '**Das Mikrofon ist das Wichtigste**: Ab 30 Leuten bringt die klarste Regelerklärung nichts, wenn hinten keiner etwas hört. Prüf vorher, ob die letzte Reihe dich versteht.',
         '**Teams per Spiel bilden**: Wenn ihr Gruppen braucht, lass Dies oder das automatisch einteilen oder teil einfach nach Sitzplätzen auf – lass die Leute nicht selbst Gruppen suchen, sonst bleibt jemand übrig.',
-        '**Höchstens drei Spiele pro Einheit**: Bei einer großen Gruppe heißt jeder Wechsel neu erklären und neu scannen. Zwei oder drei Spiele, die länger laufen, sind leichter anzuleiten als viele kurze. Eine Reihenfolge findest du bei der [Eisbrecher-Kombi](page:combo).',
+        '**Höchstens drei Spiele pro Einheit**: Bei einer großen Gruppe heißt jeder Wechsel neu erklären und neu scannen. Zwei oder drei Spiele, die länger laufen, sind leichter anzuleiten als viele kurze. Passende Spiele für große Gruppen findest du unter [Spiele finden](page:games).',
       ],
     },
 

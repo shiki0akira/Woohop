@@ -136,7 +136,7 @@ export default {
         '**Turn the volume up**: Elevator and Concentration depend on hearing the beat. With a bigger group, connect a small speaker or hold a microphone near the phone.',
         '**Play one round before you explain**: explaining the rules three times is worse than the host playing once. Every game’s rules page has a short “Say this” script you can read out.',
         '**Keep forfeits light**: the loser doesn’t need a penalty at all. If you want one, most of the games have a truth-or-dare slot to spin, so you don’t have to think one up.',
-        '**Go from seated to standing**: if you’re playing two or three, start with a seated warm-up, then a beat game, and finish with one that gets people moving. For a ready-made order, try the [icebreaker combo](page:combo): pick how long you have and it builds a warm-up-then-get-to-know-you set, with what to say at each step.',
+        '**Go from seated to standing**: if you’re playing two or three, start with a seated warm-up, then a beat game, and finish with one that gets people moving. More no-prop games are in [Find games](page:games).',
       ],
     },
 

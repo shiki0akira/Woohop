@@ -592,3 +592,10 @@
 .guide-soon li { display: flex; align-items: flex-start; gap: 10px; color: var(--muted); font-weight: 700; line-height: 1.5; }
 .guide-soon li .badge { flex: none; white-space: nowrap; margin-top: 1px; }
 .guide-soon li[hidden], .guide-soon[hidden] { display: none; }
+
+  /* 特別企劃（2026-12-01）：當季大卡用珊瑚色；每一檔下面列即將推出的玩法 */
+  .feature.coral { background: var(--coral-face); border-color: var(--coral-edge); box-shadow: 0 4px 0 var(--coral-edge); }
+  .feature.coral .art-box { border-color: var(--coral-edge); }
+  .feature.coral h3, .feature.coral p { color: var(--coral-text); }
+  .season-soon { display: flex; flex-wrap: wrap; gap: 10px 18px; margin: 16px 0 0; padding: 0; list-style: none; }
+  .season-soon li { display: inline-flex; align-items: center; gap: 8px; font-weight: 800; }

@@ -97,7 +97,7 @@ export default {
         '**Comprueba la conexión**: todos los móviles necesitan internet. En sótanos o salones grandes con poca cobertura, comprueba que funcione el wifi del lugar y proyecta también el nombre de la red y la contraseña.',
         '**El micrófono es lo más importante**: con más de 30 personas, por muy clara que sea tu explicación, no sirve de nada si al fondo no se oye. Comprueba que la última fila te oye antes de empezar.',
         '**Haz los equipos con un juego**: cuando haga falta hacer grupos, deja que Esto o aquello los reparta automáticamente o divide por asientos; no dejes que cada uno busque su grupo, o alguien se quedará solo.',
-        '**No más de tres juegos por sesión**: con un grupo grande, cada cambio significa volver a explicar y volver a escanear. Dos o tres juegos durante más rato son más fáciles de dirigir que muchos cortos. Para el orden, mira el [combo rompehielos](page:combo).',
+        '**No más de tres juegos por sesión**: con un grupo grande, cada cambio significa volver a explicar y volver a escanear. Dos o tres juegos durante más rato son más fáciles de dirigir que muchos cortos. Para encontrar juegos para grupos grandes, filtra por número de personas en [Buscar juegos](page:games).',
       ],
     },
 

@@ -110,7 +110,32 @@
       "permanent": true
     },
     {
-      "source": "/:lang(zh-TW|en|de|fr|ja|ko|es|zh-CN)/:page(games|combo|tools|guides|about|terms|privacy)",
+      "source": "/:lang(zh-TW|en|de|fr|ja|ko|es|zh-CN)/combo",
+      "destination": "/:lang/specials/",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(zh-TW|en|de|fr|ja|ko|es|zh-CN)/combo/",
+      "destination": "/:lang/specials/",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(zh-TW|en|de|fr|ja|ko|es|zh-CN)/combo/index.html",
+      "destination": "/:lang/specials/",
+      "permanent": true
+    },
+    {
+      "source": "/gift",
+      "destination": "/gift/auction/",
+      "permanent": false
+    },
+    {
+      "source": "/gift/",
+      "destination": "/gift/auction/",
+      "permanent": false
+    },
+    {
+      "source": "/:lang(zh-TW|en|de|fr|ja|ko|es|zh-CN)/:page(games|specials|tools|guides|about|terms|privacy)",
       "destination": "/:lang/:page/",
       "permanent": true
     },
@@ -135,7 +160,7 @@
       "permanent": true
     },
     {
-      "source": "/:lang(zh-TW|en|de|fr|ja|ko|es|zh-CN)/:page(games|combo|tools|guides|about|terms|privacy)/index.html",
+      "source": "/:lang(zh-TW|en|de|fr|ja|ko|es|zh-CN)/:page(games|specials|tools|guides|about|terms|privacy)/index.html",
       "destination": "/:lang/:page/",
       "permanent": true
     },
@@ -284,6 +309,54 @@
     {
       "source": "/truths/og/:file([a-zA-Z-]+\\.png)",
       "destination": "https://woohop-truths.shiki0akira.workers.dev/truths/og/:file"
+    },
+    {
+      "source": "/gift-auction-sitemap.xml",
+      "destination": "https://woohop-gift.shiki0akira.workers.dev/gift/auction/sitemap.xml"
+    },
+    {
+      "source": "/gift/auction",
+      "destination": "https://woohop-gift.shiki0akira.workers.dev/gift/auction"
+    },
+    {
+      "source": "/gift/auction/",
+      "destination": "https://woohop-gift.shiki0akira.workers.dev/gift/auction/"
+    },
+    {
+      "source": "/gift/auction/:lang(zh-TW|en|de|fr|ja|ko|es|zh-CN)",
+      "destination": "https://woohop-gift.shiki0akira.workers.dev/gift/auction/:lang"
+    },
+    {
+      "source": "/gift/auction/:lang(zh-TW|en|de|fr|ja|ko|es|zh-CN)/",
+      "destination": "https://woohop-gift.shiki0akira.workers.dev/gift/auction/:lang/"
+    },
+    {
+      "source": "/gift/auction/:lang(zh-TW|en|de|fr|ja|ko|es|zh-CN)/:page(rules)",
+      "destination": "https://woohop-gift.shiki0akira.workers.dev/gift/auction/:lang/:page"
+    },
+    {
+      "source": "/gift/auction/:lang(zh-TW|en|de|fr|ja|ko|es|zh-CN)/:page(rules)/",
+      "destination": "https://woohop-gift.shiki0akira.workers.dev/gift/auction/:lang/:page/"
+    },
+    {
+      "source": "/gift/auction/api/:path*",
+      "destination": "https://woohop-gift.shiki0akira.workers.dev/gift/auction/api/:path*"
+    },
+    {
+      "source": "/gift/auction/vendor/:path*",
+      "destination": "https://woohop-gift.shiki0akira.workers.dev/gift/auction/vendor/:path*"
+    },
+    {
+      "source": "/gift/auction/:file(app.css|app.js|header.js|favicon.svg|apple-touch-icon.png|sitemap.xml)",
+      "destination": "https://woohop-gift.shiki0akira.workers.dev/gift/auction/:file"
+    },
+    {
+      "source": "/gift/auction/woohop/:file(woohop.css|site.css|game.css|woohop-art.js|site.js|game.js)",
+      "destination": "https://woohop-gift.shiki0akira.workers.dev/gift/auction/woohop/:file"
+    },
+    {
+      "source": "/gift/auction/og/:file([a-zA-Z-]+\\.png)",
+      "destination": "https://woohop-gift.shiki0akira.workers.dev/gift/auction/og/:file"
     },
     {
       "source": "/lineup-sitemap.xml",
@@ -642,7 +715,7 @@
       "destination": "https://happiness-simulator.shiki0akira.workers.dev/happiness/api/new-room"
     },
     {
-      "source": "/:lang(zh-TW|en|de|fr|ja|ko|es|zh-CN)/:page(games|combo|tools|guides|about|terms|privacy)/",
+      "source": "/:lang(zh-TW|en|de|fr|ja|ko|es|zh-CN)/:page(games|specials|tools|guides|about|terms|privacy)/",
       "destination": "/:lang/:page/index.html"
     },
     {

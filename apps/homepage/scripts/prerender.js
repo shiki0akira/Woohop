@@ -9,7 +9,7 @@
 // 網址：
 //   /{lang}/          首頁
 //   /{lang}/games/    找遊戲
-//   /{lang}/combo/    破冰組合
+//   /{lang}/specials/ 特別企劃（2026-12-01 取代破冰組合，/combo/ 301 過來）
 //   /{lang}/tools/    桌遊助手（阿瓦隆＋小工具總覽，2026-10-22）
 //   /{lang}/tools/truth-or-dare/、metronome/、names/、recorder/、actions/、words/   小工具（全站共用的帶領元件 window.Leader）
 //   /{lang}/about/    關於我們＋聯絡表單（舊的 /contact/ 轉過來），/{lang}/terms/  服務條款，/{lang}/privacy/  隱私權政策（2026-10-22）
@@ -41,7 +41,7 @@ const OUT = path.resolve('dist');
 // 不給 Google 收錄、不放進 sitemap 的頁面。帶領指南列表 2026-11-24 起開放（老闆：有兩篇文章、列表改成一排一篇，可以做 SEO 了）
 const NOINDEX = new Set([]);
 // 改了 assets/ 底下的檔案要換這個版本號，瀏覽器才會抓新的（檔名後面的 ?v=）
-const ASSET_VERSION = '2026-11-30a';
+const ASSET_VERSION = '2026-12-01a';
 // 分享縮圖改版時加一：LINE、Facebook 認圖片網址快取，檔名不變的話會一直顯示舊圖（2026-10-23 改成置中版 → 2）
 const OG_VERSION = 2;
 
@@ -120,7 +120,7 @@ ${extra.map((f) => `    <script src="/assets/${f}${v}"></script>`).join('\n')}`;
 
 /* ---------- 遊戲清單（靜態版，給爬蟲與沒開 JS 的人；JS 會換成有插圖、能篩選的版本） ---------- */
 
-const GAME_KEYS = ['match', 'bingo', 'bomb', 'buzzer', 'bamboo', 'stairs', 'orchard', 'reverse', 'statue', 'charades', 'charades-relay', 'drawing-relay', 'sneaky-artist', 'truths', 'cup', 'seconds', 'never', 'password', 'lineup', 'roulette', 'undercover', 'avalon'];
+const GAME_KEYS = ['match', 'bingo', 'bomb', 'buzzer', 'bamboo', 'stairs', 'orchard', 'reverse', 'statue', 'charades', 'charades-relay', 'drawing-relay', 'sneaky-artist', 'truths', 'cup', 'seconds', 'never', 'password', 'lineup', 'roulette', 'undercover', 'gift-auction', 'avalon'];
 // 這個語言真的玩得到的遊戲（竹筍目前只有 zh-TW，見 locales.mjs 的 GAME_LANGS）
 const gameKeysFor = (lang) => GAME_KEYS.filter((k) => gameInLang(k, lang));
 function staticGames(s, lang, keys = gameKeysFor(lang)) {
@@ -202,7 +202,7 @@ function jsonLd(s, lang, page, title, desc) {
     const second = isTool(page) ? 'tools' : page;
     const items = [
       { '@type': 'ListItem', position: 1, name: s.home, item: url(lang, 'home') },
-      { '@type': 'ListItem', position: 2, name: { games: s.gamesH1, combo: s.comboH1, guides: s.guidesH1, tools: s.tools.h1, about: s.about.h1, terms: s.about.terms.h1, privacy: s.about.privacy.h1 }[second], item: url(lang, second) },
+      { '@type': 'ListItem', position: 2, name: { games: s.gamesH1, specials: s.specialsH1, guides: s.guidesH1, tools: s.tools.h1, about: s.about.h1, terms: s.about.terms.h1, privacy: s.about.privacy.h1 }[second], item: url(lang, second) },
     ];
     if (isTool(page)) items.push({ '@type': 'ListItem', position: 3, name: s.tools.items[page].name, item: url(lang, page) });
     graph.push({ '@type': 'BreadcrumbList', itemListElement: items });
@@ -308,17 +308,17 @@ function homePage(lang) {
           </div>
         </section>
 
+        <section id="specials">
+          <div class="section-head">
+            <div><span class="kicker">${esc(s.specialsKicker)}</span><h2>${esc(s.specialsTitle)}</h2></div>
+            <a class="link" href="${local(lang, 'specials')}">${esc(s.specialsMore)}</a>
+          </div>
+          ${specialsFeature(s, lang, 'gift-auction')}
+        </section>
+
         <section id="finder">
           <div class="section-head"><div><span class="kicker">${esc(s.finderKicker)}</span><h2>${esc(s.finderTitle)}</h2><p>${esc(s.finderLead)}</p></div></div>
           <div id="finder-root"><div class="game-grid">${staticGames(s, lang)}</div></div>
-        </section>
-
-        <section id="combo">
-          <div class="section-head">
-            <div><span class="kicker">${esc(s.comboKicker)}</span><h2>${esc(s.comboTitle)}</h2><p>${esc(s.comboLead)}</p></div>
-            <a class="link" href="${local(lang, 'combo')}">${esc(s.comboMore)}</a>
-          </div>
-          <div class="plan" id="combo-root"></div>
         </section>
 
         <section id="boardgame">
@@ -398,32 +398,43 @@ ${scripts(s, lang, 'games', ['games.js'])}
 `;
 }
 
-function comboPage(lang) {
+/* ---------- 特別企劃（2026-12-01 取代破冰組合）：跟著節日、聚會場合的遊戲，一檔一段 ---------- */
+const specialsGameUrl = (key, lang) => (key === 'gift-auction' ? `/gift/auction/${lang}/` : `/${key}/${lang}/`);
+
+// 首頁和特別企劃頁共用的大卡：當季主打的遊戲（珊瑚色，跟阿瓦隆的靛藍、幸福模擬器的薄荷綠分開）
+function specialsFeature(s, lang, key, headTag = 'h3') {
+  const [name, desc] = s.games[key];
+  return `<div class="feature coral">
+            <div class="art-box" data-art="${key}"></div>
+            <div>
+              <${headTag}>${esc(name)}</${headTag}>
+              <p>${esc(desc)}</p>
+              <div class="row" style="margin-top:12px">${s.specialsBadges.map((b) => `<span class="badge b-new">${esc(b)}</span>`).join('')}</div>
+            </div>
+            <a class="btn btn-lg g-coral" href="${specialsGameUrl(key, lang)}" data-special="${key}">${esc(s.specialsCta)}</a>
+            <svg class="w-row" viewBox="0 0 354 48" aria-hidden="true" data-w-row="#EE7B6A"></svg>
+          </div>`;
+}
+
+function specialsPage(lang) {
   const s = STRINGS[lang];
-  const title = s.comboSeoTitle, desc = s.comboSeoDesc;
-  return `${head(s, lang, 'combo', title, desc, jsonLd(s, lang, 'combo', title, desc))}
-  <body>${navbar(s, lang, 'combo')}
+  const title = s.specialsSeoTitle, desc = s.specialsSeoDesc;
+  const seasons = s.specialsSeasons.map(([when, name, lead, live, soon]) => `
+        <section class="season">
+          <div class="section-head"><div><span class="kicker">${esc(when)}</span><h2>${esc(name)}</h2><p>${esc(lead)}</p></div></div>
+          ${live.map((key) => specialsFeature(s, lang, key)).join('')}
+          ${soon.length ? `<ul class="season-soon">${soon.map((x) => `<li><span class="badge b-soon">${esc(s.specialsSoon)}</span><span>${esc(x)}</span></li>`).join('')}</ul>` : ''}
+        </section>`).join('');
+  return `${head(s, lang, 'specials', title, desc, jsonLd(s, lang, 'specials', title, desc))}
+  <body>${navbar(s, lang, 'specials')}
       <main id="main">
         <div class="page-head">
-          <h1>${esc(s.comboH1)}</h1>
-          <p>${esc(s.comboPageLead)}</p>
-        </div>
-        <section style="padding-top:20px">
-          <div class="plan" id="combo-root"></div>
-        </section>
-        <section>
-          <div class="section-head"><div><span class="kicker">${esc(s.flowKicker)}</span><h2>${esc(s.flowTitle)}</h2><p>${esc(s.flowLead)}</p></div></div>
-          <div class="card" style="background:var(--surface)">
-            <ol class="flow" id="flow">
-              <li><span class="when">${esc(s.flowOpen)}</span><div><h3>${esc(s.flowOpenTitle)}</h3><p>${esc(s.flowOpenDesc)}</p></div></li>
-              <li><span class="when">${esc(s.flowTrans)}</span><div><h3>${esc(s.flowTransTitle)}</h3><p>${esc(s.flowTransDesc)}</p></div></li>
-              <li><span class="when">${esc(s.flowClose)}</span><div><h3>${esc(s.flowCloseTitle)}</h3><p>${esc(s.flowCloseDesc)}</p></div></li>
-            </ol>
-          </div>
-        </section>
+          <h1>${esc(s.specialsH1)}</h1>
+          <p>${esc(s.specialsPageLead)}</p>
+        </div>${seasons}
       </main>
-${footer(s, lang, 'combo')}
-${scripts(s, lang, 'combo', ['combo.js'])}
+${footer(s, lang, 'specials')}
+${scripts(s, lang, 'specials', ['specials.js'])}
   </body>
 </html>
 `;
@@ -665,7 +676,7 @@ ${scripts(s, lang, key, ['game.js', 'tools.js'], { navPage: 'tools', tool })}
 const mailLink = '<a class="link footer-mail" data-u="woohop" data-d="vibeweb100.com" hidden><span></span></a>';
 // 隱私權政策、服務條款的段落：**粗體**、[文字](網址)；{mail}、{contact}、{privacy}、{rooms} 換成實際內容
 const legal = (s, lang, p) => {
-  const rooms = new Intl.ListFormat(lang, { type: 'conjunction' }).format(['buzzer', 'match', 'bingo', 'sneaky-artist', 'truths', 'lineup'].map((k) => s.games[k][0]));
+  const rooms = new Intl.ListFormat(lang, { type: 'conjunction' }).format(['buzzer', 'match', 'bingo', 'sneaky-artist', 'truths', 'lineup', 'gift-auction'].map((k) => s.games[k][0]));
   return rich(p.replace('{rooms}', rooms))
     .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, t, href) => {
       const h = { '{contact}': `${local(lang, 'about')}#contact`, '{privacy}': local(lang, 'privacy') }[href] || href;
@@ -792,7 +803,7 @@ if (existsSync(OUT)) rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
 
 const render = {
-  home: homePage, games: gamesPage, combo: comboPage, tools: toolsPage, guides: guidesPage,
+  home: homePage, games: gamesPage, specials: specialsPage, tools: toolsPage, guides: guidesPage,
   about: aboutPage, terms: legalPage('terms'), privacy: legalPage('privacy'),
   ...Object.fromEntries(TOOL_KEYS.map((k) => [k, toolPage(k)])),
 };

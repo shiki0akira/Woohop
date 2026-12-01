@@ -97,7 +97,7 @@ export default {
         '**Vérifiez la connexion** : tous les téléphones ont besoin d’internet. Dans un sous-sol ou une grande salle mal couverte, vérifiez que le Wi-Fi du lieu fonctionne et affichez aussi le nom du réseau et le mot de passe.',
         '**Le micro compte plus que tout** : au-delà de 30 personnes, une explication claire ne sert à rien si le fond de la salle n’entend pas. Vérifiez que le dernier rang vous entend avant de commencer.',
         '**Faites les équipes avec un jeu** : quand il faut des groupes, laissez Ceci ou cela répartir les gens automatiquement, ou répartissez selon les places – ne laissez pas chacun chercher son groupe, sinon quelqu’un restera seul.',
-        '**Pas plus de trois jeux par séance** : avec un grand groupe, chaque changement veut dire réexpliquer et rescanner. Deux ou trois jeux joués plus longtemps sont plus faciles à animer que beaucoup de jeux courts. Pour un ordre, voyez le [combo brise-glace](page:combo).',
+        '**Pas plus de trois jeux par séance** : avec un grand groupe, chaque changement veut dire réexpliquer et rescanner. Deux ou trois jeux joués plus longtemps sont plus faciles à animer que beaucoup de jeux courts. Pour trouver des jeux adaptés aux grands groupes, filtrez par nombre de joueurs dans [Trouver un jeu](page:games).',
       ],
     },
 

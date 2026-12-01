@@ -97,7 +97,7 @@ export default {
         '**Check the connection**: every phone needs internet. In basements or big halls with poor signal, make sure the venue Wi-Fi works and put the network name and password on screen too.',
         '**A microphone matters more than anything**: with 30+ people, however clearly you explain the rules, it’s no use if the back can’t hear. Check the last row can hear you before you start.',
         '**Let a game make the teams**: when you need groups, let This or That sort people automatically, or just split by seating — don’t let people pick their own groups, or someone will be left out.',
-        '**No more than three games in one session**: with a big group, every switch means explaining again and scanning in again. Two or three games played for longer beat lots of short ones. For an order, see the [icebreaker combo](page:combo).',
+        '**No more than three games in one session**: with a big group, every switch means explaining again and scanning in again. Two or three games played for longer beat lots of short ones. To find games that fit a big group, filter by group size in [Find games](page:games).',
       ],
     },
 

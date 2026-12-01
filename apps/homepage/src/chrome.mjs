@@ -2,14 +2,14 @@
 // 改這裡就是全站一起改。互動（語言選單、「更多」、手機選單）在 assets/site.js 的 Site.nav()。
 //
 // s 是 src/locales.mjs 裡當頁語言的文案；page 是導覽列要標成目前頁面的那一項
-// （home / games / combo / guides，遊戲頁傳別的值就不標）；
+// （home / games / specials / guides，遊戲頁傳別的值就不標）；
 // langHref(l) 是語言選單裡每個語言要連去的網址（預設是首頁同一頁的其他語言）。
 
 import { LANGS, LANG_NAMES } from './locales.mjs';
 
 // tools 是「桌遊助手」總覽（阿瓦隆＋小工具，2026-10-22），下面三頁是小工具
 export const PAGES = {
-  home: '', games: 'games/', combo: 'combo/', tools: 'tools/', guides: 'guides/',
+  home: '', games: 'games/', specials: 'specials/', tools: 'tools/', guides: 'guides/',
   truthOrDare: 'tools/truth-or-dare/', metronome: 'tools/metronome/', names: 'tools/names/', recorder: 'tools/recorder/', actions: 'tools/actions/', words: 'tools/words/', timer: 'tools/timer/',
   // 關於我們、聯絡我們（意見表單）、服務條款、隱私權政策（2026-10-22）
   about: 'about/', terms: 'terms/', privacy: 'privacy/',
@@ -21,7 +21,7 @@ export const esc = (s) =>
 export function navbar(s, lang, page, langHref = (l) => local(l, page)) {
   const nav = [
     [s.navGames, local(lang, 'games'), 'games'],
-    [s.navCombo, local(lang, 'combo'), 'combo'],
+    [s.navSpecials, local(lang, 'specials'), 'specials'],
     [s.navBoardgame, local(lang, 'tools'), 'tools'],
     [s.navGuides, local(lang, 'guides'), 'guides'],
   ];
@@ -80,7 +80,7 @@ export function footer(s, lang, page, langHref = (l) => local(l, page)) {
               <a class="footer-icon" href="https://www.threads.com/@woohop.app" target="_blank" rel="noopener" aria-label="Threads @woohop.app" title="Threads @woohop.app"><svg aria-hidden="true"><use href="#i-threads"/></svg></a>
             </div>
           </div>
-          <div class="footer-col"><h4>${esc(s.footerSite)}</h4><a class="link" href="${local(lang, 'games')}">${esc(s.navGames)}</a><a class="link" href="${local(lang, 'combo')}">${esc(s.navCombo)}</a><a class="link" href="${local(lang, 'tools')}">${esc(s.navBoardgame)}</a><a class="link" href="${local(lang, 'guides')}">${esc(s.navGuides)}</a></div>
+          <div class="footer-col"><h4>${esc(s.footerSite)}</h4><a class="link" href="${local(lang, 'games')}">${esc(s.navGames)}</a><a class="link" href="${local(lang, 'specials')}">${esc(s.navSpecials)}</a><a class="link" href="${local(lang, 'tools')}">${esc(s.navBoardgame)}</a><a class="link" href="${local(lang, 'guides')}">${esc(s.navGuides)}</a></div>
           <div class="footer-col"><h4>${esc(s.footerOther)}</h4><a class="link" href="/happiness/zh-TW/">${esc(s.games.happy[0])}</a><span class="t-small">${esc(s.happyShort)}</span></div>
           <div class="footer-col"><h4>${esc(s.footerAbout)}</h4><a class="link" href="${local(lang, 'about')}">${esc(s.aboutUs)}</a><a class="link" href="${local(lang, 'terms')}">${esc(s.terms)}</a><a class="link" href="${local(lang, 'privacy')}">${esc(s.privacy)}</a></div>
         </div>
@@ -126,7 +126,7 @@ const ICON_REPORT = '<svg class="nav-icon" viewBox="0 -960 960 960" aria-hidden=
 export function gameBar(s, lang, opts) {
   const links = [
     [s.navGames, local(lang, 'games')],
-    [s.navCombo, local(lang, 'combo')],
+    [s.navSpecials, local(lang, 'specials')],
     [s.navBoardgame, local(lang, 'tools')],
     [s.navGuides, local(lang, 'guides')],
   ];

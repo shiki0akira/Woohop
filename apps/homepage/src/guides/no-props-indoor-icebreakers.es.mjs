@@ -136,7 +136,7 @@ export default {
         '**Sube el volumen**: en El ascensor y Categorías al ritmo hay que oír el compás. Con un grupo grande, conecta el móvil a un altavoz pequeño o acerca un micrófono.',
         '**Primero juega una ronda, luego explica**: explicar las reglas tres veces funciona peor que jugar una vez tú. La página de reglas de cada juego tiene un texto corto para leer en voz alta.',
         '**Castigos suaves**: quien pierde no necesita ningún castigo. Si queréis uno, la mayoría de los juegos tienen la tragaperras de verdad o reto, así que no tienes que inventar nada.',
-        '**De sentados a de pie**: si vais a jugar dos o tres, empezad con uno sentados para calentar, seguid con uno de ritmo y terminad con uno en el que haya que moverse. Para un orden ya preparado, prueba el [combo rompehielos](page:combo): eliges el tiempo y te arma un juego para entrar en calor y otro para conocerse, con lo que puedes decir en cada paso.',
+        '**De sentados a de pie**: si vais a jugar dos o tres, empezad con uno sentados para calentar, seguid con uno de ritmo y terminad con uno en el que haya que moverse. Más juegos sin material en [Buscar juegos](page:games).',
       ],
     },
 

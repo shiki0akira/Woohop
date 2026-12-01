@@ -1,15 +1,14 @@
 /*
- * 首頁專用：精簡推薦器（兩個條件、四張卡）、破冰組合、主視覺插圖與 W 底圖、專區插圖、隨機來一個。
+ * 首頁專用：精簡推薦器（兩個條件、四張卡）、主視覺插圖與 W 底圖、專區插圖、隨機來一個。
  */
 (() => {
-  const { GAMES, artSvg, finder, combo, nav, track, pageUrl } = window.Site;
+  const { GAMES, artSvg, finder, nav, track, pageUrl } = window.Site;
 
   nav();
   // 推薦器沒選條件時的四張：照 site.js 的 RANK（熱門＋新上線的加權排名，2026-11-04 起）取前四個。
   // 阿瓦隆是桌遊、首頁另有專區，這裡跳過（找遊戲頁照樣參加排名）
   const featured = GAMES.filter(g => !g.soon && !g.boardgame).sort((a, b) => a.rank - b.rank).slice(0, 4).map(g => g.key);
   finder(document.getElementById('finder-root'), { filters: ['people', 'phones'], limit: 4, moreHref: pageUrl('games'), featured });
-  combo(document.getElementById('combo-root'));
   document.getElementById('hero-illo').innerHTML = window.heroArt();
   const faqIllo = document.getElementById('faq-illo'); // 常見問題只有 zh-TW 有
   if (faqIllo) faqIllo.innerHTML = window.faqArt();
@@ -27,6 +26,8 @@
   faqs.forEach(d => d.addEventListener('toggle', () => { if (d.open) faqs.forEach(o => { if (o !== d) o.open = false; }); }));
 
   // 專區的插圖與底部一整排淡 W
+  // 特別企劃大卡（當季主打）的「開始玩」
+  document.addEventListener('click', e => { const a = e.target.closest('[data-special]'); if (a) track('special_click', { game: a.dataset.special, source: 'home' }); });
   document.querySelectorAll('[data-art]').forEach(el => { el.innerHTML = artSvg(el.dataset.art); });
   document.querySelectorAll('[data-w-row]').forEach(el => {
     el.innerHTML = [0, 1, 2, 3, 4, 5].map(i => `<use href="#w" x="${i * 59}" width="59" height="48" fill="${el.dataset.wRow}"/>`).join('');
