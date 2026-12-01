@@ -1032,3 +1032,18 @@ button.pick-card:hover, button.pick-card:focus-visible { z-index: 2; }
 .seg.seg-2 { grid-template-columns: 1fr 1fr; }
 .seg-item:has(input:disabled) { flex-wrap: wrap; gap: 2px 6px; height: auto; min-height: 44px; padding: 4px 6px; text-align: center; white-space: normal; line-height: 1.2; }
 .seg-item:has(input:disabled) .soon-tag { margin-left: 0; }
+/* 結果牆：大小跟著 --s 縮放（app.js 的 fitWall 依人數和螢幕算） */
+.done-wall { --s: 1; gap: calc(14px * var(--s)); width: 100%; align-content: center; overflow: hidden; }
+.done-wall .wall-card { --av: calc(76px * var(--s)); gap: calc(4px * var(--s)); padding: calc(12px * var(--s)) calc(8px * var(--s)); border-radius: calc(18px * var(--s)); box-shadow: 0 calc(6px * var(--s)) 0 #22222c; }
+.done-wall .rn-name { font-size: calc(20px * var(--s)); }
+.done-wall .rn-gift { font-size: calc(14px * var(--s)); padding: calc(2px * var(--s)) calc(10px * var(--s)); }
+.done-wall .rn-price { font-size: calc(13px * var(--s)); }
+.done-wall { box-sizing: border-box; padding: 10px 18px 16px; margin: 0 auto; justify-content: center; }
+.done-wall .rn-gift { max-width: 100%; box-sizing: border-box; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* 大廳左卡放不下就整體縮（--k 由 app.js 的 fitLobbyCard 算；德文、法文字長） */
+.sl-info { --k: 1; justify-content: safe center; overflow: visible; gap: calc(12px * var(--k)); padding-top: calc(30px + 6px * var(--k)); }
+.sl-info .sl-qr { width: min(64%, calc(26vh * var(--k))); }
+.sl-info .sl-code span { width: calc(clamp(52px, 7.5vh, 74px) * var(--k)); height: calc(clamp(62px, 9vh, 88px) * var(--k)); font-size: calc(clamp(34px, 5.6vh, 54px) * var(--k)); }
+.sl-info .sl-settings { border-radius: 16px; text-align: center; max-width: 100%; }
+.sl-info .sl-how, .sl-info .sl-wait { text-wrap: balance; }
+.sl-ribbon { max-width: calc(100% - 24px); }

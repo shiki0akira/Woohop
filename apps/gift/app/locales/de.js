@@ -62,7 +62,7 @@ export default {
   screenRibbon: 'Weihnachts-Special',
   screenJoined: '{n} dabei',
   screenWaitHost: 'Wenn alle da sind, startet die Spielleitung die Auktion',
-  screenWaitSelf: 'Spielleitung, wenn du mitspielen willst, tritt auch mit dem Handy bei. Wenn alle da sind, unten rechts „Spiel starten“',
+  screenWaitSelf: 'Du spielst mit? Dann auch per Handy beitreten. Alle da? Unten rechts „Spiel starten“',
   musicOn: '♪ Musik: an',
   musicOff: '♪ Musik: aus',
   musicTap: 'Irgendwo klicken, dann läuft die Musik',
@@ -86,7 +86,7 @@ export default {
   startGameHint: 'Nach dem Start kann niemand mehr beitreten (es gibt so viele Geschenke wie Mitspieler).',
   lobbyWaitTitle: 'Warten auf die Spielleitung',
   lobbyWaitDesc: 'Leg dein Geschenk nach vorne. Sobald es losgeht, bietest du am Handy.',
-  settingsTag: '{mode} · {budget} Taler pro Person',
+  settingsTag: '{mode} · je {budget} Taler',
 
   // ---------- Abstimmungen ----------
   voteTitle: 'Wie stellen wir die Geschenke vor?',

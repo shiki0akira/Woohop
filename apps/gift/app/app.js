@@ -1203,6 +1203,7 @@
     el['sl-settings'].append(document.createTextNode(t('settingsTag', { mode: s.settings.mode === 'angelDevil' ? T.modeAngelDevil : T.modeNormal, budget: money(s.settings.budget) })));
     el['sl-title'].textContent = t('screenJoined', { n: s.players.length });
     el['sl-wait'].textContent = me.host ? T.screenWaitSelf : T.screenWaitHost;
+    fitLobbyCard();
     var n = s.players.length;
     var grid = el['sl-grid'];
     grid.classList.toggle('is-crowd', n > 16); // 人多：玩家標籤收起來（只留主持人），頭像才放得大
@@ -1898,12 +1899,7 @@
       while (cur && !seen[cur]) { seen[cur] = true; order.push(cur); cur = link[cur]; }
     });
     var n = order.length;
-    var cols = Math.min(10, Math.max(1, Math.ceil(Math.sqrt(n * 1.8))));
-    if (n <= 4) cols = n;
-    if (n > 30) cols = 10; // 30 人以上排 10 欄、4 排，上下才有空間
-    var size = n <= 8 ? 'is-l' : n <= 20 ? 'is-m' : 'is-s';
-    box.className = 'done-ring done-wall ' + size;
-    box.style.setProperty('--cols', cols);
+    box.className = 'done-ring done-wall';
     box.replaceChildren();
     order.forEach(function (id, i) {
       var p = playerOf(id);
@@ -1917,6 +1913,52 @@
       card.append(node('small', 'rn-price', spent[id] ? t('price', { price: money(spent[id]) }) : T.resultFree));
       box.append(card);
     });
+    fitWall(box, n);
+  }
+
+  /*
+   * 結果牆依「人數＋這個螢幕實際的大小」排（老闆 12/01：螢幕矮一點就超出去）：
+   * 先挑讓卡片最大的欄數（卡片大約寬 1、高 1.2），再把整體縮放（--s）縮到剛好放得下。
+   */
+  /*
+   * 主畫面大廳左卡：語言比較長（德文、法文）或螢幕比較矮時，QR 跟房號一起縮到放得下（老闆 12/01）
+   */
+  var lobbyFitBound = false;
+  function fitLobbyCard() {
+    var card = document.querySelector('.sl-info');
+    if (!card) return;
+    var fit = function () {
+      if (!card.clientHeight) return;
+      var k = 1;
+      card.style.setProperty('--k', '1');
+      while (k > 0.45 && card.scrollHeight > card.clientHeight + 1) { k -= 0.05; card.style.setProperty('--k', k.toFixed(2)); }
+    };
+    requestAnimationFrame(fit);
+    if (!lobbyFitBound) { lobbyFitBound = true; window.addEventListener('resize', function () { requestAnimationFrame(fit); }); }
+  }
+
+  function fitWall(box, n) {
+    var fit = function () {
+      box.style.maxWidth = 'none'; // 先放開寬度再量，不然螢幕變大時會被上一次的寬度卡住
+      var W = box.clientWidth - 36, H = box.clientHeight - 26;
+      if (!W || !H || !n) return;
+      var best = 1, bestSize = 0;
+      for (var c = 1; c <= Math.min(n, 12); c += 1) {
+        var r = Math.ceil(n / c);
+        var size = Math.min((W - (c - 1) * 14) / c, (H - (r - 1) * 14) / r / 1.2);
+        if (size > bestSize) { bestSize = size; best = c; }
+      }
+      box.style.setProperty('--cols', best);
+      var sc = Math.min(1.25, bestSize / 190);
+      for (var k = 0; k < 40; k += 1) {
+        box.style.setProperty('--s', sc.toFixed(3));
+        box.style.maxWidth = Math.round(best * 250 * sc + 36) + 'px';
+        if (box.scrollHeight <= box.clientHeight + 1 && box.scrollWidth <= box.clientWidth + 1) break;
+        sc *= 0.94;
+      }
+    };
+    requestAnimationFrame(fit);
+    if (!box.dataset.fitBound) { box.dataset.fitBound = '1'; window.addEventListener('resize', function () { if (box.isConnected && !box.hidden) fit(); }); }
   }
 
   /* 寫介紹的插圖：一支有表情的手機，螢幕上是聊天泡泡，旁邊冒出「…」，右下一枝黃色鉛筆（色塊、不用線條） */

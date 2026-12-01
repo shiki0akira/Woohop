@@ -62,7 +62,7 @@ export default {
   screenRibbon: 'Christmas special',
   screenJoined: '{n} joined',
   screenWaitHost: 'Once everyone\'s here, the host starts the auction',
-  screenWaitSelf: 'Host, if you want to play, join with your phone too. When everyone\'s here, press "Start game" at the bottom right',
+  screenWaitSelf: 'Playing too? Join with your phone. Everyone here? Press "Start game" at the bottom right',
   musicOn: '♪ Music: on',
   musicOff: '♪ Music: off',
   musicTap: 'Click anywhere to start the music',

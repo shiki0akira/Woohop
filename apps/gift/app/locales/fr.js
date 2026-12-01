@@ -62,7 +62,7 @@ export default {
   screenRibbon: 'Spécial Noël',
   screenJoined: '{n} présents',
   screenWaitHost: 'Quand tout le monde est là, l\'animateur lance les enchères',
-  screenWaitSelf: 'Animateur, si vous voulez jouer, rejoignez aussi avec votre téléphone. Quand tout le monde est là, appuyez sur « Lancer la partie » en bas à droite',
+  screenWaitSelf: 'Vous jouez aussi ? Rejoignez avec votre téléphone. Tout le monde est là ? « Lancer la partie » en bas à droite',
   musicOn: '♪ Musique : oui',
   musicOff: '♪ Musique : non',
   musicTap: 'Cliquez n\'importe où pour lancer la musique',

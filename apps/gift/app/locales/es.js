@@ -62,7 +62,7 @@ export default {
   screenRibbon: 'Especial Navidad',
   screenJoined: '{n} dentro',
   screenWaitHost: 'Cuando estéis todos, quien organiza empieza la subasta',
-  screenWaitSelf: 'Si quieres jugar, únete tú también con el móvil. Cuando estéis todos, pulsa «Empezar» abajo a la derecha',
+  screenWaitSelf: '¿Juegas tú también? Únete con el móvil. ¿Ya estáis todos? «Empezar» abajo a la derecha',
   musicOn: '♪ Música: sí',
   musicOff: '♪ Música: no',
   musicTap: 'Haz clic en cualquier sitio para que suene',
