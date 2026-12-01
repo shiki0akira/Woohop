@@ -603,6 +603,10 @@
     if (state.phase === 'duel' && state.duel.stage === 'intro') { tieSound(); spinWheel(state.duel); }
     if (state.phase === 'duel' && state.duel.stage === 'done') { gavelSound(); setTimeout(function () { confetti(el['duel-panel']); }, 50); }
     if (state.phase === 'duel' && state.duel.stage === 'play') secondsLocal = null;
+    // 玩到看見結果：只在主持人那一台送（主持台或主持人手機），不然一場 10 個人會記 10 次
+    if (state.phase === 'done' && prev && prev.indexOf('done|') !== 0 && me && me.host) {
+      track('gift_results_shown', { player_count: state.players.filter(function (p) { return p.bidder; }).length, mode: state.settings.mode, budget: state.settings.budget, screens: state.screens });
+    }
     lastPrice = -1;
   }
 
