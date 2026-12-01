@@ -40,7 +40,8 @@
   html, body { overflow-x: clip; } /* 滿版背景用 100vw，桌機有捲軸時會多出一點點 */
   .hero { position: relative; isolation: isolate; }
   /* 往下慢慢淡掉：上面最清楚，一路漸層到下一區開頭才完全消失（2026-10-17 調長） */
-  .hero-bg { position: absolute; z-index: -1; top: -96px; bottom: -160px; left: 50%; width: 100vw; transform: translateX(-50%); overflow: hidden;
+  /* 底圖往下多畫 160px 蓋到下一區（特別企劃的「看所有特別企劃」），所以點擊要穿透（12/01 老闆回報點不到） */
+  .hero-bg { position: absolute; z-index: -1; pointer-events: none; top: -96px; bottom: -160px; left: 50%; width: 100vw; transform: translateX(-50%); overflow: hidden;
     -webkit-mask-image: linear-gradient(to bottom, #000 15%, #0009 50%, transparent 92%); mask-image: linear-gradient(to bottom, #000 15%, #0009 50%, transparent 92%); }
   .hero-bg svg { width: 100%; height: 100%; display: block; }
   .hero-art { position: relative; }
