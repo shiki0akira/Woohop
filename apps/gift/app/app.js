@@ -1660,7 +1660,7 @@
       if (data.times) {
         var ul = node('ul', 'duel-list');
         d.players.forEach(function (id) {
-          ul.append(node('li', id === d.winner ? 'is-win' : '', nameOf(id) + '：' + (data.times[id] != null ? data.times[id].toFixed(2) + ' 秒' : '—')));
+          ul.append(node('li', id === d.winner ? 'is-win' : '', t('duelTimeLine', { nickname: nameOf(id), time: data.times[id] != null ? data.times[id].toFixed(2) : '—' })));
         });
         stage.append(ul);
       }
@@ -1869,7 +1869,7 @@
       var gifts = node('div', 'res-gifts');
       results.filter(function (r) { return r.winner === p.id; }).forEach(function (r) {
         var tag = node('span', 'res-gift is-' + r.round, giftLabel(r.round, r.gift) + (r.owner ? t('resultFrom', { nickname: nameOf(r.owner) }) : '') + '・' + (r.price ? t('price', { price: money(r.price) }) : T.resultFree) +
-          (r.how === 'duel' ? '（' + T.resultHowDuel + '）' : r.how === 'auto' ? '（' + T.resultHowAuto + '）' : r.how === 'swap' ? '（' + T.resultHowSwap + '）' : ''));
+          (r.how === 'duel' ? t('resultHowWrap', { how: T.resultHowDuel }) : r.how === 'auto' ? t('resultHowWrap', { how: T.resultHowAuto }) : r.how === 'swap' ? t('resultHowWrap', { how: T.resultHowSwap }) : ''));
         gifts.append(tag);
       });
       li.append(gifts);

@@ -1,17 +1,33 @@
 /*
  * 語言設定與文案的匯總點。實際文案在 app/locales/{lang}.js，一個語言一個檔（照數字默契排排站）。
  *
- * ⚠️ 2026-11-27 只有繁體中文（老闆確認繁中版之後才補其他 7 語）。src/worker.js 的 LANGS 也只有 zh-TW，補語言時兩邊一起改。
- * 外語名要先查各地交換禮物的叫法（英文 White Elephant／Secret Santa、日文プレゼント交換⋯⋯），拍賣會玩法各地不一定有。
+ * 2026-12-01 補齊 8 語（老闆 11/30 確認繁中版）。src/worker.js 的 LANGS 要跟這裡一致。
+ * 外語名照各地交換禮物的叫法：英 Gift Auction、德 Wichtel-Auktion（Wichteln）、法 Enchères de cadeaux、
+ * 西 Subasta de regalos（amigo invisible）、日 プレゼント交換オークション、韓 선물 교환 경매。
+ * 「成語」題：日文四字熟語、韓文사자성어、簡中成語，歐語改成諺語／俗語。
  */
 
 import zhTW from './locales/zh-TW.js';
+import en from './locales/en.js';
+import de from './locales/de.js';
+import fr from './locales/fr.js';
+import ja from './locales/ja.js';
+import ko from './locales/ko.js';
+import es from './locales/es.js';
+import zhCN from './locales/zh-CN.js';
 
-export const LANGS = ['zh-TW'];
+export const LANGS = ['zh-TW', 'en', 'de', 'fr', 'ja', 'ko', 'es', 'zh-CN'];
 export const DEFAULT_LANG = 'zh-TW';
 
 export const LOCALE_LABELS = {
   'zh-TW': '繁體中文',
+  en: 'English',
+  de: 'Deutsch',
+  fr: 'Français',
+  ja: '日本語',
+  ko: '한국어',
+  es: 'Español',
+  'zh-CN': '简体中文',
 };
 
 export const ORIGIN = 'https://www.vibeweb100.com';
@@ -24,4 +40,11 @@ export const PROJECT_ID = 'gift';
 
 export const STRINGS = {
   'zh-TW': zhTW,
+  en,
+  de,
+  fr,
+  ja,
+  ko,
+  es,
+  'zh-CN': zhCN,
 };

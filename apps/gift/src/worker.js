@@ -13,7 +13,7 @@ export { GiftRoom };
 
 const BASE = '/gift/auction';
 // 跟 app/strings.js 的 LANGS 與首頁的 SUPPORTED_LANGS 一致，三邊要一起改
-const LANGS = ['zh-TW']; // ⚠️ 2026-11-27 只有繁中，補語言時跟 app/strings.js 一起改
+const LANGS = ['zh-TW', 'en', 'de', 'fr', 'ja', 'ko', 'es', 'zh-CN']; // 跟 app/strings.js 一致
 const DEFAULT_LANG = 'zh-TW';
 
 // 跟搶答一樣：去掉 0/O/1/I/L（會唸、會手打）和 E（8E98 會被 GA4 當成科學記號）

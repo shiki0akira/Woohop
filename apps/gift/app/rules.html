@@ -7,7 +7,7 @@
   <body class="gift-app woohop-game" data-game-mode="browse">
     {{header}}
 
-    <!-- 玩法頁刻意精簡（2026-10-17，跟定時炸彈、喜好二選一同一個格式）：一眼資訊、4 步怎麼玩、主持人怎麼帶 -->
+    <!-- 玩法頁詳細版（老闆 11/30：要多一些介紹，也給 SEO）：一眼資訊、怎麼玩、介紹方式、題目、對決、特別規則、主持人怎麼帶、常見問題 -->
     <main id="main" class="game-main game-rules">
       <div class="page-head">
         <nav class="crumbs" aria-label="breadcrumb">
@@ -28,6 +28,33 @@
         </ol>
       </section>
 
+      <section class="panel prose">
+        <h2>{{rulesModesHeading}}</h2>
+        <p>{{rulesModesIntro}}</p>
+        <ul class="rules-defs">
+          {{rulesModesList}}
+        </ul>
+        <h3>{{rulesPromptsHeading}}</h3>
+        <ul>
+          {{rulesPromptsList}}
+        </ul>
+      </section>
+
+      <section class="panel prose">
+        <h2>{{rulesDuelsHeading}}</h2>
+        <p>{{rulesDuelsIntro}}</p>
+        <ul class="rules-defs">
+          {{rulesDuelsList}}
+        </ul>
+      </section>
+
+      <section class="panel prose">
+        <h2>{{rulesSpecialHeading}}</h2>
+        <ul class="rules-defs">
+          {{rulesSpecialList}}
+        </ul>
+      </section>
+
       <section class="panel prose rules-lead">
         <h2>{{rulesLeadHeading}}</h2>
         <!-- 開場那一句做成首頁破冰組合同款的「照著念」卡片，主持人直接念 -->
@@ -36,6 +63,12 @@
           {{rulesLeadList}}
         </ul>
       </section>
+
+      <section class="panel prose rules-faq">
+        <h2>{{rulesFaqHeading}}</h2>
+        {{rulesFaqList}}
+      </section>
+      <script type="application/ld+json">{{rulesFaqJson}}</script>
 
       <p class="rules-back"><a class="btn btn-lg btn-solid" href="{{base}}/{{lang}}/">{{rulesBack}}</a></p>
     </main>
