@@ -706,6 +706,17 @@
         '<path d="M268 52q10 -6 8 -18M276 66q12 -2 14 -14" fill="none" stroke="#FFC628" stroke-width="4" stroke-linecap="round"/>' +
         person(338, 78, 17, '#4FB59A', 'happy', 'up') + person(392, 84, 15, '#F3A4FB', 'tongue', 'up');
     },
+    // 拍賣會怎麼帶：中間投影大螢幕上一個禮物和價錢，左邊主持人拿簡報筆，右邊一支手機在出價、旁邊木槌
+    'gift-auction-how-to-host': function () {
+      var screen = body('<rect x="130" y="8" width="180" height="96" rx="10"/>', '#aebcf3') +
+        '<rect x="144" y="20" width="152" height="72" rx="5" fill="#fff"/>' + line('M220 104v12M196 118h48') +
+        body('<rect x="160" y="44" width="30" height="26" rx="3"/>', '#EE7B6A', '', false) + '<rect x="172" y="44" width="6" height="26" fill="#FFC628"/>' +
+        '<rect x="202" y="40" width="80" height="12" rx="6" fill="#3D54B6"/><rect x="202" y="60" width="56" height="10" rx="5" fill="#d5ddf8"/>';
+      var phone = body('<rect x="338" y="40" width="44" height="76" rx="9"/>', '#3D54B6') + '<rect x="344" y="50" width="32" height="50" rx="4" fill="#fff"/>' +
+        '<rect x="348" y="56" width="24" height="10" rx="3" fill="#d5ddf8"/><rect x="348" y="72" width="24" height="10" rx="3" fill="#d5ddf8"/><rect x="348" y="86" width="24" height="9" rx="3" fill="#FAC3B8"/>';
+      var gavel = '<g transform="rotate(-30 408 62)">' + body('<rect x="392" y="40" width="34" height="18" rx="5"/>', '#9a6b3f', '', false) + body('<rect x="404" y="56" width="9" height="36" rx="4"/>', '#c48b55', '', false) + '</g>';
+      return screen + phone + gavel + person(66, 78, 17, '#4FB59A', 'grin', 'up') + W.burst(110, 22, '#FFC628') + W.plus(328, 22, '#4FB59A') + W.ring(20, 30, '#F3A4FB');
+    },
     // 交換禮物玩法：中間一個大禮物盒，左邊一顆骰子和小禮物，右邊木槌和小禮物，旁邊小星星
     'gift-exchange-games': function () {
       var box = function (x, y, w, h, c, rib) {

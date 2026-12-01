@@ -41,7 +41,7 @@ const OUT = path.resolve('dist');
 // 不給 Google 收錄、不放進 sitemap 的頁面。帶領指南列表 2026-11-24 起開放（老闆：有兩篇文章、列表改成一排一篇，可以做 SEO 了）
 const NOINDEX = new Set([]);
 // 改了 assets/ 底下的檔案要換這個版本號，瀏覽器才會抓新的（檔名後面的 ?v=）
-const ASSET_VERSION = '2026-12-01g';
+const ASSET_VERSION = '2026-12-01i';
 // 分享縮圖改版時加一：LINE、Facebook 認圖片網址快取，檔名不變的話會一直顯示舊圖（2026-10-23 改成置中版 → 2）
 const OG_VERSION = 2;
 
@@ -501,10 +501,21 @@ const anchor = (i) => `s${i + 1}`;
 
 // 人數・時間・熱鬧程度・準備：用「・」分開，一段一個標籤；有星星的那段標成黃色（老闆 12/01：標籤要明顯）
 const needTags = (need) => `<p class="need">${need.split('・').map((x) => `<span class="need-tag${/★/.test(x) ? ' is-stars' : ''}">${esc(x.trim())}</span>`).join('')}</p>`;
+// 文章截圖（img/guides/{slug}/*.webp）：讀 WebP 檔頭拿寬高，寫進 <img width height> 免得載入時版面跳動
+const webpSize = (file) => {
+  const b = readFileSync(file);
+  const kind = b.toString('ascii', 12, 16);
+  if (kind === 'VP8 ') return [b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff];
+  if (kind === 'VP8L') { const n = b.readUInt32LE(21); return [(n & 0x3fff) + 1, ((n >> 14) & 0x3fff) + 1]; }
+  if (kind === 'VP8X') return [1 + b.readUIntLE(24, 3), 1 + b.readUIntLE(27, 3)];
+  throw new Error('看不懂的 WebP：' + file);
+};
+// 文章 h1：在第一個問號或冒號後面斷成兩行，後半句各自不拆開（老闆 12/01：「怎麼帶？主持人…完整流」斷在詞中間）
+const h1Lines = (h) => { const m = h.match(/^(.+?(?:[？?：]|: ))(.+)$/); return m ? `<span class="article-h1-line">${esc(m[1].trim())}</span><span class="article-h1-line">${esc(m[2].trim())}</span>` : esc(h); };
 // 遊戲／玩法區塊的「怎麼玩」步驟（有寫 steps 才出現）
 const steps = (b, lang) => (b.steps ? `<ol class="guide-steps">${b.steps.map((x) => `<li>${inline(x, lang)}</li>`).join('')}</ol>` : '');
 
-function articleBlock(s, lang, ui, b, i) {
+function articleBlock(s, lang, ui, b, i, a) {
   if (b.h2) return `<h2 id="${anchor(i)}">${esc(b.h2)}</h2>`;
   if (b.h3) return `<h3 class="guide-h3">${esc(b.h3)}</h3>`;
   if (typeof b.p === 'string' && !b.game) return `<p>${inline(b.p, lang)}</p>`;
@@ -538,6 +549,24 @@ function articleBlock(s, lang, ui, b, i) {
             ${steps(b, lang)}
             ${b.tip ? `<p class="tip"><strong>${esc(ui.tip)}</strong>${inline(b.tip, lang)}</p>` : ''}
           </div>`;
+  }
+  if (b.cta) {
+    // 大大的遊戲卡＋按鈕（老闆 12/01：帶法文章要有遊戲的連結），放在開頭和結尾
+    const [name, desc] = s.games[b.cta];
+    const href = gameUrl(lang, b.cta);
+    return `<div class="guide-cta">
+            <a class="guide-link" href="${href}"><span class="art" data-art="${b.cta}" aria-hidden="true"></span><span class="txt"><b>${esc(name)}${CHEV}</b><span>${esc(desc)}</span></span></a>
+            <a class="btn btn-lg btn-solid" href="${href}">${esc(b.label || fmt(s.openGame, { name }))}</a>
+          </div>`;
+  }
+  if (b.figs) {
+    // 截圖：檔名 p 開頭是手機畫面（窄、可以兩三張並排），其他是主畫面（滿版）
+    const imgs = b.figs.map(([file, alt]) => {
+      const src = `img/guides/${a.slug}/${file}.webp`;
+      const [w, h] = webpSize(src);
+      return `<img class="${file.startsWith('p') ? 'is-phone' : 'is-screen'}" src="/${src}" alt="${esc(alt)}" width="${w}" height="${h}" loading="lazy" decoding="async">`;
+    }).join('');
+    return `<figure class="guide-fig"><div class="guide-fig-row">${imgs}</div>${b.caption ? `<figcaption>${inline(b.caption, lang)}</figcaption>` : ''}</figure>`;
   }
   if (b.faq) return `<div class="faq">${faqHtml(faqItems(b.faq))}</div>`;
   throw new Error(`指南區塊看不懂：${JSON.stringify(b)}`);
@@ -604,7 +633,7 @@ function articlePage(a, lang) {
       <main id="main">
         <div class="page-head">
           <nav class="crumbs" aria-label="breadcrumb"><a href="${local(lang, 'home')}">${esc(s.home)}</a><span>›</span><a href="${local(lang, 'guides')}">${esc(s.guidesH1)}</a><span>›</span><span>${esc(t.title)}</span></nav>
-          <h1>${esc(t.h1)}</h1>
+          <h1>${h1Lines(t.h1)}</h1>
           <p class="t-small">${esc(fmt(s.readMin, { n: t.min }))} · ${esc(ui.updated)} <time datetime="${a.updated}">${esc(date)}</time></p>
         </div>
         <article class="guide-article">
@@ -612,7 +641,7 @@ function articlePage(a, lang) {
           <div class="panel prose">
             ${heroBox(a, ' article-hero')}
             ${t.lead.map((p) => `<p class="lead">${inline(p, lang)}</p>`).join('')}
-            ${t.blocks.map((b, i) => articleBlock(s, lang, ui, b, i)).join('\n            ')}
+            ${t.blocks.map((b, i) => articleBlock(s, lang, ui, b, i, a)).join('\n            ')}
           </div>
         </article>
       </main>
@@ -893,6 +922,8 @@ for (const file of ['robots.txt', 'design-tokens.css', 'favicon.svg', 'apple-tou
 mkdirSync(path.join(OUT, 'og'), { recursive: true });
 // og/guides/{slug}/ 是子資料夾（指南文章的縮圖），整個資料夾照搬
 cpSync('og', path.join(OUT, 'og'), { recursive: true });
+// 文章截圖（img/guides/{slug}/）
+if (existsSync('img')) cpSync('img', path.join(OUT, 'img'), { recursive: true });
 mkdirSync(path.join(OUT, 'assets'), { recursive: true });
 for (const file of readdirSync('assets')) copyFileSync(path.join('assets', file), path.join(OUT, 'assets', file));
 

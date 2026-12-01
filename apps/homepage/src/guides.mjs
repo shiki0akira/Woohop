@@ -7,7 +7,7 @@
 // 新增一篇：ARTICLES 加一筆、寫各語言內容檔 → vercel.json 三條 /:lang/guides/:slug(...) 白名單加上 slug →
 // locales.mjs 各語言的 guides／moreGuides 放這個 slug 字串（卡片的標題、說明、幾分鐘讀完從內容檔拿）。建置時會檢查三邊對得上。
 //
-// 內容檔欄位：min（幾分鐘讀完）、title／desc（列表卡片）、h1、seoTitle、seoDesc、lead（開頭段落）、blocks。
+// 內容檔欄位：og（選填，分享縮圖的 [大字, 小字]）、min（幾分鐘讀完）、title／desc（列表卡片）、h1、seoTitle、seoDesc、lead（開頭段落）、blocks。
 // blocks 一個區塊一種型別：
 //   { h2 }                     小標（右側章節列表會列出來）
 //   { h3 }                     h2 底下的小小標（不進章節列表），一個玩法一段時用
@@ -17,6 +17,8 @@
 //   { game, need, p: [], tip } 一個遊戲：標題（該語言遊戲名）連到遊戲頁，人數／時間／準備、說明、帶的時候的小撇步，最後一塊連結
 //   { game, need, p: [], steps: [], tip }  steps（選填）＝怎麼玩的步驟，條列成 1、2、3
 //   { method, badge, need, p: [], steps: [], tip }  不是我們遊戲的玩法（交換禮物的抽籤等）：同樣排版、標題不連結
+//   { figs: [[檔名, 替代文字], …], caption }  截圖：img/guides/{slug}/{檔名}.webp，檔名 p 開頭是手機（窄、並排），其他是主畫面（滿版）
+//   { cta: 遊戲代號, label }  大遊戲卡＋按鈕（label 不寫就用「打開{遊戲名}」）
 //   { faq: [[問, 答], …] }     常見問題（也輸出 FAQPage 結構化資料）
 
 import { LANGS } from './locales.mjs';
@@ -31,6 +33,7 @@ const load = async (slug) => Object.fromEntries(await Promise.all(LANGS
 // 分享縮圖：node scripts/og-image.mjs guide:{slug} → og/guides/{slug}/{lang}.png（有這個檔案，文章頁的 og:image 才會用它）
 export const ARTICLES = [
   { slug: 'no-props-indoor-icebreakers', type: 'scene', published: '2026-11-23', updated: '2026-11-23', color: '#4FB59A', langs: await load('no-props-indoor-icebreakers') },
+  { slug: 'gift-auction-how-to-host', type: 'beginner', published: '2026-12-01', updated: '2026-12-01', color: '#EE7B6A', langs: await load('gift-auction-how-to-host') },
   { slug: 'gift-exchange-games', type: 'scene', published: '2026-12-01', updated: '2026-12-01', color: '#EE7B6A', langs: await load('gift-exchange-games') },
   { slug: 'big-group-icebreakers', type: 'scene', published: '2026-11-23', updated: '2026-11-23', color: '#FF9419', langs: await load('big-group-icebreakers') },
 ];

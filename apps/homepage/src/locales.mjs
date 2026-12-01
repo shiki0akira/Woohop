@@ -143,7 +143,7 @@ export const STRINGS = {
     readMin: "約 {n} 分鐘讀完",
     guideTypes: {"beginner":"新手必看","scene":"情境","tip":"技巧"},
     // 寫好的文章放 slug 字串（標題、說明從 src/guides/ 的內容檔拿）；[類型, 標題, 說明, 分鐘] 是還沒寫的，標即將推出
-    guides: ["gift-exchange-games","big-group-icebreakers","no-props-indoor-icebreakers",["beginner","第一次帶小組破冰：15 分鐘流程範例","開場、暖場、認識彼此，每一段要做什麼、說什麼，照著帶就好。",5]],
+    guides: ["gift-auction-how-to-host","gift-exchange-games","big-group-icebreakers","no-props-indoor-icebreakers",["beginner","第一次帶小組破冰：15 分鐘流程範例","開場、暖場、認識彼此，每一段要做什麼、說什麼，照著帶就好。",5]],
     footerAbout: "關於",
     aboutUs: "關於我們",
     privacy: "隱私權政策",
