@@ -2,7 +2,7 @@
 
 Woohop 系列小遊戲/小工具的入口首頁，純 HTML/CSS/JS，不用框架，部署在 Vercel（push 到 main 自動部署，Root Directory `apps/homepage`），綁定正式網域 `www.vibeweb100.com`。2026-10-16 改版成 Woohop 新設計，視覺規則以 `design/brand-exploration.html` 為準。
 
-頁面：`/{lang}/`（首頁）、`/{lang}/games/`（找遊戲）、`/{lang}/combo/`（破冰組合）、`/{lang}/guides/`（帶領指南，文章未寫，先 noindex），共 8 種語言。
+頁面：`/{lang}/`（首頁）、`/{lang}/games/`（找遊戲）、`/{lang}/specials/`（特別企劃，取代破冰組合）、`/{lang}/guides/`（活動攻略，原名帶領指南），共 8 種語言。
 
 ## 專案一覽
 
