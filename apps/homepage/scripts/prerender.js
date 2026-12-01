@@ -562,7 +562,8 @@ function articleBlock(s, lang, ui, b, i, a) {
   if (b.figs) {
     // 截圖：檔名 p 開頭是手機畫面（窄、可以兩三張並排），其他是主畫面（滿版）
     const imgs = b.figs.map(([file, alt]) => {
-      const src = `img/guides/${a.slug}/${file}.webp`;
+      // 各語言自己的截圖：img/guides/{slug}/{lang}/{檔名}.webp（12/01 起；畫面文字要跟文章同語言）
+      const src = `img/guides/${a.slug}/${lang}/${file}.webp`;
       const [w, h] = webpSize(src);
       return `<img class="${file.startsWith('p') ? 'is-phone' : 'is-screen'}" src="/${src}" alt="${esc(alt)}" width="${w}" height="${h}" loading="lazy" decoding="async">`;
     }).join('');
