@@ -30,9 +30,16 @@ import { AVATARS } from '../app/avatars.js';
 import { STRINGS as SITE_STRINGS } from '../../homepage/src/locales.mjs';
 import { navbar, footer, gameBar, THEME_HEAD } from '../../homepage/src/chrome.mjs';
 
-// 玩法頁最後連到首頁的交換禮物玩法文章（apps/homepage/src/guides/gift-exchange-games.*）。文章有哪個語言就加哪個語言（12/01 只有繁中）
+// 玩法頁最後連到首頁的交換禮物玩法文章（apps/homepage/src/guides/gift-exchange-games.*）。8 語都有（12/01）
 const RULES_GUIDE = {
   'zh-TW': ['/zh-TW/guides/gift-exchange-games/', '還有哪些交換禮物玩法？10 種玩法比一比'],
+  'zh-CN': ['/zh-CN/guides/gift-exchange-games/', '还有哪些交换礼物玩法？10 种玩法比一比'],
+  en: ['/en/guides/gift-exchange-games/', 'More gift exchange ideas: 10 games compared'],
+  de: ['/de/guides/gift-exchange-games/', 'Noch mehr Wichtelspiele: 10 Ideen im Vergleich'],
+  fr: ['/fr/guides/gift-exchange-games/', 'D’autres idées d’échange de cadeaux : 10 jeux comparés'],
+  es: ['/es/guides/gift-exchange-games/', 'Más ideas para el amigo invisible: 10 juegos comparados'],
+  ja: ['/ja/guides/gift-exchange-games/', 'ほかのプレゼント交換のやり方は？10種類を比較'],
+  ko: ['/ko/guides/gift-exchange-games/', '다른 선물 교환 방법은? 10가지 비교'],
 };
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');

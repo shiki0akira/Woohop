@@ -1,0 +1,184 @@
+// « Idées d’échange de cadeaux » – version française. Adaptée, pas traduite : Secret Santa, cadeau pirate ; le jeu des Zhuyin devient les initiales ; budget en euros.
+export default {
+  "min": 9,
+  "title": "Échange de cadeaux : 10 idées de jeux comparées",
+  "desc": "Enchères de cadeaux, initiales mystère, cadeau pirate, dés, histoire gauche-droite… avec nombre de joueurs, durée, ambiance et déroulé.",
+  "h1": "Échange de cadeaux : 10 jeux comparés, du tirage au sort aux enchères en ligne",
+  "seoTitle": "Idées d’échange de cadeaux : 10 jeux comparés (Noël, entreprise) | Woohop",
+  "seoDesc": "Idées originales pour un échange de cadeaux : enchères, initiales mystère, tirage avec cartes bonus, cadeau pirate, course aux dés, histoire gauche-droite, cadeau à l’aveugle, Secret Santa, échange aux adjectifs et tirage au sort – nombre de joueurs, durée, ambiance et règles.",
+  "lead": [
+    "Repas de Noël, soirée d’entreprise, fête de fin d’année : l’échange de cadeaux est incontournable, mais tirer au sort chaque année finit par lasser. Voici 10 jeux d’échange de cadeaux, des **enchères jouables en ligne** aux **initiales mystère** très à la mode, jusqu’au cadeau pirate où l’on se vole les paquets. Pour chacun : nombre de joueurs, durée, niveau d’ambiance et déroulé étape par étape.",
+    "L’ambiance est notée de 1 à 5 étoiles : ★ c’est calme et rapide, ★★★★★ c’est toute la salle qui crie. Choisissez dans le tableau, puis lisez comment l’animer."
+  ],
+  "blocks": [
+    { "h2": "En un coup d’œil : quel jeu pour votre groupe" },
+    {
+      "table": {
+        "head": ["Jeu", "Joueurs", "Durée", "Ambiance", "Il faut"],
+        "rows": [
+          ["gift-auction", "4 à 40", "env. 30 min à 16", "★★★★★", "Un navigateur, un téléphone chacun"],
+          ["Initiales mystère", "4 à 30", "15–30 min", "★★★★☆", "Des énigmes avant les achats"],
+          ["Tirage avec cartes bonus", "6 à 30", "20–40 min", "★★★★☆", "Numéros + cartes bonus"],
+          ["Cadeau pirate (White Elephant)", "6 à 30", "20–40 min", "★★★★★", "Des numéros"],
+          ["Course aux dés", "6 à 20", "15–30 min", "★★★★★", "Deux dés"],
+          ["Histoire gauche-droite", "6 à 30", "10–15 min", "★★★★☆", "Une histoire"],
+          ["Cadeau à l’aveugle", "4 à 15", "15–30 min", "★★★★☆", "Un bandeau"],
+          ["Secret Santa", "4 à 20", "10–20 min", "★★★☆☆", "Tirer les noms avant"],
+          ["Échange aux adjectifs", "4 à 20", "10–20 min", "★★★☆☆", "Papiers à écrire avant"],
+          ["Tirage au sort", "Illimité", "Moins de 10 min", "★☆☆☆☆", "Des numéros"]
+        ]
+      }
+    },
+    { "p": "Vous voulez que chaque cadeau soit présenté et que tout le monde puisse se battre pour son préféré ? Les **Enchères de cadeaux**, directement dans le navigateur. Vous voulez que chacun reçoive ce qu’il désire vraiment ? Les **initiales mystère**. Pour le chaos total, cadeau pirate ou course aux dés ; pressé, un simple tirage au sort. Initiales mystère, Secret Santa et échange aux adjectifs commencent **quelques jours à deux semaines avant** : anticipez." },
+    { "h2": "Jouable en ligne : les Enchères de cadeaux" },
+    { "p": "Les Enchères de cadeaux, c’est le **jeu d’échange de cadeaux en ligne** de Woohop : sans appli ni inscription. L’animateur ouvre une salle dans le navigateur, chacun scanne le QR code avec son téléphone, et c’est parti. Sur place, l’écran de l’animateur passe sur la télé ou le projecteur ; **en visio aussi**, il suffit de partager l’écran et chacun rejoint avec le code." },
+    { "p": "Elles règlent deux défauts de l’échange classique : personne ne voit ce que les autres ont apporté – ici, chaque cadeau est présenté ; et on n’obtient jamais celui qu’on voulait – ici, on enchérit pour l’avoir." },
+    {
+      "game": "gift-auction",
+      "need": "4 à 40 joueurs・env. 30 min à 16・Ambiance ★★★★★・Un ordinateur ou une tablette + un téléphone chacun",
+      "p": ["Tout le monde reçoit **autant de jetons** (1 000 par défaut, ce n’est pas de l’argent réel) et les cadeaux sont vendus un par un. On enchérit sur son téléphone, et l’écran **affiche le prix actuel, jamais qui a enchéri** : on découvre souvent à la fin contre qui on se battait."],
+      "steps": [
+        "**Ouvrir une salle** : l’animateur ouvre les [Enchères de cadeaux](game:gift-auction) sur un ordinateur ou une tablette et crée une salle. Un code et un QR code s’affichent.",
+        "**Tout le monde rejoint** : scanner le QR code (ou saisir le code), choisir un pseudo et un avatar. Si l’animateur veut un cadeau aussi, il rejoint avec son propre téléphone.",
+        "**Voter la façon de présenter** : « Sur scène », la personne présente son cadeau ; ou « Indice secret », chacun écrit d’abord un indice sur son téléphone, affiché anonymement. Puis on vote la consigne, par exemple trois mots-clés ou un proverbe.",
+        "**Numéroter les cadeaux** : chaque téléphone affiche le numéro de votre cadeau ; collez-le dessus (personne ne voit qui a apporté quoi).",
+        "**Vendre un par un** : deux minutes de présentation par cadeau, puis enchères par +50 ou +100. 15 secondes sans nouvelle offre : adjugé. Qui a déjà gagné un cadeau n’enchérit plus.",
+        "**Égalité ? Duel** : en cas d’offres égales, la roue tire un mini-jeu pour départager.",
+        "**Il ne reste que votre propre cadeau ?** Une roue bonus désigne quelqu’un qui a déjà gagné pour échanger : personne ne repart avec son cadeau.",
+        "**Résultats** : l’écran montre qui a obtenu quel cadeau, et tout le monde déballe ensemble."
+      ],
+      "tip": "Gérez vos jetons : qui dépense tout au début regarde la fin depuis les gradins. Après le premier cadeau, rappelez à chacun de vérifier son solde. Le mode « Ange et démon » (un bon et un mauvais cadeau chacun) arrive bientôt."
+    },
+    { "h2": "Très à la mode : initiales mystère et cartes bonus" },
+    { "p": "Woohop prépare aussi la version en ligne de ces deux jeux : l’animateur n’aura plus à collecter les énigmes ni à fabriquer les cartes, et pourra jouer lui aussi. En attendant, papier et stylo suffisent." },
+    {
+      "method": "Initiales mystère",
+      "badge": "Version en ligne bientôt",
+      "need": "4 à 30 joueurs・15–30 min le jour J・Ambiance ★★★★☆・À lancer quelques jours avant les achats",
+      "p": ["Chacun écrit quelque chose qui lui ferait plaisir, mais seulement **la première lettre de chaque mot**. Envie d’une bougie parfumée ? On écrit « BP ». Celui qui tire cette énigme doit deviner et acheter un cadeau qui colle aux lettres. Comme l’énigme est un vrai souhait, les cadeaux sont souvent utiles – et les erreurs sont hilarantes."],
+      "steps": [
+        "**Collecter les énigmes avant les achats** : chacun écrit les initiales d’un souhait, comme chaussettes douillettes « CD », crème pour les mains « CM » ou mug isotherme « MI ».",
+        "**Tirer et aller acheter** : chacun tire une énigme (pas la sienne) et trouve un cadeau qui correspond. Plusieurs réponses sont possibles : « MI » peut être un mug isotherme ou un mini-irrigateur… à vous de voir.",
+        "**Emballer et apporter** : ne dites à personne quelle énigme vous avez tirée.",
+        "**Révéler le jour J** : sortez les cadeaux un par un, lisez l’énigme, faites deviner qui l’a écrite, puis remettez-le. C’est seulement là qu’on découvre qui a tiré qui."
+      ],
+      "tip": "Les énigmes doivent arriver avant les achats : commencez quelques jours à l’avance. Deux à quatre lettres, c’est l’idéal – une seule est impossible, une phrase entière trop facile."
+    },
+    {
+      "method": "Tirage avec cartes bonus",
+      "badge": "Version en ligne bientôt",
+      "need": "6 à 30 joueurs・20–40 min・Ambiance ★★★★☆・Numéros + cartes bonus",
+      "p": ["Un tirage classique, mais chacun a quelques **cartes bonus** : donner son cadeau à quelqu’un d’autre, échanger avec le joueur précédent, ou voler un cadeau déjà ouvert. Un peu de stratégie en plus de la chance – rien n’est acquis avant la fin."],
+      "steps": [
+        "**Numéroter les cadeaux** : un numéro sur chaque cadeau, dans le désordre.",
+        "**Distribuer les cartes** : une ou deux par personne, par exemple « Donner : offre le cadeau tiré à qui tu veux » ou « Échanger : avec le joueur précédent ».",
+        "**Tirer à partir du 1** : chacun son tour tire un numéro et prend le cadeau. On peut jouer une carte pendant son tour.",
+        "**Les suivants peuvent voler** : au lieu de tirer, on peut prendre un cadeau déjà ouvert ; la personne volée retire un numéro."
+      ],
+      "tip": "Pas trop de cartes, une ou deux par personne suffisent. Limitez chaque cadeau à deux vols pour pouvoir terminer."
+    },
+    { "h2": "Le jour J : les plus animés" },
+    { "p": "Il suffit que chacun arrive avec son cadeau. L’animateur prévoit juste quelques petites choses." },
+    {
+      "method": "Cadeau pirate (White Elephant)",
+      "need": "6 à 30 joueurs・20–40 min・Ambiance ★★★★★・Des numéros",
+      "p": ["Le classique où **l’on peut voler les cadeaux déjà ouverts**. Tout le monde voit tous les cadeaux, et les plus convoités changent de mains sans arrêt."],
+      "steps": [
+        "Tous les cadeaux au centre, l’ordre se tire au sort.",
+        "Le numéro 1 choisit un cadeau et l’ouvre.",
+        "Ensuite, chacun choisit : **ouvrir un nouveau cadeau** ou **voler un cadeau déjà ouvert**.",
+        "La personne volée ouvre un nouveau cadeau ou vole quelqu’un d’autre (pas de reprise immédiate).",
+        "Au troisième vol, un cadeau est « bloqué ». Quand tout est ouvert, c’est fini."
+      ],
+      "tip": "Voler peut gêner entre inconnus : précisez au départ que ça fait partie du jeu. Donnez au numéro 1 une dernière chance de voler à la fin, pour compenser son départ sans choix."
+    },
+    {
+      "method": "Course aux dés",
+      "need": "6 à 20 joueurs・15–30 min・Ambiance ★★★★★・Deux dés",
+      "p": ["En cercle, on se jette sur le cadeau du milieu – **qui l’attrape sort du jeu**. Moins il reste de joueurs, plus la tension monte."],
+      "steps": [
+        "Asseyez-vous en cercle, un cadeau au centre.",
+        "L’animateur lance deux dés. Quand le total fait **6 ou 12**, tout le monde se jette sur le cadeau.",
+        "Celui qui l’attrape le garde et quitte le cercle ; on pose le cadeau suivant et on relance.",
+        "Le dernier joueur prend le dernier cadeau."
+      ],
+      "tip": "Ça bouge beaucoup : débarrassez la table et gardez les cadeaux fragiles pour la fin. Celui qui tend la main sur un mauvais total passe le tour suivant."
+    },
+    {
+      "method": "Histoire gauche-droite",
+      "need": "6 à 30 joueurs・10–15 min・Ambiance ★★★★☆・Une histoire",
+      "p": ["À « gauche », on passe à gauche ; à « droite », à droite. Le cadeau que vous tenez à la fin de l’histoire est le vôtre."],
+      "steps": [
+        "Asseyez-vous en cercle, chacun tient le cadeau qu’il a apporté.",
+        "L’animateur lit une histoire. À chaque « gauche », les cadeaux passent à gauche ; à chaque « droite », à droite.",
+        "À la fin, chacun garde ce qu’il a en main. Vous tenez le vôtre ? Échangez avec votre voisin."
+      ],
+      "tip": "Écrivez votre propre histoire avec les gens présents : « **Léa** tourna à gauche, droit vers… ». Marquez des pauses entre les gauche et les droite pour semer la panique."
+    },
+    {
+      "method": "Cadeau à l’aveugle",
+      "need": "4 à 15 joueurs・15–30 min・Ambiance ★★★★☆・Un bandeau",
+      "p": ["Trouver un cadeau les yeux bandés pendant que les autres guident (ou trompent). Chaque tour prend un peu de temps : idéal jusqu’à 15 personnes."],
+      "steps": [
+        "Étalez les cadeaux au centre et tirez l’ordre.",
+        "À votre tour, mettez le bandeau et tournez trois fois sur vous-même.",
+        "Les autres crient « un peu à gauche ! » ou « deux pas en avant ! » : le premier cadeau touché est à vous."
+      ],
+      "tip": "Règle bonus : la personne qui a apporté le cadeau visé doit se taire. Tout le monde essaie de deviner qui est devenu silencieux."
+    },
+    { "h2": "À préparer avant : plus d’attention" },
+    { "p": "Ces deux jeux commencent une à deux semaines avant la fête : chacun sait pour qui ou pour quoi il cherche, et les cadeaux sont souvent plus réfléchis." },
+    {
+      "method": "Secret Santa (Père Noël secret)",
+      "need": "4 à 20 joueurs・10–20 min le jour J・Ambiance ★★★☆☆・Tirer les noms 1 à 2 semaines avant",
+      "p": ["Chacun tire en secret la personne à qui il offrira un cadeau. Le jour J, on devine qui était son Père Noël secret avant la révélation. Parfait entre amis, en classe ou en équipe."],
+      "steps": [
+        "Une à deux semaines avant, chacun tire un nom (pas le sien) et le garde secret.",
+        "Achetez un cadeau qui plaira à cette personne et notez son nom dessus.",
+        "Le jour J, chacun devine qui est son Père Noël secret, puis on révèle."
+      ],
+      "tip": "Utilisez un tirage au sort en ligne ou des petits papiers, et vérifiez que personne ne s’est tiré lui-même."
+    },
+    {
+      "method": "Échange aux adjectifs",
+      "need": "4 à 20 joueurs・10–20 min le jour J・Ambiance ★★★☆☆・Papiers à écrire avant",
+      "p": ["Chacun tire trois adjectifs et doit trouver **un cadeau qui corresponde aux trois**. La recherche est déjà un jeu."],
+      "steps": [
+        "Chacun écrit anonymement quelques adjectifs, comme « tout doux », « qui brille » ou « kitsch ».",
+        "Chacun en tire trois et trouve un cadeau qui colle aux trois.",
+        "Le jour J, lisez les adjectifs, faites deviner quel cadeau correspond, puis distribuez par tirage ou avec un autre jeu."
+      ]
+    },
+    { "h2": "Le plus simple : le tirage au sort" },
+    {
+      "method": "Tirage au sort",
+      "need": "Nombre illimité・Moins de 10 min・Ambiance ★☆☆☆☆・Des numéros",
+      "p": ["Le plus rapide, sans préparation : idéal quand l’échange n’est qu’un petit moment de la soirée. Inconvénient : presque aucune interaction, tout est fini dès qu’on a son cadeau."],
+      "steps": [
+        "Numérotez les cadeaux, chacun tire un numéro et prend le cadeau correspondant.",
+        "Ou l’inverse : tirez des noms dans un chapeau et prenez le cadeau de cette personne."
+      ],
+      "tip": "Pour pimenter : faites deviner qui a apporté le cadeau avant de l’ouvrir, ou passez au tirage avec cartes bonus ci-dessus."
+    },
+    { "h2": "Avant de commencer" },
+    {
+      "ul": [
+        "**Fixez un budget** : 10 à 20 € entre amis, c’est courant. Indiquez-le dans l’invitation pour éviter les écarts.",
+        "**Emballez les cadeaux** : quel que soit le jeu, l’emballage garde la surprise. Pour les enchères aussi : on mise uniquement sur la présentation.",
+        "**Quelqu’un a oublié son cadeau ?** Prévoyez un ou deux petits cadeaux de secours, ou laissez-le prendre ce qui reste à la fin.",
+        "**Prévoyez de la marge** : cadeau pirate, course aux dés et enchères débordent facilement, surtout à beaucoup. Plus de jeux de soirée dans [Trouver un jeu](page:games)."
+      ]
+    },
+    { "h2": "Questions fréquentes" },
+    {
+      "faq": [
+        ["Peut-on faire un échange de cadeaux en ligne ?", "Oui. Les Enchères de cadeaux tournent dans le navigateur, sans appli. En visio, l’animateur partage son écran et chacun rejoint sur son téléphone avec le code. Après les enchères, on envoie chaque cadeau à son gagnant."],
+        ["Comment faire un échange de cadeaux à plus de 30 ?", "Le tirage au sort est le plus rapide. Pour de l’ambiance avec chaque cadeau mis en avant, les Enchères de cadeaux : chacun mise sur son téléphone, jusqu’à 40 joueurs. Le cadeau pirate traîne à beaucoup ; formez deux ou trois groupes."],
+        ["Comment éviter de récupérer son propre cadeau ?", "Retirez son propre numéro au tirage, ou tirez des noms. Avec l’histoire gauche-droite, échangez avec votre voisin. Aux Enchères de cadeaux, on ne peut pas miser sur son propre cadeau, et s’il reste en dernier, une roue l’échange automatiquement."],
+        ["Comment écrire une énigme pour les initiales mystère ?", "Pensez à un souhait et notez la première lettre de chaque mot : bougie parfumée « BP », chaussettes douillettes « CD ». Deux à quatre lettres, c’est l’idéal."],
+        ["Quel budget pour un échange de cadeaux ?", "Entre amis, 10 à 20 € ; en entreprise, souvent 15 à 30 €. L’important est de l’annoncer à l’avance pour que les cadeaux soient à peu près équivalents."]
+      ]
+    },
+    { "p": "Envie d’autres jeux de soirée ? Filtrez par nombre de joueurs, durée et téléphones dans [Trouver un jeu](page:games) – tout est gratuit." }
+  ]
+};

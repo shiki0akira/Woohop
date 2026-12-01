@@ -277,9 +277,11 @@ if (which.startsWith('guide:')) {
       // 數字和後面的字黏在一起（中文「10 個…」不會把 10 單獨擠成一行）
       // 標題是「問句？後半句」（例如「交換禮物怎麼玩？10 種玩法比一比」）就在問號後斷開：問句大字、後半句小字，免得中文斷在詞中間
       title: (lang) => {
-        const t = a.langs[lang].title.replace(/(d) /g, '$1 ');
-        const q = t.match(/^(.+?[？?])s*(.+)$/);
-        return q ? [q[1], q[2]] : [t, splitTitle(a.langs[lang].h1)[1]];
+        // 數字和後面的字黏在一起（nbsp），德文「10 Spielideen」、中文「10 種」不會把 10 單獨留在行尾
+        const t = a.langs[lang].title.replace(/(\d) /g, '$1\u00a0');
+        // 問號或冒號後面斷開（中日韓全形、歐語半形「: 」都算）
+        const q = t.match(/^(.+?(?:[？?：]|\s?:))\s*(.+)$/);
+        return q ? [q[1].replace(/\s*[：:]$/, ''), q[2]] : [t, splitTitle(a.langs[lang].h1)[1]]; // 冒號放大字行尾不好看，拿掉；問號留著
       },
       scripts: [], art: 'window.Woohop.guideSceneInner(' + JSON.stringify(slug) + ')', viewBox: '0 0 440 130', artWidth: 520, centerWidth: 540, stroke: 5, cjkBreak: true,
     };
@@ -329,7 +331,7 @@ const page = (lang, [t1, t2]) => `<!doctype html>
   .og.center .mid { position: absolute; left: 285px; width: 630px; top: 0; bottom: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center; }
   .og.center h1 { margin: 0; font-size: 76px; max-width: 590px; }
   .og.center h1 span { font-size: 0.42em; line-height: 1.3; margin-top: 6px; }
-  ${T.cjkBreak ? 'h1:lang(zh-TW), h1:lang(zh-CN), h1:lang(ja) { word-break: normal; line-break: strict; }' : ''}
+  ${T.cjkBreak ? 'h1:lang(zh-TW), h1:lang(zh-CN) { word-break: normal; line-break: strict; } h1:lang(ja) { word-break: auto-phrase; line-break: strict; }' : ''}
   .og.center .art { position: static; transform: none; width: ${T.centerWidth || 400}px; margin-top: 6px; }
 </style>
 </head>
