@@ -492,6 +492,12 @@
   .guide-article .article-toc { grid-column: 2; grid-row: 1; position: sticky; top: 120px; }
   /* 段落多、標題長的文章（英文拍賣會帶法 12 段）章節列表會比畫面高：限高、自己捲（guides.js 會把目前那段捲進來） */
   .guide-article .article-toc { max-height: calc(100vh - 140px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; padding-right: 4px; }
+  /* 捲軸平常隱藏，滑鼠移上去（或鍵盤聚焦在列表裡）才出現（老闆 12/01） */
+  .guide-article .article-toc { scrollbar-color: transparent transparent; }
+  .guide-article .article-toc:hover, .guide-article .article-toc:focus-within { scrollbar-color: var(--edge-strong) transparent; }
+  .guide-article .article-toc::-webkit-scrollbar { width: 6px; }
+  .guide-article .article-toc::-webkit-scrollbar-thumb { background: transparent; border-radius: 3px; }
+  .guide-article .article-toc:hover::-webkit-scrollbar-thumb, .guide-article .article-toc:focus-within::-webkit-scrollbar-thumb { background: var(--edge-strong); }
 }
 .guide-article .prose p.lead { font-size: 17px; }
 .guide-article .prose h2 { margin: 32px 0 12px; font-size: 22px; line-height: 1.45; scroll-margin-top: 110px; }
