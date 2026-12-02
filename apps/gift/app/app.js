@@ -404,19 +404,20 @@
     button.disabled = true;
     button.textContent = T.creating;
     var bigScreen = isDesktop();
+    var mode = (document.querySelector('input[name="create-mode"]:checked') || {}).value || 'normal';
     fetch(API_ORIGIN + BASE + '/api/rooms', {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
       // 主持人預設一起玩；要不要出價進房間後從頂欄齒輪改（老闆 11/30）
       // 電腦、平板開房：這台直接當主畫面兼主持台（像 Kahoot，老闆 11/30），主持人要玩就用手機加入
-      body: JSON.stringify({ hostId: bigScreen ? clientId() + '-screen' : clientId(), lang: LANG, maxPlayers: maxPlayers, hostPlays: true, hostScreen: bigScreen, mode: (document.querySelector('input[name="create-mode"]:checked') || {}).value || 'normal' }),
+      body: JSON.stringify({ hostId: bigScreen ? clientId() + '-screen' : clientId(), lang: LANG, maxPlayers: maxPlayers, hostPlays: true, hostScreen: bigScreen, mode: mode }),
     })
       .then(function (res) {
         if (!res.ok) throw new Error('create_failed');
         return res.json();
       })
       .then(function (data) {
-        track('gift_room_created', { room_id: data.code, max_players: maxPlayers, host_screen: bigScreen });
+        track('gift_room_created', { room_id: data.code, max_players: maxPlayers, host_screen: bigScreen, mode: mode });
         justCreated = true;
         screenMode = bigScreen;
         enterRoom(data.code);

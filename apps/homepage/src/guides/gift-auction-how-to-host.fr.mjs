@@ -123,18 +123,9 @@ export default {
     },
     { "h2": "Mode Ange et Démon" },
     {
-      "method": "Ange et Démon",
-      "need": "4 à 40 joueurs・Environ deux fois plus long que le mode Classique・Ambiance ★★★★★・Deux cadeaux chacun",
-      "p": ["Une variante très appréciée : chacun apporte **un beau cadeau (Ange) et un cadeau farce (Démon)**. On vend d’abord tous les Anges, puis on mise **avec les jetons restants** sur les Démons. Qui économise au début peut s’offrir un Démon moins terrible ; qui dépense tout sur les Anges récupère celui dont personne ne voulait."],
-      "steps": [
-        "Prévenez à l’avance : chacun apporte un cadeau Ange et un cadeau Démon, emballés séparément. Le Démon reste dans le budget – drôle, pas vraiment embêtant.",
-        "À l’ouverture de la salle, choisissez « Ange et Démon ». Chaque manche s’ouvre sur l’arrivée d’un ange ou d’un démon sur le grand écran : c’est le moment de sortir le bon cadeau.",
-        "On vend d’abord les Anges un par un, avec les mêmes règles qu’en Classique – un cadeau chacun. Le style de présentation et la consigne sont revotés à chaque manche.",
-        "Après les Anges, une mi-temps : l’écran montre combien de jetons il reste à chacun. Puis on vend les Démons avec ce qui reste. Les numéros sont redistribués, pour que les propriétaires des Anges ne trahissent pas les Démons.",
-        "Sans jetons, on n’enchérit plus ; ceux qui n’ont toujours rien à la fin font le tirage à l’échelle. Tout le monde repart avec un Ange et un Démon."
-      ],
-      "tip": "Le meilleur moment avec les Démons, c’est le déballage : ouvrez-les juste après chaque vente. Rappelez de ne pas faire tapis sur les premiers Anges – il faudra des jetons pour la manche des Démons."
+      "p": "Chacun apporte **un beau cadeau (Ange) et un cadeau farce (Démon)**, mis aux enchères en deux manches – les jetons restants de la manche des anges servent pour les démons. Choisissez « Ange et Démon » en ouvrant la salle. S’ajoutent des intros de manche, une mi-temps où les jetons de chacun sont révélés et un tirage à l’échelle à la fin ; chaque étape est détaillée ici :"
     },
+    { "guide": "gift-auction-angel-devil" },
     { "h2": "Questions fréquentes" },
     {
       "faq": [

@@ -123,18 +123,9 @@ export default {
     },
     { "h2": "Modo Ángel y Demonio" },
     {
-      "method": "Ángel y Demonio",
-      "need": "4–40 personas・Más o menos el doble que el Clásico・Ambiente ★★★★★・Dos regalos por persona",
-      "p": ["Una variante muy popular: cada uno trae **un regalo bueno (Ángel) y un regalo de broma (Demonio)**. Primero se subastan todos los Ángeles y luego se puja **con las monedas que queden** por los Demonios. Quien ahorra al principio puede permitirse un Demonio menos terrible; quien lo gasta todo en Ángeles se queda con el que nadie quería."],
-      "steps": [
-        "Avisad antes: cada uno trae un regalo Ángel y uno Demonio, envueltos por separado. El Demonio también respeta el presupuesto: gracioso, no molesto de verdad.",
-        "Al abrir la sala, elige «Ángel y Demonio». Cada ronda empieza con la entrada de un ángel o un demonio en la pantalla grande: es la señal para sacar el regalo de esa ronda.",
-        "Primero se subastan los Ángeles uno a uno, con las mismas reglas que el Clásico: un regalo por persona. El estilo de presentación y la consigna se votan en cada ronda.",
-        "Tras los Ángeles hay un descanso: la pantalla muestra cuántas monedas le quedan a cada uno. Después se subastan los Demonios con lo que quede. Los números se reparten de nuevo, para que los dueños de los Ángeles no delaten a los Demonios.",
-        "Quien se queda sin monedas ya no puja; quienes al final no tienen regalo hacen el sorteo de la escalera. Cada uno se va con un Ángel y un Demonio."
-      ],
-      "tip": "Lo mejor de los Demonios es abrirlos, así que hacedlo justo después de cada venta. Recuerda que no conviene ir con todo en los primeros Ángeles: en la ronda de Demonios harán falta monedas."
+      "p": "Cada uno trae **un regalo bonito (Ángel) y uno de broma (Demonio)**, que se subastan en dos rondas; las monedas que sobran de la ronda de ángeles valen para los demonios. Elige «Ángel y Demonio» al abrir la sala. Se añaden intros de ronda, un descanso en el que se ven las monedas de todos y un sorteo de la escalera al final; cada paso está aquí:"
     },
+    { "guide": "gift-auction-angel-devil" },
     { "h2": "Preguntas frecuentes" },
     {
       "faq": [

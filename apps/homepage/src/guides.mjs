@@ -43,12 +43,12 @@ export const articleBySlug = (slug) => ARTICLES.find((a) => a.slug === slug);
 
 // 文章頁的介面文字：tip＝遊戲小撇步的開頭、updated＝「更新於」、toc／count＝章節列表標題與段數、tocLabel＝章節列表的無障礙名稱
 export const GUIDE_UI = {
-  'zh-TW': { tip: '帶的時候：', updated: '更新於', toc: '這篇有什麼', count: '{n} 段', tocLabel: '目錄' },
-  'zh-CN': { tip: '带的时候：', updated: '更新于', toc: '这篇有什么', count: '{n} 段', tocLabel: '目录' },
-  en: { tip: 'Leading it: ', updated: 'Updated', toc: 'In this guide', count: '{n} sections', tocLabel: 'Contents' },
-  de: { tip: 'Beim Anleiten: ', updated: 'Aktualisiert am', toc: 'In dieser Anleitung', count: '{n} Abschnitte', tocLabel: 'Inhalt' },
-  fr: { tip: 'Pour animer : ', updated: 'Mis à jour le', toc: 'Dans ce guide', count: '{n} parties', tocLabel: 'Sommaire' },
-  es: { tip: 'Al dirigirlo: ', updated: 'Actualizado el', toc: 'En esta guía', count: '{n} secciones', tocLabel: 'Índice' },
-  ja: { tip: '進行のコツ：', updated: '更新日', toc: 'この記事の内容', count: '{n} 項目', tocLabel: '目次' },
-  ko: { tip: '진행 팁: ', updated: '업데이트', toc: '이 글의 내용', count: '{n}개 항목', tocLabel: '목차' },
+  'zh-TW': { read: '看這篇', tip: '帶的時候：', updated: '更新於', toc: '這篇有什麼', count: '{n} 段', tocLabel: '目錄' },
+  'zh-CN': { read: '看这篇', tip: '带的时候：', updated: '更新于', toc: '这篇有什么', count: '{n} 段', tocLabel: '目录' },
+  en: { read: 'Read the guide', tip: 'Leading it: ', updated: 'Updated', toc: 'In this guide', count: '{n} sections', tocLabel: 'Contents' },
+  de: { read: 'Zur Anleitung', tip: 'Beim Anleiten: ', updated: 'Aktualisiert am', toc: 'In dieser Anleitung', count: '{n} Abschnitte', tocLabel: 'Inhalt' },
+  fr: { read: 'Lire le guide', tip: 'Pour animer : ', updated: 'Mis à jour le', toc: 'Dans ce guide', count: '{n} parties', tocLabel: 'Sommaire' },
+  es: { read: 'Leer la guía', tip: 'Al dirigirlo: ', updated: 'Actualizado el', toc: 'En esta guía', count: '{n} secciones', tocLabel: 'Índice' },
+  ja: { read: '記事を読む', tip: '進行のコツ：', updated: '更新日', toc: 'この記事の内容', count: '{n} 項目', tocLabel: '目次' },
+  ko: { read: '글 보기', tip: '진행 팁: ', updated: '업데이트', toc: '이 글의 내용', count: '{n}개 항목', tocLabel: '목차' },
 };

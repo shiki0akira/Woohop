@@ -123,18 +123,9 @@ export default {
     },
     { "h2": "Modus Engel & Teufel" },
     {
-      "method": "Engel & Teufel",
-      "need": "4–40 Personen・Etwa doppelt so lang wie Klassisch・Stimmung ★★★★★・Zwei Geschenke pro Person",
-      "p": ["Eine beliebte Wichtel-Variante: Alle bringen **ein gutes Geschenk (Engel) und ein Scherzgeschenk (Teufel)** mit. Erst werden alle Engel versteigert, dann wird mit **den übrigen Talern** um die Teufel geboten. Wer vorher spart, kann sich einen harmloseren Teufel leisten; wer bei den Engeln alles ausgibt, bekommt den, den keiner wollte."],
-      "steps": [
-        "Vorher absprechen: Alle bringen ein Engel- und ein Teufelsgeschenk mit, getrennt eingepackt. Auch der Teufel bleibt im Budget – lustig, aber nicht wirklich lästig.",
-        "Beim Öffnen des Raums „Engel & Teufel“ wählen. Jede Runde beginnt mit einem Auftritt von Engel oder Teufel auf dem großen Bildschirm – das Zeichen, das passende Geschenk rauszuholen.",
-        "Erst die Engel einzeln versteigern, Regeln wie bei Klassisch – ein Geschenk pro Person. Vorstellungsart und Aufgabe werden in jeder Runde neu abgestimmt.",
-        "Nach den Engeln kommt die Halbzeit: Der Bildschirm zeigt, wie viele Taler jeder noch hat. Dann werden mit dem Rest die Teufel versteigert. Die Nummern werden neu verteilt, damit die Engel-Besitzer nichts über die Teufel verraten.",
-        "Wer pleite ist, bietet nicht mehr; wer am Ende noch kein Geschenk hat, zieht das Leiterlos. Am Ende hat jeder einen Engel und einen Teufel."
-      ],
-      "tip": "Das Beste an den Teufeln ist das Auspacken – also direkt nach jedem Zuschlag aufmachen. Erinnere daran, nicht gleich bei den ersten Engeln alles zu setzen: In der Teufelsrunde braucht man noch Taler."
+      "p": "Alle bringen **ein schönes Geschenk (Engel) und ein Scherzgeschenk (Teufel)** mit, versteigert in zwei Runden – die übrigen Taler aus der Engelsrunde zählen für die Teufel. Beim Öffnen des Raums „Engel & Teufel“ wählen. Dazu kommen Runden-Intros, eine Halbzeit mit allen Kontoständen und am Ende ein Leiterlos; jeden Schritt zeigt diese Anleitung:"
     },
+    { "guide": "gift-auction-angel-devil" },
     { "h2": "Häufige Fragen" },
     {
       "faq": [

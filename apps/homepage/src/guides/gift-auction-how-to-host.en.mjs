@@ -124,18 +124,9 @@ export default {
     },
     { "h2": "Angel & Devil mode" },
     {
-      "method": "Angel & Devil",
-      "need": "4–40 players・About twice as long as Classic・Energy ★★★★★・Two gifts each",
-      "p": ["A popular twist on the gift exchange: everyone brings **one good gift (Angel) and one prank gift (Devil)**. All the Angel gifts are auctioned first, and **whatever money you have left** goes towards the Devil gifts. Save early and you can afford a less terrible Devil; blow it all on Angels and you'll get the one nobody wanted."],
-      "steps": [
-        "Agree beforehand: everyone brings one Angel gift and one Devil gift, wrapped separately. The Devil gift stays within budget too — funny, not genuinely annoying.",
-        "Choose \"Angel & Devil\" when opening the room. Each round opens with an angel or devil entrance on the big screen, reminding everyone to get that round's gift out.",
-        "Auction the Angel gifts first, one by one, with the same rules as Classic — one gift each. You vote on the intro style and prompt again in each round.",
-        "After the Angels comes a halftime: the big screen shows how many coins everyone has left. Then the Devil gifts are auctioned with what's left. Numbers are handed out again, so the Angel owners revealed earlier don't give away the Devils.",
-        "Anyone who's broke can't bid; whoever still has no gift at the end does a ladder draw for the rest. Everyone goes home with one Angel and one Devil."
-      ],
-      "tip": "The best moment with Devil gifts is the unwrapping, so open them right after each sale. Remind people not to go all in on the first Angels — they'll need money for the Devil round."
+      "p": "Everyone brings **one good gift (Angel) and one prank gift (Devil)**, auctioned over two rounds — coins left from the Angel round carry over to the Devils. Choose \"Angel & Devil\" when opening the room. It adds round openings, a halftime where everyone's coins go public, and a ladder draw at the end; every step is shown here:"
     },
+    { "guide": "gift-auction-angel-devil" },
     { "h2": "FAQ" },
     {
       "faq": [
