@@ -24,7 +24,7 @@ export function cleanMaxPlayers(value) {
   return Math.min(MAX_PLAYERS.max, Math.max(MAX_PLAYERS.min, n));
 }
 
-export const ANGEL_DEVIL_OPEN = false;
+export const ANGEL_DEVIL_OPEN = true; // 2026-12-02 正式開放
 export function cleanMode(value, open = ANGEL_DEVIL_OPEN) {
   // 天使與惡魔還在調整（老闆 11/30：先做成即將推出），正式站一律用一般；
   // 測試站（npm run dev:test 帶 --var ANGEL_DEVIL:1）由 room.js 傳 open=true 先開。正式開放時把 ANGEL_DEVIL_OPEN 改 true

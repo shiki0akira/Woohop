@@ -38,18 +38,14 @@ export const WORKER_ORIGIN = 'https://woohop-gift.shiki0akira.workers.dev';
 export const BASE_PATH = '/gift/auction'; // 交換禮物系列：每款一個網址，這款是拍賣會（老闆 11/28）
 export const PROJECT_ID = 'gift';
 
-// 天使與惡魔新加的文案（老闆 12/02）：繁中先做、老闆確認後才翻 7 語。
-// 還沒翻的語言先借繁中（正式站天使與惡魔還沒開放，看不到），翻好放進各語言檔後這段就不會生效。
-const PENDING_KEYS = Object.keys(zhTW).slice(Object.keys(zhTW).indexOf('roundChip'));
-const pending = (lang) => Object.fromEntries(PENDING_KEYS.filter((k) => !(k in lang)).map((k) => [k, zhTW[k]]));
 
 export const STRINGS = {
   'zh-TW': zhTW,
-  en: { ...en, ...pending(en) },
-  de: { ...de, ...pending(de) },
-  fr: { ...fr, ...pending(fr) },
-  ja: { ...ja, ...pending(ja) },
-  ko: { ...ko, ...pending(ko) },
-  es: { ...es, ...pending(es) },
-  'zh-CN': { ...zhCN, ...pending(zhCN) },
+  en: en,
+  de: de,
+  fr: fr,
+  ja: ja,
+  ko: ko,
+  es: es,
+  'zh-CN': zhCN,
 };

@@ -19,7 +19,7 @@
  * 計時用 DO 的 alarm：倒數到、揭曉結束、對決開場／結束、閒置清房，都排在同一個 alarm（取最早的那個）。
  */
 
-import { cleanBudget, cleanMaxPlayers, cleanMode, cleanText, roundsFor, shuffle, applyBid, resolveLot, closestTo, newCylinder, STEPS, INTRO_MODES, PROMPTS, INTRO_MAX, promptsFor, tallyChoice, promptCandidates, ladderPlan } from './game.js';
+import { cleanBudget, cleanMaxPlayers, cleanMode, cleanText, roundsFor, shuffle, applyBid, resolveLot, closestTo, newCylinder, STEPS, INTRO_MODES, PROMPTS, INTRO_MAX, promptsFor, tallyChoice, promptCandidates, ladderPlan, ANGEL_DEVIL_OPEN } from './game.js';
 
 const IDLE_MS = 3 * 60 * 60 * 1000; // 3 小時沒有人動作就清空房間
 const MIN_BIDDERS = 2;
@@ -48,7 +48,7 @@ export class GiftRoom {
   }
 
   angelDevilOpen() {
-    return this.env?.ANGEL_DEVIL === '1';
+    return ANGEL_DEVIL_OPEN || this.env?.ANGEL_DEVIL === '1';
   }
 
   async loadRoom() {
