@@ -639,9 +639,9 @@
   @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .xd-hill path, :root:not([data-theme="light"]) .xd-snow circle { opacity: .25; } }
   @media (max-width: 759px) { .xd-trees { display: none; } }
   /* 主打大卡的按鈕：日文、法文、西文的字長，限制寬度讓它斷成兩行，不擠壓中間的說明（老闆 12/01） */
-  .feature.coral > .btn { height: auto; min-height: var(--h); max-width: 280px; padding: 10px 28px; white-space: normal; text-wrap: balance; word-break: auto-phrase; text-align: center; line-height: 1.35; }
+  .feature.coral .feature-foot .btn { height: auto; min-height: var(--h); max-width: 280px; padding: 10px 28px; white-space: normal; text-wrap: balance; word-break: auto-phrase; text-align: center; line-height: 1.35; }
   /* 聖誕大卡的按鈕改實心紅底白字（老闆 12/02：原本的淺色按鈕不明顯） */
-  .feature.is-xmas > .btn { --face: #d9473a; --text: #fff; font-size: 20px; padding: 14px 32px; }
+  .feature.is-xmas .feature-foot .btn { --face: #d9473a; --text: #fff; font-size: 20px; padding: 14px 32px; }
 
 /* 活動攻略文章的截圖：主畫面滿版、手機畫面窄的並排（2026-12-01 拍賣會怎麼帶） */
 .guide-fig { margin: 18px 0 22px; }
@@ -660,3 +660,18 @@
 .guide-cta .guide-link { margin: 0; }
 .guide-cta .btn { justify-self: stretch; }
 @media (min-width: 640px) { .guide-cta { grid-template-columns: 1fr auto; align-items: center; } .guide-cta .btn { justify-self: end; } }
+
+/* 主打大卡整張是連結（2026-12-02 老闆）：左插圖（無底色無框）＋右文字兩塊，hover 整塊浮起、按鈕跟著亮 */
+a.feature-link { display: grid; color: inherit; text-decoration: none; transition: transform .15s ease, box-shadow .15s ease; }
+@media (min-width: 760px) { a.feature-link { grid-template-columns: 240px 1fr; gap: 28px; } }
+a.feature-link .art-box { background: none !important; border: 0 !important; padding: 0; }
+a.feature-link:hover { transform: translateY(-3px); box-shadow: 0 7px 0 var(--coral-edge); }
+a.feature-link:hover .btn { transform: translateY(-2px); box-shadow: 0 calc(var(--depth) + 2px) 0 var(--edge); filter: brightness(1.05) saturate(1.1); }
+a.feature-link:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.feature-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px; margin-top: 16px; }
+.feature-foot .row { margin: 0; }
+a.feature-link .xd-trees { right: auto; left: 30px; } /* 按鈕移到右下角之後，小樹改放左下插圖底下 */
+/* 文章裡連到另一篇的卡片（{ guide: slug }）：主圖縮小放左邊 */
+.guide-next { margin: 14px 0 22px; }
+.guide-next .art.guide-hero { width: 120px; height: 72px; aspect-ratio: auto; padding: 4px; }
+.guide-next .art.guide-hero svg { --ill-sw: 2px; }

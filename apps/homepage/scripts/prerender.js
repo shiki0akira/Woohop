@@ -41,7 +41,7 @@ const OUT = path.resolve('dist');
 // 不給 Google 收錄、不放進 sitemap 的頁面。帶領指南列表 2026-11-24 起開放（老闆：有兩篇文章、列表改成一排一篇，可以做 SEO 了）
 const NOINDEX = new Set([]);
 // 改了 assets/ 底下的檔案要換這個版本號，瀏覽器才會抓新的（檔名後面的 ?v=）
-const ASSET_VERSION = '2026-12-02b';
+const ASSET_VERSION = '2026-12-02c';
 // 分享縮圖改版時加一：LINE、Facebook 認圖片網址快取，檔名不變的話會一直顯示舊圖（2026-10-23 改成置中版 → 2）
 const OG_VERSION = 2;
 
@@ -427,17 +427,20 @@ function xmasDeco() {
 function specialsFeature(s, lang, key, headTag = 'h3') {
   const [name, desc] = s.games[key];
   const xmas = key === 'gift-auction'; // 聖誕檔期：底換成聖誕裝飾
-  return `<div class="feature coral${xmas ? ' is-xmas' : ''}">
+  // 2026-12-02 老闆：插圖不要底色和框、分成左插圖右文字兩塊，整張卡都能點（hover 整塊浮起來）
+  return `<a class="feature coral feature-link${xmas ? ' is-xmas' : ''}" href="${specialsGameUrl(key, lang)}" data-special="${key}">
             <div class="art-box" data-art="${key}"></div>
-            <div>
+            <div class="feature-body">
               <${headTag}>${esc(name)}</${headTag}>
               <p>${esc(desc)}</p>
               ${xmas && s.specialsModes ? `<div class="feature-modes"><span class="fm-title">${esc(s.specialsModesTitle)}</span><ul>${s.specialsModes.map(([t, d]) => `<li><b>${esc(t)}</b><span>${esc(d)}</span></li>`).join('')}</ul></div>` : ''}
-              <div class="row" style="margin-top:12px">${s.specialsBadges.map((b) => `<span class="badge b-new">${esc(b)}</span>`).join('')}</div>
+              <div class="feature-foot">
+                <div class="row">${s.specialsBadges.map((b) => `<span class="badge b-new">${esc(b)}</span>`).join('')}</div>
+                <span class="btn btn-lg g-coral">${esc(s.specialsCta)}</span>
+              </div>
             </div>
-            <a class="btn btn-lg g-coral" href="${specialsGameUrl(key, lang)}" data-special="${key}">${esc(s.specialsCta)}</a>
             ${xmas ? xmasDeco() : '<svg class="w-row" viewBox="0 0 354 48" aria-hidden="true" data-w-row="#EE7B6A"></svg>'}
-          </div>`;
+          </a>`;
 }
 
 function specialsPage(lang) {
@@ -571,6 +574,13 @@ function articleBlock(s, lang, ui, b, i, a) {
     return `<figure class="guide-fig"><div class="guide-fig-row">${imgs}</div>${b.caption ? `<figcaption>${inline(b.caption, lang)}</figcaption>` : ''}</figure>`;
   }
   if (b.faq) return `<div class="faq">${faqHtml(faqItems(b.faq))}</div>`;
+  if (b.guide) {
+    // 另一篇文章的連結卡（2026-12-02 老闆：拍賣會怎麼帶 ↔ 天使與惡魔互連），該語言沒有那篇就不出
+    const g = articleBySlug(b.guide), gt = g && g.langs[lang];
+    if (!g) throw new Error(`指南連結卡連到不存在的文章 ${b.guide}`);
+    if (!gt) return '';
+    return `<a class="guide-link guide-next" href="${articlePath(g, lang)}"><span class="art guide-hero" data-scene="${g.slug}" style="--game:${g.color};--hero:${g.color}" aria-hidden="true"></span><span class="txt"><b>${esc(gt.title)}${CHEV}</b><span>${esc(gt.desc)}</span></span></a>`;
+  }
   throw new Error(`指南區塊看不懂：${JSON.stringify(b)}`);
 }
 
