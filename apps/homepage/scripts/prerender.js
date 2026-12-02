@@ -41,7 +41,7 @@ const OUT = path.resolve('dist');
 // 不給 Google 收錄、不放進 sitemap 的頁面。帶領指南列表 2026-11-24 起開放（老闆：有兩篇文章、列表改成一排一篇，可以做 SEO 了）
 const NOINDEX = new Set([]);
 // 改了 assets/ 底下的檔案要換這個版本號，瀏覽器才會抓新的（檔名後面的 ?v=）
-const ASSET_VERSION = '2026-12-02e';
+const ASSET_VERSION = '2026-12-02f';
 // 分享縮圖改版時加一：LINE、Facebook 認圖片網址快取，檔名不變的話會一直顯示舊圖（2026-10-23 改成置中版 → 2）
 const OG_VERSION = 2;
 
@@ -579,12 +579,9 @@ function articleBlock(s, lang, ui, b, i, a) {
     const g = articleBySlug(b.guide), gt = g && g.langs[lang];
     if (!g) throw new Error(`指南連結卡連到不存在的文章 ${b.guide}`);
     if (!gt) return '';
-    // 樣子跟遊戲大卡（cta）一樣：卡片＋右邊按鈕（老闆 12/02）
+    // 只放卡片、不要外框底色和按鈕（老闆 12/02：按鈕跟整張卡重複）
     const href = articlePath(g, lang);
-    return `<div class="guide-cta guide-next" style="--next:${g.color}">
-            <a class="guide-link" href="${href}"><span class="art guide-hero" data-scene="${g.slug}" style="--game:${g.color};--hero:${g.color}" aria-hidden="true"></span><span class="txt"><b>${esc(gt.title)}${CHEV}</b><span>${esc(gt.desc)}</span></span></a>
-            <a class="btn btn-lg btn-solid" href="${href}">${esc(b.label || ui.read)}</a>
-          </div>`;
+    return `<div class="guide-next"><a class="guide-link" href="${href}"><span class="art guide-hero" data-scene="${g.slug}" style="--game:${g.color};--hero:${g.color}" aria-hidden="true"></span><span class="txt"><b>${esc(gt.title)}${CHEV}</b><span>${esc(gt.desc)}</span></span></a></div>`;
   }
   throw new Error(`指南區塊看不懂：${JSON.stringify(b)}`);
 }

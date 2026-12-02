@@ -672,7 +672,8 @@ a.feature-link:focus-visible { outline: 3px solid var(--ink); outline-offset: 3p
 .feature-foot .row { margin: 0; }
 a.feature-link .xd-trees { right: auto; left: 30px; } /* 按鈕移到右下角之後，小樹改放左下插圖底下 */
 /* 文章裡連到另一篇的卡片（{ guide: slug }）：主圖縮小放左邊 */
-.guide-cta.guide-next { background: color-mix(in srgb, var(--next) 12%, var(--surface)); }
+.guide-next { margin: 22px 0 26px; }
+.guide-next .guide-link { margin: 0; }
 .guide-next .guide-link { max-width: none; }
 .guide-next .art.guide-hero { width: 120px; height: 72px; aspect-ratio: auto; padding: 4px; }
 .guide-next .art.guide-hero svg { --ill-sw: 2px; }
