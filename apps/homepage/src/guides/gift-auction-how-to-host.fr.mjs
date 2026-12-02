@@ -6,7 +6,7 @@ export default {
   "desc": "Ouvrir la salle, votes, indices, enchères, duels d’égalité, résultats : ce qu’affichent l’écran et les téléphones à chaque étape, et quoi dire.",
   "h1": "Animer les Enchères de cadeaux : le déroulé complet pour l’animateur",
   "seoTitle": "Animer des enchères de cadeaux : déroulé, texte à lire et conseils (captures) | Woohop",
-  "seoDesc": "Première fois que vous animez un échange de cadeaux aux enchères ? Préparation, salle au projecteur, vote sur la présentation, indices anonymes, numéros des cadeaux, enchères sur téléphone, duels d’égalité et résultats – avec captures d’écran, texte à lire et conseils, plus le mode Ange et Démon à venir.",
+  "seoDesc": "Première fois que vous animez un échange de cadeaux aux enchères ? Préparation, salle au projecteur, vote sur la présentation, indices anonymes, numéros des cadeaux, enchères sur téléphone, duels d’égalité et résultats – avec captures d’écran, texte à lire et conseils, plus le mode Ange et Démon.",
   "lead": [
     "Les [Enchères de cadeaux](game:gift-auction), c’est un jeu d’échange de cadeaux où chacun enchérit anonymement sur son téléphone : tout le monde reçoit autant de jetons, les cadeaux sont présentés puis vendus un par un, et le grand écran n’affiche que le prix actuel – jamais qui a enchéri.",
     "Ce guide s’adresse à **l’animateur** : quoi préparer, quoi dire au début, ce qu’affichent l’écran et les téléphones à chaque étape, et quand appuyer sur Suivant. Pour les règles elles-mêmes, voyez la [page des règles des Enchères de cadeaux](/gift/auction/fr/rules/)."
@@ -53,7 +53,7 @@ export default {
     { "p": "Ensuite, on choisit la consigne commune de la soirée. Le grand écran affiche toutes les consignes pendant 60 secondes pour que chacun les lise avant de voter (l’animateur peut lancer le vote plus tôt)." },
     {
       "figs": [["02-prompt-preview", "Le grand écran liste les consignes au choix"]],
-      "caption": "Au choix : un proverbe ou une expression, trois mots-clés, à qui il irait parfaitement, un adjectif, et deux consignes réalisées par l’animateur."
+      "caption": "Au choix : mimer sa réaction en le déballant (seulement en Sur scène), un proverbe ou une expression, trois mots-clés, à qui il irait parfaitement, et deux consignes réalisées par l’animateur."
     },
     { "p": "« L’animateur le secoue — tout le monde écoute » et « L’animateur déchire un tout petit coin » ne demandent rien à écrire : l’animateur le fait avec chaque cadeau, et ça met de l’ambiance. Avec « Sur scène », il y a en plus « Mimez votre réaction en l’ouvrant »." },
     { "h2": "Écrire les indices, numéroter les cadeaux" },
@@ -82,7 +82,7 @@ export default {
       "ul": [
         "**Pas d’enchère sur son propre cadeau** : quand c’est votre cadeau, le téléphone ne vous laisse pas miser.",
         "**Un cadeau par personne** : une fois un cadeau remporté, on n’enchérit plus. À vous de voir : maintenant, ou garder des jetons pour la suite.",
-        "**Aucune offre** : si personne ne mise en 15 secondes, le cadeau est remis de côté et revendu à la fin à ceux qui n’ont rien. Si personne n’en veut toujours, il revient au hasard à l’un d’eux.",
+        "**Aucune offre** : si personne ne mise en 15 secondes, le cadeau est remis de côté et revendu à la fin à ceux qui n’ont rien. Si personne n’en veut toujours, ceux qui n’ont rien font ensemble le tirage à l’échelle, qui répartit le reste d’un coup – jamais son propre cadeau.",
         "**Plus de jetons** : qui a tout dépensé ne peut plus miser et reçoit un des cadeaux restants à la fin."
       ]
     },
@@ -121,17 +121,17 @@ export default {
         "**Quelqu’un a été déconnecté** : il rouvre la page sur le même téléphone et revient dans la salle, avec ses jetons et son cadeau."
       ]
     },
-    { "h2": "Mode Ange et Démon (bientôt)" },
+    { "h2": "Mode Ange et Démon" },
     {
       "method": "Ange et Démon",
-      "badge": "Bientôt",
       "need": "4 à 40 joueurs・Environ deux fois plus long que le mode Classique・Ambiance ★★★★★・Deux cadeaux chacun",
       "p": ["Une variante très appréciée : chacun apporte **un beau cadeau (Ange) et un cadeau farce (Démon)**. On vend d’abord tous les Anges, puis on mise **avec les jetons restants** sur les Démons. Qui économise au début peut s’offrir un Démon moins terrible ; qui dépense tout sur les Anges récupère celui dont personne ne voulait."],
       "steps": [
         "Prévenez à l’avance : chacun apporte un cadeau Ange et un cadeau Démon, emballés séparément. Le Démon reste dans le budget – drôle, pas vraiment embêtant.",
-        "À l’ouverture de la salle, choisissez « Ange et Démon » ; chaque téléphone reçoit un numéro pour l’Ange et un pour le Démon.",
-        "On vend d’abord les Anges un par un, avec les mêmes règles qu’en Classique – un cadeau chacun.",
-        "Puis on vend les Démons avec les jetons restants, toujours un chacun. Tout le monde repart avec un Ange et un Démon."
+        "À l’ouverture de la salle, choisissez « Ange et Démon ». Chaque manche s’ouvre sur l’arrivée d’un ange ou d’un démon sur le grand écran : c’est le moment de sortir le bon cadeau.",
+        "On vend d’abord les Anges un par un, avec les mêmes règles qu’en Classique – un cadeau chacun. Le style de présentation et la consigne sont revotés à chaque manche.",
+        "Après les Anges, une mi-temps : l’écran montre combien de jetons il reste à chacun. Puis on vend les Démons avec ce qui reste. Les numéros sont redistribués, pour que les propriétaires des Anges ne trahissent pas les Démons.",
+        "Sans jetons, on n’enchérit plus ; ceux qui n’ont toujours rien à la fin font le tirage à l’échelle. Tout le monde repart avec un Ange et un Démon."
       ],
       "tip": "Le meilleur moment avec les Démons, c’est le déballage : ouvrez-les juste après chaque vente. Rappelez de ne pas faire tapis sur les premiers Anges – il faudra des jetons pour la manche des Démons."
     },

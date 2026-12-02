@@ -6,7 +6,7 @@ export default {
   "desc": "Raum öffnen, abstimmen, Hinweise, Bieten, Gleichstand-Duell, Ergebnis – was Bildschirm und Handys bei jedem Schritt zeigen und was du sagst.",
   "h1": "Wichtel-Auktion leiten: der komplette Ablauf für die Spielleitung",
   "seoTitle": "Wichtel-Auktion leiten: Ablauf, Ansage und Tipps mit Screenshots | Woohop",
-  "seoDesc": "Zum ersten Mal eine Wichtel-Auktion leiten? Vorbereitung, Raum am Beamer öffnen, Abstimmung über die Vorstellung, anonyme Hinweise, Geschenknummern, Bieten am Handy, Gleichstand-Duelle und Ergebnis – mit Screenshots, Ansage zum Vorlesen und Tipps, dazu der kommende Modus Engel & Teufel.",
+  "seoDesc": "Zum ersten Mal eine Wichtel-Auktion leiten? Vorbereitung, Raum am Beamer öffnen, Abstimmung über die Vorstellung, anonyme Hinweise, Geschenknummern, Bieten am Handy, Gleichstand-Duelle und Ergebnis – mit Screenshots, Ansage zum Vorlesen und Tipps, dazu der Modus Engel & Teufel.",
   "lead": [
     "Die [Wichtel-Auktion](game:gift-auction) ist ein Wichtelspiel, bei dem alle anonym am Handy bieten: Alle bekommen gleich viel Spielgeld, die Geschenke werden einzeln vorgestellt und versteigert, und der große Bildschirm zeigt nur den aktuellen Preis – nie, wer geboten hat.",
     "Diese Anleitung ist für die **Spielleitung**: was du vorbereitest, was du am Anfang sagst, was Bildschirm und Handys bei jedem Schritt zeigen und wann du auf Weiter drückst. Die Regeln selbst stehen auf der [Spielregeln-Seite der Wichtel-Auktion](/gift/auction/de/rules/)."
@@ -53,7 +53,7 @@ export default {
     { "p": "Dann wird die eine Aufgabe gewählt, die heute alle nutzen. Der Bildschirm zeigt 60 Sekunden lang alle Aufgaben, damit alle in Ruhe lesen können (die Spielleitung kann früher auf Weiter drücken)." },
     {
       "figs": [["02-prompt-preview", "Der große Bildschirm zeigt alle Aufgaben zur Auswahl"]],
-      "caption": "Zur Wahl stehen u. a. ein Sprichwort, drei Stichwörter, für wen es perfekt wäre, ein Adjektiv und zwei Aufgaben für die Spielleitung."
+      "caption": "Zur Wahl stehen u. a. die Reaktion beim Auspacken vorspielen (nur bei „Auf die Bühne“), ein Sprichwort, drei Stichwörter, für wen es perfekt wäre und zwei Aufgaben für die Spielleitung."
     },
     { "p": "„Die Spielleitung schüttelt – alle lauschen“ und „Die Spielleitung reißt eine winzige Ecke auf“ muss niemand schreiben: Die Spielleitung macht das bei jedem Geschenk, und das sorgt im Raum für viel Spaß. Bei „Auf die Bühne“ gibt es zusätzlich „Spiel vor, wie du beim Auspacken reagierst“." },
     { "h2": "Hinweise schreiben, Nummern aufkleben" },
@@ -82,7 +82,7 @@ export default {
       "ul": [
         "**Nicht aufs eigene Geschenk bieten**: Kommt dein Geschenk dran, lässt dich das Handy nicht bieten.",
         "**Ein Geschenk pro Person**: Wer eins ersteigert hat, bietet nicht mehr mit – also überlegen, ob jetzt oder lieber Taler sparen.",
-        "**Kein Gebot**: Bietet 15 Sekunden lang niemand, geht das Geschenk zurück und wird am Ende für alle ohne Geschenk noch einmal versteigert. Will es dann auch keiner, bekommt es eine dieser Personen per Zufall.",
+        "**Kein Gebot**: Bietet 15 Sekunden lang niemand, geht das Geschenk zurück und wird am Ende für alle ohne Geschenk noch einmal versteigert. Will es dann auch keiner, ziehen alle ohne Geschenk gemeinsam das Leiterlos: Der Rest wird auf einmal verteilt, nie das eigene.",
         "**Taler weg**: Wer alles ausgegeben hat, bietet nicht mehr mit und bekommt am Ende eines der übrigen Geschenke."
       ]
     },
@@ -121,17 +121,17 @@ export default {
         "**Jemand fliegt raus**: einfach die Seite am selben Handy neu öffnen und wieder beitreten. Taler und Geschenk sind noch da."
       ]
     },
-    { "h2": "Modus Engel & Teufel (kommt bald)" },
+    { "h2": "Modus Engel & Teufel" },
     {
       "method": "Engel & Teufel",
-      "badge": "Kommt bald",
       "need": "4–40 Personen・Etwa doppelt so lang wie Klassisch・Stimmung ★★★★★・Zwei Geschenke pro Person",
       "p": ["Eine beliebte Wichtel-Variante: Alle bringen **ein gutes Geschenk (Engel) und ein Scherzgeschenk (Teufel)** mit. Erst werden alle Engel versteigert, dann wird mit **den übrigen Talern** um die Teufel geboten. Wer vorher spart, kann sich einen harmloseren Teufel leisten; wer bei den Engeln alles ausgibt, bekommt den, den keiner wollte."],
       "steps": [
         "Vorher absprechen: Alle bringen ein Engel- und ein Teufelsgeschenk mit, getrennt eingepackt. Auch der Teufel bleibt im Budget – lustig, aber nicht wirklich lästig.",
-        "Beim Öffnen des Raums „Engel & Teufel“ wählen; jedes Handy bekommt eine Nummer für den Engel und eine für den Teufel.",
-        "Erst die Engel einzeln versteigern, Regeln wie bei Klassisch – ein Geschenk pro Person.",
-        "Dann mit dem restlichen Geld die Teufel versteigern, wieder eins pro Person. Am Ende hat jeder einen Engel und einen Teufel."
+        "Beim Öffnen des Raums „Engel & Teufel“ wählen. Jede Runde beginnt mit einem Auftritt von Engel oder Teufel auf dem großen Bildschirm – das Zeichen, das passende Geschenk rauszuholen.",
+        "Erst die Engel einzeln versteigern, Regeln wie bei Klassisch – ein Geschenk pro Person. Vorstellungsart und Aufgabe werden in jeder Runde neu abgestimmt.",
+        "Nach den Engeln kommt die Halbzeit: Der Bildschirm zeigt, wie viele Taler jeder noch hat. Dann werden mit dem Rest die Teufel versteigert. Die Nummern werden neu verteilt, damit die Engel-Besitzer nichts über die Teufel verraten.",
+        "Wer pleite ist, bietet nicht mehr; wer am Ende noch kein Geschenk hat, zieht das Leiterlos. Am Ende hat jeder einen Engel und einen Teufel."
       ],
       "tip": "Das Beste an den Teufeln ist das Auspacken – also direkt nach jedem Zuschlag aufmachen. Erinnere daran, nicht gleich bei den ersten Engeln alles zu setzen: In der Teufelsrunde braucht man noch Taler."
     },

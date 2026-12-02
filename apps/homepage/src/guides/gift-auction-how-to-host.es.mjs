@@ -6,7 +6,7 @@ export default {
   "desc": "Abrir la sala, votaciones, pistas, pujas, duelos de empate y resultados: qué muestran la pantalla y los móviles en cada paso y qué decir.",
   "h1": "Cómo dirigir la Subasta de regalos: guía completa para quien organiza",
   "seoTitle": "Cómo dirigir una subasta de regalos: pasos, texto para leer y consejos (con capturas) | Woohop",
-  "seoDesc": "¿Primera vez dirigiendo un intercambio de regalos en subasta? Preparación, sala en el proyector, votación de presentación, pistas anónimas, números de regalo, pujas desde el móvil, duelos de empate y resultados, con capturas, un texto para leer y consejos, más el modo Ángel y Demonio que llega pronto.",
+  "seoDesc": "¿Primera vez dirigiendo un intercambio de regalos en subasta? Preparación, sala en el proyector, votación de presentación, pistas anónimas, números de regalo, pujas desde el móvil, duelos de empate y resultados, con capturas, un texto para leer y consejos, más el modo Ángel y Demonio.",
   "lead": [
     "La [Subasta de regalos](game:gift-auction) es un juego para intercambiar regalos en el que todos pujan de forma anónima desde el móvil: cada uno recibe las mismas monedas, los regalos se presentan y se subastan uno a uno, y la pantalla grande solo muestra el precio actual, nunca quién pujó.",
     "Esta guía es para **quien organiza**: qué preparar, qué decir al empezar, qué muestran la pantalla y los móviles en cada paso y cuándo pulsar siguiente. Las reglas en sí están en la [página de reglas de la Subasta de regalos](/gift/auction/es/rules/)."
@@ -53,7 +53,7 @@ export default {
     { "p": "Luego se elige la consigna que usarán todos esta noche. La pantalla muestra todas las consignas durante 60 segundos para que se lean con calma antes de votar (quien organiza puede adelantar la votación)." },
     {
       "figs": [["02-prompt-preview", "La pantalla grande muestra las consignas para elegir"]],
-      "caption": "Hay un refrán o frase hecha, tres palabras clave, para quién sería perfecto, un adjetivo y dos consignas que hace quien organiza."
+      "caption": "Hay actuar tu reacción al abrirlo (solo en Al escenario), un refrán o frase hecha, tres palabras clave, para quién sería perfecto y dos consignas que hace quien organiza."
     },
     { "p": "«Quien organiza lo agita y todos escuchan» y «Quien organiza rompe una esquinita del envoltorio» no hay que escribirlas: las hace quien organiza con cada regalo y animan mucho la sala. Con «Al escenario» hay además «Actúa tu reacción al abrirlo»." },
     { "h2": "Escribir pistas y numerar los regalos" },
@@ -82,7 +82,7 @@ export default {
       "ul": [
         "**No puedes pujar por tu propio regalo**: cuando sale el tuyo, el móvil no te deja pujar.",
         "**Un regalo por persona**: en cuanto ganas uno ya no puedes pujar, así que decide si lo quieres ahora o guardas monedas.",
-        "**Sin pujas**: si nadie puja en 15 segundos, el regalo se aparta y vuelve a subastarse al final entre quienes no tienen regalo. Si sigue sin quererlo nadie, le toca al azar a uno de ellos.",
+        "**Sin pujas**: si nadie puja en 15 segundos, el regalo se aparta y vuelve a subastarse al final entre quienes no tienen regalo. Si sigue sin quererlo nadie, quienes aún no tienen hacen juntos el sorteo de la escalera, que reparte el resto de una vez y nunca te da el tuyo.",
         "**Sin monedas**: quien lo haya gastado todo ya no puede pujar y recibe uno de los regalos que queden al final."
       ]
     },
@@ -121,17 +121,17 @@ export default {
         "**Alguien se desconectó**: que vuelva a abrir la página en el mismo móvil y entre de nuevo en la sala. Sus monedas y su regalo siguen ahí."
       ]
     },
-    { "h2": "Modo Ángel y Demonio (muy pronto)" },
+    { "h2": "Modo Ángel y Demonio" },
     {
       "method": "Ángel y Demonio",
-      "badge": "Muy pronto",
       "need": "4–40 personas・Más o menos el doble que el Clásico・Ambiente ★★★★★・Dos regalos por persona",
       "p": ["Una variante muy popular: cada uno trae **un regalo bueno (Ángel) y un regalo de broma (Demonio)**. Primero se subastan todos los Ángeles y luego se puja **con las monedas que queden** por los Demonios. Quien ahorra al principio puede permitirse un Demonio menos terrible; quien lo gasta todo en Ángeles se queda con el que nadie quería."],
       "steps": [
         "Avisad antes: cada uno trae un regalo Ángel y uno Demonio, envueltos por separado. El Demonio también respeta el presupuesto: gracioso, no molesto de verdad.",
-        "Al abrir la sala, elige «Ángel y Demonio»; cada móvil recibe un número para el Ángel y otro para el Demonio.",
-        "Primero se subastan los Ángeles uno a uno, con las mismas reglas que el Clásico: un regalo por persona.",
-        "Después se subastan los Demonios con las monedas que queden, también uno por persona. Cada uno se va con un Ángel y un Demonio."
+        "Al abrir la sala, elige «Ángel y Demonio». Cada ronda empieza con la entrada de un ángel o un demonio en la pantalla grande: es la señal para sacar el regalo de esa ronda.",
+        "Primero se subastan los Ángeles uno a uno, con las mismas reglas que el Clásico: un regalo por persona. El estilo de presentación y la consigna se votan en cada ronda.",
+        "Tras los Ángeles hay un descanso: la pantalla muestra cuántas monedas le quedan a cada uno. Después se subastan los Demonios con lo que quede. Los números se reparten de nuevo, para que los dueños de los Ángeles no delaten a los Demonios.",
+        "Quien se queda sin monedas ya no puja; quienes al final no tienen regalo hacen el sorteo de la escalera. Cada uno se va con un Ángel y un Demonio."
       ],
       "tip": "Lo mejor de los Demonios es abrirlos, así que hacedlo justo después de cada venta. Recuerda que no conviene ir con todo en los primeros Ángeles: en la ronda de Demonios harán falta monedas."
     },

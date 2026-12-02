@@ -7,7 +7,7 @@ export default {
   "desc": "Opening the room, votes, clues, bidding, tie duels and results — what the big screen and phones show at each step, and what to say.",
   "h1": "How to host a Gift Auction: the complete host guide",
   "seoTitle": "How to Host a Gift Auction: Step-by-Step Host Guide with Screenshots | Woohop",
-  "seoDesc": "Hosting a gift exchange auction for the first time? Prep, opening the room on a big screen, voting on how gifts are introduced, anonymous clues, gift numbers, bidding on phones, tie duels and results — with screenshots, a script to read out and hosting tips, plus the upcoming Angel & Devil mode.",
+  "seoDesc": "Hosting a gift exchange auction for the first time? Prep, opening the room on a big screen, voting on how gifts are introduced, anonymous clues, gift numbers, bidding on phones, tie duels and results — with screenshots, a script to read out and hosting tips, plus the Angel & Devil mode.",
   "lead": [
     "[Gift Auction](game:gift-auction) is a gift exchange game where everyone bids anonymously on their phone: everyone gets the same play money, gifts are introduced and auctioned one by one, and the big screen only shows the current price — never who bid.",
     "This guide is for the **host**: what to prepare, what to say at the start, what the big screen and everyone's phones show at each step, and when to press next. For the rules themselves, see the [Gift Auction rules page](/gift/auction/en/rules/)."
@@ -54,7 +54,7 @@ export default {
     { "p": "Next, pick the one prompt everyone uses tonight. The big screen lists all prompts for 60 seconds so people can read them before voting (the host can press next to start the vote early)." },
     {
       "figs": [["02-prompt-preview", "The big screen lists the prompts for this game"]],
-      "caption": "Prompts include a saying or proverb, three keywords, who it's perfect for, one adjective, plus two hands-on prompts for the host."
+      "caption": "Prompts include acting out your reaction to unwrapping it (Show & Tell only), a saying or proverb, three keywords, who it's perfect for, plus two hands-on prompts for the host."
     },
     { "p": "\"The host shakes it — everyone listens\" and \"The host tears open a tiny corner\" need no writing: the host does them with each gift, and they're great fun in the room. With Show & Tell there's one more option: \"Act out how you'd react when unwrapping it\"." },
     { "h2": "Write clues and label the gifts" },
@@ -83,7 +83,7 @@ export default {
       "ul": [
         "**You can't bid on your own gift**: when your gift comes up, your phone won't let you bid.",
         "**One gift each**: once you've won a gift you can't bid again, so decide whether you want this one or want to save for later.",
-        "**No bids**: if nobody bids within 15 seconds, the gift goes back and is auctioned again at the end to those still without a gift. If nobody wants it then either, it goes to one of them at random.",
+        "**No bids**: if nobody bids within 15 seconds, the gift goes back and is auctioned again at the end to those still without a gift. If nobody wants it then either, everyone still without a gift does a ladder draw that hands out the rest in one go — never your own.",
         "**Out of money**: players who've spent everything can't bid and get one of the leftover gifts at the end."
       ]
     },
@@ -122,17 +122,17 @@ export default {
         "**Someone dropped out**: they just reopen the page on the same phone and rejoin the room. Their money and gift are still there."
       ]
     },
-    { "h2": "Angel & Devil mode (coming soon)" },
+    { "h2": "Angel & Devil mode" },
     {
       "method": "Angel & Devil",
-      "badge": "Coming soon",
       "need": "4–40 players・About twice as long as Classic・Energy ★★★★★・Two gifts each",
       "p": ["A popular twist on the gift exchange: everyone brings **one good gift (Angel) and one prank gift (Devil)**. All the Angel gifts are auctioned first, and **whatever money you have left** goes towards the Devil gifts. Save early and you can afford a less terrible Devil; blow it all on Angels and you'll get the one nobody wanted."],
       "steps": [
         "Agree beforehand: everyone brings one Angel gift and one Devil gift, wrapped separately. The Devil gift stays within budget too — funny, not genuinely annoying.",
-        "Choose \"Angel & Devil\" when opening the room; each phone gets a number for its Angel gift and one for its Devil gift.",
-        "Auction the Angel gifts first, one by one, with the same rules as Classic — one gift each.",
-        "Then auction the Devil gifts with the money that's left, again one each. Everyone goes home with one Angel and one Devil."
+        "Choose \"Angel & Devil\" when opening the room. Each round opens with an angel or devil entrance on the big screen, reminding everyone to get that round's gift out.",
+        "Auction the Angel gifts first, one by one, with the same rules as Classic — one gift each. You vote on the intro style and prompt again in each round.",
+        "After the Angels comes a halftime: the big screen shows how many coins everyone has left. Then the Devil gifts are auctioned with what's left. Numbers are handed out again, so the Angel owners revealed earlier don't give away the Devils.",
+        "Anyone who's broke can't bid; whoever still has no gift at the end does a ladder draw for the rest. Everyone goes home with one Angel and one Devil."
       ],
       "tip": "The best moment with Devil gifts is the unwrapping, so open them right after each sale. Remind people not to go all in on the first Angels — they'll need money for the Devil round."
     },
