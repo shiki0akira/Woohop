@@ -9,6 +9,7 @@
     "test": "node --test test/*.test.js",
     "dev": "npm run build && wrangler dev",
     "dev:lan": "npm run build && wrangler dev --ip 0.0.0.0",
+    "dev:test": "node scripts/build.js --angel-devil && wrangler dev --ip 0.0.0.0 --var ANGEL_DEVIL:1",
     "deploy": "npm run build && wrangler deploy"
   },
   "devDependencies": {

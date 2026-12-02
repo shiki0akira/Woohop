@@ -102,9 +102,13 @@ async function main() {
     footer: await readPartial('footer.html'),
   };
 
+  const ANGEL_DEVIL_TEST = process.argv.includes('--angel-devil');
+  if (ANGEL_DEVIL_TEST) console.log('  （測試站：天使與惡魔已開放）');
   for (const page of PAGES) {
     const template = await readFile(join(root, 'app', page.template), 'utf8');
-    const withPartials = injectPartials(template, partials);
+    let withPartials = injectPartials(template, partials);
+    // 測試站（npm run dev:test）先開天使與惡魔：拿掉 disabled 和「即將推出」標籤；正式部署不帶這個參數
+    if (ANGEL_DEVIL_TEST) withPartials = withPartials.replace(/(value="angelDevil") disabled>(\{\{modeAngelDevil\}\})<span class="soon-tag">\{\{comingSoon\}\}<\/span>/g, '$1>$2');
 
     for (const lang of LANGS) {
       const html = render(withPartials, tokensFor(lang, page, assetVersion));

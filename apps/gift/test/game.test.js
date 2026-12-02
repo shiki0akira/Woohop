@@ -80,6 +80,28 @@ test('題目投票：最多票的贏，同票從最高票的隨機；候選 3 �
   assert.equal(tie.choice, 'shake');
   const c = promptCandidates('secret');
   assert.equal(new Set(c).size, c.length);
-  assert.equal(c.length, 6);
+  assert.equal(c.length, 5); // 匿名爆料不能演
   assert.ok(!c.includes('act'));
+  assert.deepEqual(promptCandidates('stage'), ['act', 'idiom', 'keywords', 'suitFor', 'shake', 'peek']);
+});
+
+import { ladderPlan, ladderWalk } from '../src/game.js';
+
+test('爬梯子：每個人照梯子走到的就是分到的禮物，也不會分到自己的', () => {
+  for (let n = 2; n <= 12; n++) {
+    const people = Array.from({ length: n }, (_, i) => 'p' + i);
+    const gifts = Array.from({ length: n }, (_, i) => i + 1);
+    const owner = {};
+    gifts.forEach((g, i) => (owner[g] = people[(i + 3) % n]));
+    for (let r = 0; r < 20; r++) {
+      const plan = ladderPlan(people, gifts, owner);
+      people.forEach((id, c) => {
+        assert.equal(plan.bottoms[ladderWalk(plan.rows, c)], plan.map[id]);
+        assert.notEqual(owner[plan.map[id]], id);
+      });
+      // 同一層的橫槓不會相鄰（不會同時從兩邊接到同一欄）
+      for (const row of plan.rows) for (const k of row) assert.ok(!row.includes(k + 1));
+      assert.deepEqual([...Object.values(plan.map)].sort((a, b) => a - b), gifts);
+    }
+  }
 });

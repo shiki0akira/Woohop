@@ -35,6 +35,11 @@ npm run deploy
 phase：`lobby` → `vote`（介紹方式、題目，先秀題目再投）→ `write`（匿名爆料才有）→ `tags`（發號碼）→ `lot`（介紹 120 秒 → 出價 15 秒，有人出價重新倒數）→ `result` → `duel`（同價：輪盤抽小遊戲）→ `swap`（剩自己的禮物＝特權輪盤）→ `done`。
 主持人每一步都有快照（storage `step:N`），「上一步」可以一路退回大廳。
 
+天使與惡魔（12/02 做好、測試站才開）：`round`（每輪開場，旋轉光芒＋天使降臨／惡魔登場）→ 這一輪自己的 `vote`（介紹方式、題目每輪各投一次）→ … 一輪拍完 → `break`（中場，公開大家剩多少錢）→ 下一輪 `round`。進下一輪號碼重新發（不然天使輪公布主人會洩漏惡魔輪）。
+還沒拿到禮物的人（兩個以上）全部沒錢，或流標重拍後還有剩 → `ladder` 爬梯子一次分完（`game.js` 的 `ladderPlan`：先配好、避開自己的，再用奇偶交換排序排出橫槓）。所有模式都一樣，不再「重拍沒人要就 0 元隨機送」（12/02）。
+ladder 的 stage：`tally`（統計剩下的人和錢，`reason` 是 broke／pass）→ `ready`（看得到梯子）→ `run` → `done`（停著等主持人按下一步）。
+測試站：`npm run dev:test`（launch.json 的 `gift-test`，port 8798）＝ build 帶 `--angel-devil` 拿掉「即將推出」＋ wrangler `--var ANGEL_DEVIL:1`。正式開放時把 `ANGEL_DEVIL_OPEN` 改 true、template 拿掉 disabled。新文案先只有繁中（strings.js 的 `pending()` 讓其他語言暫借繁中）。
+
 ## 主畫面
 
 - 大廳左卡（`.sl-info`）放不下時 `fitLobbyCard()` 用 `--k` 把 QR、房號一起縮（德文、法文字長）

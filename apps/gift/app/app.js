@@ -79,7 +79,7 @@
       'join-title', 'avatar-picker', 'nickname', 'enter-room', 'nickname-error',
       'share-card', 'host-room-code', 'copy-link', 'share-link', 'qr-box',
       'settings-tag', 'screen-open', 'screen-copy', 'screen-count', 'screen-how', 'join-screen',
-      'tags-mine', 'tags-count', 'tags-go', 'vote-panel', 'vote-options', 'vote-skip', 'vote-timer', 'vote-ring', 'vote-ring-arc', 'vote-ring-num', 'vote-status', 'vote-result', 'vote-host', 'vote-decide', 'vote-slot', 'vote-reel', 'vote-title', 'vote-desc', 'tags-intro', 'lot-intro', 'lot-timer', 'lot-ring', 'lot-ring-arc', 'lot-ring-num', 'screen-lobby', 'sl-code', 'sl-qr', 'sl-settings', 'sl-title', 'sl-grid', 'screen-music', 'screen-later', 'tags-screen-tip', 'screen-players', 'sp-list', 'open-lot',
+      'tags-mine', 'tags-count', 'tags-go', 'vote-panel', 'vote-options', 'vote-skip', 'vote-timer', 'vote-ring', 'vote-ring-arc', 'vote-ring-num', 'vote-status', 'vote-result', 'vote-host', 'vote-decide', 'vote-slot', 'vote-reel', 'vote-title', 'vote-desc', 'vote-round', 'vote-devil-tip', 'round-panel', 'round-chip', 'round-art', 'round-title', 'round-desc', 'round-tip', 'round-go', 'break-panel', 'break-art', 'break-you', 'break-list', 'break-go', 'ladder-panel', 'ladder', 'ladder-tally', 'tally-art', 'tally-title', 'tally-desc', 'tally-you', 'tally-list', 'ladder-title', 'ladder-desc', 'ladder-you', 'ladder-wait', 'ladder-go', 'tags-intro', 'lot-intro', 'lot-timer', 'lot-ring', 'lot-ring-arc', 'lot-ring-num', 'screen-lobby', 'sl-code', 'sl-qr', 'sl-settings', 'sl-title', 'sl-grid', 'screen-music', 'screen-later', 'tags-screen-tip', 'screen-players', 'sp-list', 'open-lot',
       'player-count', 'player-list', 'mode-hint', 'host-plays-room', 'start-game', 'start-need',
       'settings-dialog', 'settings-done', 'host-bar', 'bar-back', 'bar-back-to', 'bar-next', 'bar-next-text', 'settings-mode', 'settings-host-plays', 'sl-wait', 'music-hint', 'write-skip', 'tags-title', 'tags-desc', 'tags-host-hint', 'tags-wait', 'done-ring', 'stage-duel', 'duel-slot', 'duel-reel', 'duel-game', 'duel-picked', 'step-chip', 'swap-panel', 'swap-title', 'swap-desc', 'swap-wheel', 'swap-status', 'swap-spin', 'vote-next', 'vote-wait', 'vote-decide-box', 'duel-art', 'duel-cylinder',
       'stage', 'round-tag', 'lot-progress', 'lot-art', 'lot-name', 'lot-say', 'lot-price', 'lot-meta', 'lot-call',
@@ -584,7 +584,7 @@
   function onState(state) {
     lastState = state;
     clockOffset = state.serverNow - Date.now();
-    var key = state.phase + '|' + (state.round ? state.round.lotNo : 0) + '|' + (state.duel ? state.duel.stage : '');
+    var key = state.phase + '|' + (state.round ? state.round.lotNo + '.' + state.round.index : 0) + '|' + (state.duel ? state.duel.stage : state.ladder ? state.ladder.stage : '');
     if (key !== prevPhaseKey) {
       onPhaseChange(prevPhaseKey, key, state);
       prevPhaseKey = key;
@@ -603,6 +603,8 @@
     if (state.phase === 'duel' && state.duel.stage === 'intro') { tieSound(); spinWheel(state.duel); }
     if (state.phase === 'duel' && state.duel.stage === 'done') { gavelSound(); setTimeout(function () { confetti(el['duel-panel']); }, 50); }
     if (state.phase === 'duel' && state.duel.stage === 'play') secondsLocal = null;
+    if (state.phase === 'round' && state.round) roundSound(state.round.key);
+    if (state.phase === 'ladder' && state.ladder && state.ladder.stage === 'done') { gavelSound(); setTimeout(function () { confetti(el['ladder']); }, 50); }
     // 玩到看見結果：只在主持人那一台送（主持台或主持人手機），不然一場 10 個人會記 10 次
     if (state.phase === 'done' && prev && prev.indexOf('done|') !== 0 && me && me.host) {
       track('gift_results_shown', { player_count: state.players.filter(function (p) { return p.bidder; }).length, mode: state.settings.mode, budget: state.settings.budget, screens: state.screens });
@@ -623,6 +625,9 @@
     if (b.phase === 'write') return T.backWrite;
     if (b.phase === 'lot') return t('backLot', { n: b.lotNo });
     if (b.phase === 'result') return t('backResult', { n: b.lotNo });
+    if (b.phase === 'round') return T.backRound;
+    if (b.phase === 'break') return T.backBreak;
+    if (b.phase === 'ladder') return T.backLadder;
     return T.backDone;
   }
   /*
@@ -647,6 +652,14 @@
     if (p === 'swap') return { label: T.swapSpinForce, button: s.swap && !s.swap.target ? 'swap-spin' : null };
     if (p === 'duel') return s.duel.stage === 'done' ? { label: T.nextStepLabel, button: 'duel-force' } : { label: T.barSettle, button: s.duel.stage === 'play' ? 'duel-force' : null };
     if (p === 'done') return { label: T.againButton, button: 'again' };
+    if (p === 'round') return { label: s.round.key === 'devil' ? T.barRoundGoDevil : T.barRoundGoAngel, button: 'round-go' };
+    if (p === 'break') return { label: T.barBreakGo, button: 'break-go' };
+    if (p === 'ladder') {
+      if (s.ladder.stage === 'tally') return { label: T.barTallyGo, button: 'ladder-go' };
+      if (s.ladder.stage === 'ready') return { label: T.barLadderGo, button: 'ladder-go' };
+      if (s.ladder.stage === 'run') return { label: T.ladderRunning, button: null };
+      return { label: s.round && s.round.index >= s.round.count - 1 ? T.seeResults : T.nextLot, button: 'next-lot' };
+    }
     return null;
   }
   function renderBack(s) {
@@ -663,7 +676,7 @@
     el['bar-next-text'].textContent = n ? n.label : '';
     el['bar-next'].disabled = !n || !n.button;
     el['bar-next'].dataset.button = n && n.button ? n.button : '';
-    bar.classList.toggle('is-cta', (s.phase === 'result' || (s.phase === 'duel' && s.duel.stage === 'done')) && !!(n && n.button));
+    bar.classList.toggle('is-cta', (s.phase === 'result' || s.phase === 'round' || s.phase === 'break' || s.phase === 'ladder' || (s.phase === 'duel' && s.duel.stage === 'done')) && !!(n && n.button));
   }
   function goNext() {
     var id = el['bar-next'].dataset.button;
@@ -735,6 +748,9 @@
     if (s.phase === 'lot') renderBid(s);
     if (s.phase === 'duel') renderDuel(s);
     if (s.phase === 'swap') renderSwap(s);
+    if (s.phase === 'round') renderRound(s);
+    if (s.phase === 'break') renderBreak(s);
+    if (s.phase === 'ladder') renderLadder(s);
     // 5. 對決時手機只放對決（禮物和價錢收起來）；主畫面左右分：左邊禮物、右邊對決
     if (s.phase === 'duel' && !me.screen) el['stage'].hidden = true;
     if (s.phase === 'done') renderDone(s);
@@ -830,9 +846,11 @@
     } else if (you && you.myGift) {
       // 手機：禮物圖在左、號碼在右，放一排（老闆 11/30）
       var art = node('div', 'tags-art');
-      art.innerHTML = '<svg viewBox="0 0 160 126">' + giftBox(GIFT_COLORS[(you.myGift - 1) % GIFT_COLORS.length], String(you.myGift), 'happy', 'normal') + '</svg>';
+      var tk = s.round ? s.round.key : 'normal';
+      art.innerHTML = '<svg viewBox="0 0 160 126">' + giftBox(tk === 'devil' ? '#5b4b8a' : GIFT_COLORS[(you.myGift - 1) % GIFT_COLORS.length], String(you.myGift), 'happy', tk) + '</svg>';
       var side = node('div', 'tags-side');
-      side.append(node('span', 'tags-label', ad ? T.tagsMineAngelDevil : T.tagsMine), node('b', 'tags-number', t('tagsNumber', { n: you.myGift })));
+      // 天使與惡魔：每一輪各發一次號碼（老闆 12/02），只標這一輪的那一件
+      side.append(node('span', 'tags-label', ad ? (s.round.key === 'devil' ? T.tagsMineDevil : T.tagsMineAngel) : T.tagsMine), node('b', 'tags-number', t('tagsNumber', { n: you.myGift })));
       // 號碼放在禮物插圖下面（老闆 11/30：跟插圖斷行）
       box.append(art, side);
     } else {
@@ -840,7 +858,7 @@
     }
     el['tags-count'].textContent = writing && s.tags && s.tags.need
       ? t('tagsWritten', { n: s.tags.ready, total: s.tags.need })
-      : t(ad ? 'tagsCountAngelDevil' : 'tagsCount', { n: s.round ? s.round.total : 0 });
+      : t('tagsCount', { n: s.round ? s.round.total : 0 });
     el['tags-count'].hidden = !me.screen && !me.host; // 玩家手機不放（老闆 11/30）
     renderTagsIntro(s);
   }
@@ -992,7 +1010,12 @@
     var hideWin = (spinning && !voteSpin.done) || (slotRound && v.result && !slotLanded);
     var mine = you && you.myVote;
     var isMode = v.kind === 'mode';
-    el['vote-title'].textContent = isMode ? T.voteTitle : preview ? T.votePreviewTitle : T.votePromptTitle;
+    var vr = s.round && s.round.count > 1 ? s.round.key : '';
+    // 天使與惡魔每一輪各投一次（老闆 12/02）：標出現在是哪一輪
+    el['vote-round'].hidden = !vr;
+    if (vr) { el['vote-round'].textContent = t('roundChip', { n: s.round.index + 1 }) + '・' + (vr === 'angel' ? T.roundAngel : T.roundDevil); el['vote-round'].className = 'round-chip vote-round is-' + vr; }
+    el['vote-devil-tip'].hidden = !(vr === 'devil' && isMode);
+    el['vote-title'].textContent = isMode ? (vr === 'angel' ? T.voteTitleAngel : vr === 'devil' ? T.voteTitleDevil : T.voteTitle) : preview ? T.votePreviewTitle : T.votePromptTitle;
     el['vote-desc'].textContent = isMode ? (preview ? T.voteModePreviewDesc : T.voteDesc) : preview ? T.votePreviewDesc : T.votePromptDesc;
     // 揭曉動畫跑完：主持人按「下一步」，其他人等（老闆 11/30）
     var revealed = !!v.result && !hideWin;
@@ -1172,6 +1195,7 @@
     var count = s.players.filter(function (p) { return p.bidder; }).length;
     list.classList.toggle('is-many', count > 12);
     list.classList.toggle('is-crowd', count > 24);
+    list.style.setProperty('--rows', Math.ceil(count / 2));
     s.players.filter(function (p) { return p.bidder; }).forEach(function (p) {
       var li = node('li', 'sp-item' + (p.won != null ? ' is-won' : ''));
       li.append(avatarSvg(p.avatar, 28, p.nickname), node('span', 'sp-name', p.nickname));
@@ -1899,15 +1923,35 @@
     el['results-list'].hidden = false;
     var list = el['results-list'];
     list.replaceChildren();
-    s.players.filter(function (p) { return p.bidder; }).forEach(function (p) {
+    // 自己的一定排最上面（老闆 12/02）
+    s.players.filter(function (p) { return p.bidder; }).sort(function (a, b) { return (b.id === me.id) - (a.id === me.id); }).forEach(function (p) {
       var li = node('li', p.id === me.id ? 'is-me' : '');
       var head = node('div', 'res-head');
       head.append(avatarSvg(p.avatar, 32, p.nickname), node('b', '', p.nickname));
       li.append(head);
+      var mine = results.filter(function (r) { return r.winner === p.id; });
+      // 天使與惡魔：兩件左右並排，只寫誰帶的，不寫花多少（老闆 12/02）
+      if (mine.some(function (r) { return r.round === 'angel' || r.round === 'devil'; })) {
+        var pair = node('div', 'res-pair');
+        mine.forEach(function (r) {
+          var card = node('div', 'res-gift res-pair-gift is-' + r.round);
+          var top = node('div', 'rp-top');
+          if (r.round === 'angel' || r.round === 'devil') top.append(roundMark(r.round));
+          top.append(node('b', '', giftLabel(r.round, r.gift)));
+          card.append(top);
+          if (r.owner) card.append(node('small', 'rp-owner', t('resultOwner', { nickname: nameOf(r.owner) })));
+          pair.append(card);
+        });
+        li.append(pair);
+        list.append(li);
+        return;
+      }
       var gifts = node('div', 'res-gifts');
-      results.filter(function (r) { return r.winner === p.id; }).forEach(function (r) {
-        var tag = node('span', 'res-gift is-' + r.round, giftLabel(r.round, r.gift) + (r.owner ? t('resultFrom', { nickname: nameOf(r.owner) }) : '') + '・' + (r.price ? t('price', { price: money(r.price) }) : T.resultFree) +
-          (r.how === 'duel' ? t('resultHowWrap', { how: T.resultHowDuel }) : r.how === 'auto' ? t('resultHowWrap', { how: T.resultHowAuto }) : r.how === 'swap' ? t('resultHowWrap', { how: T.resultHowSwap }) : ''));
+      mine.forEach(function (r) {
+        var tag = node('span', 'res-gift is-' + r.round);
+        if (r.round === 'angel' || r.round === 'devil') tag.append(roundMark(r.round));
+        tag.append(document.createTextNode(giftLabel(r.round, r.gift) + (r.owner ? t('resultFrom', { nickname: nameOf(r.owner) }) : '') + '・' + (r.price ? t('price', { price: money(r.price) }) : T.resultFree) +
+          (r.how === 'duel' ? t('resultHowWrap', { how: T.resultHowDuel }) : r.how === 'auto' ? t('resultHowWrap', { how: T.resultHowAuto }) : r.how === 'swap' ? t('resultHowWrap', { how: T.resultHowSwap }) : r.how === 'ladder' ? t('resultHowWrap', { how: T.resultHowLadder }) : '')));
         gifts.append(tag);
       });
       li.append(gifts);
@@ -1945,9 +1989,16 @@
       card.style.setProperty('--tilt', ((i % 3) - 1) * 1.6 + 'deg');
       card.append(avatarSvg(p.avatar, 64, p.nickname), node('b', 'rn-name', p.nickname));
       results.filter(function (r) { return r.winner === id; }).forEach(function (r) {
-        card.append(node('span', 'rn-gift is-' + r.round, r.owner ? t('ringGot', { nickname: nameOf(r.owner) }) : giftLabel(r.round, r.gift)));
+        var chip = node('span', 'rn-gift is-' + r.round);
+        // 天使與惡魔：前面加圖示和「天使／惡魔」，顏色也拉開（老闆 12/02：結算看不出哪件是哪一輪）
+        if (r.round === 'angel' || r.round === 'devil') chip.append(roundMark(r.round));
+        var pairChip = r.round === 'angel' || r.round === 'devil';
+        chip.append(node('span', 'rn-gift-t', r.owner ? t(pairChip ? 'resultOwner' : 'ringGot', { nickname: nameOf(r.owner) }) : giftLabel(r.round, r.gift)));
+        card.append(chip);
       });
-      card.append(node('small', 'rn-price', spent[id] ? t('price', { price: money(spent[id]) }) : T.resultFree));
+      // 天使與惡魔不寫花多少（跟手機一致，老闆 12/02）
+      var pairMode = s.round && s.round.count > 1;
+      if (!pairMode) card.append(node('small', 'rn-price', spent[id] ? t('price', { price: money(spent[id]) }) : T.resultFree));
       box.append(card);
     });
     fitWall(box, n);
@@ -2061,6 +2112,330 @@
   /* ---------- 插圖：包好的禮物（天使有光環、惡魔有角） ---------- */
 
   /* 聖誕禮物盒：向量色塊、不用線條（老闆 11/28）。盒蓋上一片冬青葉＋紅果子；天使有光環、惡魔有角 */
+  /* ---------- 天使與惡魔：每一輪的開場、中場、爬梯子（老闆 12/02） ---------- */
+
+  // 開場插圖：色塊、不描線（聖誕圖示的規則）。動畫掛在 class 上（app.css 的 .ra-*）
+  function sparkle(x, y, r, delay) {
+    return '<path class="ra-spark" style="animation-delay:' + delay + 's;transform-origin:' + x + 'px ' + y + 'px" d="M' + x + ' ' + (y - r) + 'Q' + (x + r * 0.22) + ' ' + (y - r * 0.22) + ' ' + (x + r) + ' ' + y + 'Q' + (x + r * 0.22) + ' ' + (y + r * 0.22) + ' ' + x + ' ' + (y + r) + 'Q' + (x - r * 0.22) + ' ' + (y + r * 0.22) + ' ' + (x - r) + ' ' + y + 'Q' + (x - r * 0.22) + ' ' + (y - r * 0.22) + ' ' + x + ' ' + (y - r) + 'z" fill="#fff"/>';
+  }
+  function wingPath() {
+    // 左邊的翅膀（三層羽毛），根部在 (84,112)
+    return '<path d="M86 104C64 66 22 56 4 76c13 3 17 10 9 18 15 1 19 9 11 17 16 0 22 8 18 16 21-4 36-12 44-23z" fill="#ffffff"/>' +
+      '<path d="M86 108C70 86 44 80 30 88c10 3 12 9 6 14 12 1 15 7 9 13 13 1 18 6 15 12 13-3 21-9 26-19z" fill="#eaf0ff"/>';
+  }
+  function angelArt() {
+    // 後面的光：從中間漸層到邊緣消失（老闆 12/02：不要一塊明顯的圓）
+    return '<defs><radialGradient id="ra-glow-a"><stop offset="0" stop-color="#fffbe0"/><stop offset=".45" stop-color="#fff2a8" stop-opacity=".75"/><stop offset="1" stop-color="#fff2a8" stop-opacity="0"/></radialGradient></defs>' +
+      '<circle class="ra-glow" cx="120" cy="110" r="112" fill="url(#ra-glow-a)"/>' +
+      '<g class="ra-wing ra-wing-l">' + wingPath() + '</g>' +
+      '<g transform="translate(240 0) scale(-1 1)"><g class="ra-wing ra-wing-r">' + wingPath() + '</g></g>' +
+      '<g transform="translate(40 52)">' + giftBox('#F7A8C8', '★', 'happy', 'normal') + '</g>' +
+      // 光環：飄在禮物上面，一閃一閃
+      '<g class="ra-halo"><path fill-rule="evenodd" d="M90 46a30 9 0 1 0 60 0a30 9 0 1 0-60 0zM100 46a20 4.6 0 1 0 40 0a20 4.6 0 1 0-40 0z" fill="#FFC628"/><ellipse cx="108" cy="41" rx="6" ry="1.6" fill="#fff6c9"/></g>' +
+      sparkle(28, 40, 9, 0.2) + sparkle(212, 52, 11, 0.7) + sparkle(200, 160, 8, 1.1) + sparkle(40, 166, 7, 0.5) + sparkle(178, 24, 6, 1.4);
+  }
+  function devilArt() {
+    var puffs = '';
+    [[40, 182, 18, 0], [80, 190, 22, 0.15], [124, 192, 24, 0.05], [168, 188, 22, 0.2], [204, 180, 17, 0.1]].forEach(function (p) {
+      puffs += '<circle class="ra-smoke" style="animation-delay:' + p[3] + 's;transform-origin:' + p[0] + 'px ' + p[1] + 'px" cx="' + p[0] + '" cy="' + p[1] + '" r="' + p[2] + '" fill="#b9a6d9"/>';
+    });
+    return '<defs><radialGradient id="ra-glow-d"><stop offset="0" stop-color="#ff7a8a"/><stop offset=".45" stop-color="#ff4d6d" stop-opacity=".55"/><stop offset="1" stop-color="#ff4d6d" stop-opacity="0"/></radialGradient></defs>' +
+      '<circle class="ra-glow is-devil" cx="120" cy="112" r="112" fill="url(#ra-glow-d)"/>' +
+      // 尾巴（在禮物後面左右甩）：粗色塊＋箭頭
+      '<g class="ra-tail"><path d="M150 160c34 8 52-12 46-34-4-14 4-24 14-26" fill="none" stroke="#D93A3A" stroke-width="9" stroke-linecap="round"/><path d="M204 88l20 6-14 16z" fill="#D93A3A"/></g>' +
+      // 三叉戟
+      '<g class="ra-fork"><rect x="20" y="70" width="8" height="120" rx="4" fill="#7a1f1f"/><path d="M8 78V58l6 6V44l10 14 10-14v20l6-6v20z" fill="#D93A3A"/></g>' +
+      '<g transform="translate(40 52)">' + giftBox('#5b4b8a', '?', 'grin', 'devil') +
+      // 壞壞的眉毛＋一顆小虎牙
+      '<path d="M88 76l13 6v-5l-12-5z" fill="#22222c"/><path d="M120 76l-13 6v-5l12-5z" fill="#22222c"/><path d="M100 93h5l-2.5 5z" fill="#ffffff"/></g>' +
+      puffs;
+  }
+  // 中場插圖：一疊金幣＋一個空錢包
+  // 中場／統計插圖：拍賣槌敲在圓木座上（老闆 12/02：錢幣錢包太醜）
+  function breakArt() {
+    var K = 'stroke="#22222c" stroke-width="4" stroke-linejoin="round"';
+    return '<ellipse cx="100" cy="130" rx="60" ry="5" fill="rgba(0,0,0,.12)"/>' +
+      // 木座（側視，跟槌子同一個視角，老闆 12/02：視角怪）：上面一片小圓台、下面一塊底座
+      '<rect x="48" y="108" width="104" height="18" rx="6" fill="#a86b34" ' + K + '/>' +
+      '<rect x="64" y="99" width="72" height="12" rx="5" fill="#d39a5c" ' + K + '/>' +
+      '<path d="M58 117h84" stroke="#8a5426" stroke-width="3" stroke-linecap="round"/>' +
+      // 敲下去的光線
+      '<g class="ba-hit" stroke="#FFC628" stroke-width="5" stroke-linecap="round" fill="none"><path d="M44 84l-10-8M40 98H26M156 84l10-8M160 98h14"/></g>' +
+      // 槌子（側視）：敲下去那一刻槌頭直立、平面敲在木座上，握把往右上；整組繞握把尾端轉
+      '<g class="ba-gavel">' +
+        '<path d="M96 64L160 46" stroke="#22222c" stroke-width="16" stroke-linecap="round"/>' +
+        '<path d="M96 64L160 46" stroke="#c98a4b" stroke-width="9" stroke-linecap="round"/>' +
+        '<rect x="70" y="41" width="30" height="52" rx="8" fill="#8a5426" ' + K + '/>' +
+        '<rect x="67" y="37" width="36" height="11" rx="4" fill="#FFC628" ' + K + '/>' +
+        '<rect x="67" y="87" width="36" height="11" rx="4" fill="#FFC628" ' + K + '/>' +
+        '<path d="M78 52v30" stroke="#a8693a" stroke-width="4" stroke-linecap="round"/>' +
+      '</g>';
+  }
+
+
+  var roundSig = '';
+  function renderRound(s) {
+    var k = s.round.key;
+    var panel = el['round-panel'];
+    el['round-chip'].textContent = t('roundChip', { n: s.round.index + 1 });
+    el['round-title'].textContent = k === 'devil' ? T.roundOpenDevilTitle : T.roundOpenAngelTitle;
+    el['round-desc'].textContent = k === 'devil' ? T.roundOpenDevilDesc : T.roundOpenAngelDesc;
+    el['round-tip'].textContent = k === 'devil' ? T.roundOpenDevilTip : T.roundOpenAngelTip;
+    var sig = k + '|' + s.round.index;
+    if (sig === roundSig) return;
+    roundSig = sig;
+    el['round-art'].innerHTML = '<svg viewBox="0 0 240 200">' + (k === 'devil' ? devilArt() : angelArt()) + '</svg>';
+    // 換輪才重播進場動畫（同一輪收到新狀態不重播）
+    panel.className = 'panel round-panel is-' + k;
+    void panel.offsetWidth;
+    panel.classList.add('is-in');
+  }
+
+  var breakSig = '';
+  function renderBreak(s) {
+    var budget = s.settings.budget || 1;
+    var bidders = s.players.filter(function (p) { return p.bidder; });
+    var results = s.results || [];
+    var got = {};
+    results.forEach(function (r) { if (r.round === 'angel') got[r.winner] = r.gift; });
+    var left = function (id) { return s.money ? s.money[id] || 0 : 0; };
+    if (you && you.bidder) {
+      el['break-you'].hidden = false;
+      el['break-you'].textContent = (got[me.id] ? t('breakYou', { gift: giftLabel('angel', got[me.id]) }) + '・' : '') + t('breakLeft', { money: t('price', { price: money(left(me.id)) }) });
+    } else el['break-you'].hidden = true;
+    var sig = JSON.stringify(s.money) + '|' + bidders.map(function (p) { return p.id + p.nickname; }).join(',');
+    if (sig === breakSig) return;
+    breakSig = sig;
+    if (!el['break-art'].firstChild) el['break-art'].innerHTML = '<svg viewBox="10 10 180 128">' + breakArt() + '</svg>';
+    var list = el['break-list'];
+    list.replaceChildren();
+    list.classList.toggle('is-many', bidders.length > 12);
+    list.classList.toggle('is-crowd', bidders.length > 24);
+    var meFirst = function (a, b) { return me ? (b.id === me.id) - (a.id === me.id) : 0; }; // 自己排最上面（老闆 12/02）
+    bidders.slice().sort(function (a, b) { return meFirst(a, b) || left(b.id) - left(a.id); }).forEach(function (p, i) {
+      var m = left(p.id);
+      var li = node('li', 'break-row' + (m <= 0 ? ' is-broke' : '') + (me && p.id === me.id ? ' is-me' : ''));
+      li.style.animationDelay = (0.5 + i * Math.min(0.09, 1.8 / bidders.length)) + 's';
+      var who = node('div', 'br-who');
+      who.append(avatarSvg(p.avatar, 32, p.nickname), node('b', 'br-name', p.nickname));
+      if (got[p.id]) who.append(node('span', 'br-gift', giftLabel('angel', got[p.id])));
+      var bar = node('div', 'br-bar');
+      var fill = node('i', '');
+      fill.style.setProperty('--w', Math.max(0, Math.min(1, m / budget)) * 100 + '%');
+      fill.style.animationDelay = li.style.animationDelay;
+      bar.append(fill);
+      li.append(who, bar, node('b', 'br-money', m <= 0 ? T.breakBroke : t('price', { price: money(m) })));
+      list.append(li);
+    });
+  }
+
+  // 爬梯子：上面一排人、下面一排禮物，每個人一條顏色線同時往下走
+  var LADDER_COLORS = ['#EE7B6A', '#7489E6', '#4FB59A', '#FF9419', '#C86BD6', '#2FA7C9', '#E0A800', '#D93A3A'];
+  var ladderSig = '';
+  var ladderRaf = 0;
+  // 爬梯子前的統計：剩下的人照手上的錢排（跟中場同一套列表）
+  var tallySig = '';
+  function renderTally(s) {
+    var L = s.ladder;
+    var n = L.people.length;
+    el['tally-title'].textContent = L.reason === 'pass' ? T.tallyTitlePass : T.tallyTitleBroke;
+    el['tally-desc'].textContent = t(L.reason === 'pass' ? 'tallyDescPass' : 'tallyDescBroke', { n: n });
+    el['tally-you'].hidden = !(me && L.people.indexOf(me.id) >= 0);
+    var left = function (id) { return s.money ? s.money[id] || 0 : 0; };
+    var sig = L.people.join(',') + '|' + JSON.stringify(s.money);
+    if (sig === tallySig) return;
+    tallySig = sig;
+    if (!el['tally-art'].firstChild) el['tally-art'].innerHTML = '<svg viewBox="10 10 180 128">' + breakArt() + '</svg>';
+    var budget = s.settings.budget || 1;
+    var list = el['tally-list'];
+    list.replaceChildren();
+    list.classList.toggle('is-many', n > 12);
+    list.classList.toggle('is-crowd', n > 24);
+    L.people.map(playerOf).filter(Boolean).sort(function (a, b) { return (me ? (b.id === me.id) - (a.id === me.id) : 0) || left(b.id) - left(a.id); }).forEach(function (p, i) {
+      var m = left(p.id);
+      var li = node('li', 'break-row' + (m <= 0 ? ' is-broke' : '') + (me && p.id === me.id ? ' is-me' : ''));
+      li.style.animationDelay = (0.4 + i * Math.min(0.09, 1.8 / n)) + 's';
+      var who = node('div', 'br-who');
+      who.append(avatarSvg(p.avatar, 32, p.nickname), node('b', 'br-name', p.nickname));
+      var bar = node('div', 'br-bar');
+      var fill = node('i', '');
+      fill.style.setProperty('--w', Math.max(0, Math.min(1, m / budget)) * 100 + '%');
+      fill.style.animationDelay = li.style.animationDelay;
+      bar.append(fill);
+      li.append(who, bar, node('b', 'br-money', m <= 0 ? T.breakBroke : t('price', { price: money(m) })));
+      list.append(li);
+    });
+  }
+
+  function renderLadder(s) {
+    var L = s.ladder;
+    var box = el['ladder'];
+    var tally = L.stage === 'tally';
+    el['ladder-tally'].hidden = !tally;
+    el['ladder-title'].hidden = tally;
+    el['ladder-desc'].hidden = tally;
+    box.hidden = tally;
+    el['ladder-panel'].classList.toggle('is-tally', tally);
+    if (tally) { el['ladder-you'].hidden = true; el['ladder-wait'].hidden = true; ladderSig = ''; return renderTally(s); }
+    var key = s.round ? s.round.key : 'normal';
+    el['ladder-wait'].hidden = !!(me.host || me.screen) || L.stage !== 'ready';
+    var mine = L.stage === 'done' && L.map && me && L.map[me.id];
+    el['ladder-you'].hidden = !mine;
+    if (mine) el['ladder-you'].textContent = t('ladderYou', { gift: giftLabel(key, mine) });
+    var W = Math.round(box.clientWidth);
+    var H = Math.round(box.clientHeight);
+    if (!W || !H) return;
+    var sig = L.stage + '|' + L.startedAt + '|' + L.people.join(',') + '|' + W + 'x' + H;
+    if (sig === ladderSig) return;
+    ladderSig = sig;
+    cancelAnimationFrame(ladderRaf);
+    var NS = 'http://www.w3.org/2000/svg';
+    var n = L.people.length;
+    var colW = W / n;
+    var av = Math.max(18, Math.min(56, colW * 0.62));
+    var topH = av + 24;
+    var bs = Math.max(34, Math.min(110, colW * 0.8));
+    var noH = me && me.screen ? 26 : 20;
+    var botH = bs * 0.79 + noH + (L.stage === 'done' ? 24 : 4);
+    var y0 = topH + 8;
+    var y1 = H - botH - 8;
+    var R = L.rows.length;
+    var xs = function (c) { return colW * (c + 0.5); };
+    var ys = function (r) { return y0 + (r + 1) * (y1 - y0) / (R + 1); };
+    var svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    svg.setAttribute('width', W);
+    svg.setAttribute('height', H);
+    var rail = key === 'devil' ? '#cdbfe6' : '#eadcb5';
+    var add = function (tag, attrs, parent) {
+      var e = document.createElementNS(NS, tag);
+      for (var a in attrs) e.setAttribute(a, attrs[a]);
+      (parent || svg).append(e);
+      return e;
+    };
+    var sw = Math.max(4, Math.min(8, colW * 0.12));
+    for (var c = 0; c < n; c += 1) add('line', { x1: xs(c), y1: y0, x2: xs(c), y2: y1, stroke: rail, 'stroke-width': sw, 'stroke-linecap': 'round' });
+    L.rows.forEach(function (row, r) {
+      row.forEach(function (k) { add('line', { x1: xs(k), y1: ys(r), x2: xs(k + 1), y2: ys(r), stroke: rail, 'stroke-width': sw, 'stroke-linecap': 'round' }); });
+    });
+    // 每個人的路線
+    var heads = node('div', 'ladder-heads');
+    var paths = [];
+    var dots = [];
+    var myLine = null;
+    L.people.forEach(function (id, i) {
+      var c = i;
+      var d = 'M' + xs(c) + ' ' + y0;
+      L.rows.forEach(function (row, r) {
+        d += 'L' + xs(c) + ' ' + ys(r);
+        if (row.indexOf(c) >= 0) c += 1;
+        else if (row.indexOf(c - 1) >= 0) c -= 1;
+        d += 'L' + xs(c) + ' ' + ys(r);
+      });
+      d += 'L' + xs(c) + ' ' + y1;
+      var color = LADDER_COLORS[i % LADDER_COLORS.length];
+      var isMe = me && id === me.id;
+      var p = add('path', { d: d, fill: 'none', stroke: color, 'stroke-width': sw * (isMe ? 1.5 : 1.05), 'stroke-linecap': 'round', 'stroke-linejoin': 'round', pathLength: 1, 'stroke-dasharray': 1, 'stroke-dashoffset': L.stage === 'done' ? 0 : 1, class: 'ladder-path' + (isMe ? ' is-me' : '') });
+      paths.push(p);
+      dots.push(add('circle', { cx: xs(i), cy: y0, r: sw * 1.4, fill: color, opacity: L.stage === 'run' ? 1 : 0 }));
+      if (isMe) myLine = [p, dots[dots.length - 1]];
+      // 上面：頭像＋名字，跟左欄名單用同一個頭像元件（HTML，圓形、有底色和外框，老闆 12/02）
+      var pl = playerOf(id);
+      var head = node('div', 'ladder-head');
+      head.style.left = xs(i) + 'px';
+      head.style.setProperty('--av', av + 'px');
+      var nm = node('b', 'ladder-name', fitName(pl.nickname, colW));
+      nm.style.color = color;
+      // 欄太窄（人很多）名字只剩一兩個字沒意義，只放頭像（12/02 多人測試）
+      head.append(avatarSvg(pl.avatar, av, pl.nickname));
+      if (colW >= 56) head.append(nm);
+      heads.append(head);
+    });
+    // 自己手機上，自己那條線疊在最上面（老闆 12/02）
+    if (myLine) svg.append(myLine[0], myLine[1]);
+    // 下面：禮物（走完再標誰拿到）
+    var owner = {};
+    if (L.map) for (var who in L.map) owner[L.map[who]] = who;
+    L.bottoms.forEach(function (gift, c) {
+      var g = document.createElementNS(NS, 'svg');
+      g.setAttribute('viewBox', '0 0 160 126');
+      g.setAttribute('x', xs(c) - bs / 2);
+      g.setAttribute('y', y1 + 6);
+      g.setAttribute('width', bs);
+      g.setAttribute('height', bs * 0.79);
+      g.innerHTML = giftBox(key === 'devil' ? '#5b4b8a' : GIFT_COLORS[(gift - 1) % GIFT_COLORS.length], String(gift), 'happy', key);
+      svg.append(g);
+      // 禮物插圖下面再寫一次編號（盒子上的數字太小，老闆 12/02）
+      var no = add('text', { x: xs(c), y: y1 + 6 + bs * 0.79 + noH - 4, 'text-anchor': 'middle', class: 'ladder-no' });
+      no.textContent = colW > 90 ? giftLabel(key, gift) : String(gift);
+      if (L.stage === 'done' && owner[gift]) {
+        var idx = L.people.indexOf(owner[gift]);
+        var gotP = playerOf(owner[gift]);
+        if (colW < 56) {
+          // 欄太窄：得主用頭像（跟上面同一個元件）
+          var gotAv = Math.min(22, colW * 0.8);
+          var gh = node('div', 'ladder-head');
+          gh.style.left = xs(c) + 'px';
+          gh.style.top = (H - gotAv - 1) + 'px';
+          gh.style.setProperty('--av', gotAv + 'px');
+          gh.append(avatarSvg(gotP.avatar, gotAv, gotP.nickname));
+          heads.append(gh);
+        } else {
+          var tx = add('text', { x: xs(c), y: H - 4, 'text-anchor': 'middle', class: 'ladder-got', fill: LADDER_COLORS[idx % LADDER_COLORS.length] });
+          tx.textContent = fitName(gotP.nickname, colW);
+        }
+      }
+    });
+    box.replaceChildren(svg, heads);
+    if (L.stage !== 'run') return;
+    var dur = Math.max(1, L.at - L.startedAt);
+    var lens = paths.map(function (p) { return p.getTotalLength(); });
+    var lastRow = -1;
+    var step = function () {
+      var p = Math.max(0, Math.min(1, (serverNow() - L.startedAt) / dur));
+      paths.forEach(function (pa, i) {
+        pa.setAttribute('stroke-dashoffset', 1 - p);
+        var pt = pa.getPointAtLength(lens[i] * p);
+        dots[i].setAttribute('cx', pt.x);
+        dots[i].setAttribute('cy', pt.y);
+      });
+      // 走過一層橫槓「叮」一聲
+      var row = Math.floor(p * (R + 1)) - 1;
+      if (row > lastRow && row < R) { lastRow = row; tickSound(); }
+      if (p < 1 && lastState && lastState.phase === 'ladder') ladderRaf = requestAnimationFrame(step);
+    };
+    step();
+  }
+  function fitName(name, colW) {
+    var max = Math.max(2, Math.floor(colW / 13));
+    return name.length > max ? name.slice(0, max - 1) + '…' : name;
+  }
+
+  // 開場音效：天使＝往上的亮晶晶琶音；惡魔＝往下滑的低音＋一聲煙霧
+  function roundSound(key) {
+    var t0 = at(); if (t0 < 0) return;
+    if (key === 'devil') {
+      tone(220, t0, 0.9, 'sawtooth', 0.12, 70);
+      tone(233, t0 + 0.05, 0.9, 'square', 0.05, 74);
+      noise(t0 + 0.55, 0.5, 0.5, 500);
+      [196, 185, 174.6].forEach(function (f, i) { tone(f, t0 + 0.9 + i * 0.16, 0.2, 'square', 0.06); });
+    } else {
+      [523.25, 659.25, 783.99, 1046.5, 1318.5, 1568].forEach(function (f, i) { tone(f, t0 + i * 0.07, 0.5, 'triangle', 0.16); });
+      [2093, 2637].forEach(function (f, i) { tone(f, t0 + 0.5 + i * 0.12, 0.6, 'sine', 0.06); });
+    }
+  }
+
+
+  // 結算上的小圖示：天使＝金色光環、惡魔＝紅色小角
+  function roundMark(key) {
+    var m = node('span', 'round-mark');
+    m.innerHTML = key === 'angel'
+      ? '<svg viewBox="0 0 24 16" aria-hidden="true"><path fill-rule="evenodd" d="M2 8a10 4.5 0 1 0 20 0a10 4.5 0 1 0-20 0zM6 8a6 2 0 1 0 12 0a6 2 0 1 0-12 0z" fill="#FFC628"/></svg>'
+      : '<svg viewBox="0 0 24 16" aria-hidden="true"><path d="M3 15L1 1l9 9z" fill="#ff6b6b"/><path d="M21 15l2-14-9 9z" fill="#ff6b6b"/></svg>';
+    m.append(node('b', '', key === 'angel' ? T.markAngel : T.markDevil));
+    return m;
+  }
+
   function giftBox(color, label, face, roundKey) {
     var dark = 'rgba(0,0,0,.16)';
     var out = '<ellipse cx="80" cy="120" rx="52" ry="5" fill="rgba(0,0,0,.12)"/>' +
@@ -2430,6 +2805,10 @@
       setTimeout(function () { if (lastState) syncMusic(lastState.phase); }, 120);
     });
     el['next-lot'].addEventListener('click', function () { send({ t: 'nextLot' }); });
+    el['round-go'].addEventListener('click', function () { send({ t: 'roundNext' }); });
+    el['break-go'].addEventListener('click', function () { send({ t: 'roundNext' }); });
+    el['ladder-go'].addEventListener('click', function () { send({ t: 'ladderGo' }); });
+    window.addEventListener('resize', function () { if (lastState && lastState.phase === 'ladder') { ladderSig = ''; renderLadder(lastState); } });
     el['duel-force'].addEventListener('click', function () { send({ t: 'duelForce' }); });
     el['again'].addEventListener('click', function () {
       track('gift_game_again');

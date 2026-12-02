@@ -172,10 +172,58 @@
           </div>
         </section>
 
+        <!-- 天使與惡魔：每一輪的開場（老闆 12/02：要有光環、天使降臨／惡魔登場的動畫，生動一點） -->
+        <section class="panel round-panel" id="round-panel" data-show="round">
+          <div class="burst" aria-hidden="true"></div>
+          <div class="round-body">
+            <span class="round-chip" id="round-chip"></span>
+            <div class="round-art" id="round-art" aria-hidden="true"></div>
+            <h1 class="round-title" id="round-title"></h1>
+            <p class="round-desc" id="round-desc"></p>
+            <p class="round-tip" id="round-tip"></p>
+            <p class="round-wait" data-player>{{roundWait}}</p>
+          </div>
+          <button id="round-go" type="button" hidden></button>
+        </section>
+
+        <!-- 天使輪拍完的中場：公開大家剩多少錢（老闆 12/02：比較有話題），還不是結算 -->
+        <section class="panel break-panel" id="break-panel" data-show="break">
+          <div class="round-body">
+            <div class="break-art" id="break-art" aria-hidden="true"></div>
+            <h1 class="round-title">{{breakTitle}}</h1>
+            <p class="round-desc">{{breakDesc}}</p>
+            <p class="break-you" id="break-you" data-noscreen hidden></p>
+            <ul class="break-list" id="break-list"></ul>
+            <p class="round-wait" data-player>{{breakWait}}</p>
+          </div>
+          <button id="break-go" type="button" hidden></button>
+        </section>
+
+        <!-- 還沒拿到的人都沒錢了：剩下的禮物爬梯子一次分完（老闆 12/02） -->
+        <section class="panel ladder-panel" id="ladder-panel" data-show="ladder">
+          <!-- 爬梯子之前先統計：剩下誰、手上還有多少錢（老闆 12/02） -->
+          <div class="round-body ladder-tally" id="ladder-tally" hidden>
+            <div class="break-art" id="tally-art" aria-hidden="true"></div>
+            <h1 class="round-title" id="tally-title"></h1>
+            <p class="round-desc" id="tally-desc"></p>
+            <p class="break-you" id="tally-you" data-noscreen hidden>{{tallyYou}}</p>
+            <ol class="break-list" id="tally-list"></ol>
+            <p class="hint" data-player>{{tallyWait}}</p>
+          </div>
+          <h1 class="ladder-title" id="ladder-title">{{ladderTitle}}</h1>
+          <p class="hint ladder-desc" id="ladder-desc">{{ladderDesc}}</p>
+          <div class="ladder" id="ladder"></div>
+          <p class="ladder-you" id="ladder-you" data-noscreen hidden></p>
+          <p class="hint" id="ladder-wait" data-player>{{ladderWait}}</p>
+          <button id="ladder-go" type="button" hidden></button>
+        </section>
+
         <!-- 投票選介紹方式（老闆 11/28）：現身說法／匿名爆料，可棄票，15 秒，同票隨機，主持人可直接決定 -->
         <section class="panel vote-panel" id="vote-panel" data-show="vote">
+          <span class="round-chip vote-round" id="vote-round" hidden></span>
           <h1 class="vote-title" id="vote-title">{{voteTitle}}</h1>
           <p class="hint vote-desc" id="vote-desc">{{voteDesc}}</p>
+          <p class="vote-devil-tip" id="vote-devil-tip" hidden>{{voteDevilTip}}</p>
           <!-- 題目那一輪：拉霸（主畫面投票時慢慢轉著給大家看選項；揭曉時轉到結果。手機揭曉時也轉） -->
           <div class="slot vote-slot" id="vote-slot" hidden><div class="slot-window" aria-hidden="true"><ul class="slot-reel" id="vote-reel"></ul></div></div>
           <div class="vote-options" id="vote-options"></div>
@@ -214,7 +262,7 @@
         </section>
 
         <!-- 主畫面左欄：大家（誰拿到了、誰還在搶；出價一樣匿名） -->
-        <aside class="panel screen-players" id="screen-players" data-show="vote write tags lot result duel swap" data-screen>
+        <aside class="panel screen-players" id="screen-players" data-show="round break ladder vote write tags lot result duel swap" data-screen>
           <h2>{{screenPlayersTitle}}</h2>
           <ul class="sp-list" id="sp-list"></ul>
         </aside>
@@ -302,7 +350,7 @@
         </div>
 
         <!-- 主持人：開始之後也能開主畫面（老闆 11/28：常常開始了才想到要投影） -->
-        <button class="btn btn-ghost btn-sm btn-block screen-later" id="screen-later" type="button" data-host data-show="write tags lot result duel done"></button>
+        <button class="btn btn-ghost btn-sm btn-block screen-later" id="screen-later" type="button" data-host data-show="round break ladder write tags lot result duel done"></button>
 
         <!-- 主畫面：配樂開關（聖誕歌，大廳／發號碼／結果才放，拍賣中停掉讓倒數聽得清楚） -->
         <button class="btn btn-secondary btn-sm screen-music" id="screen-music" type="button" data-screen></button>

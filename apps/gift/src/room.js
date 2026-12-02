@@ -19,7 +19,7 @@
  * 計時用 DO 的 alarm：倒數到、揭曉結束、對決開場／結束、閒置清房，都排在同一個 alarm（取最早的那個）。
  */
 
-import { cleanBudget, cleanMaxPlayers, cleanMode, cleanText, roundsFor, shuffle, applyBid, resolveLot, closestTo, newCylinder, STEPS, INTRO_MODES, PROMPTS, INTRO_MAX, promptsFor, tallyChoice, promptCandidates } from './game.js';
+import { cleanBudget, cleanMaxPlayers, cleanMode, cleanText, roundsFor, shuffle, applyBid, resolveLot, closestTo, newCylinder, STEPS, INTRO_MODES, PROMPTS, INTRO_MAX, promptsFor, tallyChoice, promptCandidates, ladderPlan } from './game.js';
 
 const IDLE_MS = 3 * 60 * 60 * 1000; // 3 小時沒有人動作就清空房間
 const MIN_BIDDERS = 2;
@@ -35,12 +35,20 @@ const PREVIEW_MS = 60000; // 題目那一輪：先把題目秀出來 60 秒再�
 const MAX_STEPS = 30; // 「上一步」最多退幾步（每一步存一份快照，各自一個 storage key）
 const VOTE_REVEAL_MS = 3500; // 揭曉投票結果
 const VOTE_SPIN_MS = 6500; // 同票：抽籤跳動約 3 秒＋揭曉
+// 爬梯子：線一層一層往下走，層數多就走久一點（客戶端照 startedAt～at 播動畫）
+const LADDER_BASE_MS = 3500;
+const LADDER_ROW_MS = 260;
+const LADDER_MAX_MS = 12000;
 
 export class GiftRoom {
   constructor(ctx, env) {
     this.ctx = ctx;
     this.env = env;
     this.room = null;
+  }
+
+  angelDevilOpen() {
+    return this.env?.ANGEL_DEVIL === '1';
   }
 
   async loadRoom() {
@@ -71,6 +79,7 @@ export class GiftRoom {
     if (room.phase === 'swap' && room.swap && room.swap.at) times.push(room.swap.at);
     if (room.phase === 'duel' && room.duel && room.duel.at) times.push(room.duel.at);
     if (room.phase === 'vote' && room.vote && !room.vote.result) times.push(room.vote.endsAt);
+    if (room.phase === 'ladder' && room.ladder && room.ladder.stage === 'run') times.push(room.ladder.at);
     await this.ctx.storage.setAlarm(Math.min(...times));
   }
 
@@ -92,7 +101,7 @@ export class GiftRoom {
       maxPlayers: cleanMaxPlayers(maxPlayers),
       // 用電腦／平板開房：那台就是主畫面兼主持台，主持人不在名單裡（要玩就用手機加入，老闆 11/30）
       hostScreen: !!hostScreen,
-      settings: { mode: cleanMode(mode), budget: 1000, hostPlays: hostPlays !== false && !hostScreen },
+      settings: { mode: cleanMode(mode, this.angelDevilOpen()), budget: 1000, hostPlays: hostPlays !== false && !hostScreen },
       createdAt: Date.now(),
       lastActive: Date.now(),
       phase: 'lobby',
@@ -172,6 +181,10 @@ export class GiftRoom {
         return this.handleEndLot(room);
       case 'nextLot':
         return this.handleNextLot(room);
+      case 'roundNext':
+        return this.handleRoundNext(room);
+      case 'ladderGo':
+        return this.handleLadderGo(room);
       case 'duelForce':
         return this.handleDuelForce(room);
       case 'again':
@@ -228,7 +241,7 @@ export class GiftRoom {
   async handleSetSettings(room, msg) {
     if (room.phase !== 'lobby' && room.phase !== 'done') return;
     const s = room.settings;
-    if ('mode' in msg) s.mode = cleanMode(msg.mode);
+    if ('mode' in msg) s.mode = cleanMode(msg.mode, this.angelDevilOpen());
     if ('budget' in msg) s.budget = cleanBudget(msg.budget);
     if ('hostPlays' in msg && !room.hostScreen) s.hostPlays = !!msg.hostPlays;
     await this.saveRoom({ touch: true });
@@ -263,14 +276,19 @@ export class GiftRoom {
       lotNo: 0,
       results: [], // [{ round, gift, winner, price, how: 'bid' | 'duel' | 'auto' | 'swap' }]
       owner, // { [禮物號碼]: 帶來的人 }（不廣播）
-      intro: null, // 投票結果：'stage' 現身說法｜'secret' 匿名爆料
+      intro: null, // 投票結果：'stage' 現身說法｜'secret' 匿名爆料（天使與惡魔每一輪各投一次，老闆 12/02）
       prompts: {}, // { [id]: { key, text } } 每個人的介紹題目和寫的那一句
     };
     // 先投票選介紹方式，再發號碼
     room.lot = null;
     room.result = null;
     room.duel = null;
-    this.startVote(room, 'mode', INTRO_MODES, true); // 介紹方式也先看 60 秒再投（老闆 11/30）
+    room.ladder = null;
+    // 天使與惡魔：先放「第一輪：天使禮物」開場畫面，主持人按下一步才投票（老闆 12/02）
+    if (room.game.rounds.length > 1) {
+      room.phase = 'round';
+      this.checkpoint(room);
+    } else this.startVote(room, 'mode', INTRO_MODES, true); // 介紹方式也先看 60 秒再投（老闆 11/30）
     await this.saveRoom({ touch: true });
     this.broadcast(room);
   }
@@ -412,6 +430,108 @@ export class GiftRoom {
     room.atStep = false;
   }
 
+  /*
+   * 天使與惡魔的換輪（老闆 12/02）：
+   *   round 開場畫面（「第一輪：天使禮物」）→ 主持人下一步 → 這一輪的投票（介紹方式、題目每一輪各投一次）
+   *   一輪拍完 → break 中場（大家剩多少錢，公開）→ 下一步 → 下一輪的 round 開場
+   * 進下一輪時號碼重新發（同一個號碼兩件都是同一個人帶的話，天使輪公布主人就等於洩漏惡魔輪的主人）
+   */
+  async handleRoundNext(room) {
+    if (room.phase === 'break') this.nextRound(room);
+    else if (room.phase === 'round') this.openRound(room);
+    else return;
+    await this.saveRoom({ touch: true });
+    this.broadcast(room);
+  }
+
+  nextRound(room) {
+    const g = room.game;
+    g.roundIdx += 1;
+    g.won = {};
+    g.queue = [];
+    g.requeue = [];
+    g.retry = false;
+    const owner = {};
+    shuffle(g.bidders).forEach((id, i) => (owner[i + 1] = id));
+    g.owner = owner;
+    room.phase = 'round';
+    room.lot = null;
+    room.result = null;
+    room.duel = null;
+    room.ladder = null;
+    this.checkpoint(room);
+  }
+
+  openRound(room) {
+    const g = room.game;
+    g.intro = null;
+    g.promptKey = null;
+    g.prompts = {};
+    room.drafts = {}; // 上一輪寫的介紹不要帶過來（同一題會被自動填回去）
+    // 大家都沒錢了（天使輪全押）：不用投票、不用介紹，直接爬梯子分完
+    if (this.allBroke(room, g.total)) {
+      g.queue = Array.from({ length: g.total }, (_, i) => i + 1);
+      return this.startLadder(room, 'broke');
+    }
+    this.startVote(room, 'mode', INTRO_MODES, true);
+  }
+
+  // 還沒拿到禮物的人（兩個以上）全部沒錢、還有禮物要分 → 爬梯子（老闆 12/02）
+  allBroke(room, giftsLeft) {
+    const g = room.game;
+    const pool = this.eligible(room);
+    return pool.length >= 2 && giftsLeft >= 2 && pool.every((id) => (g.money[id] || 0) <= 0);
+  }
+
+  // reason：'broke' 還沒拿到的人都沒錢了；'pass' 重拍還是沒人出價（老闆 12/02：不要 0 元隨機送，拍完統一統計再爬梯子）
+  // 先停在 tally（統計剩下的人、手上還有多少錢）→ 主持人按 → ready（看得到梯子）→ run → done
+  startLadder(room, reason) {
+    const g = room.game;
+    const gifts = [...g.queue, ...g.requeue];
+    g.queue = [];
+    g.requeue = [];
+    const plan = ladderPlan(this.eligible(room), gifts, g.owner);
+    g.lotNo += 1;
+    room.phase = 'ladder';
+    room.lot = null;
+    room.result = null;
+    room.duel = null;
+    room.ladder = { ...plan, reason: reason || 'broke', stage: 'tally', startedAt: 0, at: 0 };
+    this.checkpoint(room);
+  }
+
+  async handleLadderGo(room) {
+    if (room.phase !== 'ladder') return;
+    const l = room.ladder;
+    if (l.stage === 'tally') {
+      l.stage = 'ready';
+      this.checkpoint(room);
+      await this.saveRoom({ touch: true });
+      return this.broadcast(room);
+    }
+    if (l.stage !== 'ready') return;
+    l.stage = 'run';
+    l.startedAt = Date.now();
+    l.at = l.startedAt + Math.min(LADDER_MAX_MS, LADDER_BASE_MS + l.rows.length * LADDER_ROW_MS);
+    room.atStep = false;
+    await this.saveRoom({ touch: true });
+    this.broadcast(room);
+  }
+
+  // 梯子走完：照分配記成交（0 元），停在這一步等主持人按下一步
+  finishLadder(room) {
+    const g = room.game;
+    const l = room.ladder;
+    for (const id of l.people) {
+      const gift = l.map[id];
+      g.won[id] = gift;
+      g.results.push({ round: g.rounds[g.roundIdx], gift, winner: id, price: 0, how: 'ladder', owner: g.owner[gift] || null });
+    }
+    l.stage = 'done';
+    l.at = 0; // 爬完停在這裡，主持人按下一步才看結果（老闆 12/02：不要 15 秒自動跳）
+    this.checkpoint(room);
+  }
+
   startRound(room) {
     const g = room.game;
     g.queue = shuffle(Array.from({ length: g.total }, (_, i) => i + 1));
@@ -438,19 +558,6 @@ export class GiftRoom {
   // 這件禮物能出價／能分到的人：還沒拿到、不是禮物主人
   eligibleFor(room, gift) {
     return this.eligible(room).filter((id) => room.game.owner[gift] !== id);
-  }
-
-  // 流標重拍又沒人要：隨機給一個人，但避開「分完之後只剩一個人、剩下那件剛好是他自己的」
-  pickRandom(room, gift) {
-    const g = room.game;
-    const pool = this.eligibleFor(room, gift);
-    const rest = [...g.queue, ...g.requeue];
-    const safe = pool.filter((c) => {
-      const left = this.eligible(room).filter((id) => id !== c);
-      return !(left.length === 1 && rest.length === 1 && g.owner[rest[0]] === left[0]);
-    });
-    const from = safe.length ? safe : pool;
-    return from[Math.floor(Math.random() * from.length)];
   }
 
   /* ---------- 出價（匿名） ---------- */
@@ -484,11 +591,7 @@ export class GiftRoom {
     const r = resolveLot(lot);
     if (r.type === 'sold') return this.sell(room, r.winner, r.price, 'bid');
     if (r.type === 'tie') return this.startDuel(room, r.players);
-    // 流標：第一輪先放回去最後重拍；重拍還是沒人要，隨機給一個還沒拿到的人
-    if (lot.retry) {
-      const winner = this.pickRandom(room, lot.gift);
-      if (winner) return this.sell(room, winner, 0, 'auto');
-    }
+    // 流標：先放回去最後重拍；重拍還是沒人要，也先放著，全部拍完再一起爬梯子（advance）
     room.game.requeue.push(lot.gift);
     room.phase = 'result';
     room.result = { gift: lot.gift, winner: null, price: 0, how: 'pass' };
@@ -554,7 +657,7 @@ export class GiftRoom {
   }
 
   async handleNextLot(room) {
-    if (room.phase !== 'result') return;
+    if (room.phase !== 'result' && !(room.phase === 'ladder' && room.ladder.stage === 'done')) return;
     this.advance(room);
     await this.saveRoom({ touch: true });
     this.broadcast(room);
@@ -563,6 +666,8 @@ export class GiftRoom {
   // 下一件：這一輪還有就拍；沒了看有沒有流標的要重拍；再沒了就下一輪或結束
   advance(room) {
     const g = room.game;
+    // 還沒拿到的人都沒錢了：不用一件一件等流標，剩下的一次爬梯子分完（老闆 12/02）
+    if (this.allBroke(room, g.queue.length + g.requeue.length)) return this.startLadder(room, 'broke');
     // 只剩禮物主人自己能拍的那件（其他人都拿到了），不用開拍，直接放到最後處理
     while (g.queue.length && !this.eligibleFor(room, g.queue[0]).length) g.requeue.push(g.queue.shift());
     if (g.queue.length) return this.startLot(room, g.queue.shift());
@@ -576,6 +681,8 @@ export class GiftRoom {
         room.lot = { gift, price: 0, leader: null, tie: [], bids: 0, open: false, endsAt: 0, retry: true };
         return this.sell(room, pool[0], 0, 'auto');
       }
+      // 已經重拍過了還剩：拍賣結束，剩下的人一起爬梯子
+      if (pool.length > 1 && g.retry) return this.startLadder(room, 'pass');
       if (pool.length > 1) {
         g.queue = shuffle(g.requeue);
         g.requeue = [];
@@ -583,11 +690,17 @@ export class GiftRoom {
         return this.startLot(room, g.queue.shift());
       }
     }
+    // 還有下一輪（天使 → 惡魔）：先停在中場，公開大家剩多少錢（老闆 12/02）
     if (g.roundIdx < g.rounds.length - 1) {
-      g.roundIdx += 1;
-      return this.startRound(room);
+      room.phase = 'break';
+      room.lot = null;
+      room.result = null;
+      room.duel = null;
+      room.ladder = null;
+      return this.checkpoint(room);
     }
     room.phase = 'done';
+    room.ladder = null;
     room.lot = null;
     room.result = null;
     room.duel = null;
@@ -607,7 +720,7 @@ export class GiftRoom {
     room.steps.push({ id, phase: room.phase, kind: room.vote?.kind || null, lotNo: room.game?.lotNo || 0 });
     while (room.steps.length > MAX_STEPS) this.dropStep(room.steps.shift().id);
     this.snaps = this.snaps || {};
-    this.snaps['step:' + id] = structuredClone({ phase: room.phase, vote: room.vote || null, game: room.game, lot: room.lot, result: room.result, duel: room.duel, swap: room.swap || null });
+    this.snaps['step:' + id] = structuredClone({ phase: room.phase, vote: room.vote || null, game: room.game, lot: room.lot, result: room.result, duel: room.duel, swap: room.swap || null, ladder: room.ladder || null });
     room.atStep = true;
   }
 
@@ -638,6 +751,7 @@ export class GiftRoom {
       room.game = null;
       room.vote = null;
       room.swap = null;
+      room.ladder = null;
       room.lot = null;
       room.result = null;
       room.duel = null;
@@ -650,6 +764,7 @@ export class GiftRoom {
       if (room.game && room.game.promptKey) this.applyDrafts(room);
       if (room.phase === 'lot' && room.lot && !room.lot.open) room.lot.introEndsAt = Date.now() + INTRO_MS;
       if (room.phase === 'swap' && room.swap) { room.swap.target = null; room.swap.at = 0; }
+      if (!('ladder' in snap)) room.ladder = null;
       if (room.phase === 'vote') {
         room.vote.votes = {};
         room.vote.result = null;
@@ -813,6 +928,7 @@ export class GiftRoom {
       else if (room.phase === 'lot' && room.lot.open && now >= room.lot.endsAt) this.resolve(room);
       else if (room.phase === 'swap' && room.swap.target && now >= room.swap.at) this.swapLast(room, room.swap.id, room.swap.gift, room.swap.target);
       else if (room.phase === 'duel' && room.duel.stage === 'intro' && now >= room.duel.at) this.beginDuel(room);
+      else if (room.phase === 'ladder' && room.ladder.stage === 'run' && now >= room.ladder.at) this.finishLadder(room);
             else break;
       changed = true;
     }
@@ -842,6 +958,7 @@ export class GiftRoom {
     room.game = null;
     room.vote = null;
     room.swap = null;
+    room.ladder = null;
     room.lot = null;
     room.result = null;
     room.duel = null;
@@ -1023,12 +1140,17 @@ function publicState(room, online, screens) {
   }
   if (room.phase === 'result') state.result = { ...room.result, gift: room.result.gift };
   if (room.phase === 'swap') state.swap = { ...room.swap };
+  if (room.phase === 'ladder') {
+    const l = room.ladder;
+    // 走完才公布誰拿到哪件（動畫跑的時候客戶端自己照梯子走）
+    state.ladder = { people: l.people, bottoms: l.bottoms, rows: l.rows, stage: l.stage, reason: l.reason, startedAt: l.startedAt, at: l.at, map: l.stage === 'ready' || l.stage === 'tally' ? null : l.map };
+  }
   if (room.phase === 'duel') {
     const d = room.duel;
     state.lot = { gift: room.lot.gift, price: room.lot.price };
     state.duel = { type: d.type, players: d.players, stage: d.stage, at: d.at, winner: d.winner, data: publicDuel(d) };
   }
-  if (room.phase === 'done' || room.phase === 'result') {
+  if (room.phase === 'done' || room.phase === 'result' || room.phase === 'break' || room.phase === 'ladder') {
     state.results = g.results;
     state.money = g.money;
   }

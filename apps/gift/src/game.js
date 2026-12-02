@@ -25,9 +25,10 @@ export function cleanMaxPlayers(value) {
 }
 
 export const ANGEL_DEVIL_OPEN = false;
-export function cleanMode(value) {
-  // 天使與惡魔還在調整（老闆 11/30：先做成即將推出），一律用一般；開放時改回 value === 'angelDevil' ? 'angelDevil' : 'normal'
-  return value === 'angelDevil' && ANGEL_DEVIL_OPEN ? 'angelDevil' : 'normal';
+export function cleanMode(value, open = ANGEL_DEVIL_OPEN) {
+  // 天使與惡魔還在調整（老闆 11/30：先做成即將推出），正式站一律用一般；
+  // 測試站（npm run dev:test 帶 --var ANGEL_DEVIL:1）由 room.js 傳 open=true 先開。正式開放時把 ANGEL_DEVIL_OPEN 改 true
+  return value === 'angelDevil' && open ? 'angelDevil' : 'normal';
 }
 
 export function cleanText(value, max) {
@@ -126,15 +127,14 @@ export function newCylinder(random = Math.random) {
  * 介紹題目：write＝主人寫一句；host＝主持人動作（不用寫）；stageOnly＝只有現身說法能抽
  */
 export const INTRO_MODES = ['stage', 'secret'];
-// 順序就是畫面上列的順序（老闆 11/30 排的）：成語、三個關鍵字、適合送誰、形容詞、主持人搖一搖、撕開包裝
+// 順序就是畫面上列的順序：演拆開的反應（12/02 老闆移到第一）、成語、三個關鍵字、適合送誰、主持人搖一搖、撕開包裝。形容詞 12/02 拿掉（維持 6 題）
 export const PROMPTS = [
+  { key: 'act', kind: 'write', stageOnly: true },
   { key: 'idiom', kind: 'write' },
   { key: 'keywords', kind: 'write' },
   { key: 'suitFor', kind: 'write' },
-  { key: 'adjective', kind: 'write' },
   { key: 'shake', kind: 'host' },
   { key: 'peek', kind: 'host' },
-  { key: 'act', kind: 'write', stageOnly: true },
 ];
 export const INTRO_MAX = 24; // 匿名爆料寫的那一句最多幾個字
 
@@ -165,4 +165,54 @@ export function tallyChoice(votes, options, random = Math.random) {
 export function promptCandidates(mode, n = 99) {
   // 全部題目都給大家投（老闆 11/28：不要只挑 3 題），照 PROMPTS 的固定順序（老闆 11/30）
   return promptsFor(mode).map((p) => p.key).slice(0, n);
+}
+
+/*
+ * 爬梯子（老闆 12/02）：還沒拿到禮物的人都沒錢了，剩下的禮物一次分完。
+ *   people：上面一排（人），gifts：剩下的禮物號碼；owner：{ 號碼: 帶來的人 }（不會分到自己帶的）
+ *   回傳 { people, bottoms, map, rows }：bottoms 是下面一排的禮物順序，map 是 { 人: 禮物 }，
+ *   rows 是每一層的橫槓（數字 k＝第 k 欄和第 k+1 欄之間有一條）。
+ *   做法：先隨機配好（避開自己的），再用奇偶交換排序把「人 → 該到的欄」排出來，每一次交換就是一條橫槓。
+ */
+export function ladderPlan(people, gifts, owner, random = Math.random) {
+  const n = people.length;
+  let assign = null;
+  for (let tries = 0; tries < 500 && !assign; tries++) {
+    const g = shuffle(gifts, random);
+    if (people.every((id, i) => owner[g[i]] !== id)) assign = g;
+  }
+  if (!assign) assign = shuffle(gifts, random); // 理論上兩個人以上一定配得出來；保底
+  const map = {};
+  people.forEach((id, i) => (map[id] = assign[i]));
+  const bottoms = shuffle(gifts, random);
+  // pos[c]：現在在第 c 欄的人，要走到第幾欄
+  const pos = people.map((id) => bottoms.indexOf(map[id]));
+  const rows = [];
+  for (let pass = 0; pass < n + 1; pass++) {
+    const row = [];
+    for (let k = pass % 2; k + 1 < n; k += 2) {
+      if (pos[k] > pos[k + 1]) {
+        [pos[k], pos[k + 1]] = [pos[k + 1], pos[k]];
+        row.push(k);
+      }
+    }
+    if (row.length) rows.push(row);
+  }
+  // 橫槓太少看起來不像梯子：補幾對「連續兩層同一條」（走過去又走回來，結果不變）
+  const extra = Math.max(0, Math.min(6, n * 2) - rows.reduce((a, r) => a + r.length, 0));
+  for (let e = 0; e < extra && n >= 2; e += 2) {
+    const k = Math.floor(random() * (n - 1));
+    const at = Math.floor(random() * (rows.length + 1));
+    rows.splice(at, 0, [k], [k]);
+  }
+  return { people: people.slice(), bottoms, map, rows };
+}
+
+// 照梯子走：第 c 欄從上面走下來，最後落在第幾欄
+export function ladderWalk(rows, c) {
+  for (const row of rows) {
+    if (row.includes(c)) c += 1;
+    else if (row.includes(c - 1)) c -= 1;
+  }
+  return c;
 }
