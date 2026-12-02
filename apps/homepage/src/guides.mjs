@@ -34,6 +34,7 @@ const load = async (slug) => Object.fromEntries(await Promise.all(LANGS
 export const ARTICLES = [
   { slug: 'no-props-indoor-icebreakers', type: 'scene', published: '2026-11-23', updated: '2026-11-23', color: '#4FB59A', langs: await load('no-props-indoor-icebreakers') },
   { slug: 'gift-auction-how-to-host', type: 'beginner', published: '2026-12-01', updated: '2026-12-01', color: '#EE7B6A', langs: await load('gift-auction-how-to-host') },
+  { slug: 'gift-auction-angel-devil', type: 'beginner', published: '2026-12-02', updated: '2026-12-02', color: '#7c5cc4', langs: await load('gift-auction-angel-devil') },
   { slug: 'gift-exchange-games', type: 'scene', published: '2026-12-01', updated: '2026-12-01', color: '#EE7B6A', langs: await load('gift-exchange-games') },
   { slug: 'big-group-icebreakers', type: 'scene', published: '2026-11-23', updated: '2026-11-23', color: '#FF9419', langs: await load('big-group-icebreakers') },
 ];

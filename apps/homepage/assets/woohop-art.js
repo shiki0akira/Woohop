@@ -717,6 +717,26 @@
       var gavel = '<g transform="rotate(-30 408 62)">' + body('<rect x="392" y="40" width="34" height="18" rx="5"/>', '#9a6b3f', '', false) + body('<rect x="404" y="56" width="9" height="36" rx="4"/>', '#c48b55', '', false) + '</g>';
       return screen + phone + gavel + person(66, 78, 17, '#4FB59A', 'grin', 'up') + W.burst(110, 22, '#FFC628') + W.plus(328, 22, '#4FB59A') + W.ring(20, 30, '#F3A4FB');
     },
+    // 天使與惡魔：左邊天使禮物（光環、翅膀、笑臉），右邊惡魔禮物（角、尾巴、壞笑），中間一顆星星（2026-12-02）
+    'gift-auction-angel-devil': function () {
+      var box = function (x, y, w, h, c, rib) {
+        return body('<rect x="' + x + '" y="' + (y + h * 0.24) + '" width="' + w + '" height="' + (h * 0.76) + '" rx="5"/>', c, '', false) +
+          body('<rect x="' + (x - 5) + '" y="' + y + '" width="' + (w + 10) + '" height="' + (h * 0.28) + '" rx="5"/>', c, '', false) +
+          '<rect x="' + (x + w / 2 - 6) + '" y="' + (y + 2) + '" width="12" height="' + (h - 4) + '" fill="' + rib + '"/>';
+      };
+      var wing = function (x, dir) {
+        return body('<path d="M' + x + ' 64q' + (dir * 34) + ' -22 ' + (dir * 40) + ' 6q' + (dir * -10) + ' 4 ' + (dir * -16) + ' 2q' + (dir * 6) + ' 8 ' + (dir * -4) + ' 12q' + (dir * -10) + ' 2 ' + (dir * -20) + ' -6z"/>', '#fff', '', false);
+      };
+      var angel = wing(96, -1) + wing(176, 1) + box(100, 44, 72, 74, '#FFC628', '#fff') +
+        '<ellipse cx="136" cy="26" rx="26" ry="7" fill="none" stroke="#22222c" stroke-width="7"/><ellipse cx="136" cy="26" rx="26" ry="7" fill="none" stroke="#FFC628" stroke-width="3.5"/>' +
+        face('happy', 136, 92, 2);
+      var devil = body('<path d="M286 52l-6 -26 18 16z"/>', '#d9473a', '', false) + body('<path d="M342 52l6 -26 -18 16z"/>', '#d9473a', '', false) +
+        '<path d="M354 104q26 0 22 -22" fill="none" stroke="#22222c" stroke-width="7" stroke-linecap="round"/><path d="M354 104q26 0 22 -22" fill="none" stroke="#7c5cc4" stroke-width="3.5" stroke-linecap="round"/>' +
+        body('<path d="M376 82l-8 -2 10 -10 2 12z"/>', '#7c5cc4', '', false) +
+        box(278, 44, 72, 74, '#7c5cc4', '#d9473a') + face('tongue', 314, 92, 2);
+      return line('M40 118h360') + angel + devil + W.burst(226, 64, '#FFC628') +
+        W.burst(60, 26, '#FFC628') + W.plus(394, 30, '#4FB59A') + W.ring(206, 22, '#F3A4FB') + W.dot(250, 30, '#FFC628', 4);
+    },
     // 交換禮物玩法：中間一個大禮物盒，左邊一顆骰子和小禮物，右邊木槌和小禮物，旁邊小星星
     'gift-exchange-games': function () {
       var box = function (x, y, w, h, c, rib) {
