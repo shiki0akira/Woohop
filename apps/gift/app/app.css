@@ -1162,7 +1162,6 @@ button.pick-card:hover, button.pick-card:focus-visible { z-index: 2; }
 .ladder-no { font-size: 15px; font-weight: 900; font-family: inherit; fill: var(--ink, #22222c); }
 #view-room.is-screen .ladder-no { font-size: 22px; }
 #view-room.is-screen .ladder-panel { padding-bottom: 120px !important; } /* 讓出右下角主持人按鈕 */
-#view-room.is-screen .ladder-panel.is-tally { padding-bottom: 20px !important; }
 .ladder-name, .ladder-got { font-size: 13px; font-weight: 900; font-family: inherit; }
 .ladder-path.is-me { filter: drop-shadow(0 0 4px rgba(0,0,0,.25)); }
 .ladder-you { margin: 6px 0 0; font-size: 20px; font-weight: 900; }
@@ -1177,7 +1176,8 @@ button.pick-card:hover, button.pick-card:focus-visible { z-index: 2; }
 #view-room.is-screen :is(.round-panel, .break-panel, .ladder-panel) { height: calc(100% - 14px); box-sizing: border-box; margin: 0 !important; display: flex; flex-direction: column; align-items: center; justify-content: center; }
 
 #view-room.is-screen .ladder-panel { padding: 20px 28px 120px !important; } /* 下面讓出右下角主持人按鈕（原本這行把 120px 蓋掉了，12/02） */
-#view-room.is-screen .ladder-panel.is-tally { padding-bottom: 20px !important; }
+#view-room.is-screen .ladder-panel.is-tally { padding-bottom: 104px !important; } /* 統計畫面也讓出右下角主持人按鈕：8 人時最後一列被蓋住（12/02） */
+#view-room.is-screen .ladder-tally .break-art { width: clamp(120px, 20vh, 220px); }
 #view-room.is-screen .round-art { width: clamp(240px, 40vh, 440px); }
 #view-room.is-screen .round-title { font-size: clamp(64px, 12vh, 124px); }
 #view-room.is-screen .round-desc { font-size: clamp(20px, 3vh, 28px); }
