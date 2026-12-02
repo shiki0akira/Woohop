@@ -1195,7 +1195,7 @@
     var count = s.players.filter(function (p) { return p.bidder; }).length;
     list.classList.toggle('is-many', count > 12);
     list.classList.toggle('is-crowd', count > 24);
-    list.style.setProperty('--rows', Math.ceil(count / 2));
+    list.style.setProperty('--rows', count > 12 ? Math.ceil(count / 2) : count);
     s.players.filter(function (p) { return p.bidder; }).forEach(function (p) {
       var li = node('li', 'sp-item' + (p.won != null ? ' is-won' : ''));
       li.append(avatarSvg(p.avatar, 28, p.nickname), node('span', 'sp-name', p.nickname));
@@ -2209,7 +2209,7 @@
     if (!el['break-art'].firstChild) el['break-art'].innerHTML = '<svg viewBox="10 10 180 128">' + breakArt() + '</svg>';
     var list = el['break-list'];
     list.replaceChildren();
-    list.classList.toggle('is-many', bidders.length > 12);
+    list.classList.toggle('is-many', bidders.length > 8);
     list.classList.toggle('is-crowd', bidders.length > 24);
     var meFirst = function (a, b) { return me ? (b.id === me.id) - (a.id === me.id) : 0; }; // 自己排最上面（老闆 12/02）
     bidders.slice().sort(function (a, b) { return meFirst(a, b) || left(b.id) - left(a.id); }).forEach(function (p, i) {
@@ -2249,7 +2249,7 @@
     var budget = s.settings.budget || 1;
     var list = el['tally-list'];
     list.replaceChildren();
-    list.classList.toggle('is-many', n > 12);
+    list.classList.toggle('is-many', n > 8);
     list.classList.toggle('is-crowd', n > 24);
     L.people.map(playerOf).filter(Boolean).sort(function (a, b) { return (me ? (b.id === me.id) - (a.id === me.id) : 0) || left(b.id) - left(a.id); }).forEach(function (p, i) {
       var m = left(p.id);
@@ -2356,6 +2356,7 @@
     // 下面：禮物（走完再標誰拿到）
     var owner = {};
     if (L.map) for (var who in L.map) owner[L.map[who]] = who;
+    var nos = [];
     L.bottoms.forEach(function (gift, c) {
       var g = document.createElementNS(NS, 'svg');
       g.setAttribute('viewBox', '0 0 160 126');
@@ -2367,7 +2368,8 @@
       svg.append(g);
       // 禮物插圖下面再寫一次編號（盒子上的數字太小，老闆 12/02）
       var no = add('text', { x: xs(c), y: y1 + 6 + bs * 0.79 + noH - 4, 'text-anchor': 'middle', class: 'ladder-no' });
-      no.textContent = colW > 90 ? giftLabel(key, gift) : String(gift);
+      no.textContent = giftLabel(key, gift);
+      nos.push([no, String(gift)]);
       if (L.stage === 'done' && owner[gift]) {
         var idx = L.people.indexOf(owner[gift]);
         var gotP = playerOf(owner[gift]);
@@ -2387,6 +2389,8 @@
       }
     });
     box.replaceChildren(svg, heads);
+    // 「惡魔 11 號」放不下就全部只寫數字（量實際字寬，各語言長度不同，12/02）
+    if (nos.some(function (x) { return x[0].getComputedTextLength() > colW - 6; })) nos.forEach(function (x) { x[0].textContent = x[1]; });
     if (L.stage !== 'run') return;
     var dur = Math.max(1, L.at - L.startedAt);
     var lens = paths.map(function (p) { return p.getTotalLength(); });

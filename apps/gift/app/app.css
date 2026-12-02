@@ -429,6 +429,9 @@ body.gift-screen { overflow: hidden; }
 /* 人多（兩欄）：撐滿左欄高度、不留白，每列最高 64px（老闆 12/02） */
 #view-room.is-screen .screen-players { display: flex; flex-direction: column; }
 #view-room.is-screen .screen-players .sp-list.is-many { flex: 0 1 calc(var(--rows, 10) * 64px); min-height: 0; grid-auto-rows: minmax(0, 1fr); }
+/* 一欄（12 人以內）也一樣：螢幕不夠高就把每列縮小，最後一個人不會被切掉（老闆 12/02） */
+#view-room.is-screen .screen-players .sp-list:not(.is-many) { flex: 0 1 calc(var(--rows, 10) * 60px); min-height: 0; grid-auto-rows: minmax(0, 1fr); }
+#view-room.is-screen .screen-players .sp-list:not(.is-many) .sp-item { min-height: 0; overflow: hidden; padding-top: 2px; padding-bottom: 2px; }
 #view-room.is-screen .auction-stage, #view-room.is-screen .duel-panel, #view-room.is-screen .results-panel {
   background: transparent !important; border: 0 !important; box-shadow: none !important;
 }
@@ -1173,7 +1176,8 @@ button.pick-card:hover, button.pick-card:focus-visible { z-index: 2; }
 /* 主畫面：這三個畫面滿版（不放左欄名單） */
 #view-room.is-screen :is(.round-panel, .break-panel, .ladder-panel) { height: calc(100% - 14px); box-sizing: border-box; margin: 0 !important; display: flex; flex-direction: column; align-items: center; justify-content: center; }
 
-#view-room.is-screen .ladder-panel { padding: 20px 28px !important; }
+#view-room.is-screen .ladder-panel { padding: 20px 28px 120px !important; } /* 下面讓出右下角主持人按鈕（原本這行把 120px 蓋掉了，12/02） */
+#view-room.is-screen .ladder-panel.is-tally { padding-bottom: 20px !important; }
 #view-room.is-screen .round-art { width: clamp(240px, 40vh, 440px); }
 #view-room.is-screen .round-title { font-size: clamp(64px, 12vh, 124px); }
 #view-room.is-screen .round-desc { font-size: clamp(20px, 3vh, 28px); }
@@ -1221,8 +1225,8 @@ button.pick-card:hover, button.pick-card:focus-visible { z-index: 2; }
 #view-room.is-screen .round-desc { max-width: 46em; }
 
 /* 人多（25 人以上）：中場／爬梯子前統計放不下，插圖收起來、標題縮小，列表不要蓋到說明（12/02 多人測試） */
-#view-room.is-screen :is(.break-panel, .ladder-tally):has(.break-list.is-crowd) .break-art { display: none; }
-#view-room.is-screen :is(.break-panel, .ladder-tally):has(.break-list.is-crowd) .round-title { font-size: clamp(40px, 6vh, 64px); }
+#view-room.is-screen :is(.break-panel, .ladder-tally):has(.break-list.is-many) .break-art { display: none; } /* 9 人以上插圖就收起來，720 高的投影才放得下（12/02） */
+#view-room.is-screen :is(.break-panel, .ladder-tally):has(.break-list.is-many) .round-title { font-size: clamp(40px, 6vh, 64px); }
 #view-room.is-screen :is(.break-panel, .ladder-tally):has(.break-list.is-crowd) .break-list { margin-top: 14px; gap: 8px; }
 #view-room.is-screen .break-list.is-crowd .break-row { padding: 6px 10px; }
 
