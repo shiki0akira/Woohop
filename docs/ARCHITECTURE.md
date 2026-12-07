@@ -88,7 +88,7 @@ Woohop/
 │  ├─ truths/     ← 兩真一假（房間型，接法同搶答；2026-11-12 上線）
 │  ├─ lineup/     ← 數字默契排排站（房間型，接法同兩真一假；2026-11-20 上線）
 │  ├─ gift/       ← 交換禮物拍賣會（房間型＋主畫面，網址 /gift/auction/；2026-12-01 上線）
-│  ├─ zhuyin/     ← 注音猜禮物（活動前出題、聚會當天大螢幕揭曉，網址 /gift/zhuyin/；2026-12-07 上線，先只有 zh-TW）
+│  ├─ zhuyin/     ← 注音猜禮物（活動前出題、聚會當天大螢幕揭曉，網址 /gift/zhuyin/；2026-12-07 上線 8 語：外語用拼音首字母、初聲、頭文字＋字數、字首＋空格）
 │  └─ warmup/     ← 暖場遊戲：games/ 底下的定時炸彈、竹筍、上樓下樓、果園菜園動物園、倒放猜猜看、木頭人動作版、比手畫腳、比手畫腳接力賽、你畫我猜接力、福杯滿溢、秒數挑戰、我從來沒有、終極密碼、俄羅斯輪盤、誰是臥底
 │                   （同上，合在一個 assets-only Worker，2026-10-23 合併）
 ├─ packages/      ← 之後的共用程式（design tokens、房間系統、頁首頁尾、帶領播放器）
@@ -166,7 +166,7 @@ Woohop/
 | truths（兩真一假） | 已上線（2026-11-12，8 語） | Cloudflare Workers | 大家同時在自己手機上寫三句（兩真一假）、一個一個猜，路徑 /truths/；接法同搶答 |
 | lineup（數字默契排排站） | 已上線（2026-11-20，8 語） | Cloudflare Workers | 每人手機拿 1～3 張不重複的 1～100 祕密數字，投票選主題、用主題形容、在手機上合力排順序、一張一張翻看排錯幾張（合作，類似 ito 但不用它的名字）。外語名 Secret Number Line-Up／価値観ならべ／이심전심 숫자 줄서기⋯。路徑 /lineup/，Worker woohop-lineup，接法同兩真一假 |
 | gift（交換禮物拍賣會） | 已上線（2026-12-01，8 語） | Cloudflare Workers | 聖誕特別企劃：每人一樣多的錢、手機匿名出價搶禮物；電腦／平板開房就是主畫面兼主持台，同價輪盤抽小遊戲對決；天使與惡魔兩輪玩法 2026-12-02 上線。外語名 Gift Auction／Wichtel-Auktion／プレゼント交換オークション⋯。路徑 /gift/auction/，Worker woohop-gift，首頁「特別企劃」（/specials/，取代破冰組合）主打 |
-| zhuyin（注音猜禮物） | 已上線（2026-12-07，只有 zh-TW） | Cloudflare Workers | 聖誕特別企劃：活動前大家用手機出「想要的禮物」轉成注音、主辦抽題，每人照抽到的注音買禮物；聚會當天電腦投影一題一題揭曉。全部 HTTP（沒有 WebSocket），活動保留 30 天；寄信走 Gmail＋Apps Script。其他語言要另外設計玩法（拼音首字母、初聲⋯），首頁先標即將推出。路徑 /gift/zhuyin/，Worker woohop-zhuyin |
+| zhuyin（注音猜禮物） | 已上線（2026-12-07，8 語） | Cloudflare Workers | 聖誕特別企劃：活動前大家用手機出「想要的禮物」轉成注音、主辦抽題，每人照抽到的注音買禮物；聚會當天電腦投影一題一題揭曉。全部 HTTP（沒有 WebSocket），活動保留 30 天；寄信走 Gmail＋Apps Script。其他語言要另外設計玩法（拼音首字母、初聲⋯），首頁先標即將推出。路徑 /gift/zhuyin/，Worker woohop-zhuyin |
 | web100_04_HappyBingo | 已上線 | Cloudflare Workers | 找人配對的破冰賓果，路徑 /bingo/；接法同搶答。上線時只有 zh-TW／en，2026-08-26 補齊 8 種語言 |
 | web100_05_TimeBomb | 已上線 | Cloudflare Workers | 一台手機傳著玩的定時炸彈，路徑 /bomb/；8 種語言。2026-10-23 起跟其他暖場遊戲合在 `apps/warmup` 的同一個 Worker（`woohop-warmup`）。**純前端卻走 Workers**，是第 4 節那條規則的例外，理由見下方 |
 | bamboo（竹筍竹筍蹦蹦出） | 已上線（2026-10-20） | Cloudflare Workers | 第一個不用手機的遊戲（手機只在主持人手上帶領），路徑 /bamboo/；8 種語言（zh-TW 先上，同一天補齊；遊戲名用各地類似遊戲的名稱）。接法同定時炸彈（assets-only Worker） |

@@ -41,7 +41,7 @@ const OUT = path.resolve('dist');
 // 不給 Google 收錄、不放進 sitemap 的頁面。帶領指南列表 2026-11-24 起開放（老闆：有兩篇文章、列表改成一排一篇，可以做 SEO 了）
 const NOINDEX = new Set([]);
 // 改了 assets/ 底下的檔案要換這個版本號，瀏覽器才會抓新的（檔名後面的 ?v=）
-const ASSET_VERSION = '2026-12-07b';
+const ASSET_VERSION = '2026-12-07d';
 // 分享縮圖改版時加一：LINE、Facebook 認圖片網址快取，檔名不變的話會一直顯示舊圖（2026-10-23 改成置中版 → 2）
 const OG_VERSION = 2;
 
@@ -772,7 +772,7 @@ ${scripts(s, lang, key, ['game.js', 'tools.js'], { navPage: 'tools', tool })}
 const mailLink = '<a class="link footer-mail" data-u="woohop" data-d="vibeweb100.com" hidden><span></span></a>';
 // 隱私權政策、服務條款的段落：**粗體**、[文字](網址)；{mail}、{contact}、{privacy}、{rooms} 換成實際內容
 const legal = (s, lang, p) => {
-  const rooms = new Intl.ListFormat(lang, { type: 'conjunction' }).format(['buzzer', 'match', 'bingo', 'sneaky-artist', 'truths', 'lineup', 'gift-auction'].map((k) => s.games[k][0]));
+  const rooms = new Intl.ListFormat(lang, { type: 'conjunction' }).format(['buzzer', 'match', 'bingo', 'sneaky-artist', 'truths', 'lineup', 'gift-auction', 'gift-zhuyin'].map((k) => s.games[k][0]));
   return rich(p.replace('{rooms}', rooms))
     .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, t, href) => {
       const h = { '{contact}': `${local(lang, 'about')}#contact`, '{privacy}': local(lang, 'privacy') }[href] || href;

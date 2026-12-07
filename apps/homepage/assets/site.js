@@ -93,7 +93,7 @@
   // 還沒畫插圖的遊戲：一顆有表情的圓球先佔位
   const placeholderArt = (color, face) => () => `${ground}${burst(132, 28, '#FFC628')}${ring(28, 34, color)}${plus(146, 80, color)}
     ${body('<circle cx="80" cy="74" r="36"/>', color)}${makeFace(face, 80, 72, 2.2)}`;
-  const artSvg = key => `<svg viewBox="0 0 160 126" aria-hidden="true">${art[key]()}</svg>`;
+  const artSvg = key => `<svg viewBox="0 0 160 126" aria-hidden="true">${art[key](lang)}</svg>`; // 注音猜禮物的插圖照語言換字
 
   /* ================= 遊戲卡片 ================= */
   // 標籤一律一行（長語言也不會折成兩排、把卡片撐高）：人數用人形圖示代替「人／personas」，其他兩個只放字（圖示一個要 16px，放三個反而塞不下）

@@ -371,19 +371,19 @@
       "destination": "https://woohop-zhuyin.shiki0akira.workers.dev/gift/zhuyin/"
     },
     {
-      "source": "/gift/zhuyin/:lang(zh-TW)",
+      "source": "/gift/zhuyin/:lang(zh-TW|en|de|fr|ja|ko|es|zh-CN)",
       "destination": "https://woohop-zhuyin.shiki0akira.workers.dev/gift/zhuyin/:lang"
     },
     {
-      "source": "/gift/zhuyin/:lang(zh-TW)/",
+      "source": "/gift/zhuyin/:lang(zh-TW|en|de|fr|ja|ko|es|zh-CN)/",
       "destination": "https://woohop-zhuyin.shiki0akira.workers.dev/gift/zhuyin/:lang/"
     },
     {
-      "source": "/gift/zhuyin/:lang(zh-TW)/:page(rules)",
+      "source": "/gift/zhuyin/:lang(zh-TW|en|de|fr|ja|ko|es|zh-CN)/:page(rules)",
       "destination": "https://woohop-zhuyin.shiki0akira.workers.dev/gift/zhuyin/:lang/:page"
     },
     {
-      "source": "/gift/zhuyin/:lang(zh-TW)/:page(rules)/",
+      "source": "/gift/zhuyin/:lang(zh-TW|en|de|fr|ja|ko|es|zh-CN)/:page(rules)/",
       "destination": "https://woohop-zhuyin.shiki0akira.workers.dev/gift/zhuyin/:lang/:page/"
     },
     {

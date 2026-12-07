@@ -188,7 +188,7 @@ const TARGETS = {
       out: path.join(ROOT, '..', 'zhuyin', 'public', 'og'),
       langs: ZYL,
       title: (lang) => splitTitle(Zy[lang].heroTitle),
-      scripts: [], art: "window.Woohop.art['gift-zhuyin']()", viewBox: '0 0 160 128', artWidth: 500,
+      scripts: [], art: (lang) => `window.Woohop.art['gift-zhuyin'](${JSON.stringify(lang)})`, viewBox: '0 0 160 128', artWidth: 500,
     };
   },
   // 福杯滿溢（apps/warmup/games/cup/app/strings.js 的 LANGS）
@@ -367,7 +367,7 @@ ${LAYOUT === 'center' ? `<div class="og center">
 <script src="${asset('woohop-art.js')}"></script>
 ${T.scripts.map((f) => `<script src="${asset(f)}"></script>`).join('')}
 <script>
-  document.getElementById('art').innerHTML = ${T.art};
+  document.getElementById('art').innerHTML = ${typeof T.art === 'function' ? T.art(lang) : T.art};
   // 背景：首頁主視覺同款的淡色 W 圖案，鋪滿整張
   // 背景的 W 比首頁主視覺大一點（2026-10-23 使用者要求放大 120%），縮圖縮小看時才認得出是 Woohop
   const TW = 59 * 2.16, TH = 48 * 2.16;

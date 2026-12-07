@@ -37,7 +37,7 @@
   // 桌遊（目前只有阿瓦隆）：資料用 site.js 的 GAMES，畫成跟小工具一樣的橫式卡
   const boardCard = (key, href) => {
     const g = Site.GAMES.find(x => x.key === key);
-    return hCard({ href, attr: `data-key="${key}"`, art: W.art[key](), color: g.color, name: g.name, desc: g.desc });
+    return hCard({ href, attr: `data-key="${key}"`, art: W.art[key](lang), color: g.color, name: g.name, desc: g.desc });
   };
 
   // 爬蟲版的遊戲連結換成首頁同款的遊戲卡（data-games 列出要放哪幾個）

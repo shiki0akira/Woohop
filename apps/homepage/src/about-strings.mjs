@@ -144,7 +144,7 @@ export const ABOUT = {
       seoTitle: 'Privacy policy | Woohop',
       seoDesc: 'How Woohop handles your data: no sign-up and no personal data collected. Anonymous Google Analytics stats; game rooms are deleted after 3 hours of inactivity.',
       h1: 'Privacy policy',
-      updated: 'Last updated: October 22, 2026',
+      updated: 'Last updated: December 7, 2026',
       lead: 'Woohop (www.vibeweb100.com) is a free website of group games and icebreakers. This page explains what data we come across, how we use it, and the choices you have.',
       sections: [
         ['No sign-up for now', [
@@ -156,6 +156,12 @@ export const ABOUT = {
         ]],
         ['Contact form', [
           'What you send through “Contact us”, and any email address you choose to leave, is delivered to our inbox. We use it only to reply to you and improve the site — never for marketing, and never shared with anyone else.',
+        ]],
+        ["Gift Initials: emails and wishes", [
+          "In Gift Initials, everyone writes their wish before the party and the answers are revealed on the day, so event data (nicknames, wishes, hints and who drew whom) is kept on our server for **30 days** and then deleted automatically.",
+          "If you choose to leave an email, we use it to send the clue you need to shop for, the final results, and the host link. Emails are sent through Google (Gmail and Apps Script). Your email is also recorded on our server and in a Google Sheet and is kept after the event is deleted; only people who tick “Also send me news about new Woohop games” get news about new games.",
+          "Everyone’s wishes (the gift and its letter clue, **without nicknames or emails**) are kept anonymously as ideas for other players.",
+          "To have your email deleted, write to {mail}.",
         ]],
         ['Browser storage and cookies', [
           'We use your browser’s local storage and one cookie named web100_lang to remember your language, light or dark mode, and game settings. These stay on your device and are not used to track you.',
@@ -225,7 +231,7 @@ export const ABOUT = {
       seoTitle: 'Datenschutzerklärung | Woohop',
       seoDesc: 'Wie Woohop mit deinen Daten umgeht: keine Anmeldung, keine personenbezogenen Daten. Anonyme Statistik mit Google Analytics; Spielräume werden nach 3 Stunden Inaktivität gelöscht.',
       h1: 'Datenschutzerklärung',
-      updated: 'Zuletzt aktualisiert: 22. Oktober 2026',
+      updated: 'Zuletzt aktualisiert: 7. Dezember 2026',
       lead: 'Woohop (www.vibeweb100.com) ist eine kostenlose Website mit Gruppenspielen und Eisbrechern. Hier erklären wir, mit welchen Daten wir in Berührung kommen, wie wir sie nutzen und welche Möglichkeiten du hast.',
       sections: [
         ['Derzeit keine Anmeldung', [
@@ -237,6 +243,12 @@ export const ABOUT = {
         ]],
         ['Kontaktformular', [
           'Was du über „Kontakt“ sendest, und eine E-Mail-Adresse, die du freiwillig angibst, landen in unserem Postfach. Wir nutzen sie nur, um dir zu antworten und die Seite zu verbessern – nie für Werbung und ohne Weitergabe an andere.',
+        ]],
+        ["Geschenk-Initialen: E-Mail und Wünsche", [
+          "Bei Geschenk-Initialen wird vor der Feier gewünscht und am Tag selbst aufgelöst. Deshalb bleiben die Daten einer Runde (Spitznamen, Wünsche, Tipps und wer wen gezogen hat) **30 Tage** auf unserem Server und werden dann automatisch gelöscht.",
+          "Wenn du freiwillig eine E-Mail-Adresse angibst, schicken wir dir damit deinen Hinweis zum Einkaufen, das Ergebnis und den Link für die Spielleitung. Die Mails werden über Google (Gmail und Apps Script) verschickt. Deine Adresse wird außerdem auf unserem Server und in einer Google-Tabelle gespeichert und bleibt auch nach dem Löschen der Runde erhalten; Neuigkeiten zu neuen Spielen bekommt nur, wer „Auch Neuigkeiten zu neuen Woohop-Spielen erhalten“ angehakt hat.",
+          "Die Wünsche aller (Geschenk und Buchstaben-Hinweis, **ohne Spitznamen und E-Mail**) bewahren wir anonym als Ideen für andere auf.",
+          "Möchtest du deine E-Mail-Adresse löschen lassen, schreib an {mail}.",
         ]],
         ['Browserspeicher und Cookies', [
           'Wir nutzen den lokalen Speicher deines Browsers und ein Cookie namens web100_lang, um Sprache, hellen oder dunklen Modus und Spieleinstellungen zu speichern. Diese bleiben auf deinem Gerät und dienen nicht dazu, dich zu verfolgen.',
@@ -306,7 +318,7 @@ export const ABOUT = {
       seoTitle: 'Politique de confidentialité | Woohop',
       seoDesc: 'Comment Woohop traite vos données : pas d’inscription ni de données personnelles. Statistiques anonymes avec Google Analytics ; les salles de jeu sont supprimées après 3 heures d’inactivité.',
       h1: 'Politique de confidentialité',
-      updated: 'Dernière mise à jour : 22 octobre 2026',
+      updated: 'Dernière mise à jour : 7 décembre 2026',
       lead: 'Woohop (www.vibeweb100.com) est un site gratuit de jeux de groupe et de brise-glace. Cette page explique quelles données nous rencontrons, comment nous les utilisons et quels choix vous avez.',
       sections: [
         ['Pas d’inscription pour l’instant', [
@@ -318,6 +330,12 @@ export const ABOUT = {
         ]],
         ['Formulaire de contact', [
           'Ce que vous envoyez via « Nous contacter », et l’adresse e-mail que vous choisissez éventuellement de laisser, arrivent dans notre boîte mail. Nous les utilisons uniquement pour vous répondre et améliorer le site : jamais à des fins marketing, et jamais transmis à des tiers.',
+        ]],
+        ["Initiales cadeau : e-mail et souhaits", [
+          "Dans Initiales cadeau, chacun écrit son souhait avant la fête et tout est révélé le jour J. Les données de la partie (pseudos, souhaits, indices et qui a tiré qui) restent donc **30 jours** sur notre serveur, puis sont supprimées automatiquement.",
+          "Si vous laissez volontairement un e-mail, nous l’utilisons pour vous envoyer l’indice du cadeau à acheter, les résultats et le lien de l’organisateur. Les e-mails sont envoyés via Google (Gmail et Apps Script). Votre adresse est aussi enregistrée sur notre serveur et dans une feuille Google Sheets, et elle est conservée après la suppression de la partie ; seules les personnes qui cochent « Recevoir aussi les nouveautés des jeux Woohop » reçoivent nos nouveautés.",
+          "Les souhaits de chacun (le cadeau et ses initiales, **sans pseudo ni e-mail**) sont conservés anonymement comme idées pour d’autres joueurs.",
+          "Pour faire supprimer votre e-mail, écrivez à {mail}.",
         ]],
         ['Stockage du navigateur et cookies', [
           'Nous utilisons le stockage local de votre navigateur et un cookie nommé web100_lang pour mémoriser votre langue, le mode clair ou sombre et les réglages des jeux. Ils restent sur votre appareil et ne servent pas à vous suivre.',
@@ -387,7 +405,7 @@ export const ABOUT = {
       seoTitle: 'プライバシーポリシー｜Woohop',
       seoDesc: 'Woohopでのデータの取り扱いについて。登録不要で個人情報は集めません。Google Analyticsで匿名の統計をとり、ゲームのルームは3時間操作がないと削除されます。',
       h1: 'プライバシーポリシー',
-      updated: '最終更新日：2026年10月22日',
+      updated: '最終更新日：2026年12月7日',
       lead: 'Woohop（www.vibeweb100.com）は、無料のレクリエーション・アイスブレイクゲームのサイトです。このページでは、私たちが扱うデータ、その使い道、あなたが選べることを説明します。',
       sections: [
         ['現在、登録は不要です', [
@@ -399,6 +417,12 @@ export const ABOUT = {
         ]],
         ['お問い合わせフォーム', [
           '「お問い合わせ」から送られた内容と、任意で入力されたメールアドレスは、私たちのメールボックスに届きます。返信とサイトの改善にだけ使い、宣伝に使ったり第三者に提供したりすることはありません。',
+        ]],
+        ["頭文字プレゼント当てのメールアドレスとお題", [
+          "頭文字プレゼント当ては、パーティーの前にお題を出して当日に発表するゲームなので、イベントのデータ（ニックネーム、お題、ヒント、誰が誰のお題を引いたか）はサーバーに **30 日間** 保存され、その後自動で削除されます。",
+          "任意で入力したメールアドレスは、用意するプレゼントのお題、最後の結果、主催者用 URL を送るために使います。メールは Google（Gmail と Apps Script）から送信されます。メールアドレスは当サーバーと Google スプレッドシートにも記録され、イベント削除後も残ります。新しいゲームのお知らせは「Woohop の新しいゲームのお知らせも受け取る」にチェックした方にだけ送ります。",
+          "みんなのお題（ほしいプレゼントと頭文字。**ニックネームとメールアドレスは含みません**）は、ほかの人がお題を考えるときの参考として匿名で保存します。",
+          "メールアドレスの削除をご希望の場合は {mail} までご連絡ください。",
         ]],
         ['ブラウザの保存領域とCookie', [
           '言語、ライト／ダークモード、ゲームの設定を覚えておくために、ブラウザのローカルストレージと「web100_lang」という名前のCookieを使います。これらはあなたの端末の中だけにあり、あなたを追跡するためには使いません。',
@@ -468,7 +492,7 @@ export const ABOUT = {
       seoTitle: '개인정보 처리방침 | Woohop',
       seoDesc: 'Woohop의 데이터 처리 방식: 가입이 없고 개인정보를 수집하지 않습니다. Google Analytics로 익명 통계를 내며, 게임 방은 3시간 동안 활동이 없으면 삭제됩니다.',
       h1: '개인정보 처리방침',
-      updated: '최종 업데이트: 2026년 10월 22일',
+      updated: '최종 업데이트: 2026년 12월 7일',
       lead: 'Woohop(www.vibeweb100.com)은 무료 레크리에이션·아이스브레이킹 게임 사이트입니다. 이 페이지에서는 저희가 다루는 데이터와 그 사용 방법, 그리고 여러분이 선택할 수 있는 것을 설명합니다.',
       sections: [
         ['현재 가입 불필요', [
@@ -480,6 +504,12 @@ export const ABOUT = {
         ]],
         ['문의 양식', [
           '「문의하기」로 보낸 내용과 선택해서 남긴 이메일은 저희 메일함으로 전달됩니다. 답장과 사이트 개선에만 쓰며, 마케팅에 쓰거나 다른 사람에게 제공하지 않습니다.',
+        ]],
+        ["초성 선물 맞히기의 이메일과 문제", [
+          "초성 선물 맞히기는 모임 전에 문제를 내고 당일에 공개하는 게임이라, 이벤트 데이터(닉네임, 문제, 힌트, 누가 누구 문제를 뽑았는지)를 서버에 **30일** 동안 보관한 뒤 자동으로 삭제합니다.",
+          "직접 남긴 이메일은 준비할 선물 문제, 최종 결과, 주최자 전용 링크를 보내는 데 씁니다. 메일은 Google(Gmail과 Apps Script)을 통해 발송됩니다. 이메일은 저희 서버와 Google 스프레드시트에도 기록되며 이벤트가 삭제된 뒤에도 남습니다. 새 게임 소식은 「Woohop 새 게임 소식도 받을게요」에 체크한 분에게만 보냅니다.",
+          "모두가 낸 문제(받고 싶은 선물과 초성, **닉네임과 이메일 제외**)는 다른 사람이 문제를 떠올릴 때 참고하도록 익명으로 보관합니다.",
+          "이메일 삭제를 원하시면 {mail}로 연락해 주세요.",
         ]],
         ['브라우저 저장소와 쿠키', [
           '언어, 라이트/다크 모드, 게임 설정을 기억하기 위해 브라우저의 로컬 저장소와 web100_lang이라는 쿠키 하나를 사용합니다. 이 정보는 여러분의 기기에만 있으며 추적에 쓰이지 않습니다.',
@@ -549,7 +579,7 @@ export const ABOUT = {
       seoTitle: 'Política de privacidad | Woohop',
       seoDesc: 'Cómo trata Woohop tus datos: sin registro y sin datos personales. Estadísticas anónimas con Google Analytics; las salas de juego se borran tras 3 horas de inactividad.',
       h1: 'Política de privacidad',
-      updated: 'Última actualización: 22 de octubre de 2026',
+      updated: 'Última actualización: 7 de diciembre de 2026',
       lead: 'Woohop (www.vibeweb100.com) es un sitio gratuito de juegos grupales y rompehielos. Esta página explica con qué datos tratamos, cómo los usamos y qué opciones tienes.',
       sections: [
         ['Por ahora, sin registro', [
@@ -561,6 +591,12 @@ export const ABOUT = {
         ]],
         ['Formulario de contacto', [
           'Lo que envías desde «Contacto», y el email que decidas dejar, llega a nuestro buzón. Solo lo usamos para responderte y mejorar el sitio: nunca para marketing ni lo compartimos con nadie.',
+        ]],
+        ["Iniciales del regalo: correo y deseos", [
+          "En Iniciales del regalo cada uno escribe su deseo antes de la fiesta y todo se revela ese día, así que los datos del evento (apodos, deseos, pistas y quién sacó a quién) se guardan en nuestro servidor **30 días** y luego se borran automáticamente.",
+          "Si dejas un correo de forma voluntaria, lo usamos para enviarte la pista del regalo que tienes que comprar, los resultados y el enlace del anfitrión. Los correos se envían a través de Google (Gmail y Apps Script). Tu correo también queda registrado en nuestro servidor y en una hoja de Google Sheets, y se conserva después de borrar el evento; solo quien marque «Recibir también novedades de juegos de Woohop» recibe avisos de juegos nuevos.",
+          "Los deseos de todos (el regalo y sus iniciales, **sin apodos ni correos**) se guardan de forma anónima como ideas para otras personas.",
+          "Para borrar tu correo, escribe a {mail}.",
         ]],
         ['Almacenamiento del navegador y cookies', [
           'Usamos el almacenamiento local del navegador y una cookie llamada web100_lang para recordar tu idioma, el modo claro u oscuro y los ajustes de los juegos. Se quedan en tu dispositivo y no se usan para seguirte.',
@@ -630,7 +666,7 @@ export const ABOUT = {
       seoTitle: '隐私政策｜Woohop',
       seoDesc: 'Woohop 如何处理你的数据：无需注册、不收集个人信息；使用 Google Analytics 匿名统计，房间 3 小时无操作即删除。',
       h1: '隐私政策',
-      updated: '最后更新：2026 年 10 月 22 日',
+      updated: '最后更新：2026 年 12 月 7 日',
       lead: 'Woohop（www.vibeweb100.com）是免费的团建与破冰游戏网站。本页说明我们会接触到哪些数据、如何使用，以及你可以怎么做。',
       sections: [
         ['目前无需注册', [
@@ -642,6 +678,12 @@ export const ABOUT = {
         ]],
         ['意见表单', [
           '你通过“联系我们”提交的内容，以及你自愿留下的邮箱，会发送到我们的邮箱。只用于回复你和改进网站，不会用于营销，也不会提供给他人。',
+        ]],
+        ["拼音猜礼物的 Email 与题目", [
+          "拼音猜礼物是活动前先出题、聚会当天揭晓，所以活动数据（昵称、题目、提示、谁抽到谁）会在服务器保留 **30 天**，到期自动删除。",
+          "你自愿留下的 Email，用来寄你要准备的题目、最后的结果，以及主办专用网址。邮件由 Google（Gmail 与 Apps Script）发出，Email 会另外记在我们的服务器和 Google 表格，活动删除后也会保留；只有勾选“也愿意收到 Woohop 新游戏的消息”的人，才会收到新游戏的通知。",
+          "大家出的题目（想要的礼物和拼音首字母，**不含昵称与 Email**）会匿名留下来，当作其他人想题目时的参考。",
+          "想删除你的 Email，请写信到 {mail}。",
         ]],
         ['浏览器存储与 Cookie', [
           '我们使用浏览器的本地存储（localStorage）和一个名为 web100_lang 的 Cookie，记住你选择的语言、深浅模式和游戏设置。这些只保存在你的设备上，不会用来追踪你。',

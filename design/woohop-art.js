@@ -331,8 +331,13 @@
       <path d="M116 64l9-5M118 76l10 1M114 88l8 6" fill="none" stroke="#7489E6" stroke-linecap="round" vector-effect="non-scaling-stroke" style="stroke-width:var(--ill-sw, 4px)"/>`,
     // 注音猜禮物（2026-12-07）：兩塊黃色注音方塊（ㄅㄟ）站在前面，後面一個藍色禮物盒歪著頭、頭上冒問號。
     // 跟拍賣會（紅禮物＋木槌）分得開：主角是注音方塊，禮物盒是藍色、在後面
-    'gift-zhuyin': () => {
-      const zy = (x, y, t) => `<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="middle" font-size="22" font-weight="900" fill="#22222c" font-family="'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif">${t}</text>`;
+    // 外語版方塊裡的字照該語言的出題方式換（12/07）：拼音首字母、初聲、假名＋空格、字首＋空格（空格畫成虛線框）
+    'gift-zhuyin': (lang) => {
+      const [c1, c2] = ({ 'zh-CN': ['B', 'W'], ko: ['ㅅ', 'ㅁ'], ja: ['ぷ', '_'], en: ['G', '_'], de: ['G', '_'], fr: ['C', '_'], es: ['R', '_'] })[lang] || ['ㄅ', 'ㄟ'];
+      const zy = (x, y, t) => `<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="middle" font-size="22" font-weight="900" fill="#22222c" font-family="'Noto Sans TC', 'Noto Sans JP', 'Noto Sans KR', 'PingFang TC', 'Microsoft JhengHei', sans-serif">${t}</text>`;
+      const tile = (x, y, t) => (t === '_'
+        ? `<rect x="${x}" y="${y}" width="34" height="40" rx="7" fill="#fff" stroke="#22222c" stroke-width="2.5" stroke-dasharray="5 4"/>`
+        : `${body(`<rect x="${x}" y="${y}" width="34" height="40" rx="7"/>`, '#FFC628', '', false)}${zy(x + 17, y + 21, t)}`);
       return `
       ${ground}${burst(150, 22, '#FFC628')}${ring(16, 30, '#EE7B6A')}${dot(152, 96, '#4FB59A', 4)}${plus(20, 82, '#F3A4FB')}
       ${body('<rect x="84" y="58" width="58" height="58" rx="7"/>', '#aebcf3', '<path d="M126 52h22v70h-22z" fill="#8799E9"/>')}
@@ -341,8 +346,7 @@
       <path d="M128 46q-16-16-20-5t20 5q16-16 20-5t-20 5" fill="#EE7B6A" ${K}/>
       ${makeFace('happy', 103, 90, 1.3)}
       <text x="90" y="30" text-anchor="middle" font-size="22" font-weight="900" fill="#22222c" font-family="Fredoka, Nunito, sans-serif">?</text>
-      ${body('<rect x="12" y="74" width="34" height="40" rx="7"/>', '#FFC628', '', false)}${zy(29, 95, 'ㄅ')}
-      ${body('<rect x="46" y="68" width="34" height="40" rx="7"/>', '#FFC628', '', false)}${zy(63, 89, 'ㄟ')}`;
+      ${tile(12, 74, c1)}${tile(46, 68, c2)}`;
     },
     // 數字默契排排站（2026-11-20）：三張牌從矮到高站成一排（3、42、97），最高那張有表情。
     // 跟動作抽卡、抽題目的「一疊卡」和終極密碼的鎖分得開：這裡是排排站、由小到大
