@@ -329,6 +329,21 @@
         ${body('<rect x="110" y="28" width="38" height="20" rx="6"/>', '#a86b34', '', false)}
       </g>
       <path d="M116 64l9-5M118 76l10 1M114 88l8 6" fill="none" stroke="#7489E6" stroke-linecap="round" vector-effect="non-scaling-stroke" style="stroke-width:var(--ill-sw, 4px)"/>`,
+    // 注音猜禮物（2026-12-07）：兩塊黃色注音方塊（ㄅㄟ）站在前面，後面一個藍色禮物盒歪著頭、頭上冒問號。
+    // 跟拍賣會（紅禮物＋木槌）分得開：主角是注音方塊，禮物盒是藍色、在後面
+    'gift-zhuyin': () => {
+      const zy = (x, y, t) => `<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="middle" font-size="22" font-weight="900" fill="#22222c" font-family="'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif">${t}</text>`;
+      return `
+      ${ground}${burst(150, 22, '#FFC628')}${ring(16, 30, '#EE7B6A')}${dot(152, 96, '#4FB59A', 4)}${plus(20, 82, '#F3A4FB')}
+      ${body('<rect x="84" y="58" width="58" height="58" rx="7"/>', '#aebcf3', '<path d="M126 52h22v70h-22z" fill="#8799E9"/>')}
+      ${body('<rect x="79" y="46" width="68" height="16" rx="5"/>', '#aebcf3', '<path d="M130 40h22v28h-22z" fill="#8799E9"/>')}
+      ${body('<rect x="122" y="46" width="12" height="70"/>', '#EE7B6A', '', false)}
+      <path d="M128 46q-16-16-20-5t20 5q16-16 20-5t-20 5" fill="#EE7B6A" ${K}/>
+      ${makeFace('happy', 103, 90, 1.3)}
+      <text x="90" y="30" text-anchor="middle" font-size="22" font-weight="900" fill="#22222c" font-family="Fredoka, Nunito, sans-serif">?</text>
+      ${body('<rect x="12" y="74" width="34" height="40" rx="7"/>', '#FFC628', '', false)}${zy(29, 95, 'ㄅ')}
+      ${body('<rect x="46" y="68" width="34" height="40" rx="7"/>', '#FFC628', '', false)}${zy(63, 89, 'ㄟ')}`;
+    },
     // 數字默契排排站（2026-11-20）：三張牌從矮到高站成一排（3、42、97），最高那張有表情。
     // 跟動作抽卡、抽題目的「一疊卡」和終極密碼的鎖分得開：這裡是排排站、由小到大
     lineup: () => {

@@ -17,6 +17,8 @@ export const DEFAULT_LANG = 'zh-TW';
  * 那個遊戲加了語言之後，回來這裡補上；8 種都有了就整筆拿掉。
  */
 export const GAME_LANGS = {
+  // 注音猜禮物 2026-12-07 先上 zh-TW；其他語言要另外設計玩法（拼音首字母、初聲、頭文字…），名稱是暫定
+  'gift-zhuyin': ['zh-TW'],
   // 竹筍竹筍蹦蹦出 2026-10-20、上樓下樓 2026-10-21、倒放猜猜看 2026-10-23 補齊 8 種語言，已拿掉
 };
 export const gameInLang = (key, lang) => !GAME_LANGS[key] || GAME_LANGS[key].includes(lang);
@@ -53,7 +55,7 @@ export const STRINGS = {
     specialsPageLead: "跟著節日和聚會場合設計的遊戲，每一檔都是為那個場合想的玩法。現在先開聖誕交換禮物。",
     specialsPlay: "開始玩",
     specialsSoon: "即將推出",
-    specialsSeasons: [["12 月・聖誕節","交換禮物","禮物包好帶來，用遊戲決定誰拿到哪一件，比抽籤熱鬧。",["gift-auction"],["注音猜禮物","進階抽籤（功能牌）","畫畫版交換禮物"]],["12～2 月・尾牙春酒","尾牙","公司活動一支手機就能帶，抽獎、分組對抗都有。",[],["尾牙抽獎","綜藝對抗賽"]],["農曆新年","過年","圍爐、拜年聚會，一家大小一起玩。",[],["過年聚會遊戲"]]],
+    specialsSeasons: [["12 月・聖誕節","交換禮物","禮物包好帶來，用遊戲決定誰拿到哪一件，比抽籤熱鬧。",["gift-auction","gift-zhuyin"],["進階抽籤（功能牌）","畫畫版交換禮物"]],["12～2 月・尾牙春酒","尾牙","公司活動一支手機就能帶，抽獎、分組對抗都有。",[],["尾牙抽獎","綜藝對抗賽"]],["農曆新年","過年","圍爐、拜年聚會，一家大小一起玩。",[],["過年聚會遊戲"]]],
     comboKicker: '破冰組合', comboTitle: '暖場 → 認識彼此', comboLead: '破冰只是聚會的開頭。選好想花多久，幫你搭一組：先炒熱氣氛，再讓大家認識彼此。', comboMore: '看怎麼帶這一組',
     partyKicker: '即將推出', partyTitle: '派對房間：開一次房，玩一整晚', partyLead: '大家只要加入一次，主持人挑遊戲，所有人的手機就一起切過去，玩完再回到大廳。',
     partySteps: [['主持人開房', '螢幕顯示房號和 QR code'], ['大家加入一次', '填名字、挑頭像，之後都不用再填'], ['挑一個遊戲', '主持人選、隨機，或讓大家投票'], ['玩完回大廳', '接著挑下一個，名單一直都在']],
@@ -184,6 +186,7 @@ export const STRINGS = {
       undercover: ['誰是臥底', '大家拿到同一個詞，只有臥底的詞很像但不一樣。一支手機傳著看詞，每人一句話描述，投票抓出臥底。'],
       lineup: ['數字默契排排站', '每人手機拿一個祕密數字，投票選主題，用主題裡的東西形容自己的數字，大家在手機上合力從小排到大，再一張一張翻開。'],
       'gift-auction': ["交換禮物拍賣會","每人一樣多的錢，用手機匿名出價搶禮物，大螢幕投主畫面就是一場拍賣秀；同價還要對決。"],
+      'gift-zhuyin': ["注音猜禮物","每人出一題「想要的禮物」寫成注音，抽到誰的就照注音買禮物；聚會當天大螢幕一題一題揭曉，猜猜是什麼、誰出的。"],
       stairs: ['上樓下樓', '圍成一圈當樓層，跟著拍子喊「1 樓上 4 樓」，喊錯或沒接上就輸。'],
       bamboo: ['竹筍竹筍蹦蹦出', '輪流站起來喊數字，撞到就搶著喊對方的名字，最後還蹲著的輸。'],
       happy: ["幸福模擬器", "七關互動信息，主持人用大螢幕帶，全場拿手機一起參與。"],
@@ -311,6 +314,7 @@ export const STRINGS = {
       undercover: ['Who’s the Undercover?', 'Everyone gets the same word except the undercover, whose word is close but different. Pass one phone to see your word, give a clue each, vote them out.'],
       lineup: ['Secret Number Line-Up', 'Everyone gets a secret number on their phone. Vote on a theme, describe your number with it, then line up from lowest to highest together and flip the cards one by one.'],
       'gift-auction': ["Gift Auction","Everyone gets the same budget and bids anonymously on their phone. Put the main screen on a TV and it’s an auction show — ties go to a duel."],
+      'gift-zhuyin': ["Gift Initials","Everyone sets a gift wish as initials, then buys a gift that fits someone else’s. On party day the big screen reveals who wanted what."],
       stairs: ['Elevator', 'Stand in a circle as floors and chant "One up to four!" to the beat — wrong call or no answer and you’re out.'],
       bamboo: ['Pop-Up Count', 'Stand up and call the next number. Pop up at the same time as someone? Shout their name first. Last one down loses.'],
       happy: ["Happiness Simulator", "A seven-level interactive message: the host leads on a big screen, everyone joins by phone. Traditional Chinese only."],
@@ -438,6 +442,7 @@ export const STRINGS = {
       undercover: ['Wer ist der Spion?', 'Alle haben denselben Begriff, nur der Spion einen ähnlichen. Ein Handy geht reihum, jeder gibt einen Hinweis – dann wird der Spion rausgewählt.'],
       lineup: ['Geheime Zahlenreihe', 'Jeder bekommt eine geheime Zahl aufs Handy. Thema wählen, Zahl damit umschreiben, gemeinsam von klein nach groß sortieren und Karte für Karte aufdecken.'],
       'gift-auction': ["Wichtel-Auktion","Alle haben gleich viele Taler und bieten anonym per Handy. Der Hauptbildschirm auf dem Fernseher macht daraus eine Auktionsshow – bei Gleichstand gibt’s ein Duell."],
+      'gift-zhuyin': ["Geschenk-Initialen","Alle geben einen Geschenkwunsch als Anfangsbuchstaben vor und kaufen passend zu einem fremden Wunsch. Am Feiertag zeigt der große Bildschirm, wer was wollte."],
       stairs: ['Fahrstuhl', 'Im Kreis als Etagen im Takt „Eins hoch auf vier!“ rufen – falsch gerufen oder verpasst, und du bist raus.'],
       bamboo: ['Bis 10 zählen', 'Aufstehen und die nächste Zahl rufen. Stehen zwei gleichzeitig auf, gewinnt, wer zuerst den Namen des anderen ruft. Wer zuletzt sitzt, verliert.'],
       happy: ["Glückssimulator", "Interaktive Botschaft in sieben Stufen: Die Leitung führt am großen Bildschirm, alle machen am Handy mit. Nur auf traditionellem Chinesisch."],
@@ -565,6 +570,7 @@ export const STRINGS = {
       undercover: ['Qui est l’infiltré ?', 'Tout le monde a le même mot, sauf l’infiltré qui en a un proche. Un téléphone qui tourne, un indice chacun, puis on vote pour le démasquer.'],
       lineup: ['L\'échelle secrète', 'Chacun reçoit un nombre secret sur son téléphone. Votez un thème, décrivez votre nombre avec, rangez-vous ensemble du plus petit au plus grand puis retournez les cartes une à une.'],
       'gift-auction': ["Enchères de cadeaux","Chacun a le même nombre de jetons et enchérit en secret sur son téléphone. L’écran principal sur la télé en fait un vrai show d’enchères — en cas d’égalité, duel !"],
+      'gift-zhuyin': ["Initiales cadeau","Chacun donne un souhait de cadeau en initiales, puis achète un cadeau qui colle à celui d’un autre. Le jour J, le grand écran révèle qui voulait quoi."],
       stairs: ['L’ascenseur', 'En cercle, chacun est un étage : « Un monte au quatre ! » en rythme. Mauvaise annonce ou pas de réponse : perdu.'],
       bamboo: ['Compter jusqu’à 10', 'Levez-vous en annonçant le nombre suivant. Deux debout en même temps ? Le premier qui crie le nom de l’autre reste. Le dernier assis perd.'],
       happy: ["Simulateur de bonheur", "Un message interactif en sept étapes : l’animateur guide sur grand écran, chacun participe depuis son téléphone. En chinois traditionnel uniquement."],
@@ -692,6 +698,7 @@ export const STRINGS = {
       undercover: ['ワードウルフ', 'みんな同じお題、ウルフだけ似ているけど違うお題。スマホ1台を回してお題を見て、ひと言ずつヒントを出して投票でウルフを探そう。'],
       lineup: ['価値観ならべ', 'スマホに秘密の数字が届く価値観ゲーム。お題を投票で決めて数字を表現し、みんなで小さい順にならべて1枚ずつめくろう。'],
       'gift-auction': ["プレゼント交換オークション","全員同じ予算で、スマホから匿名で入札。メイン画面をテレビに映せばオークションショーに。同額なら対決で決着！"],
+      'gift-zhuyin': ["頭文字プレゼント当て","ほしいプレゼントを頭文字で出題し、引いたお題に合うプレゼントを用意。当日は大画面で一問ずつ発表、何がほしかったか当てよう。"],
       stairs: ['エレベーターゲーム', '輪になって階になり、リズムで「1 階上 4 階！」。言い間違いや返せなかったら負け。'],
       bamboo: ['たけのこニョッキ', '立ち上がって次の数字を言う。誰かと重なったら、先に相手の名前を叫んだほうが勝ち。最後まで座っていた人の負け。'],
       happy: ["幸福シミュレーター", "全7回のインタラクティブなメッセージ。司会者が大画面で進行し、全員スマホで参加。繁体字中国語のみ。"],
@@ -819,6 +826,7 @@ export const STRINGS = {
       undercover: ['스파이 게임', '다 같은 단어인데 스파이만 비슷하지만 다른 단어. 휴대폰 한 대를 돌려 단어를 보고, 한 마디씩 설명한 뒤 투표로 스파이를 찾아요.'],
       lineup: ['이심전심 숫자 줄서기', '각자 휴대폰에 비밀 숫자를 받아요. 주제를 투표로 정해 숫자를 표현하고, 다 같이 작은 순서대로 줄 세운 뒤 한 장씩 뒤집어요.'],
       'gift-auction': ["선물 교환 경매","모두 같은 금액으로 휴대폰에서 익명 입찰. 메인 화면을 TV에 띄우면 경매 쇼가 되고, 같은 금액이면 대결로 정해요."],
+      'gift-zhuyin': ["초성 선물 맞히기","받고 싶은 선물을 초성으로 내고, 뽑은 초성에 맞는 선물을 준비해요. 당일 큰 화면에서 하나씩 공개하며 누가 뭘 원했는지 맞혀요."],
       stairs: ['엘리베이터 게임', '둥글게 서서 층이 되고 박자에 맞춰 “1층 위로 4층!” 틀리거나 못 받으면 탈락.'],
       bamboo: ['눈치게임', '일어나면서 다음 숫자를 외쳐요. 누군가와 겹치면 상대 이름을 먼저 외친 사람이 살아남아요. 마지막까지 앉아 있는 사람이 벌칙!'],
       happy: ["행복 시뮬레이터", "7단계 인터랙티브 메시지. 진행자가 큰 화면으로 이끌고 모두 휴대폰으로 참여합니다. 번체 중국어만 지원."],
@@ -946,6 +954,7 @@ export const STRINGS = {
       undercover: ['¿Quién es el infiltrado?', 'Todos tienen la misma palabra menos el infiltrado, que tiene una parecida. Pasad un móvil, una pista cada uno y votad para pillarlo.'],
       lineup: ['Fila de números secretos', 'Cada uno recibe un número secreto en el móvil. Votad un tema, describid vuestro número con él, ordenaos de menor a mayor y destapad las cartas una por una.'],
       'gift-auction': ["Subasta de regalos","Todos con el mismo presupuesto y pujando en secreto desde el móvil. Con la pantalla principal en la tele es un show de subastas; si hay empate, ¡duelo!"],
+      'gift-zhuyin': ["Iniciales del regalo","Cada uno pide un regalo en iniciales y compra uno que encaje con el de otra persona. El día de la fiesta, la pantalla grande revela quién quería qué."],
       stairs: ['El ascensor', 'En círculo, cada uno es un piso: «¡Uno sube al cuatro!» al ritmo. Si fallas o no contestas, pierdes.'],
       bamboo: ['Contar hasta diez', 'Levántate diciendo el siguiente número. Si te levantas a la vez que alguien, gana quien grite antes el nombre del otro. El último sentado pierde.'],
       happy: ["Simulador de felicidad", "Un mensaje interactivo en siete niveles: quien dirige usa la pantalla grande y todos participan desde el móvil. Solo en chino tradicional."],
@@ -1073,6 +1082,7 @@ export const STRINGS = {
       undercover: ['谁是卧底', '大家拿到同一个词，只有卧底的词很像但不一样。一部手机传着看词，每人一句话描述，投票抓出卧底。'],
       lineup: ['数字默契排排站', '每人手机拿一个秘密数字，投票选主题，用主题里的东西描述自己的数字，大家在手机上一起从小排到大，再一张一张翻开。'],
       'gift-auction': ["交换礼物拍卖会","每人一样多的钱，用手机匿名出价抢礼物，大屏幕投主画面就是一场拍卖秀；同价还要对决。"],
+      'gift-zhuyin': ["拼音猜礼物","每人出一题「想要的礼物」写成拼音首字母，抽到谁的就照着买礼物；聚会当天大屏幕一题一题揭晓，猜猜是什么、谁出的。"],
       stairs: ['上楼下楼', '围成一圈当楼层，跟着节拍喊“1 楼上 4 楼”，喊错或没接上就输。'],
       bamboo: ['竹笋竹笋蹦蹦出', '轮流站起来喊数字，撞到就抢着喊对方的名字，最后还蹲着的输。'],
       happy: ["幸福模拟器", "七关互动信息，主持人用大屏幕带，全场拿手机一起参与。仅提供繁体中文。"],
