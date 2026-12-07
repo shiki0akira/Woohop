@@ -7,7 +7,7 @@
 import { codeFor, cleanReading } from './codes.js';
 
 export const MIN_PLAYERS = 3;
-export const MAX_PLAYERS = 60;
+export const MAX_PLAYERS = 40;
 export const MAX_NAME = 16;
 export const MAX_WANT = 30; // 歐語的字比較長
 export const KEEP_DAYS = 30; // 老闆 12/03：不填活動名稱、聚會日期，一律保存 30 天

@@ -208,7 +208,7 @@ export default {
   rulesHeading: 'How to play Gift Initials',
   rulesIntro: 'A fun twist on a gift exchange: everyone turns their wish into a letter clue, and whoever draws it shops from the clue. You can buy what they really wanted — or something completely unexpected with the same letters. Revealing them one by one on party day is the best part.',
   rulesFacts: [
-    ['Players', '3–60'],
+    ['Players', '3–40'],
     ['Time', 'Wishes beforehand + 2–3 minutes per gift on the day'],
     ['You need', 'One gift per person and a computer that can show on a big screen'],
     ['Phones', 'One each (to write a wish and see your clue)'],

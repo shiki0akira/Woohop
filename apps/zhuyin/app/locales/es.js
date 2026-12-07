@@ -208,7 +208,7 @@ export default {
   rulesHeading: 'Cómo se juega a Iniciales del regalo',
   rulesIntro: 'Un giro divertido al intercambio de regalos: cada uno convierte su deseo en una pista de letras y quien la saca compra según ella. Puedes regalar lo que de verdad quería… o algo inesperado con las mismas letras. La revelación del día de la fiesta es lo mejor.',
   rulesFacts: [
-    ['Personas', 'De 3 a 60'],
+    ['Personas', 'De 3 a 40'],
     ['Duración', 'Pedidos antes + 2–3 minutos por regalo en la fiesta'],
     ['Necesitas', 'Un regalo por persona y un ordenador para la pantalla grande'],
     ['Móviles', 'Uno por persona (pedir el regalo y ver tu pista)'],

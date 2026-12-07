@@ -208,7 +208,7 @@ export default {
   rulesHeading: 'So spielt man Geschenk-Initialen',
   rulesIntro: 'Eine witzige Variante fürs Wichteln: Jeder macht aus seinem Wunsch ein Buchstaben-Rätsel, und wer es zieht, kauft danach ein. Du kannst den echten Wunsch erraten – oder etwas völlig Unerwartetes mit denselben Buchstaben schenken. Das Aufdecken am Fest ist der beste Teil.',
   rulesFacts: [
-    ['Personen', '3–60'],
+    ['Personen', '3–40'],
     ['Dauer', 'Wünsche vorab + 2–3 Minuten pro Geschenk am Fest'],
     ['Ihr braucht', 'Ein Geschenk pro Person und einen Computer für den großen Bildschirm'],
     ['Handys', 'Eins pro Person (Wunsch eintragen, Rätsel ansehen)'],

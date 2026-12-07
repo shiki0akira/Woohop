@@ -474,7 +474,7 @@
   /* ---------- 首頁：第 1 步設定人數 → 開活動 ---------- */
 
   var PLAYERS_MIN = 3;
-  var PLAYERS_MAX = 60;
+  var PLAYERS_MAX = 40;
   var expected = 8;
   var justCreated = false; // 剛開好的活動先看「怎麼玩」，重新整理就直接到收題目
 

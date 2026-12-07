@@ -208,7 +208,7 @@ export default {
   rulesHeading: 'Comment jouer à Initiales cadeau',
   rulesIntro: 'Une variante amusante de l’échange de cadeaux : chacun transforme son souhait en devinette en lettres, et celui qui la tire achète d’après elle. On peut offrir le vrai souhait… ou quelque chose d’inattendu avec les mêmes lettres. La révélation du jour J, c’est le meilleur moment.',
   rulesFacts: [
-    ['Joueurs', '3 à 60'],
+    ['Joueurs', '3 à 40'],
     ['Durée', 'Vœux à l’avance + 2 à 3 minutes par cadeau le jour J'],
     ['Matériel', 'Un cadeau par personne et un ordinateur à afficher sur grand écran'],
     ['Téléphones', 'Un chacun (faire son vœu, voir sa devinette)'],

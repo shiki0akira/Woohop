@@ -82,7 +82,7 @@
     // 交換禮物拍賣會：房間型、每人一支手機，可以多一台電腦／平板當主畫面（特別企劃・聖誕）
     { key: 'gift-auction', players: [4, 40], minutes: 30, phones: 'each', purpose: ['know', 'sit'], color: '#EE7B6A', added: '2026-12-01' },
     // 注音猜禮物：活動前大家用手機出題（每人一支），聚會當天一台電腦投影揭曉（特別企劃・聖誕，先只有 zh-TW）
-    { key: 'gift-zhuyin', players: [3, 60], minutes: 20, phones: 'each', purpose: ['know', 'sit'], color: '#FFC628', added: '2026-12-07' },
+    { key: 'gift-zhuyin', players: [3, 40], minutes: 20, phones: 'each', purpose: ['know', 'sit'], color: '#FFC628', added: '2026-12-07' },
   ].map(g => ({
     ...g, rank: RANK.includes(g.key) ? RANK.indexOf(g.key) : RANK.length,
     name: t.games[g.key][0], desc: t.games[g.key][1], url: gameUrl(g.key),
