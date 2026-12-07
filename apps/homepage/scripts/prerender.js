@@ -399,11 +399,11 @@ ${scripts(s, lang, 'games', ['games.js'])}
 }
 
 /* ---------- 特別企劃（2026-12-01 取代破冰組合）：跟著節日、聚會場合的遊戲，一檔一段 ---------- */
-const specialsGameUrl = (key, lang) => (key === 'gift-auction' ? `/gift/auction/${lang}/` : `/${key}/${lang}/`);
+const specialsGameUrl = (key, lang) => (key.startsWith('gift-') ? `/gift/${key.slice(5)}/${lang}/` : `/${key}/${lang}/`);
 
 // 聖誕檔期大卡的底：上面一串三角旗、飄雪、下面雪丘＋幾棵小樹、星星。
 // 跟遊戲主畫面同一套聖誕色，向量色塊不描線（老闆 11/28：聖誕圖示用色塊不要線條）。卡片寬度會變，所以分成上緣、左下、右下三塊各自貼邊
-function xmasDeco() {
+function xmasDeco(variant = 'flags') {
   const flags = Array.from({ length: 40 }, (_, i) => {
     const x = i * 30, c = ['#d9473a', '#3fa37f', '#ffc628'][i % 3];
     return `<path d="M${x + 4} 6L${x + 26} 6L${x + 15} 26Z" fill="${c}"/>`;
@@ -415,31 +415,43 @@ function xmasDeco() {
       <path d="M0 -26l3 6 7 .6-5 4.6 1.4 6.8-6.4-3.4-6.4 3.4 1.4-6.8-5-4.6 7-.6z" fill="#ffc628"/></g>`;
   const snow = [[8, 30, 3], [22, 64, 2], [44, 18, 2.5], [70, 48, 3], [86, 22, 2], [96, 70, 2.5], [60, 80, 2], [34, 88, 3], [78, 92, 2], [52, 36, 2]]
     .map(([x, y, r]) => `<circle cx="${x}%" cy="${y}%" r="${r}" fill="#fff" opacity=".85"/>`).join('');
+  // 第二張（注音猜禮物，綠卡）換一套：上緣掛一串聖誕球（老闆 12/07：不要每張都紅色三角旗）
+  const balls = Array.from({ length: 30 }, (_, i) => {
+    const x = 20 + i * 40, len = [10, 18, 6, 14, 22][i % 5], c = ['#d9473a', '#ffc628', '#ffffff', '#7489e6', '#d9473a', '#ffc628'][i % 6];
+    return `<path d="M${x} 4V${4 + len}" stroke="#8a5a2b" stroke-width="1.5" opacity=".45"/><rect x="${x - 3}" y="${2 + len}" width="6" height="4" rx="1" fill="#c9a24a"/><circle cx="${x}" cy="${13 + len}" r="8" fill="${c}"/><circle cx="${x - 3}" cy="${10 + len}" r="2.2" fill="#fff" opacity=".7"/>`;
+  }).join('');
+  const top = variant === 'balls'
+    ? `<svg class="xd-flags xd-balls" viewBox="0 0 1200 44" preserveAspectRatio="xMinYMin slice"><path d="M0 4H1200" stroke="#8a5a2b" stroke-width="2" opacity=".5"/>${balls}</svg>`
+    : `<svg class="xd-flags" viewBox="0 0 1200 30" preserveAspectRatio="xMinYMin slice"><path d="M0 6H1200" stroke="#8a5a2b" stroke-width="2" opacity=".5"/>${flags}</svg>`;
+  // 綠卡（聖誕球那套）不放角落插圖：卡片比較矮，會被遊戲插圖擋住（老闆 12/07：不要為了放插圖把卡片拉高）
+  const corner = variant === 'balls' ? '' : `${tree(40, 36, .8)}${tree(100, 26, 1)}${tree(160, 40, .7)}`;
   return `<div class="xmas-deco" aria-hidden="true">
-            <svg class="xd-flags" viewBox="0 0 1200 30" preserveAspectRatio="xMinYMin slice"><path d="M0 6H1200" stroke="#8a5a2b" stroke-width="2" opacity=".5"/>${flags}</svg>
+            ${top}
             <svg class="xd-snow" width="100%" height="100%">${snow}</svg>
             <svg class="xd-hill" viewBox="0 0 1200 60" preserveAspectRatio="none"><path d="M0 34Q150 8 320 30T640 26T960 22T1200 30V60H0Z" fill="#fff" opacity=".75"/></svg>
-            <svg class="xd-trees" viewBox="0 0 200 90">${tree(40, 36, .8)}${tree(100, 26, 1)}${tree(160, 40, .7)}</svg>
+            ${corner ? `<svg class="xd-trees" viewBox="0 0 200 90">${corner}</svg>` : ''}
           </div>`;
 }
 
 // 首頁和特別企劃頁共用的大卡：當季主打的遊戲（珊瑚色，跟阿瓦隆的靛藍、幸福模擬器的薄荷綠分開）
 function specialsFeature(s, lang, key, headTag = 'h3') {
   const [name, desc] = s.games[key];
-  const xmas = key === 'gift-auction'; // 聖誕檔期：底換成聖誕裝飾
+  const xmas = key.startsWith('gift-'); // 聖誕檔期（交換禮物系列）：底換成聖誕裝飾，卡片長得一樣
+  const zhuyin = key === 'gift-zhuyin'; // 按鈕文字和標籤各遊戲自己的
   // 2026-12-02 老闆：插圖不要底色和框、分成左插圖右文字兩塊，整張卡都能點（hover 整塊浮起來）
-  return `<a class="feature coral feature-link${xmas ? ' is-xmas' : ''}" href="${specialsGameUrl(key, lang)}" data-special="${key}">
+  // 2026-12-07 老闆：兩張聖誕卡不要都紅色，注音猜禮物用聖誕綠＋另一套裝飾
+  return `<a class="feature ${zhuyin ? 'mint xmas-green' : 'coral'} feature-link${xmas ? ' is-xmas' : ''}" href="${specialsGameUrl(key, lang)}" data-special="${key}">
             <div class="art-box" data-art="${key}"></div>
             <div class="feature-body">
               <${headTag}>${esc(name)}</${headTag}>
               <p>${esc(desc)}</p>
-              ${xmas && s.specialsModes ? `<div class="feature-modes"><span class="fm-title">${esc(s.specialsModesTitle)}</span><ul>${s.specialsModes.map(([t, d]) => `<li><b>${esc(t)}</b><span>${esc(d)}</span></li>`).join('')}</ul></div>` : ''}
+              ${key === 'gift-auction' && s.specialsModes ? `<div class="feature-modes"><span class="fm-title">${esc(s.specialsModesTitle)}</span><ul>${s.specialsModes.map(([t, d]) => `<li><b>${esc(t)}</b><span>${esc(d)}</span></li>`).join('')}</ul></div>` : ''}
               <div class="feature-foot">
-                <div class="row">${s.specialsBadges.map((b) => `<span class="badge b-new">${esc(b)}</span>`).join('')}</div>
-                <span class="btn btn-lg g-coral">${esc(s.specialsCta)}</span>
+                <div class="row">${(zhuyin ? s.specialsBadgesZhuyin : s.specialsBadges).map((b) => `<span class="badge b-new">${esc(b)}</span>`).join('')}</div>
+                <span class="btn btn-lg ${zhuyin ? 'g-mint' : 'g-coral'}">${esc(zhuyin ? s.specialsCtaZhuyin : s.specialsCta)}</span>
               </div>
             </div>
-            ${xmas ? xmasDeco() : '<svg class="w-row" viewBox="0 0 354 48" aria-hidden="true" data-w-row="#EE7B6A"></svg>'}
+            ${xmas ? xmasDeco(zhuyin ? 'balls' : 'flags') : '<svg class="w-row" viewBox="0 0 354 48" aria-hidden="true" data-w-row="#EE7B6A"></svg>'}
           </a>`;
 }
 
