@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="{{htmlLang}}">
+  <head>
+    {{head}}
+  </head>
+
+  <body class="zhuyin-app woohop-game" data-game-mode="browse">
+    {{header}}
+
+    <!--
+      注音猜禮物：同一頁依網址分身分（app.js 的 route）
+        沒參數          首頁：介紹＋主辦開活動
+        ?e=代碼         填題（大家）
+        ?e=代碼&p=token 我的專屬頁（看自己的題目、抽到的注音、結果）
+        ?e=代碼&h=key   主辦頁（分享填題連結、名單、抽題、聚會當天揭曉）
+    -->
+    <main id="main" class="game-main">
+      <div class="view" id="view-home">
+        <div class="page-head">
+          <nav class="crumbs" aria-label="breadcrumb">
+            <a href="/{{lang}}/">{{crumbHome}}</a><span>›</span><a href="/{{lang}}/games/">{{crumbGames}}</a><span>›</span><span>{{navTitle}}</span>
+          </nav>
+          <h1>{{heroTitleHtml}}</h1>
+          <p>{{heroDesc}}</p>
+        </div>
+
+        <!-- 主辦上次開的活動還在（記在這支手機）：直接回去 -->
+
+        <!-- 第 1 步：設定人數（照破冰遊戲：步驟頭＋設定卡＋開始鍵） -->
+        <div class="lead-slot"></div>
+        <section class="panel setup-panel">
+          <span class="field-label">{{playersLabel}}</span>
+          <div class="stepper">
+            <button type="button" id="players-less" aria-label="{{playersLess}}">−</button>
+            <output id="players-value" aria-live="polite"></output>
+            <button type="button" id="players-more" aria-label="{{playersMore}}">+</button>
+          </div>
+          <p class="hint">{{playersHint}}</p>
+          <span class="field-label">{{budgetLabel}}</span>
+          <div class="budget-custom" id="budget-custom">
+            <input class="input" id="budget-min" value="300" type="number" inputmode="numeric" min="0" max="99999" placeholder="{{budgetMin}}" aria-label="{{budgetMin}}" />
+            <span>～</span>
+            <input class="input" id="budget-max" value="500" type="number" inputmode="numeric" min="0" max="99999" placeholder="{{budgetMax}}" aria-label="{{budgetMax}}" />
+            <span>{{budgetUnit}}</span>
+          </div>
+          <label class="switch hints-switch"><input type="checkbox" id="allow-hints" checked /><span class="track"></span>{{allowHintsLabel}}</label>
+        </section>
+        <button class="btn btn-lg btn-solid btn-block btn-start" id="create-event" type="button">{{createButton}}</button>
+        <p class="form-error" id="create-error" role="alert" hidden></p>
+        <p class="rules-link"><a class="link" href="{{base}}/{{lang}}/rules/">{{rulesLinkText}}</a></p>
+      </div>
+
+      <!-- 填題：暱稱、頭像、想要的東西 → 自動帶注音（可以改） -->
+      <div class="view" id="view-fill" hidden>
+        <section class="panel">
+          <h1>{{fillTitle}}</h1>
+          <p>{{fillDesc}}</p>
+
+          <span class="field-label">{{avatarLabel}}</span>
+          <div class="avatar-picker" id="avatar-picker" role="radiogroup" aria-label="{{avatarLabel}}"></div>
+          <label class="field-label" for="nickname">{{nicknameLabel}}</label>
+          <input class="input" id="nickname" type="text" autocomplete="nickname" maxlength="16" placeholder="{{nicknamePlaceholder}}" />
+
+          <label class="field-label" for="want">{{wantLabel}}</label>
+          <input class="input" id="want" type="text" maxlength="20" autocomplete="off" placeholder="{{wantPlaceholder}}" />
+          <p class="hint">{{wantHint}}</p>
+          <p class="budget-note" id="fill-budget" hidden></p>
+
+          <label class="field-label" for="zhuyin">{{zhuyinLabel}}</label>
+          <div class="zhuyin-field">
+            <input class="input zhuyin-input" id="zhuyin" type="text" maxlength="10" autocomplete="off" spellcheck="false" placeholder="ㄏㄈㄧ" />
+            <button class="btn btn-secondary" id="keypad-toggle" type="button" aria-expanded="false">{{keypadButton}}</button>
+          </div>
+          <div class="keypad" id="keypad" hidden></div>
+          <p class="hint" id="zhuyin-hint">{{zhuyinHint}}</p>
+
+          <div id="hint-block">
+            <label class="field-label" for="give-hint">{{hintLabel}}</label>
+            <input class="input" id="give-hint" type="text" maxlength="30" autocomplete="off" placeholder="{{hintPlaceholder}}" />
+            <p class="hint">{{hintHelp}}</p>
+          </div>
+
+          <label class="field-label" for="player-email">{{playerEmailLabel}}</label>
+          <input class="input" id="player-email" type="email" autocomplete="email" inputmode="email" placeholder="{{emailPlaceholder}}" />
+          <p class="hint">{{playerEmailHint}}</p>
+          <label class="check"><input type="checkbox" id="player-marketing" /> <span>{{marketingLabel}}</span></label>
+
+          <button class="btn btn-lg btn-solid btn-block" id="submit-entry" type="button">{{submitButton}}</button>
+          <button class="btn btn-lg btn-secondary btn-block" id="cancel-edit" type="button" hidden>{{cancelButton}}</button>
+          <p class="form-error" id="fill-error" role="alert" hidden></p>
+          <p class="hint privacy-note">{{privacyNote}} <a class="link" href="/{{lang}}/privacy/">{{privacyLink}}</a></p>
+        </section>
+      </div>
+
+      <!-- 我的專屬頁 -->
+      <div class="view" id="view-mine" hidden>
+        <!-- 抽好了：要準備的禮物 -->
+        <section class="panel target-card" id="target-card" hidden>
+          <span class="t-caption">{{targetLabel}}</span>
+          <div class="zhuyin-tiles big" id="target-tiles"></div>
+          <div class="event-notes"><p class="budget-note" id="target-hint" hidden></p><p class="budget-note" id="target-budget" hidden></p></div>
+          <ul class="target-tips">
+            {{targetTipsList}}
+          </ul>
+        </section>
+
+        <section class="panel play-status" id="mine-status">
+          <h1 id="mine-title"></h1>
+          <p id="mine-desc"></p>
+        </section>
+
+        <section class="panel" id="mine-results" hidden>
+          <h2>{{resultsHeading}}</h2>
+          <ol class="result-list" id="mine-result-list"></ol>
+        </section>
+
+        <section class="panel" id="mine-email" hidden>
+          <h2>{{resultEmailTitle}}</h2>
+          <p>{{resultEmailDesc}}</p>
+          <input class="input" id="result-email" type="email" autocomplete="email" inputmode="email" placeholder="{{emailPlaceholder}}" />
+          <label class="check"><input type="checkbox" id="result-marketing" /> <span>{{marketingLabel}}</span></label>
+          <button class="btn btn-lg btn-solid btn-block" id="send-result" type="button">{{sendResultButton}}</button>
+          <p class="hint" id="result-email-done" hidden>{{resultEmailDone}}</p>
+          <p class="form-error" id="result-email-error" role="alert" hidden></p>
+        </section>
+      </div>
+
+      <!-- 主辦頁 -->
+      <div class="view" id="view-host" data-screen="collect" hidden>
+        <!--
+          主辦頁一步一步帶（data-screen，app.js 的 hostScreen 決定）：
+            intro   第 2 步 怎麼玩（剛開好活動才出現）
+            collect 第 3 步 邀請大家出題：填題 QR、幾人填好、抽題
+            drawn   第 4 步 抽好了：這時才給主辦專用網址、填 Email 寄給自己、提醒聚會當天揭曉
+            rules / stage  第 5 步 聚會當天：說明規則 → 一題一題揭曉
+        -->
+        <div class="lead-slot" data-screen="intro collect drawn"></div>
+
+        <section class="host-intro" data-screen="intro">
+          <ol class="rule-cards" id="intro-cards"></ol>
+          <button class="btn btn-lg btn-solid btn-block" id="intro-next" type="button">{{introNextButton}}</button>
+        </section>
+
+        <section class="room-code-card share-card" data-screen="collect">
+          <span class="t-caption">{{fillLinkLabel}}</span>
+          <div class="qr qr-box" id="qr-box" role="img" aria-label="{{qrAlt}}"></div>
+          <div class="row share-actions">
+            <button class="btn btn-secondary btn-sm" id="copy-fill" type="button"><svg><use href="#i-copy"/></svg><span class="label">{{copyFillLink}}</span></button>
+            <button class="btn btn-secondary btn-sm" id="share-fill" type="button" hidden><svg><use href="#i-share"/></svg>{{shareButton}}</button>
+          </div>
+          <span class="t-small">{{fillShareHint}}</span>
+          <a class="link t-small" id="host-self-fill" href="#">{{hostSelfFill}}</a>
+        </section>
+
+        <section class="panel" data-screen="collect">
+          <div class="panel-head">
+            <h2>{{playersHeading}}</h2>
+            <span class="counter" id="player-count"></span>
+          </div>
+          <div class="progress player-progress" aria-hidden="true"><div id="player-bar"></div></div>
+          <ul class="player-list" id="player-list"></ul>
+          <p class="hint" id="players-empty">{{playersEmpty}}</p>
+          <button class="btn btn-lg btn-solid btn-block" id="draw" type="button">{{drawButton}}</button>
+          <p class="hint" id="draw-need"></p>
+        </section>
+
+        <!-- 抽好了：另一條「看題目連結」傳到群組（跟填題連結分開），沒留 Email 的人用填題的那支手機打開 -->
+        <section class="panel see-card" data-screen="drawn">
+          <h2>{{seeTitle}}</h2>
+          <p>{{seeDesc}}</p>
+          <div class="row share-actions">
+            <button class="btn btn-secondary btn-sm" id="copy-see" type="button"><svg><use href="#i-copy"/></svg><span class="label">{{copySeeLink}}</span></button>
+            <button class="btn btn-secondary btn-sm" id="share-see" type="button" hidden><svg><use href="#i-share"/></svg>{{shareButton}}</button>
+          </div>
+        </section>
+
+        <!-- 抽好了：這時才給主辦專用網址，填 Email 寄給自己，提醒聚會當天揭曉 -->
+        <section class="panel host-keep" data-screen="drawn">
+          <h2>{{hostKeepTitle}}</h2>
+          <p>{{hostKeepDesc}}</p>
+          <div class="row share-actions">
+            <button class="btn btn-secondary btn-sm" id="copy-host" type="button"><svg><use href="#i-copy"/></svg><span class="label">{{copyHostLink}}</span></button>
+          </div>
+          <div id="host-email-form">
+            <label class="field-label" for="host-email">{{hostEmailLabel}}</label>
+            <div class="host-email-form">
+              <input class="input" id="host-email" type="email" autocomplete="email" inputmode="email" placeholder="{{emailPlaceholder}}" />
+              <button class="btn btn-solid" id="host-email-send" type="button">{{sendHostLink}}</button>
+            </div>
+            <p class="form-error" id="host-email-error" role="alert" hidden></p>
+          </div>
+          <p class="email-state" id="host-email-state" hidden></p>
+        </section>
+
+        <section class="drawn-actions" data-screen="drawn">
+          <button class="btn btn-lg btn-solid btn-block" id="start-reveal" type="button">{{startRevealButton}}</button>
+          <button class="btn btn-ghost" id="undraw" type="button">{{undrawButton}}</button>
+        </section>
+        <!-- 整個流程最後一句提醒：活動保留到哪天 -->
+        <p class="hint center-hint keep-hint" id="host-expire" data-screen="drawn"></p>
+
+        <!-- 聚會當天第一步：說明規則（照破冰遊戲的帶領步驟：照著念＋插圖卡），只在這台電腦上，不改伺服器狀態 -->
+        <section class="host-rules" id="host-rules" data-screen="rules">
+          <div class="lead-slot"></div>
+          <ol class="rule-cards" id="rule-cards"></ol>
+          <button class="btn btn-lg btn-solid btn-block" id="rules-next" type="button">{{rulesNextButton}}</button>
+          <button class="btn btn-ghost" id="rules-back" type="button">{{rulesBackButton}}</button>
+        </section>
+
+        <!-- 聚會當天：一題一題揭曉（投到大螢幕） -->
+        <!-- 像 IG 限動：上面一格一題的進度條（翻頁用右下角按鈕或方向鍵） -->
+        <section class="reveal-stage" data-screen="stage">
+          <div class="story-bars" id="story-bars" aria-hidden="true"></div>
+          <p class="stage-no" id="stage-no"></p>
+          <div class="zhuyin-tiles huge" id="stage-tiles"></div>
+          <div class="stage-zhuyin" id="stage-zhuyin-part">
+            <p class="stage-say" id="stage-say"></p>
+            <p class="stage-hint" id="stage-hint"></p>
+          </div>
+          <div class="stage-answer" id="stage-answer" hidden>
+            <p class="stage-want" id="stage-want"></p>
+            <div class="stage-pair" id="stage-pair"></div>
+          </div>
+          <div class="stage-nav">
+            <button class="btn btn-secondary" id="stage-prev" type="button" aria-label="{{prevButton}}"><svg class="bar-arrow" aria-hidden="true"><use href="#i-back"/></svg><span class="bar-text"><b>{{prevButton}}</b></span></button>
+            <button class="btn btn-solid" id="stage-next" type="button"><span class="bar-text"><b id="stage-next-text"></b></span><svg class="bar-arrow is-next" aria-hidden="true"><use href="#i-back"/></svg></button>
+          </div>
+        </section>
+
+        <!-- 結算：照交換禮物拍賣會主畫面的卡片牆（一張一張歪歪彈出來） -->
+        <section class="done-stage" data-screen="done">
+          <div class="done-head">
+            <span class="done-art" id="done-art" aria-hidden="true"></span>
+            <div class="done-head-text">
+              <h1 class="done-title">{{doneTitle}}</h1>
+              <b class="done-merry">{{merryXmas}}</b>
+            </div>
+          </div>
+          <ol class="done-wall" id="host-result-list"></ol>
+          <button class="btn btn-secondary" id="back-to-stage" type="button">{{backToStage}}</button>
+        </section>
+      </div>
+
+      <div class="view" id="view-error" hidden>
+        <section class="panel center">
+          <h1 id="error-title">{{errorTitle}}</h1>
+          <p id="error-desc">{{errorDesc}}</p>
+          <a class="btn btn-lg btn-solid" href="{{base}}/{{lang}}/">{{backHome}}</a>
+        </section>
+      </div>
+    </main>
+
+    <!-- 送出題目前確認一次 -->
+    <!-- 聚會當天的大螢幕：沒有頂欄，改成歪一點的緞帶標題＋右上角音樂鍵（照交換禮物拍賣會主畫面） -->
+    <div class="stage-chrome">
+      <span class="stage-ribbon">{{stageRibbon}}</span>
+      <button class="btn btn-secondary btn-sm stage-music" id="stage-music" type="button"></button>
+      <p class="music-hint" id="music-hint" hidden>{{musicTap}}</p>
+    </div>
+    <!-- 公布答案、結算噴彩帶 -->
+    <div class="confetti" id="confetti" aria-hidden="true"></div>
+
+    <dialog class="modal" id="review-dialog">
+      <div class="m-body">
+        <h2>{{reviewTitle}}</h2>
+        <dl class="review-list" id="review-list"></dl>
+      </div>
+      <div class="m-actions">
+        <button class="btn btn-secondary" id="review-cancel" type="button">{{reviewBack}}</button>
+        <button class="btn btn-solid" id="review-ok" type="button">{{reviewOk}}</button>
+      </div>
+    </dialog>
+
+    <dialog class="modal" id="confirm-dialog">
+      <div class="m-body">
+        <h2 id="confirm-title"></h2>
+        <p id="confirm-desc"></p>
+      </div>
+      <div class="m-actions">
+        <button class="btn btn-secondary" id="confirm-cancel" type="button">{{cancelButton}}</button>
+        <button class="btn btn-danger" id="confirm-ok" type="button"></button>
+      </div>
+    </dialog>
+
+    {{footer}}
+
+    <script src="{{base}}/vendor/qrcode.js"></script>
+    <script>
+      window.T = {{stringsJson}};
+      window.AVATARS = {{avatarsJson}};
+      window.ZHUYIN = {
+        lang: '{{lang}}',
+        base: '{{base}}',
+        page: '',
+        siteOrigin: '{{siteOrigin}}',
+        workerOrigin: '{{workerOrigin}}',
+      };
+    </script>
+    <script src="{{base}}/header.js?v={{assetVersion}}"></script>
+    <script src="{{base}}/app.js?v={{assetVersion}}"></script>
+  </body>
+</html>

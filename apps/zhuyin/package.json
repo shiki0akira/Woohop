@@ -1,0 +1,21 @@
+{
+  "name": "woohop-zhuyin",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Woohop 注音猜禮物：交換禮物事前出注音題目、抽題，聚會當天大螢幕揭曉（Cloudflare Workers + Durable Objects）",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.js",
+    "test": "node --test test/*.test.js",
+    "dev": "npm run build && wrangler dev",
+    "dev:lan": "npm run build && wrangler dev --ip 0.0.0.0",
+    "deploy": "npm run build && wrangler deploy"
+  },
+  "devDependencies": {
+    "qrcode-generator": "^1.5.2",
+    "wrangler": "^4.170.0"
+  },
+  "dependencies": {
+    "pinyin-pro": "^3.29.5"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "woohop-zhuyin",
+  "main": "src/worker.js",
+  "compatibility_date": "2025-11-01",
+
+  // 跟兩真一假同一個做法：靜態頁跟 API 走同一個 Worker，dist 是 scripts/build.js 產生的
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "none",
+    "run_worker_first": ["/gift/zhuyin/api/*"]
+  },
+
+  "durable_objects": {
+    "bindings": [
+      { "name": "EVENT", "class_name": "ZhuyinEvent" },
+      { "name": "BANK", "class_name": "ZhuyinBank" }
+    ]
+  },
+
+  // SQLite backend 是 Durable Object 免費方案唯一支援的儲存層
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["ZhuyinEvent", "ZhuyinBank"] }],
+
+  // secret：MAIL_URL、MAIL_KEY（寄信，Apps Script）、BANK_EXPORT_KEY（匯出 Email 與題庫），用 wrangler secret put 設
+  "observability": { "enabled": true, "head_sampling_rate": 0.2 }
+}

@@ -1,0 +1,338 @@
+/*
+ * 注音猜禮物自己的樣式。色票、按鈕、彈窗、輸入框、頭像、QR 卡來自 Woohop 全站的
+ * woohop.css＋site.css＋game.css（唯一來源在 apps/homepage/assets，build 時複製進來），這裡只排這個遊戲的東西。
+ * 基本版面照兩真一假（apps/truths/app/app.css）。
+ */
+
+/* 代表色：黃（交換禮物那組） */
+.zhuyin-app { --game-edge: var(--yellow-edge); }
+
+#view-fill, #view-mine, #view-host, #view-error { padding-top: 20px; }
+.zhuyin-app [hidden] { display: none !important; }
+
+.zhuyin-app .center { text-align: center; display: grid; justify-items: center; gap: 12px; }
+.zhuyin-app .center h1 { margin: 0; font-size: 26px; }
+.zhuyin-app .center p { margin: 0; color: var(--muted); }
+.zhuyin-app .hint { margin: 8px 0 0; }
+.zhuyin-app .input { max-width: none; }
+.zhuyin-app .panel > .btn-block { margin-top: 16px; }
+.zhuyin-app .panel > .btn-block + .btn-block { margin-top: 10px; }
+.zhuyin-app .panel h1 { margin: 0 0 6px; font-size: clamp(22px, 5.5vw, 26px); font-weight: 900; }
+.zhuyin-app .panel h2 { margin: 0 0 6px; font-size: 19px; font-weight: 900; }
+.zhuyin-app .panel > p { margin: 0; color: var(--muted); text-wrap: pretty; }
+.zhuyin-app .check { margin-top: 8px; font-size: 15px; }
+.zhuyin-app .row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.rules-link { text-align: center; margin: 4px 0 0; }
+
+/* ---------- 首頁：怎麼玩 ---------- */
+.how-steps { display: grid; gap: 10px; margin: 10px 0 0; padding: 0; list-style: none; counter-reset: how; }
+.how-steps li { display: grid; grid-template-columns: 34px 1fr; column-gap: 12px; align-items: start; counter-increment: how; }
+.how-steps li::before {
+  content: counter(how); grid-row: span 2; width: 34px; height: 34px; border-radius: 50%;
+  display: grid; place-items: center; font-weight: 900; background: var(--yellow-face); border: 2px solid var(--yellow-edge); color: var(--yellow-text);
+}
+.how-steps b { font-size: 16px; }
+.how-steps span { color: var(--muted); font-size: 15px; }
+
+/* ---------- 頭像（照兩真一假） ---------- */
+.zhuyin-app .avatar-picker { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.zhuyin-app .avatar-option { min-width: 0; }
+.zhuyin-app .avatar-option svg.avatar { width: 100%; height: 100%; }
+.zhuyin-app svg.avatar { flex: none; border-radius: 50%; border: 2px solid var(--outline); box-sizing: border-box; display: block; }
+.person { display: inline-flex; align-items: center; gap: 8px; min-width: 0; font-weight: 800; }
+.person-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ---------- 填題：注音欄＋注音鍵盤 ---------- */
+.zhuyin-field { display: flex; gap: 8px; }
+.zhuyin-field .input { flex: 1; min-width: 0; }
+.zhuyin-field .btn { flex: none; }
+.zhuyin-input { font-size: 22px; font-weight: 900; letter-spacing: 4px; }
+.keypad { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; margin-top: 10px; }
+.key {
+  height: 44px; border-radius: var(--r-sm); border: 2px solid var(--edge-n); background: var(--surface);
+  font-size: 19px; font-weight: 800; color: var(--ink); cursor: pointer; padding: 0;
+}
+.key:active { transform: translateY(2px); }
+.key-wide { grid-column: span 2; }
+.privacy-note { font-size: 13px; }
+
+/* ---------- 注音方塊（我的題目、抽到的、大螢幕） ---------- */
+.zhuyin-tiles { display: flex; flex-wrap: wrap; gap: 6px; }
+.tile {
+  display: grid; place-items: center; width: 40px; height: 44px; border-radius: var(--r-sm);
+  background: var(--yellow-face); border: 2px solid var(--yellow-edge); box-shadow: 0 3px 0 var(--yellow-edge);
+  font-size: 22px; font-weight: 900; color: var(--ink);
+}
+.zhuyin-tiles.small { gap: 4px; }
+.zhuyin-tiles.small .tile { width: 28px; height: 32px; font-size: 16px; box-shadow: 0 2px 0 var(--yellow-edge); }
+.zhuyin-tiles.big { justify-content: center; gap: 10px; margin: 12px 0; }
+.zhuyin-tiles.big .tile { width: 64px; height: 72px; font-size: 38px; box-shadow: 0 5px 0 var(--yellow-edge); }
+.zhuyin-tiles.huge { justify-content: center; gap: clamp(10px, 2vw, 22px); }
+.zhuyin-tiles.huge .tile {
+  width: clamp(72px, 13vw, 150px); height: clamp(80px, 15vw, 170px); font-size: clamp(44px, 9vw, 100px);
+  border-width: 3px; border-radius: var(--r-md); box-shadow: 0 8px 0 var(--yellow-edge);
+}
+
+/* ---------- 我的專屬頁 ---------- */
+.target-card { text-align: center; background: var(--yellow-face); border-color: var(--yellow-edge); }
+.target-card .t-caption { font-size: 15px; font-weight: 900; color: var(--yellow-text); }
+.target-card .tile { background: var(--surface); }
+.target-tips { margin: 6px 0 0; padding: 0; list-style: none; display: grid; gap: 4px; font-size: 14px; color: var(--text-2, var(--muted)); }
+.play-status { text-align: center; }
+.play-status > p { color: var(--muted); }
+.play-status > .btn-block { margin-top: 18px; }
+.play-status > .btn-ghost { margin-top: 10px; }
+
+/* ---------- 結果清單（我的專屬頁、主辦頁） ---------- */
+.result-list { display: grid; gap: 10px; margin: 12px 0 0; padding: 0; list-style: none; }
+.result-row {
+  display: grid; gap: 6px; padding: 12px 14px; border-radius: var(--r-md);
+  border: 2px solid var(--edge-n); background: var(--surface);
+}
+.result-row.is-me { background: var(--yellow-face); border-color: var(--yellow-edge); }
+.result-row .want { font-size: 17px; font-weight: 900; }
+.pair { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 14px; }
+.pair svg.avatar { width: 28px; height: 28px; }
+.arrow { font-weight: 900; color: var(--muted); }
+
+/* ---------- 主辦頁 ---------- */
+.host-warn { background: var(--blue-face); border-color: var(--blue-edge); }
+.host-warn h2 { color: var(--blue-text); }
+.host-email-form { display: flex; gap: 8px; margin-top: 8px; }
+.host-email-form .input { flex: 1; min-width: 0; }
+.zhuyin-app .room-code-card { max-width: none; }
+.share-actions { justify-content: center; gap: 8px; }
+.share-actions .btn { margin-bottom: 3px; }
+.qr-box svg { display: block; width: 100%; height: 100%; }
+@media (min-width: 640px) {
+  .zhuyin-app .share-card {
+    grid-template-columns: 1fr auto; column-gap: 32px; row-gap: 12px;
+    grid-template-areas: 'cap qr' 'actions qr' 'hint qr' 'self qr';
+    justify-items: start; text-align: left; align-items: center; padding: 28px 32px;
+  }
+  .share-card > .t-caption { grid-area: cap; font-size: 17px; font-weight: 900; }
+  .share-card > .qr { grid-area: qr; width: 188px; height: 188px; }
+  .share-card > .share-actions { grid-area: actions; justify-content: flex-start; }
+  .share-card > .t-small { grid-area: hint; }
+  .share-card > .link { grid-area: self; }
+}
+.zhuyin-app .player-list { display: grid; gap: 8px; margin: 12px 0 0; padding: 0; list-style: none; max-width: none; }
+.zhuyin-app .player {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 10px;
+  border-radius: var(--r-md); border: 2px solid var(--edge-n); background: var(--surface);
+}
+.zhuyin-app .player svg.avatar { width: 36px; height: 36px; }
+.zhuyin-app .player .remove { --h: 32px; width: 32px; padding: 0; color: var(--muted); font-size: 20px; }
+#draw-need { text-align: center; margin-top: 12px; }
+
+/* ---------- 聚會當天：大螢幕揭曉 ---------- */
+.reveal-stage { display: grid; justify-items: center; gap: clamp(16px, 3vh, 32px); padding: clamp(12px, 3vh, 40px) 0; text-align: center; }
+.stage-no { margin: 0; font-weight: 900; color: var(--muted); font-size: clamp(15px, 2vw, 20px); }
+.stage-zhuyin, .stage-answer { display: grid; justify-items: center; gap: 14px; }
+.stage-say { margin: 0; max-width: 34ch; font-size: clamp(18px, 2.6vw, 28px); font-weight: 800; text-wrap: balance; }
+.stage-want { margin: 0; font-size: clamp(32px, 6vw, 72px); font-weight: 900; color: var(--yellow-text); }
+.stage-pair { display: flex; align-items: center; gap: clamp(16px, 4vw, 48px); flex-wrap: wrap; justify-content: center; }
+.pair-side { display: grid; justify-items: center; gap: 8px; }
+.pair-side .t-caption { font-weight: 900; }
+.pair-side svg.avatar { width: clamp(48px, 7vw, 80px); height: clamp(48px, 7vw, 80px); }
+.pair-side .person { flex-direction: column; font-size: clamp(17px, 2.4vw, 26px); }
+.stage-pair .arrow { font-size: clamp(24px, 4vw, 44px); }
+.stage-nav { display: flex; gap: 12px; }
+/* 揭曉時把頁尾藏起來，投影畫面只剩題目 */
+body.is-stage .site-footer, body.is-stage footer { display: none; }
+#back-to-stage { margin-top: 16px; }
+/* 抽好之後「開始揭曉」比名單重要，排到最上面 */
+.pair-side .t-caption { font-size: clamp(14px, 1.8vw, 18px); color: var(--muted); }
+/* 聚會當天的說明規則步驟（照破冰遊戲：步驟頭＋插圖卡） */
+.host-rules { display: grid; gap: 4px; }
+.host-rules .lead-slot { margin-bottom: 14px; }
+.host-rules .rule-cards { margin-bottom: 8px; }
+.host-rules #rules-back { justify-self: center; margin-top: 6px; }
+.reveal-stage .lead-slot { width: 100%; }
+/* 第 1 步設定人數、主辦頁一步一步帶 */
+.zhuyin-app .setup-panel { text-align: center; }
+.zhuyin-app .setup-panel .stepper { margin: 0 auto; }
+.center-hint { text-align: center; }
+#draw-need.is-ready { color: var(--mint-text); font-weight: 800; }
+.host-intro { display: grid; gap: 4px; }
+.host-keep h2 { color: var(--blue-text); }
+.host-keep { background: var(--blue-face); border-color: var(--blue-edge); }
+.email-state { margin: 12px 0 0; font-weight: 800; color: var(--mint-text); }
+/* 禮物預算 */
+.zhuyin-app .setup-panel .field-label { display: block; margin-top: 18px; font-weight: 900; }
+.zhuyin-app .budget-custom { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 8px auto 0; font-weight: 800; }
+.budget-custom input::-webkit-inner-spin-button, .budget-custom input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+.budget-custom input { -moz-appearance: textfield; }
+.zhuyin-app .budget-custom .input { width: 110px; flex: none; text-align: center; }
+/* 預算要顯眼：黃色膠囊（照全站 2px 線＋4px 底），在黃色的題目卡上改白底 */
+.budget-note {
+  display: inline-flex; align-items: center; gap: 6px; margin: 10px 0 0; padding: 6px 14px;
+  border-radius: var(--r-pill, 999px); background: var(--yellow-face); border: 2px solid var(--yellow-edge); border-bottom-width: 4px;
+  font-size: 16px; font-weight: 900; color: var(--ink);
+}
+.target-card .budget-note { background: var(--surface); }
+/* 聚會當天：像 IG 限動，上面一題一格進度條（點畫面不會換題，只用按鈕或方向鍵） */
+.reveal-stage { position: relative; padding-top: 8px; }
+.story-bars { display: flex; gap: 4px; width: 100%; }
+.story-bar { flex: 1; height: 5px; border-radius: 999px; background: var(--line, #0000001a); overflow: hidden; }
+.story-bar i { display: block; height: 100%; background: var(--ink); border-radius: inherit; transition: width .35s; }
+.reveal-stage > * { position: relative; z-index: 1; }
+.reveal-stage > .stage-nav, .reveal-stage > .story-bars { pointer-events: auto; }
+.reveal-stage.is-turning .stage-zhuyin, .reveal-stage.is-turning .stage-answer, .reveal-stage.is-turning #stage-tiles { animation: story-in .35s ease-out; }
+@keyframes story-in { from { opacity: 0; transform: translateY(12px) scale(.98); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .reveal-stage.is-turning * { animation: none !important; } }
+.zhuyin-app .setup-panel .stepper + .hint { margin-top: 14px; }
+.zhuyin-app .keep-hint { margin-top: 18px; font-size: 13px; }
+/* 填好人數：用全站 .progress（woohop.css），拿掉 420px 上限才會滿版 */
+.player-progress { max-width: none; margin-top: 10px; }
+/* 題目卡上提示、預算兩個膠囊排一列 */
+.event-notes { display: flex; flex-wrap: wrap; gap: 8px; }
+#fill-budget { margin: 14px 0 6px; }
+.event-notes:not(:has(p:not([hidden]))) { display: none; }
+.event-notes .budget-note { margin: 0; }
+.target-card .event-notes { justify-content: center; margin: 4px 0 8px; }
+.zhuyin-app .setup-panel .hints-switch { margin-top: 18px; }
+
+/* ---------- 12/07 老闆試玩後 ---------- */
+/* 送出前確認 */
+.review-list { display: grid; grid-template-columns: auto 1fr; gap: 8px 14px; margin: 12px 0 0; align-items: center; text-align: left; }
+.review-list dt { color: var(--muted); font-size: 14px; font-weight: 800; }
+.review-list dd { margin: 0; font-weight: 800; overflow-wrap: anywhere; }
+
+/* 主辦頁：填題連結卡不要撐太開，QR 跟著左邊內容的高度 */
+@media (min-width: 640px) {
+  .zhuyin-app .share-card { row-gap: 8px; align-content: start; padding: 22px 28px; grid-template-rows: repeat(4, auto); }
+  .share-card > .qr { grid-row: 1 / -1; align-self: center; width: 150px; height: 150px; }
+}
+/* 主辦網址卡：複製鈕靠左、間距收小 */
+.see-card .share-actions,
+.host-keep .share-actions { justify-content: flex-start; margin-top: 10px; }
+.host-keep .field-label { margin-top: 14px; }
+
+/* ---------- 聚會當天：天空藍背景＋飄雪（照交換禮物拍賣會主畫面） ---------- */
+body.is-stage { background: linear-gradient(180deg, #d6ecfa 0%, #eaf6fd 100%) fixed !important; }
+body.is-stage .game-main, body.is-stage main { position: relative; z-index: 1; }
+.snow { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.snow i { position: absolute; top: -30px; display: block; animation-name: snow-fall, snow-sway; animation-timing-function: linear, ease-in-out; animation-iteration-count: infinite; animation-direction: normal, alternate; }
+.snow i.dot { border-radius: 50%; background: #fff; }
+.snow i svg { display: block; width: 100%; height: 100%; }
+@keyframes snow-fall { from { transform: translateY(-30px); } to { transform: translateY(105vh); } }
+@keyframes snow-sway { from { margin-left: -14px; } to { margin-left: 14px; } }
+.confetti { position: fixed; inset: 0; z-index: 50; overflow: hidden; pointer-events: none; }
+.confetti i { position: absolute; display: block; border-radius: 2px; will-change: transform, opacity; }
+
+/* 揭曉畫面：一個畫面放得下，不捲動（大小跟著螢幕高度） */
+body.is-stage #view-host { padding-top: 8px; }
+.reveal-stage {
+  min-height: calc(100dvh - 110px); align-content: center; gap: clamp(8px, 2vh, 22px); padding: 8px 0 12px;
+  background: #fff; border: 3px solid #22222c; border-radius: 24px; box-shadow: 0 8px 0 #22222c; padding: 14px clamp(12px, 3vw, 32px) 18px; color: #22222c;
+}
+.reveal-stage .story-bars { position: relative; }
+.reveal-stage .story-bar { background: #0000001a; }
+.reveal-stage .story-bar i { background: #22222c; }
+.zhuyin-tiles.huge .tile {
+  width: min(13vw, 15vh, 150px); height: auto; aspect-ratio: .88; font-size: min(8.5vw, 10vh, 96px);
+  border-width: 3px; border-radius: var(--r-md); box-shadow: 0 min(1vh, 8px) 0 var(--yellow-edge);
+}
+.stage-say { max-width: none; font-size: clamp(18px, 3.4vh, 34px); text-wrap: nowrap; }
+.stage-hint { margin: 0; font-size: clamp(16px, 2.8vh, 28px); font-weight: 800; color: var(--muted); }
+.stage-hint.has-hint {
+  display: inline-block; padding: .3em .9em; border-radius: 999px; color: #22222c;
+  background: var(--yellow-face); border: 3px solid #22222c; box-shadow: 0 4px 0 #22222c;
+}
+.stage-want { font-size: clamp(32px, 8vh, 80px); }
+.pair-side svg.avatar { width: clamp(40px, 7vh, 64px); height: clamp(40px, 7vh, 64px); }
+.pair-side .person { font-size: clamp(16px, 2.6vh, 24px); }
+.stage-zhuyin { gap: clamp(6px, 1.4vh, 14px); }
+@media (max-width: 520px) { .stage-say { text-wrap: balance; } }
+
+/* 結算：卡片牆 */
+.done-stage { display: grid; gap: 16px; justify-items: center; }
+.done-head { display: flex; align-items: center; justify-content: center; gap: 14px; }
+.done-art { display: block; width: clamp(90px, 14vh, 150px); }
+.done-art svg { display: block; width: 100%; height: auto; overflow: visible; }
+.done-head-text { display: grid; justify-items: start; }
+.done-title { margin: 0; font-size: clamp(24px, 4vh, 40px); font-weight: 900; color: #22222c; }
+.done-merry { font-size: clamp(18px, 3vh, 32px); font-weight: 900; color: #d9473a; }
+.done-wall { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 16px; width: 100%; margin: 0; padding: 4px 4px 12px; list-style: none; }
+.wall-card {
+  display: grid; justify-items: center; align-content: start; gap: 8px; padding: 14px 10px; min-width: 0; text-align: center; color: #22222c;
+  background: #fff; border: 3px solid #22222c; border-radius: 18px; box-shadow: 0 6px 0 #22222c;
+  transform: rotate(var(--tilt, 0deg)); animation: wall-pop .5s cubic-bezier(.3, 1.6, .5, 1) both;
+}
+.wall-card .zhuyin-tiles { justify-content: center; }
+.wall-want { font-size: 20px; font-weight: 900; }
+.wall-card .pair { justify-content: center; font-size: 14px; }
+@keyframes wall-pop { from { opacity: 0; transform: translateY(18px) scale(.6) rotate(var(--tilt, 0deg)); } to { opacity: 1; transform: rotate(var(--tilt, 0deg)); } }
+@media (prefers-reduced-motion: reduce) { .wall-card { animation: none; } }
+/* 揭曉卡：進度條貼在卡片頂端，內容置中；注音方塊跟著螢幕高度放大 */
+.reveal-stage { min-height: calc(100dvh - 130px); box-sizing: border-box; padding-top: 40px; }
+.reveal-stage .story-bars { position: absolute; top: 16px; left: clamp(12px, 3vw, 32px); right: clamp(12px, 3vw, 32px); width: auto; }
+.zhuyin-tiles.huge .tile { width: min(15vw, 22vh, 170px); font-size: min(10vw, 14vh, 110px); }
+/* 人少時卡片大一點，置中排 */
+.done-wall { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); margin: 0 auto; }
+.wall-card { padding: 18px 12px; gap: 10px; }
+.wall-want { font-size: clamp(20px, 3vh, 28px); }
+.wall-card .pair svg.avatar { width: 34px; height: 34px; }
+
+/* 題目卡：提示、預算各一行 */
+.target-card .event-notes { flex-direction: column; align-items: center; }
+/* 抽好了：只留按鈕 */
+.drawn-actions { display: grid; justify-items: center; gap: 10px; }
+
+/* ---------- 大螢幕（12/07）：沒有頂欄、沒有白卡底；緞帶標題＋右上音樂鍵＋右下翻頁鍵，整個畫面不捲動 ---------- */
+.stage-chrome { display: none; }
+body.is-stage .game-bar-host, body.is-stage .nav-host { display: none; }
+body.is-stage .stage-chrome { display: block; }
+.stage-ribbon {
+  position: fixed; top: 34px; left: 50%; z-index: 5; transform: translateX(-50%) rotate(-3deg); white-space: nowrap;
+  padding: 6px 20px; background: #ee7b6a; color: #fff; font-size: clamp(16px, 2.6vh, 22px); font-weight: 900; letter-spacing: .08em;
+  border: 3px solid #22222c; border-radius: 10px; box-shadow: 0 4px 0 #22222c;
+}
+.stage-music { position: fixed; right: 20px; top: 24px; z-index: 6; }
+.music-hint { position: fixed; top: 78px; right: 20px; z-index: 6; margin: 0; padding: 6px 14px; border-radius: 999px; background: #22222c; color: #fff; font-size: 14px; font-weight: 800; }
+body.is-stage.is-reveal { overflow: hidden; }
+body.is-stage .done-stage { padding-top: 120px; }
+.reveal-stage {
+  position: fixed; inset: 0; z-index: 2; min-height: 0; margin: 0; box-sizing: border-box;
+  background: none; border: 0; border-radius: 0; box-shadow: none;
+  align-content: center; gap: clamp(8px, 2vh, 22px); padding: 96px 20px 96px;
+}
+.reveal-stage .story-bars { position: absolute; top: 12px; left: 20px; right: 20px; width: auto; }
+.reveal-stage .story-bar { background: #ffffff99; }
+.reveal-stage .stage-nav { position: fixed; right: 20px; bottom: 20px; z-index: 3; }
+/* 注音一定排同一排：方塊寬度照字數和螢幕寬高算 */
+.reveal-stage .zhuyin-tiles.huge {
+  flex-wrap: nowrap; --gap: min(16px, 2vw); gap: var(--gap);
+  --tw: min(calc((100vw - 40px - (var(--n, 3) - 1) * var(--gap)) / var(--n, 3)), 24vh, 180px);
+}
+.reveal-stage .zhuyin-tiles.huge .tile {
+  width: var(--tw); height: auto; aspect-ratio: .88; font-size: calc(var(--tw) * .62);
+  border-width: 3px; box-shadow: 0 calc(var(--tw) * .05) 0 var(--yellow-edge);
+}
+@media (max-width: 520px) {
+  .reveal-stage { padding: 90px 14px 90px; }
+  .reveal-stage .stage-nav { left: 14px; right: 14px; justify-content: flex-end; }
+  .stage-ribbon { left: 16px; transform: rotate(-3deg); }
+}
+/* 結算的格線不能被卡片牆撐寬（手機上會超出畫面） */
+.done-stage { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 520px) {
+  .done-wall { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }
+  .done-head { flex-direction: column; text-align: center; }
+  .done-head-text { justify-items: center; }
+}
+
+/* 揭曉畫面：送禮的人頭像放在「把你的禮物拿出來」前面；上下拉開一點（12/07） */
+.stage-zhuyin { gap: clamp(14px, 2.6vh, 26px); margin-top: clamp(6px, 1.6vh, 18px); }
+.stage-say { display: inline-flex; align-items: center; gap: .45em; }
+.stage-say svg.avatar { flex: none; width: 1.9em; height: 1.9em; }
+/* 翻頁鍵照拍賣會主畫面：平常兩顆方塊（圖示箭頭），滑鼠移上去才展開文字 */
+.reveal-stage .stage-nav .btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 60px; min-width: 0; min-height: 60px; padding: 0; border-width: 3px; }
+.reveal-stage .stage-nav .bar-text { display: none; }
+.reveal-stage .stage-nav:hover .btn, .reveal-stage .stage-nav:focus-within .btn { width: auto; padding: 6px 18px; }
+.reveal-stage .stage-nav:hover .bar-text, .reveal-stage .stage-nav:focus-within .bar-text { display: grid; }
+.bar-arrow { flex: none; width: 26px; height: 26px; }
+.bar-arrow.is-next { transform: rotate(180deg); }
+.bar-text b { font-size: 17px; font-weight: 900; }
+.reveal-stage .stage-nav .btn:disabled { opacity: .45; }
