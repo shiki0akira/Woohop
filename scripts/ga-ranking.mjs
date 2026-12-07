@@ -81,7 +81,10 @@ rows.forEach((r, i) => console.log(`${i + 1} | ${r.key} | ${r.hosts} | ${r.since
 
 const line = `  const RANK = [${rows.map((r) => `'${r.key}'`).join(', ')}];`;
 if (process.argv.includes('--write')) {
-  const next = site.replace(/(\/\/ RANK:BEGIN\n)[^\n]*(\n\s*\/\/ RANK:END)/, `$1${line}$2`);
+  // Windows 的 checkout 是 CRLF，換行要兩種都認；找不到標記就報錯，免得誤報「沒有變」
+  const marker = /(\/\/ RANK:BEGIN\r?\n)[^\r\n]*(\r?\n\s*\/\/ RANK:END)/;
+  if (!marker.test(site)) throw new Error('site.js 找不到 RANK:BEGIN／RANK:END 標記');
+  const next = site.replace(marker, `$1${line}$2`);
   if (next === site) console.log('\nRANK 沒有變，不用改');
   else {
     writeFileSync(SITE, next);

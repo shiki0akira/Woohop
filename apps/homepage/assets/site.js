@@ -49,7 +49,7 @@
    * 熱門 70%：近 28 天按下開始的主持人數 ÷ 上線天數（7～28）再開根號；新上線 30%：上線當天 1、14 天後歸零
    */
   // RANK:BEGIN
-  const RANK = ['reverse', 'roulette', 'undercover', 'avalon', 'buzzer', 'charades', 'seconds', 'password', 'bomb', 'drawing-relay', 'orchard', 'never', 'lineup', 'charades-relay', 'cup', 'statue', 'bamboo', 'match', 'stairs', 'bingo', 'truths', 'sneaky-artist'];
+  const RANK = ['reverse', 'gift-auction', 'avalon', 'seconds', 'buzzer', 'charades', 'roulette', 'undercover', 'drawing-relay', 'bomb', 'password', 'cup', 'orchard', 'charades-relay', 'bamboo', 'never', 'statue', 'stairs', 'match', 'sneaky-artist', 'lineup', 'bingo', 'truths'];
   // RANK:END
   const GAMES = [
     { key: 'match',   players: [5, 30], minutes: 8,  phones: 'each', purpose: ['know'],           color: '#F3A4FB' },
