@@ -465,7 +465,7 @@ function specialsPage(lang) {
           ${soon.length ? `<ul class="season-soon">${soon.map((x) => `<li><span class="badge b-soon">${esc(s.specialsSoon)}</span><span>${esc(x)}</span></li>`).join('')}</ul>` : ''}
         </section>`).join('');
   return `${head(s, lang, 'specials', title, desc, jsonLd(s, lang, 'specials', title, desc))}
-  <body>${navbar(s, lang, 'specials')}
+  <body class="specials-page">${navbar(s, lang, 'specials')}
       <main id="main">
         <div class="page-head">
           <h1>${esc(s.specialsH1)}</h1>

@@ -650,6 +650,7 @@
   @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .feature.xmas-green.is-xmas { background: linear-gradient(180deg, #13332a 0%, var(--mint-face) 100%); } }
   .feature.xmas-green.is-xmas .feature-foot .btn { --face: #2f8f6b; --edge: var(--mint-edge); --text: #fff; }
   .xd-balls { height: 44px; }
+  .feature.is-xmas .badge.b-new { background: var(--surface); } /* 標籤跟卡片同色會糊在一起，給白底（老闆 12/07） */
   .feature.xmas-green .badge.b-new { background: var(--surface); color: var(--mint-text); border-color: var(--mint-edge); }
   a.feature-link.mint:hover { box-shadow: 0 7px 0 var(--mint-edge); }
 
@@ -674,6 +675,9 @@
 /* 主打大卡整張是連結（2026-12-02 老闆）：左插圖（無底色無框）＋右文字兩塊，hover 整塊浮起、按鈕跟著亮 */
 /* 同一檔有好幾張大卡時（交換禮物：拍賣會＋注音猜禮物）彼此隔開 */
 .season > .feature + .feature { margin-top: 24px; }
+/* 特別企劃頁：開頭說明一行排完、跟第一個節日之間不要空一大塊（老闆 12/07） */
+.specials-page .page-head p { max-width: none; }
+.specials-page main > section.season:first-of-type { padding-top: 24px; }
 a.feature-link { display: grid; color: inherit; text-decoration: none; transition: transform .15s ease, box-shadow .15s ease; }
 @media (min-width: 760px) { a.feature-link { grid-template-columns: 240px 1fr; gap: 28px; } }
 a.feature-link .art-box { background: none !important; border: 0 !important; padding: 0; }
