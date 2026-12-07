@@ -18,8 +18,12 @@
   var PROFILE_KEY = 'web100-profile'; // 暱稱與頭像跟系列其他遊戲共用同一份
   var TOKEN_PREFIX = 'woohop-zhuyin-';
   var CODE_RE = /^[A-Z0-9]{6}$/;
-  var ZHUYIN_RE = /^[ㄅ-ㄩA-Z0-9]{1,10}$/; // 跟 src/zhuyin.js 一樣
-  var KEYS = 'ㄅㄆㄇㄈㄉㄊㄋㄌㄍㄎㄏㄐㄑㄒㄓㄔㄕㄖㄗㄘㄙㄧㄨㄩㄚㄛㄜㄝㄞㄟㄠㄡㄢㄣㄤㄥㄦ';
+  /* 題目縮寫依語言不同（src/codes.js）：edit＝自動帶、可以改（注音、拼音首字母）；
+   * auto＝照想要的東西直接算（초성、歐語字首＋空格）；reading＝日文填讀音、算成頭文字＋空格 */
+  var MODE = T.codeMode;
+  var EDIT_RE = LANG === 'zh-TW' ? /^[ㄅ-ㄩA-Z0-9]{1,10}$/ : /^[A-Z0-9]{1,10}$/; // 跟 src/codes.js 一樣
+  var EDIT_STRIP = LANG === 'zh-TW' ? /[^ㄅ-ㄩA-Z0-9]/g : /[^A-Z0-9]/g;
+  var KEYS = T.keypadKeys; // 只有注音有螢幕鍵盤
   var POLL_MS = 5000;
 
   var params = new URLSearchParams(location.search);
@@ -35,6 +39,7 @@
   var host = null; // 主辦頁資料（/host）
   var pollTimer = null;
   var zhuyinTouched = false; // 自己改過注音就不再自動蓋掉
+  var autoCode = ''; // auto／reading 模式算出來的題目
   var editing = false;
 
   function init() {
@@ -58,7 +63,7 @@
       'players-less', 'players-more', 'players-value',
       'intro-cards', 'intro-next', 'player-bar', 'host-email-error',
       'budget-min', 'budget-max', 'fill-budget', 'target-budget', 'hint-block', 'give-hint', 'allow-hints', 'target-hint', 'story-bars',
-      'avatar-picker', 'nickname', 'want', 'zhuyin', 'keypad-toggle', 'keypad', 'zhuyin-hint',
+      'avatar-picker', 'nickname', 'want', 'zhuyin', 'zhuyin-field', 'code-preview', 'keypad-toggle', 'keypad', 'zhuyin-hint',
       'player-email', 'player-marketing', 'submit-entry', 'cancel-edit', 'fill-error',
       'target-card', 'target-tiles', 'mine-status', 'mine-title', 'mine-desc',
       'mine-results', 'mine-result-list', 'mine-email', 'result-email', 'result-marketing', 'send-result',
@@ -195,7 +200,8 @@
 
   function dateText(ms) {
     var d = new Date(ms);
-    return d.getFullYear() + '/' + (d.getMonth() + 1) + '/' + d.getDate();
+    if (LANG === 'zh-TW') return d.getFullYear() + '/' + (d.getMonth() + 1) + '/' + d.getDate();
+    try { return d.toLocaleDateString(LANG, { year: 'numeric', month: 'short', day: 'numeric' }); } catch (e) { return d.toISOString().slice(0, 10); }
   }
 
   function confirmDialog(titleKey, descKey, okKey, vars) {
@@ -291,9 +297,29 @@
     return wrap;
   }
 
-  function tiles(target, text) {
+  // 「_」畫成空格子、空白是字跟字的間隔；有好幾個字時一個字包成一組，換行只在字跟字之間
+  // units（公布答案時）：跟題目一格一格對應的答案，空格子填進去、有字的格子換成原字（注音留在角落）
+  function tiles(target, text, units) {
     target.replaceChildren();
-    Array.from(text || '').forEach(function (ch) { target.append(node('span', 'tile', ch)); });
+    var words = String(text || '').split(' ');
+    var longest = 0;
+    words.forEach(function (word, wi) {
+      var box = words.length > 1 ? node('span', 'tile-word') : target;
+      Array.from(word).forEach(function (ch, ci) {
+        var unit = units && units[wi][ci];
+        if (!unit) { box.append(ch === '_' ? node('span', 'tile blank') : node('span', 'tile', ch)); return; }
+        var tile = node('span', ch === '_' ? 'tile filled' : 'tile', unit);
+        var len = Array.from(unit).length;
+        if (len > 1) tile.style.fontSize = 'calc(var(--tw, var(--s, 40px)) * ' + (0.95 / len).toFixed(2) + ')'; // Switch 這種一整段英文擠在一格
+        if (ch !== '_' && ch.toUpperCase() !== unit.toUpperCase()) tile.append(node('span', 'tile-code', ch));
+        box.append(tile);
+      });
+      longest = Math.max(longest, Array.from(word).length);
+      if (box !== target) target.append(box);
+    });
+    target.classList.toggle('words', words.length > 1);
+    target.classList.toggle('hangman', String(text || '').indexOf('_') >= 0); // 外語版：字首放大、空格縮小
+    target.style.setProperty('--w', Math.max(longest, 1));
   }
 
 
@@ -304,6 +330,8 @@
   var C = { yellow: '#FFC628', coral: '#fbbcb1', coralShade: '#f29b8c', blue: '#aebcf3', blueShade: '#8799E9', mint: '#a8dccb', mintShade: '#7cc9b1' };
   function artTile(x, y, w, ch) {
     var h = Math.round(w * 1.15);
+    // 「_」是外語版題目裡的空格子：虛線框
+    if (ch === '_') return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="6" fill="#fff" stroke="#22222c" stroke-width="2.5" stroke-dasharray="5 4"/>';
     return W.body('<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="6"/>', C.yellow, '', false) +
       '<text x="' + (x + w / 2) + '" y="' + (y + h / 2 + 1) + '" text-anchor="middle" dominant-baseline="central" font-size="' + Math.round(w * 0.6) + '" font-weight="900" fill="#22222c">' + ch + '</text>';
   }
@@ -331,10 +359,11 @@
       '<path d="M66 96l-6 18h40l-6-18" fill="' + C.blueShade + '" ' + W.K + '/>' +
       W.body('<rect x="14" y="12" width="132" height="86" rx="12"/>', C.blue, '<path d="M118 0h40v110h-40z" fill="' + C.blueShade + '"/>', false) +
       '<rect x="24" y="22" width="112" height="66" rx="6" fill="#fff" ' + W.K + '/>' +
-      artTile(34, 34, 28, 'ㄏ') + artTile(66, 34, 28, 'ㄈ') + artTile(98, 34, 28, 'ㄧ') +
+      artTile(34, 34, 28, AC[0]) + artTile(66, 34, 28, AC[1]) + artTile(98, 34, 28, AC[2]) +
       (face ? W.makeFace(face, 80, 108, 1) : '');
   }
 
+  var AC = Array.from(T.artChars); // 插圖方塊上的字（各語言自己的題目樣子）
   var RULE_ART = [
     // 先看注音：大螢幕一題注音
     function () { return artScreen(); },
@@ -367,21 +396,21 @@
       return W.ground + W.dot(14, 40, '#4FB59A', 4) + W.plus(150, 70, '#EE7B6A') +
         W.body('<rect x="22" y="44" width="54" height="74" rx="12"/>', C.blue, '<path d="M60 30h30v100h-30z" fill="' + C.blueShade + '"/>') +
         W.makeFace('happy', 49, 80, 1.8) +
-        artTile(72, 12, 24, 'ㄏ') + artTile(100, 22, 24, 'ㄈ') + artTile(128, 32, 24, 'ㄧ');
+        artTile(72, 12, 24, AC[0]) + artTile(100, 22, 24, AC[1]) + artTile(128, 32, 24, AC[2]);
     },
     // 抽題：兩張注音卡交換
     function () {
       var arrow = ' fill="none" stroke="#7489E6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"';
       return W.ground + W.dot(150, 100, C.yellow, 4) + W.plus(12, 96, '#EE7B6A') +
-        '<g transform="rotate(-8 46 74)">' + artTile(26, 48, 40, 'ㄏ') + '</g>' +
-        '<g transform="rotate(8 114 74)">' + artTile(94, 48, 40, 'ㄅ') + '</g>' +
+        '<g transform="rotate(-8 46 74)">' + artTile(26, 48, 40, AC[0]) + '</g>' +
+        '<g transform="rotate(8 114 74)">' + artTile(94, 48, 40, AC[3]) + '</g>' +
         '<path d="M46 36q34-30 68 0"' + arrow + '/><path d="M104 32l10 4l-2 -11"' + arrow + '/>';
     },
     // 照注音買禮物：禮物盒掛著注音吊牌
     function () {
       return W.ground + W.burst(26, 30, C.yellow) + W.dot(150, 96, '#4FB59A', 4) + W.ring(20, 84, '#EE7B6A') +
         artGift(44, 62, 'happy') +
-        '<path d="M75 40q30-8 46-16" fill="none" ' + W.K + '/>' + artTile(116, 10, 28, 'ㄏ');
+        '<path d="M75 40q30-8 46-16" fill="none" ' + W.K + '/>' + artTile(116, 10, 28, AC[0]);
     },
     // 聚會當天揭曉：大螢幕
     function () { return artScreen(); },
@@ -432,6 +461,8 @@
     // 填題：先確認活動還在、還在收題目
     api('/events/' + code)
       .then(function (info) {
+        // 填題連結一律用活動的語言開（題目縮寫的方式跟著活動語言走）
+        if (info.lang && info.lang !== LANG) { location.replace(BASE + '/' + info.lang + '/' + location.search); return; }
         if (info.phase !== 'collect') return showFatal('errorClosedTitle', 'errorClosedDesc');
         showBudget(el['fill-budget'], info.budget);
         eventHints = info.hints !== false;
@@ -506,6 +537,7 @@
   /* ---------- 填題 ---------- */
 
   function renderKeypad() {
+    if (!KEYS) { el['keypad-toggle'].hidden = true; return; }
     Array.from(KEYS).forEach(function (ch) {
       var b = node('button', 'key', ch);
       b.type = 'button';
@@ -529,18 +561,40 @@
   var zhuyinTimer = null;
   var zhuyinSeq = 0;
   function autoZhuyin() {
+    if (MODE === 'reading') {
+      // 想要的東西本來就是假名（ハンドクリーム）就直接當讀音
+      var want = el['want'].value.replace(/\s+/g, '');
+      if (!zhuyinTouched && /^[ぁ-ゖァ-ヶー]+$/.test(want)) { el['zhuyin'].value = want; updateCode(); }
+      return;
+    }
+    if (MODE === 'auto') return updateCode();
     if (zhuyinTouched) return;
     clearTimeout(zhuyinTimer);
     zhuyinTimer = setTimeout(function () {
       var text = el['want'].value.trim();
       var seq = (zhuyinSeq += 1);
       if (!text) { el['zhuyin'].value = ''; return; }
-      api('/zhuyin?text=' + encodeURIComponent(text)).then(function (data) {
+      api('/zhuyin?lang=' + LANG + '&text=' + encodeURIComponent(text)).then(function (data) {
         if (seq !== zhuyinSeq || zhuyinTouched) return;
         el['zhuyin'].value = data.zhuyin || '';
         el['zhuyin-hint'].textContent = data.zhuyin ? T.zhuyinAuto : T.zhuyinHint;
       }).catch(function () {});
     }, 350);
+  }
+
+  // auto／reading 模式：伺服器算好的題目畫在輸入框下面（跟送出時算的是同一套）
+  function updateCode() {
+    clearTimeout(zhuyinTimer);
+    zhuyinTimer = setTimeout(function () {
+      var text = (MODE === 'reading' ? el['zhuyin'].value : el['want'].value).trim();
+      var seq = (zhuyinSeq += 1);
+      if (!text) { autoCode = ''; tiles(el['code-preview'], ''); return; }
+      api('/zhuyin?lang=' + LANG + '&text=' + encodeURIComponent(text)).then(function (data) {
+        if (seq !== zhuyinSeq) return;
+        autoCode = data.zhuyin || '';
+        tiles(el['code-preview'], autoCode);
+      }).catch(function () {});
+    }, 300);
   }
 
   function bindFill() {
@@ -549,12 +603,17 @@
       if (option) option.replaceChildren(avatarSvg('initial', 56, el['nickname'].value));
     });
     el['want'].addEventListener('input', autoZhuyin);
-    el['zhuyin'].addEventListener('input', function () {
+    el['zhuyin'].addEventListener('input', function (event) {
       zhuyinTouched = el['zhuyin'].value.trim() !== '';
-      // 只留注音、英文、數字；英文轉大寫
-      var clean = el['zhuyin'].value.toUpperCase().replace(/[^ㄅ-ㄩA-Z0-9]/g, '');
+      if (MODE === 'reading') return updateCode(); // 日文輸入法選字中不能動輸入框
+      if (event.isComposing) return;
+      // 只留注音（或拼音字母）、英文、數字；英文轉大寫
+      var clean = el['zhuyin'].value.toUpperCase().replace(EDIT_STRIP, '');
       if (clean !== el['zhuyin'].value) el['zhuyin'].value = clean;
     });
+    // auto 模式不用填，只顯示算出來的；reading 模式填讀音、下面顯示算出來的
+    el['zhuyin-field'].hidden = MODE === 'auto';
+    el['code-preview'].hidden = MODE === 'edit';
     el['keypad-toggle'].addEventListener('click', function () {
       var open = el['keypad'].hidden;
       el['keypad'].hidden = !open;
@@ -581,8 +640,10 @@
       currentAvatar = entry.avatar;
       renderAvatarPicker();
       el['want'].value = entry.want;
-      el['zhuyin'].value = entry.zhuyin;
+      el['zhuyin'].value = MODE === 'reading' ? entry.reading || '' : entry.zhuyin;
       zhuyinTouched = true;
+      autoCode = entry.zhuyin;
+      tiles(el['code-preview'], autoCode);
     }
     el['hint-block'].hidden = !eventHints;
     el['give-hint'].value = entry ? entry.hint || '' : '';
@@ -594,7 +655,8 @@
       name: el['nickname'].value.trim(),
       avatar: currentAvatar,
       want: el['want'].value.trim(),
-      zhuyin: el['zhuyin'].value.trim(),
+      zhuyin: MODE === 'edit' ? el['zhuyin'].value.trim() : autoCode,
+      reading: MODE === 'reading' ? el['zhuyin'].value.trim() : '',
       hint: eventHints ? el['give-hint'].value.trim() : '',
       email: el['player-email'].value.trim(),
       marketing: el['player-marketing'].checked,
@@ -603,7 +665,8 @@
     el['fill-error'].hidden = true;
     if (!body.name) return showError(el['fill-error'], T.errorNameRequired);
     if (!body.want) return showError(el['fill-error'], T.errorWantRequired);
-    if (!ZHUYIN_RE.test(body.zhuyin)) return showError(el['fill-error'], T.errorZhuyinInvalid);
+    if (MODE === 'reading' && !body.reading) return showError(el['fill-error'], T.errorReadingInvalid);
+    if (MODE === 'edit' ? !EDIT_RE.test(body.zhuyin) : !body.zhuyin) return showError(el['fill-error'], MODE === 'reading' ? T.errorReadingInvalid : T.errorZhuyinInvalid);
     if (eventHints && !body.hint) return showError(el['fill-error'], T.errorHintRequired);
     reviewEntry(body).then(function (ok) { if (ok) sendEntry(body); });
   }
@@ -732,11 +795,14 @@
     (items || []).forEach(function (it) {
       var li = node('li', 'result-row');
       if (highlightName && (it.owner.name === highlightName || it.buyer.name === highlightName)) li.classList.add('is-me');
+      // 跟大螢幕的結算卡一樣：答案填進格子，切不出格子才另外寫想要的東西（老闆 12/07）
       var z = node('div', 'zhuyin-tiles small');
-      tiles(z, it.zhuyin);
+      var units = answerTiles(z, it);
       var pair = node('div', 'pair');
       pair.append(personEl(it.buyer, 28), node('span', 'arrow', '→'), personEl(it.owner, 28));
-      li.append(z, node('span', 'want', it.want), pair);
+      li.append(z);
+      if (!units) li.append(node('span', 'want', it.want));
+      li.append(pair);
       target.append(li);
     });
   }
@@ -1000,6 +1066,7 @@
     var onStage = screen === 'stage' || screen === 'done';
     document.body.classList.toggle('is-stage', onStage);
     document.body.classList.toggle('is-reveal', screen === 'stage'); // 揭曉畫面固定一整個螢幕，不捲動
+    document.body.classList.toggle('is-done', onStage && screen === 'done');
     syncMusic(onStage);
     if (onStage) startSnow(); else stopSnow();
     stageTheme(onStage);
@@ -1087,13 +1154,117 @@
       var card = node('li', 'wall-card');
       card.style.animationDelay = (0.15 + i * Math.min(0.12, 2.4 / n)) + 's';
       card.style.setProperty('--tilt', ((i % 3) - 1) * 1.6 + 'deg');
-      var z = node('div', n > 12 ? 'zhuyin-tiles small' : 'zhuyin-tiles');
-      tiles(z, it.zhuyin);
+      // 答案直接填進格子、排成一排（老闆 12/07：不用再另外寫一行想要的東西）；切不出格子才退回文字
+      var z = node('div', 'zhuyin-tiles one-row');
+      var units = answerTiles(z, it);
       var pair = node('div', 'pair');
       pair.append(personEl(it.buyer, 34), node('span', 'arrow', '→'), personEl(it.owner, 34));
-      card.append(z, node('b', 'wall-want', it.want), pair);
+      card.append(z);
+      if (!units) card.append(node('b', 'wall-want', it.want));
+      card.append(pair);
       wall.append(card);
     });
+    layoutWall();
+    requestAnimationFrame(layoutWall); // 剛切到結算畫面時版面還沒排好，下一格再算一次
+  }
+
+  // 結算的答案方塊（大螢幕卡片、玩家結果頁共用）：答案填進格子；字母語言一個單字一個方塊就好（老闆 12/07）
+  function answerTiles(z, it) {
+    var units = answerUnits(it);
+    if (units && String(it.zhuyin).indexOf('_') >= 0) {
+      z.classList.add('word-tiles');
+      units.forEach(function (w) { z.append(node('span', 'tile filled word', w.join(''))); });
+    } else tiles(z, it.zhuyin, units);
+    return units;
+  }
+
+  /* 大螢幕結算不捲動（老闆 12/07，最多 40 人）：照可用的寬高試每一種欄數，挑卡片最大的排法 */
+  // 結算卡的一排方塊：照卡片實際寬度算方塊大小（--rs），整排塞得下、不換行
+  function fitRows(root) {
+    // 好幾個字時一個字一行（老闆 12/07），方塊大小照最長那個字
+    root.querySelectorAll('.zhuyin-tiles.one-row').forEach(function (z) {
+      if (z.classList.contains('word-tiles')) {
+        // 單字方塊：照最長的單字算字級，塞進卡片寬度
+        var maxLen = Math.max.apply(null, Array.prototype.map.call(z.children, function (t) { return Array.from(t.textContent).length; }).concat([1]));
+        var room = (z.closest('.wall-card') || z).clientWidth * 0.86; // 用卡片寬度算，方塊本身寬度會跟著字變
+        z.style.setProperty('--rs', Math.max(8, Math.min(44, room * 0.17, room / (maxLen * 0.6 + 0.8) / 0.7)) + 'px');
+        return;
+      }
+      var groups = z.querySelectorAll('.tile-word');
+      var longest = groups.length ? Math.max.apply(null, Array.prototype.map.call(groups, function (g) { return g.children.length; })) : z.querySelectorAll('.tile').length;
+      var room = z.clientWidth - (longest - 1) * 4 - 4;
+      z.style.setProperty('--rs', Math.max(8, Math.min(44, room / Math.max(1, longest))) + 'px');
+    });
+  }
+
+  function layoutWall() {
+    var wall = el['host-result-list'];
+    if (document.body.classList.contains('is-stage') && wall.children.length && innerWidth <= 720) {
+      // 手機看結算：兩欄、往下捲，卡片大小一樣照 --cw 算（老闆 12/07）
+      var mcw = Math.floor((wall.clientWidth - 12) / 2);
+      wall.style.maxWidth = '';
+      wall.style.gridTemplateColumns = 'repeat(2, ' + mcw + 'px)';
+      wall.style.setProperty('--cw', mcw + 'px');
+      fitRows(wall);
+      return;
+    }
+    if (!document.body.classList.contains('is-stage') || !wall.children.length) {
+      wall.style.removeProperty('grid-template-columns');
+      wall.style.removeProperty('--cw');
+      fitRows(wall);
+      return;
+    }
+    var n = wall.children.length;
+    var W = wall.clientWidth, H = wall.clientHeight, gap = 14;
+    var maxRows = Math.max.apply(null, Array.prototype.map.call(wall.querySelectorAll('.zhuyin-tiles.one-row'), function (z) { return z.querySelectorAll('.tile-word').length || (z.classList.contains('word-tiles') ? z.children.length : 1); }).concat([1]));
+    var best = 0, bestCols = 1;
+    for (var cols = 1; cols <= n; cols += 1) {
+      var rows = Math.ceil(n / cols);
+      var cw = (W - (cols - 1) * gap) / cols;
+      var ch = (H - (rows - 1) * gap) / rows;
+      var size = Math.min(cw, ch / (0.42 + 0.2 * maxRows), 300); // 卡片高約是寬的 0.62（每多一行字多 0.2）
+      if (size > best) { best = size; bestCols = cols; }
+    }
+    wall.style.maxWidth = '';
+    wall.style.gridTemplateColumns = 'repeat(' + bestCols + ', ' + Math.floor(best) + 'px)';
+    wall.style.setProperty('--cw', Math.floor(best) + 'px');
+    wall.classList.toggle('compact', best < 210); // 卡片窄時拿掉頭像，名字才放得下（老闆 12/07，1024 寬）
+    fitRows(wall);
+  }
+  window.addEventListener('resize', function () { if (host && host.phase === 'done') layoutWall(); });
+
+  /* 公布答案時把答案切成跟題目一樣的格子（src/codes.js 的反過來）：對不上就回 null，只顯示文字 */
+  function answerUnits(it) {
+    var code = String(it.zhuyin || '');
+    var want = String(it.want || '');
+    var words;
+    if (LANG === 'ja') {
+      words = [Array.from(String(it.reading || ''))];
+    } else if (code.indexOf('_') >= 0) {
+      words = want.split(/[\s\-–—_\/+&]+/).filter(Boolean).map(function (w) {
+        var letters = Array.from(w).filter(function (ch) { return /[\p{L}\p{N}]/u.test(ch); });
+        if (letters.length) letters[0] = letters[0].toLocaleUpperCase().length === 1 ? letters[0].toLocaleUpperCase() : letters[0];
+        return letters;
+      }).filter(function (w) { return w.length; });
+    } else {
+      // 中文、韓文：一個字一格，英文數字連在一起算一格；韓文照空白分字
+      var split = LANG === 'ko' ? want.split(/\s+/) : [want];
+      words = split.map(function (w) {
+        var out = [];
+        var run = '';
+        Array.from(w).forEach(function (ch) {
+          if (/[A-Za-z0-9]/.test(ch)) { run += ch; return; }
+          if (run) { out.push(run); run = ''; }
+          if (/[\p{Script=Han}\p{Script=Hangul}]/u.test(ch)) out.push(ch);
+        });
+        if (run) out.push(run);
+        return out;
+      }).filter(function (w) { return w.length; });
+    }
+    var codeWords = code.split(' ');
+    if (words.length !== codeWords.length) return null;
+    for (var i = 0; i < words.length; i += 1) if (words[i].length !== Array.from(codeWords[i]).length) return null;
+    return words;
   }
 
   function renderStage() {
@@ -1110,9 +1281,12 @@
       bar.append(fill);
       el['story-bars'].append(bar);
     });
-    tiles(el['stage-tiles'], it.zhuyin);
-    el['stage-tiles'].style.setProperty('--n', it.zhuyin.length); // 注音排同一排，字多就縮
     var answer = r.stage === 'answer';
+    tiles(el['stage-tiles'], it.zhuyin, answer ? answerUnits(it) : null); // 公布答案：答案直接填進格子
+    // 注音排同一排，字多就縮；外語好幾個字時一個字一行（--n 是最長那個字的格數、--rows 是幾行），方塊才不會太小
+    var words = String(it.zhuyin).split(' ');
+    el['stage-tiles'].style.setProperty('--n', Math.max.apply(null, words.map(function (w) { return Array.from(w).length; })));
+    el['stage-tiles'].style.setProperty('--rows', words.length);
     el['stage-zhuyin-part'].hidden = answer;
     el['stage-answer'].hidden = !answer;
     el['stage-say'].replaceChildren(avatarSvg(it.buyer.avatar, 56, it.buyer.name), node('span', '', t('stageSay', { name: it.buyer.name })));
@@ -1131,7 +1305,32 @@
     el['stage-next-text'].textContent = nextText;
     el['stage-next'].setAttribute('aria-label', nextText);
     el['stage-prev'].disabled = r.k === 0 && !answer;
+    fitStage();
   }
+
+  // 揭曉畫面塞不下（矮螢幕、外語兩行字）就把方塊一點一點縮小，不要蓋到上面的緞帶（老闆 12/07，1024 寬）
+  function fitStage() {
+    var z = el['stage-tiles'];
+    var stage = z.closest('.reveal-stage');
+    if (!stage || !document.body.classList.contains('is-stage')) return;
+    var fit = 1;
+    z.style.setProperty('--fit', fit);
+    // 置中排版塞不下時會往上下兩邊溢出（scrollHeight 量不到上面那截），所以直接比內容跟留白的位置
+    var cs = getComputedStyle(stage);
+    function overflowing() {
+      var kids = Array.prototype.filter.call(stage.children, function (c) { return c.offsetParent && getComputedStyle(c).position !== 'fixed' && getComputedStyle(c).position !== 'absolute'; });
+      if (!kids.length) return false;
+      var box = stage.getBoundingClientRect();
+      var top = Math.min.apply(null, kids.map(function (c) { return c.getBoundingClientRect().top; }));
+      var bottom = Math.max.apply(null, kids.map(function (c) { return c.getBoundingClientRect().bottom; }));
+      return top < box.top + parseFloat(cs.paddingTop) - 1 || bottom > box.bottom - parseFloat(cs.paddingBottom) + 1;
+    }
+    for (var i = 0; i < 12 && overflowing() && fit > 0.3; i += 1) {
+      fit *= 0.88;
+      z.style.setProperty('--fit', fit.toFixed(3));
+    }
+  }
+  window.addEventListener('resize', function () { if (host && host.phase === 'revealing') fitStage(); });
 
   function stageNext() {
     var r = host.reveal;

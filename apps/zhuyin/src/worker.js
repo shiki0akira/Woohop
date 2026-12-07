@@ -5,19 +5,19 @@
  *   POST /gift/zhuyin/api/events/:code/join      填題 → { token }
  *   GET/POST /gift/zhuyin/api/events/:code/me?p= 玩家自己的頁
  *   GET/POST /gift/zhuyin/api/events/:code/host?h= 主辦頁（名單、抽題、揭曉）
- *   GET  /gift/zhuyin/api/zhuyin?text=           想要的東西 → 注音（填題時自動帶，可以改）
+ *   GET  /gift/zhuyin/api/zhuyin?lang=&text=     想要的東西 → 題目縮寫（注音／拼音首字母／초성／字首；日文 text 是讀音）
  *   GET  /gift/zhuyin/api/bank/export?key=       匯出 Email 與匿名題目（BANK_EXPORT_KEY）
  *   /gift/zhuyin/ 依語言轉址到 /gift/zhuyin/{lang}/
  */
 import { ZhuyinEvent } from './event.js';
 import { ZhuyinBank } from './bank.js';
-import { toZhuyin } from './zhuyin.js';
+import { suggestCode } from './codes.js';
 
 export { ZhuyinEvent, ZhuyinBank };
 
 const BASE = '/gift/zhuyin';
-// 先只有繁中（新遊戲先做 zh-TW，老闆確認再補）。跟 app/strings.js 的 LANGS 一致
-const LANGS = ['zh-TW'];
+// 跟 app/strings.js 的 LANGS 一致；各語言的縮寫方式在 codes.js
+const LANGS = ['zh-TW', 'en', 'de', 'fr', 'ja', 'ko', 'es', 'zh-CN'];
 const DEFAULT_LANG = 'zh-TW';
 
 // 活動代碼放在要分享的連結裡，不用手打，比房間代碼長，猜不到
@@ -43,7 +43,7 @@ export default {
     }
 
     if (url.pathname === `${BASE}/api/zhuyin`) {
-      return withCors(json({ zhuyin: toZhuyin(url.searchParams.get('text')) }), cors);
+      return withCors(json({ zhuyin: suggestCode(LANGS.includes(url.searchParams.get('lang')) ? url.searchParams.get('lang') : DEFAULT_LANG, url.searchParams.get('text')) }), cors);
     }
 
     if (url.pathname === `${BASE}/api/bank/export`) {
@@ -114,6 +114,22 @@ function pickLang(request) {
   const cookie = request.headers.get('Cookie') || '';
   const saved = cookie.match(/(?:^|;\s*)web100_lang=([^;]+)/);
   if (saved && LANGS.includes(decodeURIComponent(saved[1]))) return decodeURIComponent(saved[1]);
+
+  const header = request.headers.get('Accept-Language') || '';
+  for (const part of header.split(',')) {
+    const tag = part.split(';')[0].trim().toLowerCase();
+    if (!tag) continue;
+    const exact = LANGS.find((lang) => lang.toLowerCase() === tag);
+    if (exact) return exact;
+    // 中文要看地區才知道要繁體還是簡體，不能只看 zh 前綴
+    if (tag.startsWith('zh')) {
+      if (tag === 'zh-cn' || tag === 'zh-sg' || tag === 'zh-hans') return 'zh-CN';
+      return 'zh-TW';
+    }
+    // de-AT、fr-CA、es-MX 這類地區變體歸到主要語言
+    const base = LANGS.find((lang) => !lang.includes('-') && tag.startsWith(lang + '-'));
+    if (base) return base;
+  }
   return DEFAULT_LANG;
 }
 

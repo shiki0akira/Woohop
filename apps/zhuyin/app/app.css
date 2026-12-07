@@ -72,6 +72,38 @@
   width: clamp(72px, 13vw, 150px); height: clamp(80px, 15vw, 170px); font-size: clamp(44px, 9vw, 100px);
   border-width: 3px; border-radius: var(--r-md); box-shadow: 0 8px 0 var(--yellow-edge);
 }
+/* 外語版的題目：「_」是空格子、好幾個字時一個字一組（Scented Candle → S______ C_____）。
+ * 字多就把方塊縮小，排不下才在字跟字之間換行 */
+.tile.blank { background: transparent; border-style: dashed; box-shadow: none; }
+.tile-word { display: flex; gap: inherit; }
+.zhuyin-tiles.words { column-gap: 16px; }
+.zhuyin-tiles.small.words { column-gap: 10px; }
+.zhuyin-tiles:not(.huge) { container-type: inline-size; width: 100%; }
+.zhuyin-tiles:not(.huge) .tile {
+  --s: min(var(--max, 40px), calc((100cqi - (var(--w, 1) - 1) * var(--g, 6px)) / var(--w, 1)));
+  width: var(--s); height: calc(var(--s) * 1.12); font-size: calc(var(--s) * .56);
+}
+.zhuyin-tiles.small { --max: 28px; --g: 4px; }
+.zhuyin-tiles.big { --max: 64px; --g: 10px; }
+.zhuyin-tiles.big .tile { font-size: calc(var(--s) * .6); }
+/* 外語版（有空格子）：間距縮小，字首那格放大 1.3 倍當提示，其他框框照剩下的空間縮 */
+.zhuyin-tiles.hangman:not(.huge) { --g: 4px; gap: 8px 4px; align-items: center; }
+.zhuyin-tiles.hangman .tile-word { align-items: center; }
+.zhuyin-tiles.hangman:not(.huge) .tile {
+  --s: min(var(--max, 40px), calc((100cqi - (var(--w, 1) - 1) * var(--g)) / (var(--w, 1) + .3)));
+}
+.zhuyin-tiles.hangman:not(.huge) .tile:not(.blank):not(.filled) {
+  width: calc(var(--s) * 1.3); height: calc(var(--s) * 1.3 * 1.12); font-size: calc(var(--s) * 1.3 * .56);
+}
+.zhuyin-tiles.big.hangman { --max: 44px; }
+.code-preview { margin: 10px 0 4px; }
+/* 公布答案：空格子填上答案（白底實線、彈一下），有字的格子換成原字、注音縮在左上角 */
+.tile { position: relative; }
+.tile.filled { background: #fff; border-style: solid; color: #22222c; animation: tile-pop .35s ease backwards; }
+.tile-code { position: absolute; top: 4%; left: 9%; font-size: .3em; line-height: 1; color: var(--yellow-text, #7a5a12); }
+@keyframes tile-pop { from { transform: scale(.6); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .tile.filled { animation: none; } }
+.target-card .tile.blank { background: transparent; }
 
 /* ---------- 我的專屬頁 ---------- */
 .target-card { text-align: center; background: var(--yellow-face); border-color: var(--yellow-edge); }
@@ -198,6 +230,9 @@ body.is-stage .site-footer, body.is-stage footer { display: none; }
 .review-list { display: grid; grid-template-columns: auto 1fr; gap: 8px 14px; margin: 12px 0 0; align-items: center; text-align: left; }
 .review-list dt { color: var(--muted); font-size: 14px; font-weight: 800; }
 .review-list dd { margin: 0; font-weight: 800; overflow-wrap: anywhere; }
+/* 確認框是內容撐寬的，題目方塊要給一個寬度（不然縮成一點一點）；按鈕字不斷行 */
+.review-list dd.zhuyin-tiles { min-width: min(240px, 55vw); }
+#review-dialog .btn { white-space: nowrap; }
 
 /* 主辦頁：填題連結卡不要撐太開，QR 跟著左邊內容的高度 */
 @media (min-width: 640px) {
@@ -298,13 +333,17 @@ body.is-stage .done-stage { padding-top: 120px; }
   background: none; border: 0; border-radius: 0; box-shadow: none;
   align-content: center; gap: clamp(8px, 2vh, 22px); padding: 96px 20px 96px;
 }
+/* 寬螢幕的翻頁鍵在右下角、不會跟置中的內容撞到，下面不用留那麼多白（矮螢幕才放得下兩行字） */
+@media (min-width: 768px) { .reveal-stage { padding: 88px 20px 24px; } }
 .reveal-stage .story-bars { position: absolute; top: 12px; left: 20px; right: 20px; width: auto; }
 .reveal-stage .story-bar { background: #ffffff99; }
 .reveal-stage .stage-nav { position: fixed; right: 20px; bottom: 20px; z-index: 3; }
 /* 注音一定排同一排：方塊寬度照字數和螢幕寬高算 */
+.reveal-stage .zhuyin-tiles.huge .tile-word { gap: var(--gap); }
+.reveal-stage .zhuyin-tiles.huge.words { flex-direction: column; align-items: center; row-gap: calc(var(--tw) * .22); }
 .reveal-stage .zhuyin-tiles.huge {
   flex-wrap: nowrap; --gap: min(16px, 2vw); gap: var(--gap);
-  --tw: min(calc((100vw - 40px - (var(--n, 3) - 1) * var(--gap)) / var(--n, 3)), 24vh, 180px);
+  --tw: calc(min(calc((100vw - 40px - (var(--n, 3) - 1) * var(--gap)) / var(--n, 3)), calc(24vh * 1.6 / (var(--rows, 1) + .6)), 180px) * var(--fit, 1));
 }
 .reveal-stage .zhuyin-tiles.huge .tile {
   width: var(--tw); height: auto; aspect-ratio: .88; font-size: calc(var(--tw) * .62);
@@ -314,6 +353,51 @@ body.is-stage .done-stage { padding-top: 120px; }
   .reveal-stage { padding: 90px 14px 90px; }
   .reveal-stage .stage-nav { left: 14px; right: 14px; justify-content: flex-end; }
   .stage-ribbon { left: 16px; transform: rotate(-3deg); }
+}
+/* 結算卡：答案填在格子裡、排成一排，字多就縮 */
+.zhuyin-tiles.one-row { flex-wrap: nowrap; justify-content: center; }
+.zhuyin-tiles.one-row .tile-word { flex: none; }
+.zhuyin-tiles.one-row.words { flex-direction: column; align-items: center; row-gap: 6px; }
+.zhuyin-tiles.one-row { gap: 4px; }
+.zhuyin-tiles.one-row .tile, .zhuyin-tiles.hangman.one-row .tile, .zhuyin-tiles.hangman.one-row .tile:not(.blank):not(.filled) {
+  --s: var(--rs, 24px); width: var(--s); height: calc(var(--s) * 1.12); font-size: calc(var(--s) * .56); border-width: 2px;
+}
+.wall-card .tile.filled { animation: none; }
+/* 字母語言的結算卡：一個單字一個方塊、一個單字一行 */
+.zhuyin-tiles.one-row.word-tiles { flex-direction: column; align-items: center; row-gap: 6px; }
+.zhuyin-tiles.small.word-tiles { flex-wrap: wrap; gap: 6px; }
+.zhuyin-tiles.small.word-tiles .tile.word { width: auto; padding: 0 .45em; white-space: nowrap; }
+.zhuyin-tiles.one-row.word-tiles .tile.word { width: auto; max-width: 100%; padding: 0 .35em; white-space: nowrap; font-size: calc(var(--s) * .7); }
+/* 大螢幕結算整頁不捲動：標題、卡片牆、回到揭曉三段，卡片大小由 layoutWall 依人數算（--cw） */
+body.is-stage .done-stage {
+  position: fixed; inset: 0; z-index: 2; box-sizing: border-box; overflow: hidden;
+  grid-template-rows: auto minmax(0, 1fr); align-content: stretch; gap: clamp(8px, 1.6vh, 16px); padding: 88px 24px 20px;
+}
+body.is-stage .done-wall { height: 100%; align-content: center; justify-content: center; gap: 14px; padding: 0; max-width: none; }
+body.is-stage .wall-card { padding: calc(var(--cw) * .06) calc(var(--cw) * .05); gap: calc(var(--cw) * .04); border-width: 2px; border-radius: calc(var(--cw) * .07); box-shadow: 0 4px 0 #22222c; }
+body.is-stage .wall-card .pair { font-size: clamp(10px, calc(var(--cw) * .065), 18px); flex-wrap: nowrap; gap: 4px; max-width: 100%; }
+body.is-stage .wall-card .pair svg.avatar { width: clamp(18px, calc(var(--cw) * .14), 40px); height: auto; }
+body.is-stage .wall-card .pair .person { min-width: 0; }
+body.is-stage .wall-card .pair .person-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+body.is-stage .done-art { width: clamp(60px, 10vh, 130px); }
+/* 回到揭曉放左上角（跟右上角音樂鍵對稱），下面整塊留給卡片牆（老闆 12/07） */
+body.is-stage #back-to-stage { position: fixed; left: 20px; top: 24px; z-index: 6; margin: 0; }
+/* 名字太長不要超出卡片：卡片只有一欄、內容不能撐寬 */
+body.is-stage .wall-card { grid-template-columns: minmax(0, 1fr); }
+body.is-stage .wall-card > * { max-width: 100%; min-width: 0; }
+body.is-stage .wall-card .pair svg.avatar { flex: none; }
+body.is-stage .done-wall.compact .pair svg.avatar { display: none; }
+body.is-stage .done-wall.compact .pair { gap: 3px; }
+/* 手機看結算：不固定一整個螢幕、改成往下捲；返回、音樂鍵排第一排，緞帶標題不浮在卡片上（老闆 12/07） */
+@media (max-width: 720px) {
+  body.is-stage .done-stage { position: static; overflow: visible; grid-template-rows: none; padding: 128px 14px 40px; }
+  body.is-stage .done-wall { height: auto; gap: 12px; }
+  body.is-done #back-to-stage, body.is-done .stage-music { position: absolute; top: 16px; }
+  body.is-done #back-to-stage { left: 14px; }
+  body.is-done .stage-music { right: 14px; }
+  body.is-done .stage-ribbon { position: absolute; top: 80px; }
+  body.is-done .music-hint { display: none; }
+  body.is-done .done-title { font-size: 26px; }
 }
 /* 結算的格線不能被卡片牆撐寬（手機上會超出畫面） */
 .done-stage { grid-template-columns: minmax(0, 1fr); }

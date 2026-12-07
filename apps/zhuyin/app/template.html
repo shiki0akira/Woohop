@@ -38,9 +38,9 @@
           <p class="hint">{{playersHint}}</p>
           <span class="field-label">{{budgetLabel}}</span>
           <div class="budget-custom" id="budget-custom">
-            <input class="input" id="budget-min" value="300" type="number" inputmode="numeric" min="0" max="99999" placeholder="{{budgetMin}}" aria-label="{{budgetMin}}" />
+            <input class="input" id="budget-min" value="{{budgetDefaultMin}}" type="number" inputmode="numeric" min="0" max="9999999" placeholder="{{budgetMin}}" aria-label="{{budgetMin}}" />
             <span>～</span>
-            <input class="input" id="budget-max" value="500" type="number" inputmode="numeric" min="0" max="99999" placeholder="{{budgetMax}}" aria-label="{{budgetMax}}" />
+            <input class="input" id="budget-max" value="{{budgetDefaultMax}}" type="number" inputmode="numeric" min="0" max="9999999" placeholder="{{budgetMax}}" aria-label="{{budgetMax}}" />
             <span>{{budgetUnit}}</span>
           </div>
           <label class="switch hints-switch"><input type="checkbox" id="allow-hints" checked /><span class="track"></span>{{allowHintsLabel}}</label>
@@ -62,16 +62,17 @@
           <input class="input" id="nickname" type="text" autocomplete="nickname" maxlength="16" placeholder="{{nicknamePlaceholder}}" />
 
           <label class="field-label" for="want">{{wantLabel}}</label>
-          <input class="input" id="want" type="text" maxlength="20" autocomplete="off" placeholder="{{wantPlaceholder}}" />
+          <input class="input" id="want" type="text" maxlength="30" autocomplete="off" placeholder="{{wantPlaceholder}}" />
           <p class="hint">{{wantHint}}</p>
           <p class="budget-note" id="fill-budget" hidden></p>
 
           <label class="field-label" for="zhuyin">{{zhuyinLabel}}</label>
-          <div class="zhuyin-field">
-            <input class="input zhuyin-input" id="zhuyin" type="text" maxlength="10" autocomplete="off" spellcheck="false" placeholder="ㄏㄈㄧ" />
+          <div class="zhuyin-field" id="zhuyin-field">
+            <input class="input zhuyin-input" id="zhuyin" type="text" maxlength="15" autocomplete="off" spellcheck="false" placeholder="{{zhuyinPlaceholder}}" />
             <button class="btn btn-secondary" id="keypad-toggle" type="button" aria-expanded="false">{{keypadButton}}</button>
           </div>
           <div class="keypad" id="keypad" hidden></div>
+          <div class="zhuyin-tiles code-preview" id="code-preview" hidden></div>
           <p class="hint" id="zhuyin-hint">{{zhuyinHint}}</p>
 
           <div id="hint-block">

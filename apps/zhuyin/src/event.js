@@ -76,7 +76,7 @@ export class ZhuyinEvent {
   async join(meta, players, body) {
     if (meta.phase !== 'collect') return json({ error: 'closed' }, 409);
     if (Object.keys(players).length >= MAX_PLAYERS) return json({ error: 'full' }, 409);
-    const entry = cleanEntry(body, { needHint: meta.hints !== false });
+    const entry = cleanEntry(body, { needHint: meta.hints !== false, lang: meta.lang });
     if (entry.error) return json(entry, 400);
     if (meta.hints === false) entry.hint = '';
     const id = randomKey(8);
@@ -111,7 +111,7 @@ export class ZhuyinEvent {
         await this.ctx.storage.put('players', players);
         return json({ left: true });
       }
-      const entry = cleanEntry({ ...body, email: body.email ?? player.email }, { needHint: meta.hints !== false });
+      const entry = cleanEntry({ ...body, email: body.email ?? player.email }, { needHint: meta.hints !== false, lang: meta.lang });
       if (entry.error) return json(entry, 400);
       if (meta.hints === false) entry.hint = '';
       Object.assign(player, entry);
@@ -208,7 +208,7 @@ export class ZhuyinEvent {
 }
 
 function publicInfo(meta, players) {
-  return { code: meta.code, phase: meta.phase, count: Object.keys(players).length, budget: meta.budget || '', hints: meta.hints !== false, expiresAt: meta.expiresAt };
+  return { code: meta.code, lang: meta.lang, phase: meta.phase, count: Object.keys(players).length, budget: meta.budget || '', hints: meta.hints !== false, expiresAt: meta.expiresAt };
 }
 
 function person(p) {
@@ -220,7 +220,7 @@ export function revealList(meta, players) {
   const n = meta.order.length;
   return meta.order.map((buyerId, k) => {
     const owner = players[meta.order[(k + 1) % n]];
-    return { zhuyin: owner?.zhuyin || '', hint: owner?.hint || '', want: owner?.want || '', owner: person(owner), buyer: person(players[buyerId]) };
+    return { zhuyin: owner?.zhuyin || '', reading: owner?.reading || '', hint: owner?.hint || '', want: owner?.want || '', owner: person(owner), buyer: person(players[buyerId]) };
   });
 }
 

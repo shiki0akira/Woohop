@@ -3,8 +3,10 @@
  * 老闆 12/03 決定不註冊寄信服務：Cloudflare 免費方案不能 Email Sending，改用 Gmail（一天 100 封，超過排到隔天）。
  * secret：MAIL_URL（Apps Script 網頁應用程式網址）、MAIL_KEY（跟 Code.gs 裡的 KEY 一樣）。
  * 沒設（本機）就只印 log，活動照常能用。
- * 文案先只有繁中（新遊戲先做 zh-TW，老闆確認再補其他語言）。
+ * 信的文案在各語言 app/locales/{lang}.js 的 mail 底下，照活動語言寄。
  */
+import { STRINGS } from '../app/strings.js';
+
 const SITE = 'https://www.vibeweb100.com';
 const BASE = '/gift/zhuyin';
 export const PRIORITY = { host: 1, player: 2, result: 3 }; // 額度不夠時小的先寄
@@ -46,21 +48,37 @@ function esc(s) {
   return String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 }
 
-function dateText(ms) {
-  const d = new Date(ms + 8 * 3600 * 1000); // 台灣時間
-  return `${d.getUTCFullYear()}/${d.getUTCMonth() + 1}/${d.getUTCDate()}`;
+// 每個語言的信件文案，{name} 這類代入變數
+function M(meta) {
+  return (STRINGS[meta.lang] || STRINGS['zh-TW']).mail;
+}
+function fill(text, vars) {
+  return String(text).replace(/\{(\w+)\}/g, (all, key) => (key in vars ? vars[key] : all));
+}
+
+const TIME_ZONES = {
+  'zh-TW': 'Asia/Taipei', 'zh-CN': 'Asia/Shanghai', ja: 'Asia/Tokyo', ko: 'Asia/Seoul',
+  en: 'America/New_York', de: 'Europe/Berlin', fr: 'Europe/Paris', es: 'Europe/Madrid',
+};
+function dateText(ms, lang) {
+  try {
+    return new Date(ms).toLocaleDateString(lang, { timeZone: TIME_ZONES[lang] || 'UTC', year: 'numeric', month: 'short', day: 'numeric' });
+  } catch {
+    const d = new Date(ms + 8 * 3600 * 1000);
+    return `${d.getUTCFullYear()}/${d.getUTCMonth() + 1}/${d.getUTCDate()}`;
+  }
 }
 
 // 信頭 logo 用 PNG（Gmail 會拿掉 SVG）：apps/homepage/img/email/woohop-logo.png，是網站頂欄字標截的透明底 3 倍圖
-function layout(title, body) {
-  return `<!doctype html><html><body style="margin:0;background:#f4f4f6;font-family:-apple-system,'Segoe UI','Noto Sans TC','PingFang TC',sans-serif;color:#22222c">
+function layout(meta, title, body) {
+  return `<!doctype html><html lang="${esc(meta.lang)}"><body style="margin:0;background:#f4f4f6;font-family:-apple-system,'Segoe UI','Noto Sans TC','Noto Sans SC','Noto Sans JP','Noto Sans KR','PingFang TC',sans-serif;color:#22222c">
 <div style="max-width:520px;margin:0 auto;padding:28px 20px">
 <p style="margin:0 0 18px"><a href="${SITE}/"><img src="${SITE}/img/email/woohop-logo.png" width="138" height="32" alt="Woohop" style="display:block;border:0"></a></p>
 <div style="background:#fff;border:2px solid #22222c;border-bottom-width:4px;border-radius:16px;padding:24px">
 <h1 style="font-size:20px;margin:0 0 12px">${esc(title)}</h1>
 ${body}
 </div>
-<p style="font-size:12px;color:#77778a;margin:18px 4px 0;line-height:1.6">你在 Woohop 注音猜禮物留了這個 Email，所以收到這封信。活動資料保留 30 天；不想再收到 Woohop 的信，直接回覆這封信告訴我們就好。</p>
+<p style="font-size:12px;color:#77778a;margin:18px 4px 0;line-height:1.6">${esc(M(meta).footer)}</p>
 </div></body></html>`;
 }
 
@@ -69,42 +87,54 @@ function button(href, text) {
 <p style="font-size:12px;color:#77778a;word-break:break-all">${esc(href)}</p>`;
 }
 
+// 題目方塊：「_」是空格子（虛線框），空白是字跟字的間隔；字多就縮小，一個字一組不拆開換行
+function tilesHtml(code) {
+  const size = code.length > 12 ? 26 : code.length > 7 ? 34 : 44;
+  const tile = (ch) => ch === '_'
+    ? `<span style="display:inline-block;width:${size}px;height:${size + 6}px;margin:0 3px 6px 0;border:2px dashed #7a5a12;border-radius:8px;vertical-align:top"></span>`
+    : `<span style="display:inline-block;width:${size}px;height:${size + 6}px;line-height:${size + 6}px;margin:0 3px 6px 0;text-align:center;font-size:${Math.round(size * 0.58)}px;font-weight:900;background:#fff6d6;border:2px solid #7a5a12;border-bottom-width:4px;border-radius:8px;vertical-align:top">${esc(ch)}</span>`;
+  return code.split(' ').map((word) => `<span style="display:inline-block;white-space:nowrap;margin-right:${Math.round(size / 2)}px">${Array.from(word).map(tile).join('')}</span>`).join('');
+}
+
 export function hostMail(meta, origin) {
+  const m = M(meta);
   return {
-    subject: '你的注音猜禮物活動：主辦專用網址',
+    subject: m.hostSubject,
     html: layout(
-      '主辦專用網址（請不要分享給別人）',
-      `<p style="line-height:1.7">用這個網址可以看誰填好了、抽題，聚會當天也是打開它投到大螢幕揭曉。活動保留到 ${dateText(meta.expiresAt)}。</p>
-${button(link(meta, origin, `h=${meta.hostKey}`), '打開主辦頁')}
-<p style="line-height:1.7">要給大家填題目的是另一個連結：</p>
+      meta,
+      m.hostTitle,
+      `<p style="line-height:1.7">${esc(fill(m.hostBody, { date: dateText(meta.expiresAt, meta.lang) }))}</p>
+${button(link(meta, origin, `h=${meta.hostKey}`), m.hostButton)}
+<p style="line-height:1.7">${esc(m.hostFillLink)}</p>
 <p style="font-size:14px;word-break:break-all">${esc(link(meta, origin, '').replace(/&$/, ''))}</p>`,
     ),
   };
 }
 
-// 抽完題寄給有留 Email 的人：要準備的注音、提示、預算
+// 抽完題寄給有留 Email 的人：要準備的題目、提示、預算
 export function targetMail(meta, players, player, origin) {
+  const m = M(meta);
   const target = players[player.target];
-  const tiles = Array.from(target.zhuyin).map((ch) =>
-    `<span style="display:inline-block;width:44px;height:50px;line-height:50px;margin:0 4px 6px 0;text-align:center;font-size:26px;font-weight:900;background:#fff6d6;border:2px solid #7a5a12;border-bottom-width:4px;border-radius:10px">${esc(ch)}</span>`).join('');
   const notes = [
-    target.hint ? `提示：${esc(target.hint)}` : '',
-    meta.budget ? `預算：${esc(meta.budget)}` : '',
+    target.hint ? fill(m.hintNote, { hint: esc(target.hint) }) : '',
+    meta.budget ? fill(m.budgetNote, { budget: esc(meta.budget) }) : '',
   ].filter(Boolean).map((t) => `<p style="margin:6px 0;font-weight:800">${t}</p>`).join('');
   return {
-    subject: '注音猜禮物：你要準備的禮物',
+    subject: m.targetSubject,
     html: layout(
-      `${player.name}，你抽到的題目是`,
-      `<div style="margin:8px 0 10px">${tiles}</div>
+      meta,
+      fill(m.targetTitle, { name: player.name }),
+      `<div style="margin:8px 0 10px">${tilesHtml(target.zhuyin)}</div>
 ${notes}
-<p style="line-height:1.7">禮物名稱每個字的第一個注音要對得上，可以猜出題的人想要什麼，也可以買注音一樣的其他東西。聚會當天把禮物包好帶去，主辦會一題一題揭曉！</p>
-${button(link(meta, origin, `p=${player.token}`), '打開我的頁面')}
-<p style="font-size:13px;color:#77778a;line-height:1.6">如果之後又收到一封，代表主辦重新抽過題，以最新的那封為準。</p>`,
+<p style="line-height:1.7">${esc(m.targetBody)}</p>
+${button(link(meta, origin, `p=${player.token}`), m.targetButton)}
+<p style="font-size:13px;color:#77778a;line-height:1.6">${esc(m.targetRedraw)}</p>`,
     ),
   };
 }
 
 export function resultMail(meta, players, player, origin) {
+  const m = M(meta);
   const n = meta.order.length;
   const rows = meta.order
     .map((buyerId, k) => {
@@ -112,15 +142,16 @@ export function resultMail(meta, players, player, origin) {
       const buyer = players[buyerId];
       if (!owner || !buyer) return '';
       const mine = owner.id === player.id || buyer.id === player.id;
-      return `<tr style="${mine ? 'background:#fff6d6' : ''}"><td style="padding:8px;font-weight:800;letter-spacing:2px">${esc(owner.zhuyin)}</td><td style="padding:8px">${esc(owner.want)}</td><td style="padding:8px">${esc(buyer.name)} → ${esc(owner.name)}</td></tr>`;
+      return `<tr style="${mine ? 'background:#fff6d6' : ''}"><td style="padding:8px;font-weight:800;letter-spacing:2px;white-space:nowrap">${esc(owner.zhuyin)}</td><td style="padding:8px">${esc(owner.want)}</td><td style="padding:8px">${esc(buyer.name)} → ${esc(owner.name)}</td></tr>`;
     })
     .join('');
   return {
-    subject: '注音猜禮物：這次的結果',
+    subject: m.resultSubject,
     html: layout(
-      '這次大家送了什麼',
-      `<table style="width:100%;border-collapse:collapse;font-size:14px"><tr style="color:#77778a;text-align:left"><th style="padding:8px">注音</th><th style="padding:8px">想要的</th><th style="padding:8px">誰送誰</th></tr>${rows}</table>
-${button(link(meta, origin, `p=${player.token}`), '打開結果頁')}`,
+      meta,
+      m.resultTitle,
+      `<table style="width:100%;border-collapse:collapse;font-size:14px"><tr style="color:#77778a;text-align:left"><th style="padding:8px">${esc(m.colCode)}</th><th style="padding:8px">${esc(m.colWant)}</th><th style="padding:8px">${esc(m.colWho)}</th></tr>${rows}</table>
+${button(link(meta, origin, `p=${player.token}`), m.resultButton)}`,
     ),
   };
 }
