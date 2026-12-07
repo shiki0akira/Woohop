@@ -5,7 +5,7 @@
  *   node scripts/ga-ranking.mjs            # 只看
  *   node scripts/ga-ranking.mjs --write    # 改寫 site.js 的 RANK（之後要換 prerender.js 的 ASSET_VERSION、commit、push）
  *
- * 熱門分：近 28 天在 www 按下開始的主持人數（各遊戲的 *_game_started；阿瓦隆是 avalon_game_start）
+ * 熱門分：近 28 天在 www 按下開始的主持人數（各遊戲的 *_game_started；例外：阿瓦隆是 avalon_game_start、交換禮物拍賣會 gift-auction 是 gift_game_started）
  *         ÷ 上線天數（最多 28、最少 7：剛上線的不會因為一兩天的數字衝第一），再除以最高的那個、開根號（倒放領先太多，不壓會全擠在 0）
  *         不用頁面瀏覽數：房間型一個主持人帶 5 個玩家進來，會灌水
  * 新上線分：上線當天 1，之後每天少 1/14，滿 14 天歸零（上線日期是 site.js GAMES 的 added；沒填的是改版前就有的，當作很久）
@@ -29,7 +29,8 @@ const WINDOW = 28;
 // 遊戲清單與上線日期：直接讀 site.js 的 GAMES（{ key: 'xxx', ... added: 'YYYY-MM-DD' }）
 const site = readFileSync(SITE, 'utf8');
 const games = [...site.matchAll(/\{ key: '([a-z-]+)',[^\n]*/g)].map((m) => ({ key: m[1], added: (m[0].match(/added: '(\d{4}-\d{2}-\d{2})'/) || [])[1] || null }));
-const eventOf = (key) => (key === 'avalon' ? 'avalon_game_start' : `${key.replace(/-/g, '_')}_game_started`);
+const EVENT_EXCEPTIONS = { avalon: 'avalon_game_start', 'gift-auction': 'gift_game_started' };
+const eventOf = (key) => EVENT_EXCEPTIONS[key] || `${key.replace(/-/g, '_')}_game_started`;
 
 const key = JSON.parse(readFileSync(KEY_PATH, 'utf8'));
 const b64 = (o) => Buffer.from(typeof o === 'string' ? o : JSON.stringify(o)).toString('base64url');
