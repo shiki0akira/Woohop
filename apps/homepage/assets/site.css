@@ -666,12 +666,6 @@
 .article-h1-line { display: block; }
 .article-h1-line + .article-h1-line { font-size: .78em; margin-top: .15em; }
 .guide-article h1, h1:has(.article-h1-line) { word-break: auto-phrase; text-wrap: balance; }
-/* 文章裡的遊戲大卡＋按鈕（開頭、結尾各一個） */
-.guide-cta { display: grid; gap: 12px; margin: 22px 0 26px; padding: 16px; border: 2px solid var(--edge-strong); border-bottom-width: 4px; border-radius: var(--r-lg, 20px); background: color-mix(in srgb, var(--coral-face, #ee7b6a) 14%, var(--surface)); }
-.guide-cta .guide-link { margin: 0; }
-.guide-cta .btn { justify-self: stretch; }
-@media (min-width: 640px) { .guide-cta { grid-template-columns: 1fr auto; align-items: center; } .guide-cta .btn { justify-self: end; } }
-
 /* 主打大卡整張是連結（2026-12-02 老闆）：左插圖（無底色無框）＋右文字兩塊，hover 整塊浮起、按鈕跟著亮 */
 /* 同一檔有好幾張大卡時（交換禮物：拍賣會＋注音猜禮物）彼此隔開 */
 .season > .feature + .feature { margin-top: 24px; }

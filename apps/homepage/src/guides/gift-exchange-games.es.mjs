@@ -2,12 +2,12 @@
 export default {
   "min": 9,
   "title": "Amigo invisible original: 10 juegos comparados",
-  "desc": "Subasta de regalos, regalo por iniciales, amigo invisible con robo, dados, cuento de izquierda y derecha… con jugadores, tiempo, ambiente y reglas.",
+  "desc": "Subasta de regalos, Iniciales del regalo, amigo invisible con robo, dados, cuento de izquierda y derecha… con jugadores, tiempo, ambiente y reglas.",
   "h1": "Amigo invisible original: 10 juegos para intercambiar regalos, del sorteo a la subasta online",
   "seoTitle": "Ideas para el amigo invisible: 10 juegos comparados (Navidad y empresa) | Woohop",
-  "seoDesc": "Ideas para un amigo invisible original: subasta de regalos, regalo por iniciales, sorteo con cartas de poder, amigo invisible con robo, dados, cuento de izquierda y derecha, regalo a ciegas, amigo invisible clásico, intercambio de adjetivos y sorteo con números – con jugadores, tiempo, ambiente y reglas.",
+  "seoDesc": "Ideas para un amigo invisible original: subasta de regalos, Iniciales del regalo, sorteo con cartas de poder, amigo invisible con robo, dados, cuento de izquierda y derecha, regalo a ciegas, amigo invisible clásico, intercambio de adjetivos y sorteo con números – con jugadores, tiempo, ambiente y reglas.",
   "lead": [
-    "Cena de Navidad, comida de empresa, fiesta de fin de año: el intercambio de regalos no falta nunca, pero sacar papelitos cada año acaba aburriendo. Aquí tienes 10 juegos para intercambiar regalos, desde una **subasta que se puede jugar online** y el **regalo por iniciales**, que está de moda, hasta el amigo invisible con robo, donde los regalos cambian de manos sin parar. Cada uno con número de personas, duración, nivel de ambiente y reglas paso a paso.",
+    "Cena de Navidad, comida de empresa, fiesta de fin de año: el intercambio de regalos no falta nunca, pero sacar papelitos cada año acaba aburriendo. Aquí tienes 10 juegos para intercambiar regalos, desde una **subasta que se puede jugar online** y el juego **Iniciales del regalo**, que está de moda, hasta el amigo invisible con robo, donde los regalos cambian de manos sin parar. Cada uno con número de personas, duración, nivel de ambiente y reglas paso a paso.",
     "El ambiente va de 1 a 5 estrellas: ★ es tranquilo y rápido, ★★★★★ es toda la sala gritando. Elige uno en la tabla y luego lee cómo dirigirlo."
   ],
   "blocks": [
@@ -17,7 +17,7 @@ export default {
         "head": ["Juego", "Personas", "Tiempo", "Ambiente", "Necesitas"],
         "rows": [
           ["gift-auction", "4–40", "unos 30 min con 16", "★★★★★", "Un navegador, un móvil por persona"],
-          ["Regalo por iniciales", "4–30", "15–30 min", "★★★★☆", "Pistas antes de comprar"],
+          ["Iniciales del regalo", "3–40", "2–3 min por regalo", "★★★★☆", "Pistas antes de comprar"],
           ["Sorteo con cartas de poder", "6–30", "20–40 min", "★★★★☆", "Números + cartas"],
           ["Amigo invisible con robo (White Elephant)", "6–30", "20–40 min", "★★★★★", "Números"],
           ["Dados y a por el regalo", "6–20", "15–30 min", "★★★★★", "Dos dados"],
@@ -29,7 +29,7 @@ export default {
         ]
       }
     },
-    { "p": "¿Quieres que cada regalo tenga su momento y que todos puedan pelear por su favorito? La **Subasta de regalos**, en el navegador. ¿Quieres que cada uno reciba algo que de verdad quiere? El **regalo por iniciales**. Para caos total, amigo invisible con robo o los dados; si vais con prisa, un sorteo con números. El regalo por iniciales, el amigo invisible clásico y el de adjetivos empiezan **unos días o dos semanas antes**: organízalo con tiempo." },
+    { "p": "¿Quieres que cada regalo tenga su momento y que todos puedan pelear por su favorito? La **Subasta de regalos**, en el navegador. ¿Quieres que cada uno reciba algo que de verdad quiere? Prueba **Iniciales del regalo**. Para caos total, amigo invisible con robo o los dados; si vais con prisa, un sorteo con números. Iniciales del regalo, el amigo invisible clásico y el de adjetivos empiezan **unos días o dos semanas antes**: organízalo con tiempo." },
     { "h2": "Se puede jugar online: la Subasta de regalos" },
     { "p": "La Subasta de regalos es el **juego de intercambio de regalos online** de Woohop: sin app ni registro. Quien organiza abre una sala en el navegador, todos escanean el código QR con el móvil y listo. Si estáis juntos, la pantalla de quien organiza va a la tele o al proyector; **por videollamada también funciona**: se comparte pantalla y todos entran con el código de la sala." },
     { "p": "Resuelve dos problemas del intercambio de siempre: nadie ve lo que trajeron los demás –aquí se presenta cada regalo– y nunca te toca el que querías –aquí pujas por él." },
@@ -50,19 +50,18 @@ export default {
       "tip": "Administra tus monedas: quien lo gasta todo al principio acaba mirando. Tras el primer regalo, recuerda a todos que revisen cuánto les queda. El modo «Ángel y demonio» (cada uno trae un regalo bueno y uno malo) llega pronto."
     },
     { "h2": "Lo que está de moda: iniciales y cartas de poder" },
-    { "p": "Woohop también está preparando la versión online de estos dos juegos: quien organiza ya no tendrá que recoger pistas ni hacer cartas, y podrá jugar también. Mientras tanto, con papel y boli funcionan igual de bien." },
+    { "p": "Iniciales del regalo ya está online en Woohop: cada uno pide su regalo desde el móvil, la pista se crea sola, quien organiza sortea con un toque y en la fiesta lo reveláis en la pantalla grande. El sorteo con cartas de poder todavía está en camino; mientras tanto, con papel y boli funciona igual de bien." },
     {
-      "method": "Regalo por iniciales",
-      "badge": "Versión online en camino",
-      "need": "4–30 personas・15–30 min el día・Ambiente ★★★★☆・Empieza unos días antes de comprar",
-      "p": ["Cada uno escribe algo que le gustaría recibir, pero solo **la primera letra de cada palabra**. ¿Quieres una vela aromática? Escribe «VA». Quien saque esa pista tiene que adivinar qué es y comprar un regalo que encaje. Como la pista es un deseo real, los regalos suelen ser útiles, y los fallos son buenísimos."],
+      "game": "gift-zhuyin",
+      "need": "3–40 personas・2–3 min por regalo en la fiesta・Ambiente ★★★★☆・Empieza una o dos semanas antes",
+      "p": ["Cada uno pide un regalo que de verdad le haría ilusión, pero solo se ve **la primera letra de cada palabra**, con un hueco por cada letra restante, como en el ahorcado: una vela aromática queda «V___ A________». Quien saque la pista tiene que adivinar qué es y comprar algo que encaje. Como es un deseo real, los regalos suelen ser útiles, y los fallos son buenísimos."],
       "steps": [
-        "**Recoger pistas antes de comprar**: cada persona escribe las iniciales de algo que quiere, como calcetines calentitos «CC», crema de manos «CM» o taza térmica «TT».",
-        "**Sacar una y comprar**: todos sacan una pista (no la suya) y buscan un regalo que encaje con las letras. Vale más de una respuesta: «TT» puede ser taza térmica o tableta de turrón.",
+        "**Los deseos antes de comprar**: quien organiza crea un evento y manda el enlace al grupo. Cada uno escribe su regalo y la pista se crea sola, como termo «T____» o crema de manos «C____ D_ M____».",
+        "**Un toque para sortear y a comprar**: quien organiza toca «Sortear» y cada uno recibe la pista de otra persona (nunca la suya). Vale todo lo que tenga la misma primera letra y el mismo número de letras: «B______» puede ser una bufanda o un bálsamo.",
         "**Envolver y llevarlo**: no digas de quién es la pista que te tocó.",
-        "**Descubrirlo el día**: sacad los regalos uno a uno, leed la pista, que todos adivinen quién la escribió y entregadlo. Solo entonces se sabe quién sacó a quién."
+        "**Revelación en la pantalla grande**: primero sale solo la pista mientras quien regala saca su regalo y todos adivinan; después se revela el deseo y quién se lo regaló a quién."
       ],
-      "tip": "Las pistas tienen que estar antes de ir de compras, así que empieza con unos días de margen. De dos a cuatro letras es lo ideal: una sola es imposible y una frase entera, demasiado fácil."
+      "tip": "Los deseos tienen que estar antes de ir de compras, así que empieza al menos una semana antes. Consejos, 24 ejemplos de pistas y capturas de cada paso: [Cómo jugar a Iniciales del regalo](guide:gift-zhuyin-how-to-play)."
     },
     {
       "method": "Sorteo con cartas de poder",
@@ -175,7 +174,7 @@ export default {
         ["¿Se puede hacer un amigo invisible online?", "Sí. La Subasta de regalos funciona en el navegador, sin app. Por videollamada, quien organiza comparte pantalla y todos entran desde el móvil con el código. Después de la subasta, se envía cada regalo a quien lo ganó."],
         ["¿Cómo hacer un intercambio de regalos con más de 30 personas?", "El sorteo con números es lo más rápido. Para algo animado en el que se vea cada regalo, la Subasta de regalos: todos pujan desde el móvil, hasta 40 personas. El amigo invisible con robo se alarga mucho con grupos grandes; mejor dividirse en dos o tres."],
         ["¿Cómo evitar que a alguien le toque su propio regalo?", "Quita tu número al sortear o sortea nombres. En el cuento de izquierda y derecha, cámbialo con quien tengas al lado. En la Subasta de regalos no puedes pujar por el tuyo y, si queda el último, una ruleta lo intercambia sola."],
-        ["¿Cómo se escribe una pista para el regalo por iniciales?", "Piensa en algo que quieras y escribe la primera letra de cada palabra: vela aromática «VA», calcetines calentitos «CC». De dos a cuatro letras es lo ideal."],
+        ["¿Cómo se crea la pista en Iniciales del regalo?", "Solo tienes que escribir el regalo que quieres: Iniciales del regalo conserva la primera letra de cada palabra y convierte el resto en huecos, por ejemplo vela aromática «V___ A________», termo «T____». De una a tres palabras es lo ideal; una sola letra es demasiado difícil y una frase entera, demasiado fácil."],
         ["¿Cuánto gastar en el amigo invisible?", "Entre amigos, 10–20 € es lo habitual; en la empresa, a menudo 15–30 €. Lo importante es decirlo antes para que los regalos sean parecidos."]
       ]
     },

@@ -2,12 +2,12 @@
 export default {
   "min": 9,
   "title": "Gift exchange ideas: 10 games compared",
-  "desc": "Gift Auction, Initials Gift Guess, White Elephant, Left-Right story… with group size, time, how wild it gets and step-by-step rules.",
+  "desc": "Gift Auction, Gift Initials, White Elephant, Left-Right story… with group size, time, how wild it gets and step-by-step rules.",
   "h1": "Gift exchange ideas: 10 games compared, from drawing numbers to an online auction",
   "seoTitle": "10 Gift Exchange Games Compared (Christmas & Office Party Ideas) | Woohop",
-  "seoDesc": "Fun gift exchange ideas: Gift Auction, Initials Gift Guess, power-card draw, White Elephant, dice grab, Left-Right story, blindfold grab, Secret Santa, adjective swap and drawing numbers — with group size, time, energy level and rules.",
+  "seoDesc": "Fun gift exchange ideas: Gift Auction, Gift Initials, power-card draw, White Elephant, dice grab, Left-Right story, blindfold grab, Secret Santa, adjective swap and drawing numbers — with group size, time, energy level and rules.",
   "lead": [
-    "Christmas parties, office parties, end-of-year get-togethers — the gift exchange is always on the program, and drawing numbers gets old fast. Here are 10 gift exchange games, from an **auction you can play online** and the trendy **Initials Gift Guess** to the classic steal-fest White Elephant. Each one lists group size, time, how lively it gets and step-by-step rules.",
+    "Christmas parties, office parties, end-of-year get-togethers — the gift exchange is always on the program, and drawing numbers gets old fast. Here are 10 gift exchange games, from an **auction you can play online** and the trendy **Gift Initials** to the classic steal-fest White Elephant. Each one lists group size, time, how lively it gets and step-by-step rules.",
     "Energy is rated from 1 to 5 stars: ★ is calm and quick, ★★★★★ is the whole room shouting. Pick one from the table, then read how to run it."
   ],
   "blocks": [
@@ -17,7 +17,7 @@ export default {
         "head": ["Game", "Players", "Time", "Energy", "You need"],
         "rows": [
           ["gift-auction", "4–40", "~30 min for 16", "★★★★★", "A browser, one phone each"],
-          ["Initials Gift Guess", "4–30", "15–30 min", "★★★★☆", "Prompts before shopping"],
+          ["Gift Initials", "3–40", "2–3 min per gift", "★★★★☆", "Prompts before shopping"],
           ["Draw with Power Cards", "6–30", "20–40 min", "★★★★☆", "Numbers + power cards"],
           ["White Elephant (Yankee Swap)", "6–30", "20–40 min", "★★★★★", "Numbers"],
           ["Dice Grab", "6–20", "15–30 min", "★★★★★", "Two dice"],
@@ -29,7 +29,7 @@ export default {
         ]
       }
     },
-    { "p": "Want every gift to get its moment and people to fight for what they like? Go with the **Gift Auction** — it runs in the browser. Want people to get something they actually want? Try **Initials Gift Guess**. For pure chaos, White Elephant or Dice Grab; short on time, just draw numbers. Initials Gift Guess, Secret Santa and the adjective swap start **a few days to two weeks before** the party, so plan ahead." },
+    { "p": "Want every gift to get its moment and people to fight for what they like? Go with the **Gift Auction** — it runs in the browser. Want people to get something they actually want? Try **Gift Initials**. For pure chaos, White Elephant or Dice Grab; short on time, just draw numbers. Gift Initials, Secret Santa and the adjective swap start **a few days to two weeks before** the party, so plan ahead." },
     { "h2": "Play it online: Gift Auction" },
     { "p": "Gift Auction is Woohop's **online gift exchange game**: no app, no sign-up. The host opens a room in the browser, everyone scans the QR code with their phone and you're ready. In the same room, put the host's screen on a TV or projector; **on a video call it works too** — the host shares their screen and everyone joins with the room code." },
     { "p": "It fixes two problems of a normal gift exchange: nobody sees what anyone else brought — here every gift gets introduced; and you never get the gift you wanted — here you bid for it." },
@@ -49,20 +49,19 @@ export default {
       ],
       "tip": "Save your money — overspend early and you'll be watching from the sidelines. After the first gift, remind everyone to check how much they have left. An Angel & Devil mode (everyone brings one good and one bad gift) is coming soon."
     },
-    { "h2": "Trending now: Initials Gift Guess and power cards" },
-    { "p": "Woohop is building online versions of these two as well, so the host won't have to collect prompts or make cards and can play along. Until then, pen and paper work fine." },
+    { "h2": "Trending now: Gift Initials and power cards" },
+    { "p": "Woohop has already built Gift Initials online: everyone makes a wish on their phone, the clue is created for you, the host draws with one tap, and you reveal it on the big screen on party day. The power-card draw is still in the works — until then, pen and paper work fine." },
     {
-      "method": "Initials Gift Guess",
-      "badge": "Online version coming",
-      "need": "4–30 players・15–30 min on the day・Energy ★★★★☆・Start a few days before shopping",
-      "p": ["Everyone writes down something they'd like — but only **the first letter of each word**. Want hand cream? Write \"HC\". Whoever draws that prompt has to guess what it means and buy something that matches. Since the prompt is what the writer actually wants, the gifts tend to be useful — and the wrong guesses are hilarious."],
+      "game": "gift-zhuyin",
+      "need": "3–40 players・2–3 min per gift on the day・Energy ★★★★☆・Start one to two weeks before the party",
+      "p": ["Everyone wishes for a gift they’d actually like, but only **the first letter of each word** shows, with a blank for every other letter — hair oil becomes “H___ O__”, like Hangman. Whoever draws that clue has to work out what it means and buy something that fits. Since the clue is a real wish, the gifts tend to be useful — and the wrong guesses are hilarious."],
       "steps": [
-        "**Collect prompts before anyone shops**: each person writes the initials of something they want, like fuzzy socks \"FS\", scented candle \"SC\" or travel mug \"TM\".",
-        "**Draw one and go shopping**: everyone draws a prompt (not their own) and buys a gift that fits the letters. More than one answer works — \"TM\" could be a travel mug or a tiny massager.",
-        "**Wrap it and bring it**: don't tell anyone whose prompt you got.",
-        "**Reveal on the day**: bring the gifts out one at a time, read the prompt, let everyone guess who wrote it, then hand it over. Only now does everyone learn who drew whom."
+        "**Wishes before anyone shops**: the host creates an event and posts the wish link in the group. Everyone types a gift they want and the clue is made automatically, like travel mug “T_____ M__” or scented candle “S______ C_____”.",
+        "**One tap to draw, then go shopping**: the host taps “Draw” and everyone gets someone else’s clue (never their own). Anything with the same first letters and number of letters counts — “C_____ M__” could be a coffee mug or a cookie mix.",
+        "**Wrap it and bring it**: don’t tell anyone whose clue you got.",
+        "**Reveal on the big screen**: the screen shows the clue first while the giver brings out their gift and everyone guesses; then it reveals the wish and who gave it to whom."
       ],
-      "tip": "Collect prompts before anyone shops, so start a few days early. Two to four letters is the sweet spot — one letter is impossible, a full sentence is too easy."
+      "tip": "Wishes need to be in before anyone shops, so start at least a week ahead. For clue tips, 24 example clues and screenshots of every step, see [How to play Gift Initials](guide:gift-zhuyin-how-to-play)."
     },
     {
       "method": "Draw with Power Cards",
@@ -175,7 +174,7 @@ export default {
         ["Can we do a gift exchange online?", "Yes. Gift Auction runs in the browser, no app needed. On a video call, the host shares their screen and everyone joins on their phone with the room code. After the auction, mail each gift to its winner."],
         ["How do we run a gift exchange with 30+ people?", "Drawing numbers is fastest. For something lively where every gift gets seen, use Gift Auction — everyone bids on their phone, up to 40 players. White Elephant drags with big groups; split into two or three circles."],
         ["How do we make sure nobody gets their own gift?", "Remove your own number when drawing, or draw names instead. In the Left-Right story, swap with a neighbor. In Gift Auction you can't bid on your own gift, and if it's the last one left, a wheel swaps it with someone else."],
-        ["How do I write an Initials Gift Guess prompt?", "Think of something you'd like and write the first letter of each word: hand cream \"HC\", fuzzy socks \"FS\". Two to four letters is ideal — fewer is too hard, more is too easy."],
+        ["How do I write a Gift Initials clue?", "Just type the gift you'd like — Gift Initials keeps the first letter of each word and turns the rest into blanks: hand cream \"H___ C____\", fuzzy socks \"F____ S____\". One to three words is ideal; a single letter is too hard, a whole sentence too easy."],
         ["What's a good gift exchange budget?", "$20–30 is typical among friends; office parties often go $25–50. What matters is saying it up front so the gifts are roughly even."]
       ]
     },

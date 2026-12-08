@@ -41,7 +41,7 @@ const OUT = path.resolve('dist');
 // 不給 Google 收錄、不放進 sitemap 的頁面。帶領指南列表 2026-11-24 起開放（老闆：有兩篇文章、列表改成一排一篇，可以做 SEO 了）
 const NOINDEX = new Set([]);
 // 改了 assets/ 底下的檔案要換這個版本號，瀏覽器才會抓新的（檔名後面的 ?v=）
-const ASSET_VERSION = '2026-12-07e';
+const ASSET_VERSION = '2026-12-08u';
 // 分享縮圖改版時加一：LINE、Facebook 認圖片網址快取，檔名不變的話會一直顯示舊圖（2026-10-23 改成置中版 → 2）
 const OG_VERSION = 2;
 
@@ -567,13 +567,11 @@ function articleBlock(s, lang, ui, b, i, a) {
           </div>`;
   }
   if (b.cta) {
-    // 大大的遊戲卡＋按鈕（老闆 12/01：帶法文章要有遊戲的連結），放在開頭和結尾
+    // 遊戲卡（老闆 12/01：帶法文章要有遊戲的連結），放在開頭和結尾。
+    // 12/08 老闆：跟文章互連卡一樣只留卡片，不要外框底色和按鈕（按鈕跟整張卡重複）；label 欄位留著不用
     const [name, desc] = s.games[b.cta];
     const href = gameUrl(lang, b.cta);
-    return `<div class="guide-cta">
-            <a class="guide-link" href="${href}"><span class="art" data-art="${b.cta}" aria-hidden="true"></span><span class="txt"><b>${esc(name)}${CHEV}</b><span>${esc(desc)}</span></span></a>
-            <a class="btn btn-lg btn-solid" href="${href}">${esc(b.label || fmt(s.openGame, { name }))}</a>
-          </div>`;
+    return `<div class="guide-next"><a class="guide-link" href="${href}"><span class="art" data-art="${b.cta}" aria-hidden="true"></span><span class="txt"><b>${esc(name)}${CHEV}</b><span>${esc(desc)}</span></span></a></div>`;
   }
   if (b.figs) {
     // 截圖：檔名 p 開頭是手機畫面（窄、可以兩三張並排），其他是主畫面（滿版）

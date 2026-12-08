@@ -772,6 +772,27 @@
         box(180, 30, 80, 88, '#EE7B6A', '#FFC628') + box(100, 78, 44, 40, '#4FB59A', '#fff') + box(298, 80, 42, 38, '#7489E6', '#FFC628') +
         die + gavel + W.burst(152, 26, '#FFC628') + W.plus(290, 30, '#4FB59A') + W.ring(30, 40, '#F3A4FB') + W.dot(412, 30, '#FFC628', 4);
     },
+    // 注音猜禮物怎麼玩：中間三張注音牌「ㄏㄈㄧ」（跟遊戲裡的牌一樣奶油黃、深棕底邊），左邊一個人笑著在猜（頭上冒問號），右邊一個綁好緞帶的禮物（2026-12-08）
+    'gift-zhuyin-how-to-play': function (lang) {
+      // 牌上的字照當頁語言的出題方式（12/08）：注音、拼音首字母、初聲，或頭文字＋空格子（'_' 畫成虛線空格）
+      var TILES = { 'zh-TW': ['ㄏ', 'ㄈ', 'ㄧ'], 'zh-CN': ['H', 'F', 'Y'], ko: ['ㅌ', 'ㅂ', 'ㄹ'], ja: ['ま', '_', '_'], en: ['H', '_', '_'], de: ['H', '_', '_'], fr: ['B', '_', '_'], es: ['T', '_', '_'] };
+      var chars = TILES[lang] || TILES['zh-TW'];
+      var tile = function (x, ch) {
+        if (ch === '_') return '<rect x="' + (x + 4) + '" y="40" width="42" height="50" rx="7" fill="none" stroke="#71560c" stroke-width="3" stroke-dasharray="7 5"/>';
+        return body('<rect x="' + x + '" y="34" width="50" height="58" rx="8"/>', '#ffeec8', '', false) +
+          '<path d="M' + (x + 4) + ' 92h42" stroke="#71560c" stroke-width="5" stroke-linecap="round"/>' +
+          '<text x="' + (x + 25) + '" y="76" text-anchor="middle" font-size="34" font-weight="900" fill="#22222c" font-family="Noto Sans TC, Noto Sans JP, Noto Sans KR, PingFang TC, Microsoft JhengHei, Meiryo, Malgun Gothic, sans-serif">' + ch + '</text>';
+      };
+      var bubble = body('<path d="M70 10h34a8 8 0 0 1 8 8v20a8 8 0 0 1-8 8h-18l-8 8v-8h-8a8 8 0 0 1-8-8v-20a8 8 0 0 1 8-8z"/>', '#fff', '', false) +
+        '<text x="87" y="36" text-anchor="middle" font-size="22" font-weight="900" fill="#22222c" font-family="sans-serif">?</text>';
+      var gift = body('<rect x="344" y="66" width="62" height="52" rx="5"/>', '#4FB59A', '', false) +
+        body('<rect x="338" y="52" width="74" height="18" rx="5"/>', '#4FB59A', '', false) +
+        '<rect x="369" y="54" width="12" height="62" fill="#EE7B6A"/>' +
+        line('M375 52q-16 -18 -22 -4q-2 6 22 4q16 -18 22 -4q2 6 -22 4');
+      return line('M14 118h412') + person(58, 82, 17, '#7489E6', 'smile', '') + bubble +
+        tile(138, chars[0]) + tile(195, chars[1]) + tile(252, chars[2]) +
+        gift + W.burst(318, 30, '#FFC628') + W.plus(132, 24, '#4FB59A') + W.ring(412, 34, '#F3A4FB') + W.dot(304, 104, '#FFC628', 4);
+    },
     // 30 人以上：上面一塊大螢幕顯示排名，下面兩排擠滿大家的頭，有人舉手
     'big-group-icebreakers': function () {
       var screen = body('<rect x="146" y="6" width="148" height="66" rx="8"/>', '#aebcf3') +
@@ -785,7 +806,8 @@
       return screen + back + front;
     },
   };
-  W.guideSceneInner = function (slug) { return ART[slug] ? ART[slug]() : ''; };
+  // lang 沒給就用頁面的語言（網站、分享縮圖腳本的頁面都有 <html lang>）
+  W.guideSceneInner = function (slug, lang) { return ART[slug] ? ART[slug](lang || document.documentElement.lang) : ''; };
   W.guideScene = function (slug) {
     return '<svg viewBox="0 0 440 130" preserveAspectRatio="xMidYMid meet" aria-hidden="true">' + W.guideSceneInner(slug) + '</svg>';
   };

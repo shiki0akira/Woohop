@@ -2,12 +2,12 @@
 export default {
   "min": 9,
   "title": "Wichteln mal anders: 10 Spielideen im Vergleich",
-  "desc": "Wichtel-Auktion, Anfangsbuchstaben-Wichteln, Klauwichteln, Würfel, Links-Rechts-Geschichte … mit Personenzahl, Dauer, Stimmung und Ablauf.",
+  "desc": "Wichtel-Auktion, Geschenk-Initialen, Klauwichteln, Würfel, Links-Rechts-Geschichte … mit Personenzahl, Dauer, Stimmung und Ablauf.",
   "h1": "Wichteln mal anders: 10 Wichtelspiele im Vergleich, vom Losen bis zur Online-Auktion",
   "seoTitle": "Wichtelspiele: 10 Ideen im Vergleich (Weihnachtsfeier & Firma) | Woohop",
-  "seoDesc": "Wichteln mal anders: Wichtel-Auktion, Anfangsbuchstaben-Wichteln, Lose mit Aktionskarten, Klauwichteln, Würfel-Schnappen, Links-Rechts-Geschichte, Blind-Wichteln, klassisches Wichteln, Adjektiv-Wichteln und Losen – mit Personenzahl, Dauer, Stimmung und Ablauf.",
+  "seoDesc": "Wichteln mal anders: Wichtel-Auktion, Geschenk-Initialen, Lose mit Aktionskarten, Klauwichteln, Würfel-Schnappen, Links-Rechts-Geschichte, Blind-Wichteln, klassisches Wichteln, Adjektiv-Wichteln und Losen – mit Personenzahl, Dauer, Stimmung und Ablauf.",
   "lead": [
-    "Weihnachtsfeier, Firmenfeier, Jahresabschluss im Verein – gewichtelt wird fast immer, und jedes Jahr nur Lose ziehen wird schnell langweilig. Hier sind 10 Wichtelspiele: von der **Auktion, die auch online funktioniert**, über das gerade beliebte **Anfangsbuchstaben-Wichteln** bis zum Klauwichteln, bei dem Geschenke die Besitzer wechseln. Zu jedem Spiel stehen Personenzahl, Dauer, Stimmung und der Ablauf Schritt für Schritt.",
+    "Weihnachtsfeier, Firmenfeier, Jahresabschluss im Verein – gewichtelt wird fast immer, und jedes Jahr nur Lose ziehen wird schnell langweilig. Hier sind 10 Wichtelspiele: von der **Auktion, die auch online funktioniert**, über das gerade beliebte **Geschenk-Initialen** bis zum Klauwichteln, bei dem Geschenke die Besitzer wechseln. Zu jedem Spiel stehen Personenzahl, Dauer, Stimmung und der Ablauf Schritt für Schritt.",
     "Die Stimmung bewerten wir mit 1 bis 5 Sternen: ★ heißt ruhig und schnell, ★★★★★ heißt, der ganze Raum schreit. Erst in der Tabelle eins aussuchen, dann unten nachlesen, wie es geht."
   ],
   "blocks": [
@@ -17,7 +17,7 @@ export default {
         "head": ["Spiel", "Personen", "Dauer", "Stimmung", "Ihr braucht"],
         "rows": [
           ["gift-auction", "4–40", "ca. 30 Min. bei 16", "★★★★★", "Browser, ein Handy pro Person"],
-          ["Anfangsbuchstaben-Wichteln", "4–30", "15–30 Min.", "★★★★☆", "Aufgaben vor dem Einkauf"],
+          ["Geschenk-Initialen", "3–40", "2–3 Min. pro Geschenk", "★★★★☆", "Aufgaben vor dem Einkauf"],
           ["Lose mit Aktionskarten", "6–30", "20–40 Min.", "★★★★☆", "Lose + Aktionskarten"],
           ["Klauwichteln (White Elephant)", "6–30", "20–40 Min.", "★★★★★", "Lose"],
           ["Würfel-Schnappen", "6–20", "15–30 Min.", "★★★★★", "Zwei Würfel"],
@@ -29,7 +29,7 @@ export default {
         ]
       }
     },
-    { "p": "Soll jedes Geschenk vorgestellt werden und alle mitbieten können? Dann die **Wichtel-Auktion**, direkt im Browser. Sollen alle etwas bekommen, das sie sich wirklich wünschen? Dann **Anfangsbuchstaben-Wichteln**. Für richtig Trubel Klauwichteln oder Würfel-Schnappen, und wenn es schnell gehen muss, einfach Lose ziehen. Anfangsbuchstaben-, klassisches und Adjektiv-Wichteln starten **ein paar Tage bis zwei Wochen vorher** – also früh planen." },
+    { "p": "Soll jedes Geschenk vorgestellt werden und alle mitbieten können? Dann die **Wichtel-Auktion**, direkt im Browser. Sollen alle etwas bekommen, das sie sich wirklich wünschen? Dann **Geschenk-Initialen**. Für richtig Trubel Klauwichteln oder Würfel-Schnappen, und wenn es schnell gehen muss, einfach Lose ziehen. Anfangsbuchstaben-, klassisches und Adjektiv-Wichteln starten **ein paar Tage bis zwei Wochen vorher** – also früh planen." },
     { "h2": "Auch online spielbar: die Wichtel-Auktion" },
     { "p": "Die Wichtel-Auktion ist Woohops **Wichtelspiel im Browser**: keine App, keine Anmeldung. Die Spielleitung öffnet einen Raum, alle scannen den QR-Code mit dem Handy, fertig. Im selben Raum kommt das Bild der Spielleitung auf Fernseher oder Beamer; **auch im Videocall klappt es** – Bildschirm teilen, alle treten mit dem Raumcode bei. So geht Online-Wichteln ohne Zettelchaos." },
     { "p": "Sie löst zwei typische Probleme beim Wichteln: Niemand sieht, was die anderen mitgebracht haben – hier wird jedes Geschenk vorgestellt. Und das Wunschgeschenk landet bei jemand anderem – hier bietest du einfach mit." },
@@ -50,19 +50,18 @@ export default {
       "tip": "Taler gut einteilen – wer früh zu viel ausgibt, schaut am Ende nur zu. Nach dem ersten Geschenk kurz daran erinnern, wie viel noch übrig ist. Der Modus „Engel & Teufel“ (jeder bringt ein gutes und ein schlechtes Geschenk) kommt bald."
     },
     { "h2": "Gerade beliebt: Anfangsbuchstaben und Aktionskarten" },
-    { "p": "Für diese beiden baut Woohop gerade auch Online-Versionen. Dann muss die Spielleitung keine Aufgaben einsammeln oder Karten basteln und kann selbst mitspielen. Bis dahin klappt es mit Zettel und Stift genauso." },
+    { "p": "Geschenk-Initialen gibt es bei Woohop schon online: Alle wünschen sich etwas am Handy, das Rätsel entsteht automatisch, gelost wird mit einem Klick, und am Fest deckt ihr auf der Leinwand auf. Lose mit Aktionskarten sind noch in Arbeit – bis dahin klappt es mit Zettel und Stift genauso." },
     {
-      "method": "Anfangsbuchstaben-Wichteln",
-      "badge": "Online-Version kommt",
-      "need": "4–30 Personen・15–30 Min. am Tag・Stimmung ★★★★☆・Ein paar Tage vor dem Einkauf starten",
-      "p": ["Alle schreiben auf, was sie sich wünschen – aber nur **den ersten Buchstaben jedes Wortes**. Wer Handcreme möchte, schreibt „HC“. Wer diese Aufgabe zieht, muss erraten, was gemeint ist, und ein passendes Geschenk besorgen. Weil die Aufgabe ein echter Wunsch ist, sind die Geschenke meist nützlich – und Fehlschüsse sind herrlich."],
+      "game": "gift-zhuyin",
+      "need": "3–40 Personen・am Fest 2–3 Min. pro Geschenk・Stimmung ★★★★☆・Ein bis zwei Wochen vorher starten",
+      "p": ["Alle wünschen sich etwas, das sie wirklich gern hätten – sichtbar ist aber nur **der erste Buchstabe jedes Wortes**, für jeden weiteren Buchstaben eine Lücke, wie beim Galgenmännchen: Aus Haaröl wird „H_____“. Wer das Rätsel zieht, muss erraten, was gemeint ist, und etwas Passendes besorgen. Weil es ein echter Wunsch ist, sind die Geschenke meist nützlich – und Fehlgriffe sind herrlich."],
       "steps": [
-        "**Aufgaben vor dem Einkauf sammeln**: Jede Person schreibt die Anfangsbuchstaben eines Wunsches auf, etwa Kuschelsocken „KS“, Duftkerze „DK“ oder Thermobecher „TB“.",
-        "**Eine ziehen und einkaufen**: Alle ziehen eine Aufgabe (nicht die eigene) und besorgen ein Geschenk, das zu den Buchstaben passt. Mehrere Lösungen zählen – „TB“ kann Thermobecher oder Teebeutel sein.",
-        "**Einpacken und mitbringen**: Nicht verraten, wessen Aufgabe man gezogen hat.",
-        "**Am Tag auflösen**: Geschenke einzeln zeigen, die Aufgabe vorlesen, raten lassen, wer sie geschrieben hat, dann übergeben. Erst jetzt kommt raus, wer wen gezogen hat."
+        "**Wünsche vor dem Einkauf**: Die Spielleitung erstellt ein Event und schickt den Wunsch-Link in die Gruppe. Alle tippen ihren Wunsch ein, das Rätsel entsteht automatisch, etwa Thermobecher „T___________“ oder Duftkerze „D________“.",
+        "**Mit einem Klick losen, dann einkaufen**: Die Spielleitung tippt auf „Losen“, alle bekommen ein fremdes Rätsel (nie das eigene). Alles mit gleichem Anfangsbuchstaben und gleicher Buchstabenzahl zählt – „S____“ kann ein Schal oder eine Seife sein.",
+        "**Einpacken und mitbringen**: Nicht verraten, wessen Rätsel man gezogen hat.",
+        "**Auf der Leinwand aufdecken**: Zuerst steht nur das Rätsel da, die schenkende Person holt ihr Geschenk heraus, alle raten; dann kommt die Lösung und wer wem etwas geschenkt hat."
       ],
-      "tip": "Die Aufgaben müssen vor dem Einkauf da sein, also ein paar Tage früher anfangen. Zwei bis vier Buchstaben sind ideal – einer ist unlösbar, ein ganzer Satz zu leicht."
+      "tip": "Die Wünsche müssen vor dem Einkauf da sein, also mindestens eine Woche vorher anfangen. Tipps, 24 Beispiel-Rätsel und Screenshots zu jedem Schritt: [So geht Geschenk-Initialen](guide:gift-zhuyin-how-to-play)."
     },
     {
       "method": "Lose mit Aktionskarten",
@@ -175,7 +174,7 @@ export default {
         ["Kann man online wichteln?", "Ja. Die Wichtel-Auktion läuft im Browser, ohne App. Im Videocall teilt die Spielleitung den Bildschirm, alle treten mit dem Raumcode am Handy bei. Nach der Auktion werden die Geschenke an die Gewinner verschickt."],
         ["Wie wichtelt man mit mehr als 30 Personen?", "Lose ziehen ist am schnellsten. Lebhafter und mit Blick auf jedes Geschenk geht es mit der Wichtel-Auktion – alle bieten am Handy, bis zu 40 Personen. Klauwichteln zieht sich in großen Runden; lieber in zwei, drei Gruppen aufteilen."],
         ["Wie verhindert man, dass jemand sein eigenes Geschenk bekommt?", "Beim Losen die eigene Nummer herausnehmen oder Namen ziehen. Bei der Links-Rechts-Geschichte einfach mit dem Nachbarn tauschen. Bei der Wichtel-Auktion kann man nicht auf das eigene Geschenk bieten; bleibt es übrig, tauscht ein Glücksrad automatisch."],
-        ["Wie schreibt man eine Aufgabe fürs Anfangsbuchstaben-Wichteln?", "Einen eigenen Wunsch nehmen und von jedem Wort den ersten Buchstaben aufschreiben: Handcreme „HC“, Kuschelsocken „KS“. Zwei bis vier Buchstaben sind ideal."],
+        ["Wie entsteht bei Geschenk-Initialen das Rätsel?", "Einfach den Wunsch eintippen – Geschenk-Initialen behält von jedem Wort den ersten Buchstaben und macht aus dem Rest Lücken: Handcreme „H________“, Schal „S____“. Ein bis drei Wörter sind ideal; ein einzelner Buchstabe ist zu schwer, ein ganzer Satz zu leicht."],
         ["Wie viel sollte ein Wichtelgeschenk kosten?", "Unter Freunden sind 10–20 € üblich, bei Firmenfeiern oft 15–25 €. Wichtig ist, es vorher klar zu sagen, damit die Geschenke ungefähr gleich viel wert sind."]
       ]
     },
