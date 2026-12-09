@@ -1,0 +1,130 @@
+/*
+ * 派對房間的大螢幕共用元件（交換禮物拍賣會、賓果大亂鬥共用，老闆 12/09：能共用的元件盡量共用、配色各自維持）
+ *   1. 大廳：左卡（緞帶、遊戲名、房號、QR、設定標籤）＋右邊大頭像
+ *   2. 遊戲中左邊的玩家欄（.ps-side）
+ *   3. 右下角控制列（.ps-screen .host-bar）：平常只有箭頭小方塊，滑鼠移上去才展開文字
+ * 尺寸、字級、結構只在這裡改；配色用下面的變數，各遊戲在自己的 app.css 蓋掉。
+ * 程式在 party-screen.js（window.WoohopParty）。
+ */
+:root {
+  --ps-ribbon: #ee7b6a;      /* 左卡上方的緞帶 */
+  --ps-title: #23415a;       /* 「已加入 N 人」、頭像名字 */
+  --ps-hint: #4a6a85;        /* 左卡最下面的提示 */
+  --ps-soft: #e8eefc;        /* 設定標籤、標籤的淺底 */
+  --ps-soft-text: #2f3f8f;
+  --ps-soft-edge: #7489e6;
+  --ps-item: #f3f6fd;        /* 玩家欄每一列的底 */
+}
+
+/* ---------- 1. 大廳 ---------- */
+.screen-lobby { display: grid; grid-template-columns: clamp(300px, 25%, 460px) 1fr; gap: 32px; height: calc(100% - 14px); min-height: 0; padding-top: 18px; box-sizing: border-box; }
+/* 左卡：歐美派對遊戲感——粗黑框、厚底影、歪一點的緞帶、黃色大房號（老闆 11/28） */
+.sl-info {
+  --k: 1; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: safe center; gap: calc(12px * var(--k));
+  text-align: center; min-height: 0; overflow: visible;
+  padding: calc(30px + 6px * var(--k)) 24px 24px; background: #fff; border: 4px solid #22222c; border-radius: 28px; box-shadow: 0 10px 0 #22222c;
+}
+.sl-ribbon {
+  position: absolute; top: -18px; left: 50%; transform: translateX(-50%) rotate(-3deg); white-space: nowrap; max-width: calc(100% - 24px);
+  padding: 6px 18px; background: var(--ps-ribbon); color: #fff; font-size: 16px; font-weight: 900; letter-spacing: .08em;
+  border: 3px solid #22222c; border-radius: 10px; box-shadow: 0 4px 0 #22222c;
+}
+.sl-game { margin: 0; font-size: clamp(24px, 3.6vh, 36px); font-weight: 900; line-height: 1.15; color: #22222c; }
+.sl-label { font-size: 13px; font-weight: 900; letter-spacing: .12em; color: #6b7280; }
+.sl-code { display: flex; gap: 10px; margin-bottom: 8px; }
+.sl-code span {
+  display: grid; place-items: center; width: calc(clamp(52px, 7.5vh, 74px) * var(--k)); height: calc(clamp(62px, 9vh, 88px) * var(--k));
+  background: #ffc628; color: #22222c; border: 4px solid #22222c; border-radius: 14px; box-shadow: 0 6px 0 #22222c;
+  font: 700 calc(clamp(34px, 5.6vh, 54px) * var(--k))/1 Fredoka, Nunito, sans-serif;
+}
+.sl-code span:nth-child(1) { transform: rotate(-4deg); }
+.sl-code span:nth-child(2) { transform: rotate(3deg) translateY(2px); }
+.sl-code span:nth-child(3) { transform: rotate(-2deg); }
+.sl-code span:nth-child(4) { transform: rotate(4deg) translateY(1px); }
+.sl-qr { width: min(64%, calc(26vh * var(--k))); aspect-ratio: 1; padding: 10px; background: #fff; border: 3px solid #22222c; border-radius: 16px; box-sizing: border-box; }
+.sl-qr svg { width: 100%; height: 100%; display: block; }
+.sl-how { margin: 0; font-size: 16px; font-weight: 800; color: #4b5563; text-wrap: balance; }
+.sl-copy { display: inline-flex; align-items: center; gap: 6px; border: 0; background: none; color: #6b7280; font: inherit; font-size: 14px; font-weight: 800; cursor: pointer; }
+.sl-copy svg { width: 16px; height: 16px; }
+/* 設定標籤：膠囊、齒輪貼著字，每一段（「・」之間）不拆開 */
+.sl-settings {
+  display: inline-flex; align-items: center; gap: 6px; max-width: 100%; margin: 0; padding: 4px 14px; border: 0; border-radius: 999px;
+  background: var(--ps-soft); color: var(--ps-soft-text); font: inherit; font-weight: 900; text-align: center;
+}
+button.sl-settings:not(:disabled) { cursor: pointer; }
+.sl-gear { width: 1.1em; height: 1.1em; flex: none; }
+.sl-tagpart { white-space: nowrap; }
+button.sl-settings:not(:disabled) .sl-tagpart { text-decoration: underline dotted; }
+.sl-wait { margin: 4px 0 0; font-size: 15px; font-weight: 800; color: var(--ps-hint); text-wrap: balance; }
+
+.sl-people { display: flex; flex-direction: column; min-height: 0; }
+.sl-title { margin: 6px 0 14px; font-size: clamp(24px, 4vh, 40px); font-weight: 900; color: var(--ps-title); }
+.sl-grid { flex: 1; min-height: 0; overflow: hidden; display: flex; flex-wrap: wrap; justify-content: center; align-content: center; gap: 12px 10px; margin: 0; padding: 0; list-style: none; }
+.sl-person { position: relative; display: grid; justify-items: center; align-content: start; gap: 8px; width: calc(var(--av, 120px) + 20px); }
+.sl-face { animation: sl-float 3.2s ease-in-out infinite; animation-delay: calc(var(--i, 0) * -0.45s); }
+/* 頭像線條跟著大小變粗（原本固定 2px，放大到 180px 就顯得很細，老闆 11/28） */
+.sl-face svg.avatar {
+  width: var(--av, 120px) !important; height: var(--av, 120px) !important; border-radius: 50%;
+  border: max(3px, calc(var(--av, 120px) / 36)) solid #22222c !important; box-shadow: 0 max(3px, calc(var(--av, 120px) / 26)) 0 #22222c;
+}
+.sl-face svg.avatar [stroke="#22222c"] { stroke-width: max(2px, calc(var(--av, 120px) / 30)); }
+.sl-person.is-new .sl-face { animation: sl-pop .6s cubic-bezier(.3, 1.6, .5, 1) both, sl-float 3.2s ease-in-out .6s infinite; }
+.sl-person.is-offline { opacity: .4; }
+.sl-name { max-width: calc(var(--av, 120px) + 20px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: clamp(14px, calc(var(--av, 120px) / 6), 22px); font-weight: 900; color: var(--ps-title); }
+.sl-badge { margin-top: -2px; }
+.sl-badge.b-player { background: var(--ps-soft); color: var(--ps-soft-text); border-color: var(--ps-soft-edge); }
+.sl-grid.is-crowd .sl-badge.b-player { display: none; }
+/* 人多時主持人標籤疊在頭像下緣，不另外佔一行（每格一樣高才放得下 40 人） */
+.sl-grid.is-crowd .sl-badge.b-host { position: absolute; left: 50%; top: calc(var(--av, 120px) - 12px); transform: translateX(-50%); margin: 0; font-size: 11px; padding: 1px 8px; }
+/* 主持人移除玩家：滑鼠移到頭像上才出現 */
+.sl-kick { position: absolute; top: 0; right: 4px; width: 28px; height: 28px; border-radius: 50%; border: 2px solid #22222c; background: #fff; color: #22222c; font-weight: 900; cursor: pointer; opacity: 0; transition: opacity .15s; }
+.sl-person:hover .sl-kick, .sl-kick:focus-visible { opacity: 1; }
+@keyframes sl-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes sl-pop { 0% { transform: scale(0); } 100% { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .sl-face, .sl-person.is-new .sl-face { animation: none; } }
+
+/* ---------- 2. 遊戲中左邊的玩家欄 ---------- */
+.ps-side {
+  /* !important：拍賣會的左欄同時是 .panel，要蓋過 .panel 的底色和邊框 */
+  display: flex; flex-direction: column; min-height: 0; box-sizing: border-box; margin: 0 !important;
+  padding: 22px 18px !important; background: #fff !important; border: 4px solid #22222c !important; border-radius: 28px !important; box-shadow: 0 10px 0 #22222c !important;
+}
+.ps-side h2 { margin: 0 0 14px !important; font-size: 22px !important; font-weight: 900; color: #22222c; }
+.ps-side-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.ps-side .sp-list { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; align-content: start; min-height: 0; max-height: 100%; overflow: hidden; }
+.ps-side .sp-item { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 8px 10px; border-radius: 14px; background: var(--ps-item); color: #22222c; font-weight: 800; }
+.ps-side .sp-item svg.avatar { width: 34px !important; height: 34px !important; flex: none; border: 3px solid #22222c !important; border-radius: 50%; }
+.ps-side .sp-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ps-side .sp-tag { flex: none; padding: 2px 10px; border-radius: 999px; background: var(--ps-soft); color: var(--ps-soft-text); font-size: 13px; font-weight: 900; border: 2px solid var(--ps-soft-edge); white-space: nowrap; }
+.ps-side .sp-item.is-offline { opacity: .4; }
+/* 人多：兩欄、更小（12 人以上兩欄、24 人以上再緊一點，40 人也放得下） */
+.ps-side .sp-list.is-many { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4px; }
+.ps-side .sp-list.is-many .sp-item { padding: 3px 6px; font-size: 13px; }
+.ps-side .sp-list.is-many .sp-item svg.avatar { width: 24px !important; height: 24px !important; border-width: 2px !important; }
+.ps-side .sp-list.is-crowd { gap: 3px 4px; grid-auto-rows: 34px; }
+.ps-side .sp-list.is-crowd .sp-item { padding: 2px 6px; border-radius: 9px; min-height: 0; font-size: 13px; }
+
+/* ---------- 3. 右下角控制列 ---------- */
+/* 平常只有「<」「>」小方塊，滑鼠移上去才展開成完整文字（老闆 11/30）；可以按的主要步驟（.is-cta）直接展開＋輕輕跳 */
+.ps-screen .host-bar { position: fixed; right: 28px; bottom: 24px; z-index: 5; display: flex; align-items: center; gap: 10px; width: auto; }
+.ps-screen .host-bar[hidden] { display: none; }
+.ps-screen .host-bar .btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 60px; min-height: 60px; padding: 0; }
+.ps-screen .host-bar .btn:disabled { opacity: .45; }
+.ps-screen .bar-arrow { flex: none; width: 26px; height: 26px; }
+.ps-screen .bar-arrow.is-next { transform: rotate(180deg); }
+.ps-screen .bar-text { display: none; justify-items: center; line-height: 1.2; min-width: 0; }
+.ps-screen .bar-text b { font-size: 17px; font-weight: 900; white-space: nowrap; }
+.ps-screen .bar-text small { font-size: 11px; font-weight: 700; opacity: .75; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ps-screen .host-bar:hover .btn, .ps-screen .host-bar:focus-within .btn { width: auto; padding: 6px 18px; }
+.ps-screen .host-bar:hover .bar-text, .ps-screen .host-bar:focus-within .bar-text { display: grid; }
+.ps-screen .host-bar.is-cta .bar-next { width: auto; padding: 6px 22px; animation: ps-cta-bounce 1.6s ease-in-out infinite; }
+.ps-screen .host-bar.is-cta .bar-next .bar-text { display: grid; }
+/* 摸不到滑鼠的螢幕（平板、手機開房）：文字一直看得到 */
+@media (hover: none) {
+  .ps-screen .host-bar .btn { width: auto; padding: 6px 18px; }
+  .ps-screen .bar-text { display: grid; }
+}
+@keyframes ps-cta-bounce { 0%, 70%, 100% { transform: translateY(0); } 80% { transform: translateY(-8px); } 90% { transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) { .ps-screen .host-bar.is-cta .bar-next { animation: none; } }
+/* 控制列左邊的一句提示（例如「至少要 2 個人才能開始」） */
+.ps-bar-note { margin: 0; font-size: 18px; font-weight: 800; color: var(--ps-hint); }

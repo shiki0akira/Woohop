@@ -44,7 +44,7 @@ ladder 的 stage：`tally`（統計剩下的人和錢，`reason` 是 broke／pas
 
 ## 主畫面
 
-- 大廳左卡（`.sl-info`）放不下時 `fitLobbyCard()` 用 `--k` 把 QR、房號一起縮（德文、法文字長）
+- 大廳左卡、大頭像、左邊玩家欄、右下角控制列是共用元件（`apps/homepage/assets/party-screen.*`，跟賓果大亂鬥同一份，2026-12-09）；左卡放不下時 `WoohopParty.fitLobbyCard()` 用 `--k` 把 QR、房號一起縮（德文、法文字長）
 - 結果卡片牆 `fitWall()`：依人數和螢幕寬高挑欄數，再用 `--s` 縮到剛好放得下，視窗大小變了重算
 
 ## GA4

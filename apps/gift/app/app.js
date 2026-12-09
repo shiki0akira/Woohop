@@ -718,6 +718,7 @@
     view.setAttribute('data-phase', s.phase);
     view.classList.toggle('is-host', !!me.host);
     view.classList.toggle('is-screen', !!me.screen);
+    view.classList.toggle('ps-screen', !!me.screen); // 共用的大螢幕元件（party-screen.css）
     document.body.classList.toggle('gift-screen', !!me.screen);
     if (me.screen) {
       document.documentElement.setAttribute('data-theme', 'light'); // 主畫面固定淺色（淡藍底＋白卡片）
@@ -867,7 +868,6 @@
   /* ---------- 投票選介紹方式 ---------- */
   var PROMPT_TEXT = { idiom: 'promptIdiom', adjective: 'promptAdjective', keywords: 'promptKeywords', suitFor: 'promptSuitFor', shake: 'promptShake', peek: 'promptPeek', act: 'promptAct' };
   var PROMPT_KIND = { shake: 'host', peek: 'host' };
-  var GEAR_SVG = '<svg class="sl-gear" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>';
   var KW_SEP = '｜';
   var KW_MAX = 12;
   function splitWords(text) {
@@ -1219,24 +1219,15 @@
   // 主畫面大廳：左邊房號＋QR、右邊大頭像（新加入的跳出來，大家輕輕晃）
   var slSeen = {};
   function renderScreenLobby(s) {
-    if (el['sl-code'].getAttribute('aria-label') !== s.code) {
-      el['sl-code'].replaceChildren();
-      Array.from(s.code).forEach(function (ch) { el['sl-code'].append(node('span', '', ch)); });
-      el['sl-code'].setAttribute('aria-label', s.code);
-      var qr = window.qrcode(0, 'M');
-      qr.addData(shareLink());
-      qr.make();
-      el['sl-qr'].innerHTML = window.Woohop && window.Woohop.qrSvg ? window.Woohop.qrSvg(qr) : qr.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
-    }
-    el['sl-settings'].innerHTML = (me.host ? GEAR_SVG : '');
-    el['sl-settings'].append(document.createTextNode(t('settingsTag', { mode: s.settings.mode === 'angelDevil' ? T.modeAngelDevil : T.modeNormal, budget: money(s.settings.budget) })));
+    WoohopParty.roomCard(el['sl-code'], el['sl-qr'], s.code, shareLink());
+    WoohopParty.settingsTag(el['sl-settings'], t('settingsTag', { mode: s.settings.mode === 'angelDevil' ? T.modeAngelDevil : T.modeNormal, budget: money(s.settings.budget) }), me.host);
     el['sl-title'].textContent = t('screenJoined', { n: s.players.length });
     el['sl-wait'].textContent = me.host ? T.screenWaitSelf : T.screenWaitHost;
     fitLobbyCard();
     var n = s.players.length;
     var grid = el['sl-grid'];
     grid.classList.toggle('is-crowd', n > 16); // 人多：玩家標籤收起來（只留主持人），頭像才放得大
-    var size = fitAvatar(grid, n, n > 16 ? 40 : 70);
+    var size = WoohopParty.fitAvatar(grid, n, n > 16 ? 40 : 70);
     grid.style.setProperty('--av', size + 'px');
     var keep = {};
     s.players.forEach(function (p, i) {
@@ -1262,17 +1253,6 @@
     Array.prototype.slice.call(grid.children).forEach(function (li) { if (!keep[li.dataset.id]) li.remove(); });
   }
 
-  // 頭像越大越好，但全部要放得下（不捲動）：從大往小試
-  function fitAvatar(grid, n, extra) {
-    var W = grid.clientWidth || 800;
-    var H = grid.clientHeight || 500;
-    for (var size = 180; size > 40; size -= 2) {
-      var cols = Math.max(1, Math.floor((W + 10) / (size + 30)));
-      var rows = Math.ceil(Math.max(n, 1) / cols);
-      if (rows * (size + extra) + (rows - 1) * 12 <= H) return size;
-    }
-    return 40;
-  }
 
   /* ---------- 主畫面：飄雪（色塊：圓點＋六角雪花） ---------- */
   var snowOn = false;
@@ -2012,26 +1992,8 @@
   /*
    * 主畫面大廳左卡：語言比較長（德文、法文）或螢幕比較矮時，QR 跟房號一起縮到放得下（老闆 12/01）
    */
-  var lobbyFitBound = false;
-  function fitLobbyCard() {
-    var card = document.querySelector('.sl-info');
-    if (!card) return;
-    var fit = function () {
-      if (!card.clientHeight) return;
-      var k = 1;
-      card.style.setProperty('--k', '1');
-      // 不能只看 scrollHeight：內容擠進下方 padding 時 scrollHeight 不會變大（12/01 法文提示貼到卡片底邊），改量最後一個看得到的元素有沒有超過內容區
-      var over = function () {
-        var box = card.getBoundingClientRect(), pb = parseFloat(getComputedStyle(card).paddingBottom) || 0;
-        var kids = Array.prototype.filter.call(card.children, function (c) { return c.offsetParent; });
-        var last = kids[kids.length - 1];
-        return card.scrollHeight > card.clientHeight + 1 || (last && last.getBoundingClientRect().bottom > box.bottom - pb + 1);
-      };
-      while (k > 0.45 && over()) { k -= 0.05; card.style.setProperty('--k', k.toFixed(2)); }
-    };
-    requestAnimationFrame(fit);
-    if (!lobbyFitBound) { lobbyFitBound = true; window.addEventListener('resize', function () { requestAnimationFrame(fit); }); }
-  }
+  // 大廳左卡放不下就整體縮：共用的 WoohopParty.fitLobbyCard
+  function fitLobbyCard() { WoohopParty.fitLobbyCard(); }
 
   function fitWall(box, n) {
     var fit = function () {
@@ -2762,6 +2724,7 @@
     });
     el['host-plays-room'].addEventListener('change', function () { send({ t: 'setSettings', hostPlays: el['host-plays-room'].checked }); });
     el['settings-done'].addEventListener('click', function () { el['settings-dialog'].close(); });
+    WoohopParty.closeOnBackdrop(el['settings-dialog']); // 點外面也關（老闆 12/09，跟賓果一樣）
     el['bar-back'].addEventListener('click', function () { if (!el['bar-back'].disabled) goBack(); });
     el['bar-next'].addEventListener('click', goNext);
     // 主畫面主持台：控制列平常藏起來不擋畫面，滑鼠一動、按鍵盤或簡報筆就浮出來，3 秒沒動作再淡出（老闆 11/30）
@@ -2852,6 +2815,7 @@
 
   function bindExit() {
     el['confirm-cancel'].addEventListener('click', function () { el['confirm-dialog'].close(); });
+    WoohopParty.closeOnBackdrop(el['confirm-dialog'], function () { el['confirm-cancel'].click(); }); // 點外面＝取消
     el['closed-ok'].addEventListener('click', goHome);
     el['kicked-ok'].addEventListener('click', goHome);
   }

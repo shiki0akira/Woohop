@@ -351,7 +351,7 @@
       "destination": "https://woohop-gift.shiki0akira.workers.dev/gift/auction/:file"
     },
     {
-      "source": "/gift/auction/woohop/:file(woohop.css|site.css|game.css|woohop-art.js|site.js|game.js)",
+      "source": "/gift/auction/woohop/:file(woohop.css|site.css|game.css|party-screen.css|woohop-art.js|site.js|game.js|party-screen.js)",
       "destination": "https://woohop-gift.shiki0akira.workers.dev/gift/auction/woohop/:file"
     },
     {

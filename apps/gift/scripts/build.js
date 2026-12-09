@@ -45,7 +45,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
 const outBase = join(dist, BASE_PATH.replace(/^\//, ''));
 const siteAssets = join(root, '..', 'homepage', 'assets');
-const SITE_ASSET_FILES = ['woohop.css', 'site.css', 'game.css', 'woohop-art.js', 'site.js', 'game.js'];
+const SITE_ASSET_FILES = ['woohop.css', 'site.css', 'game.css', 'party-screen.css', 'woohop-art.js', 'site.js', 'game.js', 'party-screen.js'];
 
 // 這幾個 token 是直接塞 HTML / JSON，不做跳脫；其餘一律當純文字處理
 const RAW_TOKENS = new Set([
