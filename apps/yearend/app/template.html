@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="{{htmlLang}}">
+  <head>
+    {{head}}
+  </head>
+
+  <body class="ye-app woohop-game" data-game-mode="browse">
+    {{header}}
+
+    <main id="main" class="game-main">
+      <!-- 首頁：建立房間／加入房間（版面照數字默契排排站） -->
+      <div class="view" id="view-home">
+        <div class="page-head">
+          <nav class="crumbs" aria-label="breadcrumb">
+            <a href="/{{lang}}/">{{crumbHome}}</a><span>›</span><a href="/{{lang}}/games/">{{crumbGames}}</a><span>›</span><span>{{navTitle}}</span>
+          </nav>
+          <h1>{{heroTitleHtml}}</h1>
+          <p>{{heroDesc}}</p>
+        </div>
+
+        <section class="panel create-panel">
+          <h2>{{createHeading}}</h2>
+          <p class="hint create-desc">{{createDesc}}</p>
+          <span class="field-label" id="max-players-label">{{maxPlayersLabel}}</span>
+          <div class="stepper" id="max-stepper" role="group" aria-labelledby="max-players-label">
+            <button type="button" data-step="-5" aria-label="−">−</button><output id="max-players-out" aria-live="polite">30</output><button type="button" data-step="5" aria-label="+">+</button>
+          </div>
+          <p class="hint">{{maxPlayersHint}}</p>
+          <!-- 玩法、連線條數、獎品：開房前就設（老闆 12/09：電腦開房會直接變大螢幕，進去才設會不知道可以改；大螢幕上的齒輪還能再改） -->
+          <span class="field-label">{{modeLabel}}</span>
+          <div class="seg seg-2" id="create-mode" role="radiogroup" aria-label="{{modeLabel}}">
+            <label class="seg-item"><input type="radio" name="create-mode" value="special" checked>{{modeSpecial}}</label>
+            <label class="seg-item"><input type="radio" name="create-mode" value="normal">{{modeNormal}}</label>
+          </div>
+          <span class="field-label">{{linesLabel}}</span>
+          <div class="seg seg-3" id="create-lines" role="radiogroup" aria-label="{{linesLabel}}">
+            <label class="seg-item"><input type="radio" name="create-lines" value="1">{{lines1}}</label>
+            <label class="seg-item"><input type="radio" name="create-lines" value="2" checked>{{lines2}}</label>
+            <label class="seg-item"><input type="radio" name="create-lines" value="3">{{lines3}}</label>
+          </div>
+          <span class="field-label">{{prizesHeading}}</span>
+          <ol class="ye-prize-rows" id="create-prize-rows"></ol>
+          <button class="btn btn-ghost btn-sm ye-prize-add" id="create-prize-add" type="button">{{prizeAdd}}</button>
+          <p class="hint ye-time" id="create-time"></p>
+          <button class="btn btn-lg btn-solid btn-block" id="create-room" type="button">{{createButton}}</button>
+          <p class="form-error" id="create-error" role="alert" hidden></p>
+        </section>
+
+        <section class="panel">
+          <h2>{{joinHeading}}</h2>
+          <span class="field-label" id="join-code-label">{{codeLabel}}</span>
+          <div class="code-input" id="code-boxes" role="group" aria-labelledby="join-code-label">
+            <input maxlength="1" inputmode="latin" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="1" /><input maxlength="1" inputmode="latin" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="2" /><input maxlength="1" inputmode="latin" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="3" /><input maxlength="1" inputmode="latin" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="4" />
+          </div>
+          <input id="join-code" type="hidden" value="" />
+          <button class="btn btn-lg btn-secondary btn-block" id="join-room" type="button">{{joinButton}}</button>
+          <p class="form-error" id="join-error" role="alert" hidden></p>
+        </section>
+
+        <p class="rules-link"><a class="link" href="{{base}}/{{lang}}/rules/">{{rulesLinkText}}</a></p>
+      </div>
+
+      <!-- 加入房間：挑頭像、填暱稱（主持人不用，他是大螢幕） -->
+      <div class="view" id="view-join" hidden>
+        <section class="panel">
+          <h1 class="join-title" id="join-title">{{joinTitle}}</h1>
+          <span class="field-label">{{avatarLabel}}</span>
+          <div class="avatar-picker" id="avatar-picker" role="radiogroup" aria-label="{{avatarLabel}}"></div>
+          <label class="field-label" for="nickname">{{nicknameLabel}}</label>
+          <input class="input" id="nickname" type="text" autocomplete="nickname" maxlength="16" placeholder="{{nicknamePlaceholder}}" />
+          <button class="btn btn-lg btn-solid btn-block" id="enter-room" type="button">{{enterButton}}</button>
+          <p class="form-error" id="nickname-error" role="alert" hidden></p>
+        </section>
+      </div>
+
+      <!--
+        房間：大螢幕（主持人，#view-room.is-host）和手機（玩家）各一套版面，依 phase 露出（app.js 的 render）。
+        大螢幕三欄：左邊名單、中間舞台（大廳是 QR、遊戲中是開球／小遊戲／特殊球）、右邊獎品
+      -->
+      <div class="view" id="view-room" data-phase="lobby" hidden>
+        <!-- ===== 大螢幕：大廳（照交換禮物拍賣會：左邊房間資訊卡、右邊大頭像，一頁放得下，老闆 12/09） ===== -->
+        <section class="screen-lobby" data-host data-show="lobby">
+          <div class="sl-info">
+            <span class="sl-ribbon">{{screenRibbon}}</span>
+            <p class="sl-game">{{navTitle}}</p>
+            <span class="sl-label">{{roomCodeLabel}}</span>
+            <div class="sl-code" id="host-room-code" aria-live="polite"></div>
+            <div class="sl-qr" id="qr-box" role="img" aria-label="{{qrAlt}}"></div>
+            <p class="sl-how">{{screenJoinHow}}</p>
+            <button class="sl-copy" id="copy-link" type="button"><svg><use href="#i-copy"/></svg><span class="label">{{copyLink}}</span></button>
+            <button class="sl-settings" id="sl-settings" type="button"></button>
+            <p class="sl-wait">{{screenStartHint}}</p>
+          </div>
+          <div class="sl-people">
+            <h2 class="sl-title" id="sl-title"></h2>
+            <ul class="sl-grid" id="sl-grid"></ul>
+            <button id="start-game" type="button" hidden></button>
+          </div>
+        </section>
+
+        <!-- ===== 大螢幕：遊戲中（照拍賣會：左邊玩家欄、右邊舞台不要白底、右下角下一步，老闆 12/09） ===== -->
+        <div class="ye-screen" data-host data-show="play done">
+          <div class="ye-left">
+            <aside class="ye-side ps-side">
+              <h2>{{screenPlayersTitle}}</h2>
+              <ul class="sp-list" id="player-list"></ul>
+            </aside>
+          </div>
+
+          <section class="ye-stage" id="stage">
+            <!-- 開球：搖獎機＋剛開出的球，下面是開過的球（照開的順序，沒開的是虛線圓） -->
+            <div class="ye-play" id="ball-view" data-show="play">
+              <div class="ye-drawrow">
+                <div class="ye-machine" id="machine" aria-hidden="true"></div>
+                <div class="ye-ball" id="big-ball"><span id="big-ball-n"></span></div>
+                <div class="ye-ballinfo">
+                  <p class="ye-ballno" id="ball-no"></p>
+                  <p class="ye-upcoming" id="upcoming"></p>
+                </div>
+              </div>
+              <div class="ye-board" id="board" aria-label="{{calledHeading}}"></div>
+            </div>
+            <!-- 事件（獎項展示、規則、發卡、特殊球、小遊戲、誰賓果了）蓋掉開球區 -->
+            <div class="ye-event" id="event" hidden></div>
+            <div class="ye-claims" id="claims" hidden></div>
+            <!-- 結算：從最小的獎一級一級揭曉 -->
+            <div class="ye-result" id="result" data-show="done"></div>
+          </section>
+        </div>
+
+        <!-- 右下角：下一步（空白鍵也可以） -->
+        <div class="host-bar" id="host-bar" data-host data-show="lobby play done">
+          <p class="ps-bar-note" id="start-need" hidden></p>
+          <button class="btn btn-secondary bar-back" id="bar-back" type="button" hidden><svg class="bar-arrow" aria-hidden="true"><use href="#i-back"/></svg><span class="bar-text"><b>{{barBack}}</b></span></button>
+          <button class="btn btn-solid bar-next" id="next" type="button"><span class="bar-text"><b id="next-text"></b></span><svg class="bar-arrow is-next" aria-hidden="true"><use href="#i-back"/></svg></button>
+        </div>
+
+        <!-- ===== 手機 ===== -->
+        <div class="ye-phone" data-player>
+          <section class="panel play-status" data-show="lobby">
+            <h1>{{lobbyWaitTitle}}</h1>
+            <p>{{lobbyWaitDesc}}</p>
+          </section>
+
+          <div class="ye-me" data-show="play done">
+            <div class="ye-lastball">
+              <span class="t-caption">{{lastBallLabel}}</span>
+              <span class="ye-mini-ball" id="last-ball"></span>
+              <span class="t-small" id="last-ball-no"></span>
+            </div>
+            <!-- 小遊戲、送格子、特殊球的通知 -->
+            <section class="panel ye-pevent" id="p-event" hidden></section>
+            <div class="ye-card" id="card">
+              <div class="ye-card-head"><b>{{navTitle}}</b><span class="ye-card-lines" id="card-lines"></span><span class="ye-card-name" id="card-name"></span></div>
+              <div class="ye-cols"><span>1–15</span><span>16–30</span><span>31–45</span><span>46–60</span><span>61–75</span></div>
+              <div class="ye-grid" id="grid"></div>
+            </div>
+            <p class="ye-card-status" id="card-status"></p>
+            <button class="btn btn-lg btn-solid btn-block ye-bingo" id="bingo" type="button" hidden>{{bingoButton}}</button>
+            <section class="panel ye-won" id="won" hidden></section>
+          </div>
+        </div>
+      </div>
+
+      <!-- 連不上 / 房間有問題 -->
+      <div class="view" id="view-error" hidden>
+        <section class="panel center">
+          <h1 id="error-title">{{errorTitle}}</h1>
+          <p id="error-desc">{{errorDesc}}</p>
+          <a class="btn btn-lg btn-solid" href="{{base}}/{{lang}}/">{{backHome}}</a>
+        </section>
+      </div>
+    </main>
+
+    <div class="conn-banner" id="conn-banner" role="status" hidden></div>
+
+    <dialog class="modal" id="confirm-dialog">
+      <div class="m-body">
+        <h2 id="confirm-title"></h2>
+        <p id="confirm-desc"></p>
+      </div>
+      <div class="m-actions">
+        <button class="btn btn-secondary" id="confirm-cancel" type="button">{{cancelButton}}</button>
+        <button class="btn btn-danger" id="confirm-ok" type="button"></button>
+      </div>
+    </dialog>
+
+    <!-- 設定（大廳左卡的齒輪）：獎項、玩法、連線條數 -->
+    <dialog class="modal ye-settings" id="settings-dialog">
+      <div class="m-body">
+        <h2>{{settingsTitle}}</h2>
+        <span class="field-label">{{prizesHeading}}</span>
+        <ol class="ye-prize-rows" id="prize-rows"></ol>
+        <button class="btn btn-ghost btn-sm ye-prize-add" id="prize-add" type="button">{{prizeAdd}}</button>
+        <span class="field-label">{{modeLabel}}</span>
+        <div class="seg seg-2" id="mode-seg" role="radiogroup" aria-label="{{modeLabel}}">
+          <label class="seg-item"><input type="radio" name="mode" value="special" checked>{{modeSpecial}}</label>
+          <label class="seg-item"><input type="radio" name="mode" value="normal">{{modeNormal}}</label>
+        </div>
+        <span class="field-label">{{linesLabel}}</span>
+        <div class="seg seg-3" id="lines-seg" role="radiogroup" aria-label="{{linesLabel}}">
+          <label class="seg-item"><input type="radio" name="lines" value="1">{{lines1}}</label>
+          <label class="seg-item"><input type="radio" name="lines" value="2" checked>{{lines2}}</label>
+          <label class="seg-item"><input type="radio" name="lines" value="3">{{lines3}}</label>
+        </div>
+        <p class="hint ye-time" id="settings-time"></p>
+      </div>
+      <div class="m-actions m-one">
+        <button class="btn btn-solid" id="settings-done" type="button">{{settingsDone}}</button>
+      </div>
+    </dialog>
+
+    <!-- 大螢幕的配樂開關：右上角（頂欄在大螢幕收起來，離開靠瀏覽器返回鍵，照拍賣會） -->
+    <button class="screen-btn screen-music" id="screen-music" type="button" hidden></button>
+    <p class="music-hint" id="music-hint" hidden>{{musicHint}}</p>
+
+    <dialog class="modal" id="closed-dialog">
+      <div class="m-body">
+        <h2>{{roomClosedTitle}}</h2>
+        <p>{{roomClosedDesc}}</p>
+      </div>
+      <div class="m-actions m-one">
+        <button class="btn btn-solid" id="closed-ok" type="button">{{backHome}}</button>
+      </div>
+    </dialog>
+
+    <dialog class="modal" id="kicked-dialog">
+      <div class="m-body">
+        <h2>{{kickedTitle}}</h2>
+        <p>{{kickedDesc}}</p>
+      </div>
+      <div class="m-actions m-one">
+        <button class="btn btn-solid" id="kicked-ok" type="button">{{backHome}}</button>
+      </div>
+    </dialog>
+
+    {{footer}}
+
+    <script src="{{base}}/vendor/qrcode.js"></script>
+    <script>
+      window.T = {{stringsJson}};
+      window.AVATARS = {{avatarsJson}};
+      window.YEAREND = {
+        lang: '{{lang}}',
+        base: '{{base}}',
+        page: '',
+        siteOrigin: '{{siteOrigin}}',
+        workerOrigin: '{{workerOrigin}}',
+      };
+    </script>
+    <script src="{{base}}/header.js?v={{assetVersion}}"></script>
+    <script src="{{base}}/woohop/party-screen.js?v={{assetVersion}}"></script>
+    <script src="{{base}}/app.js?v={{assetVersion}}"></script>
+  </body>
+</html>

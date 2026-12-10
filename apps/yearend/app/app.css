@@ -1,0 +1,937 @@
+/*
+ * 尾牙賓果自己的樣式。色票、按鈕、彈窗、輸入框、頭像、房號來自 Woohop 全站的 woohop.css＋site.css＋game.css
+ * （唯一來源在 apps/homepage/assets，build 時複製進來），這裡只排這個遊戲的東西。
+ * 首頁、加入照數字默契排排站；大螢幕（body.ye-hostmode）三欄、一頁放得下不捲；手機是一張實體感的賓果卡（老闆 12/08：紅＋金、印章）。
+ */
+
+.ye-app {
+  --game-edge: var(--coral-edge);
+  --ye-red: #e2483d;
+  --ye-gold: #f5b82e;
+  --ye-paper: #fffdf7;
+  --ye-ink: var(--outline);
+  /* 五欄各一個顏色（號碼球、開過的號碼表）：1–15 珊瑚、16–30 黃、31–45 薄荷、46–60 藍、61–75 紫。
+     球是實體的東西，深色模式也用同一組亮色＋深色字 */
+  --c0: #f9b4a8; --c1: #ffd966; --c2: #a8e6c1; --c3: #a9cdf5; --c4: #c9c1f7; --ball-ink: #22222c;
+}
+:root[data-theme="dark"] .ye-app { --ye-paper: #2a2a33; --ye-ink: #6c6c80; }
+
+#view-join, #view-room, #view-error { padding-top: 20px; }
+.ye-app [hidden] { display: none !important; }
+#view-room:not(.is-host) [data-host] { display: none !important; }
+#view-room.is-host [data-player] { display: none !important; }
+
+.ye-app .center { text-align: center; display: grid; justify-items: center; gap: 12px; }
+.ye-app .center h1 { margin: 0; font-size: 26px; }
+.ye-app .center p { margin: 0; color: var(--muted); }
+.ye-app .hint { margin: 8px 0 0; text-align: center; }
+
+/* ---------- 首頁、加入（照數字默契排排站） ---------- */
+.ye-app .input { max-width: none; }
+.ye-app .panel > .btn-block { margin-top: 16px; }
+.ye-app .code-input { gap: 8px; }
+.ye-app .code-input input { flex: 1 1 0; min-width: 0; max-width: 72px; }
+.create-panel h2 { margin-bottom: 6px; }
+.create-panel .create-desc { text-align: left; margin: 0 0 14px; }
+.create-panel .stepper { margin-bottom: 4px; }
+.create-panel .stepper button:disabled { opacity: .4; cursor: default; }
+.create-panel .hint { text-align: left; }
+.join-title { margin: 0 0 4px; font-size: 24px; font-weight: 900; }
+.ye-app .avatar-picker { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.ye-app .avatar-option { min-width: 0; }
+.ye-app .avatar-option svg.avatar { width: 100%; height: 100%; }
+.ye-app svg.avatar { flex: none; border-radius: 50%; border: 2px solid var(--outline); box-sizing: border-box; display: block; }
+.play-status { text-align: center; }
+.play-status h1 { margin: 0; font-size: clamp(24px, 6vw, 30px); font-weight: 900; }
+.play-status > p { margin: 6px 0 0; color: var(--muted); }
+.qr-box svg { display: block; width: 100%; height: 100%; }
+
+/* 號碼的五個欄位顏色 */
+.col-0 { --c: var(--c0); } .col-1 { --c: var(--c1); } .col-2 { --c: var(--c2); } .col-3 { --c: var(--c3); } .col-4 { --c: var(--c4); }
+
+/* ================= 大螢幕 ================= */
+body.ye-hostmode .game-main { max-width: none !important; width: 100% !important; padding: 12px 20px 12px !important; box-sizing: border-box; }
+body.ye-hostmode .site-footer, body.ye-hostmode footer { display: none; }
+body.ye-hostmode #view-room { padding-top: 0; }
+.ye-screen {
+  display: grid; grid-template-columns: minmax(220px, 280px) 1fr minmax(220px, 280px); gap: 16px;
+  height: calc(100vh - 96px); min-height: 560px;
+}
+.ye-col, .ye-stage {
+  background: var(--surface); border: 2px solid var(--edge-n); box-shadow: var(--raise-n); border-radius: var(--r-lg);
+  min-height: 0; overflow: hidden; display: flex; flex-direction: column;
+}
+.ye-col { padding: 14px; gap: 10px; }
+.ye-col-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.ye-col-head h2 { margin: 0; font-size: 18px; font-weight: 900; }
+
+/* 左：名單 */
+.ye-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; overflow-y: auto; align-content: start; }
+.ye-person { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 12px; border: 2px solid transparent; transition: background .3s; }
+.ye-person .name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 800; }
+.ye-person .kick { --h: 28px; width: 28px; padding: 0; color: var(--muted); }
+.ye-person.is-offline { opacity: .5; }
+.ye-person.is-near { background: #fff3cf; border-color: var(--ye-gold); animation: ye-glow 1.4s ease-in-out infinite; }
+.ye-person.is-claimed { background: #ffe1dc; border-color: var(--ye-red); }
+.ye-person.is-won { opacity: .65; }
+:root[data-theme="dark"] .ye-person.is-near { background: #4a3d16; }
+:root[data-theme="dark"] .ye-person.is-claimed { background: #4c2420; }
+.ye-list.is-crowd .ye-person { padding: 3px 6px; font-size: 14px; }
+.ye-list.is-crowd svg.avatar { width: 22px; height: 22px; }
+.ye-empty { color: var(--muted); padding: 8px; }
+.tag { flex: none; font-size: 12px; font-weight: 800; padding: 2px 8px; border-radius: 99px; background: var(--track); color: var(--text-2); white-space: nowrap; }
+.tag-near { background: var(--ye-gold); color: #2a1e00; }
+.tag-claim { background: var(--ye-red); color: #fff; }
+.tag-won { background: var(--yellow-face); color: var(--ink); }
+@keyframes ye-glow { 50% { box-shadow: 0 0 0 4px rgba(245, 184, 46, .35); } }
+
+/* 中：舞台 */
+.ye-stage { position: relative; padding: 18px; align-items: center; justify-content: center; }
+
+.ye-play { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2vh; min-height: 0; }
+.ye-ballzone { display: flex; align-items: center; gap: 4vw; }
+.ye-ball {
+  width: clamp(150px, 30vh, 280px); aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center;
+  background: radial-gradient(circle at 22% 20%, rgba(255,255,255,.85) 0 5%, transparent 6%), var(--c, #e4e4ea);
+  border: 4px solid var(--outline); box-shadow: 0 8px 0 var(--outline);
+  font-family: Fredoka, system-ui, sans-serif; font-weight: 700; font-size: clamp(64px, 14vh, 130px); color: var(--ball-ink);
+}
+.ye-ball.is-special { --c: var(--ye-gold); font-size: clamp(60px, 12vh, 110px); }
+.is-pop { animation: ye-pop .6s cubic-bezier(.2, 1.6, .4, 1); }
+@keyframes ye-pop { 0% { transform: scale(.3) rotate(-40deg); } 100% { transform: none; } }
+.ye-ballinfo { display: grid; gap: 8px; }
+.ye-ballno { margin: 0; font-size: clamp(28px, 5vh, 48px); font-weight: 900; }
+.ye-upcoming { margin: 0; font-size: clamp(16px, 2.4vh, 22px); font-weight: 800; color: var(--text-2); }
+.ye-board { display: grid; grid-template-columns: repeat(15, 1fr); gap: 4px; width: min(100%, 900px); }
+.ye-num {
+  display: grid; place-items: center; aspect-ratio: 1.3; border-radius: 8px; font-weight: 800; font-size: clamp(11px, 1.8vh, 17px);
+  background: var(--track); color: var(--text-dim); border: 2px solid transparent; font-family: inherit;
+}
+.ye-num.is-on { background: var(--c); color: var(--ball-ink); border-color: var(--outline); }
+.ye-num.is-last { outline: 3px solid var(--ye-red); outline-offset: 2px; }
+.ye-hostbar { position: absolute; left: 0; right: 0; bottom: 14px; display: flex; align-items: center; justify-content: center; gap: 12px; }
+.ye-hostbar #next { min-width: 260px; }
+.ye-hostbar #next.is-cta { background: var(--ye-red); border-color: var(--outline); color: #fff; animation: ye-throb 1s ease-in-out infinite; }
+@keyframes ye-throb { 50% { transform: scale(1.06); } }
+.ye-play { padding-bottom: 64px; box-sizing: border-box; }
+.ye-done { text-align: center; }
+.ye-done h1 { font-size: clamp(36px, 7vh, 64px); margin: 0; }
+.ye-done p { font-size: 22px; color: var(--muted); }
+
+/* 有人喊賓果 */
+.ye-claims { position: absolute; inset: 18px 18px 80px; display: grid; place-content: center; justify-items: center; gap: 16px; background: color-mix(in srgb, var(--surface) 92%, transparent); border-radius: var(--r-lg); animation: ye-pop .5s; text-align: center; }
+.ye-claim-title { margin: 0; font-size: clamp(36px, 7vh, 64px); font-weight: 900; color: var(--ye-red); }
+.ye-claim-desc { margin: 0; font-size: 22px; font-weight: 700; color: var(--text-2); }
+.ye-claim-people { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 24px; }
+.ye-who { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+.ye-who b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ye-claim-people .ye-who b { font-size: 28px; }
+
+/* 事件（特殊球、小遊戲、頒獎） */
+.ye-event { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.6vh; text-align: center; overflow: hidden; }
+.ev-chip { margin: 0; font-size: clamp(22px, 3.6vh, 34px); font-weight: 900; color: var(--ye-red); }
+.ev-title { margin: 0; font-size: clamp(40px, 8vh, 76px); font-weight: 900; }
+.ev-desc { margin: 0; font-size: clamp(20px, 3.2vh, 30px); font-weight: 700; color: var(--text-2); max-width: 900px; }
+.ev-sub { margin: 0; font-size: clamp(18px, 2.6vh, 24px); font-weight: 800; color: var(--muted); }
+.ev-result { margin: 0; font-size: clamp(28px, 5vh, 44px); font-weight: 900; color: var(--ye-red); }
+.ev-icon { font-size: clamp(80px, 16vh, 150px); line-height: 1; animation: ye-pop .6s; }
+.ev-big { margin: 0; font-family: Fredoka, system-ui, sans-serif; font-size: clamp(80px, 18vh, 170px); font-weight: 700; line-height: 1; }
+.ev-reel { white-space: nowrap; font-size: clamp(34px, 7vh, 64px); font-weight: 900; padding: 12px 36px; border: 4px solid var(--outline); border-radius: 24px; background: var(--ye-paper); box-shadow: 0 6px 0 var(--outline); min-width: 50%; }
+.ev-count { margin: 0; font-size: clamp(20px, 3vh, 28px); font-weight: 800; }
+.ev-timer { font-family: Fredoka, system-ui, sans-serif; color: var(--ye-red); }
+.ev-count .ev-timer { font-size: 1.3em; }
+.ev-duelers { display: flex; flex-wrap: wrap; gap: 12px 20px; justify-content: center; font-size: 22px; }
+.ev-math { margin: 0; font-family: Fredoka, system-ui, sans-serif; font-size: clamp(64px, 14vh, 130px); font-weight: 700; }
+.ev-q { margin: 0; font-size: clamp(32px, 6vh, 56px); font-weight: 900; }
+.ev-opts { display: flex; gap: 24px; }
+.ev-opt { font-size: clamp(24px, 4vh, 38px); font-weight: 900; padding: 12px 28px; border-radius: 18px; border: 3px solid var(--outline); background: var(--ye-paper); }
+.ev-light { font-size: clamp(48px, 10vh, 96px); font-weight: 900; padding: 4vh 8vw; border-radius: 28px; border: 4px solid var(--outline); }
+.ev-light.is-wait { background: var(--ye-red); color: #fff; }
+.ev-light.is-go { background: #3fbf6f; color: #fff; }
+.ev-bomb { font-size: clamp(90px, 18vh, 170px); line-height: 1; }
+.ev-bomb.is-lit { animation: ye-shake .25s linear infinite; }
+@keyframes ye-shake { 25% { transform: rotate(-6deg); } 75% { transform: rotate(6deg); } }
+.ev-tug { display: flex; align-items: center; gap: 16px; width: min(100%, 900px); font-size: 24px; }
+.ev-tug .team0 { color: var(--ye-red); } .ev-tug .team1 { color: #2f6fe0; }
+.ev-rope { position: relative; flex: 1; height: 14px; border-radius: 7px; background: repeating-linear-gradient(90deg, #b98b52 0 14px, #8f6535 14px 28px); border: 2px solid var(--outline); }
+.ev-rope::after { content: ''; position: absolute; left: 50%; top: -14px; bottom: -14px; border-left: 3px dashed var(--outline); }
+.ev-knot { position: absolute; top: 50%; width: 30px; height: 30px; border-radius: 50%; background: var(--ye-gold); border: 3px solid var(--outline); transform: translate(-50%, -50%); transition: left .35s; }
+.ev-rank { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; width: min(100%, 640px); }
+.ev-rank.is-many { grid-template-columns: 1fr 1fr; width: min(100%, 980px); gap: 6px 16px; }
+.ev-rank-row { display: flex; align-items: center; gap: 12px; padding: 6px 14px; border-radius: 14px; background: var(--ye-paper); border: 2px solid var(--outline); font-size: clamp(18px, 2.8vh, 24px); animation: ye-in .4s both; }
+.ev-rank-row.is-out { opacity: .5; }
+.ev-rank-row .ye-who { flex: 1; }
+.ev-place { font-family: Fredoka, system-ui, sans-serif; font-weight: 700; width: 1.6em; color: var(--ye-red); }
+.ev-score { font-weight: 800; color: var(--text-2); }
+@keyframes ye-in { from { opacity: 0; transform: translateY(12px); } }
+.ev-awards { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.ev-award { display: flex; align-items: center; gap: 20px; font-size: clamp(24px, 4vh, 36px); animation: ye-in .5s both; }
+.ev-award .ye-who b { font-size: 1.1em; }
+.ev-prize { font-weight: 900; padding: 6px 22px; border-radius: 99px; background: var(--ye-gold); border: 3px solid var(--outline); }
+.ev-boss { display: grid; grid-template-columns: repeat(15, 1fr); gap: 4px; width: min(100%, 900px); }
+.ev-boss button { cursor: pointer; background: var(--c); color: var(--ball-ink); border-color: var(--outline); }
+.ev-boss button:disabled { background: var(--track); color: var(--text-dim); border-color: transparent; cursor: default; opacity: .5; }
+.ev-boss button:not(:disabled):hover { transform: scale(1.12); }
+
+/* 右：獎品 */
+.ye-prize-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.ye-prize-row { display: grid; grid-template-columns: 1fr 64px 32px; gap: 6px; align-items: center; }
+.ye-prize-row .input { --h: 38px; padding: 0 10px; min-width: 0; }
+.ye-prize-row .btn { --h: 32px; width: 32px; padding: 0; }
+.ye-prize-left { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.ye-prize { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; border-radius: 12px; background: var(--ye-paper); border: 2px solid var(--outline); font-size: 18px; }
+.ye-prize b { font-weight: 900; }
+.ye-prize span { font-weight: 800; color: var(--ye-red); }
+.ye-prize.is-gone { opacity: .45; }
+.ye-winners { list-style: none; margin: 4px 0 0; padding: 8px 0 0; display: grid; gap: 4px; overflow-y: auto; border-top: 2px dashed var(--line); align-content: start; }
+.ye-winner { display: flex; align-items: center; gap: 6px; font-size: 14px; animation: ye-in .4s both; }
+.ye-winner .name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 800; }
+
+/* ================= 大螢幕改版（老闆 12/09：照交換禮物拍賣會的主畫面——粗黑框白卡、黃色房號、歪緞帶；背景換成尾牙的暖色＋彩色紙片） ================= */
+body.ye-hostmode { background: linear-gradient(180deg, #fde2d2 0%, #fff4e8 100%) fixed !important; overflow: hidden; }
+body.ye-hostmode .navbar, body.ye-hostmode .game-bar { display: none !important; }
+body.ye-hostmode .page { max-width: none !important; width: auto !important; margin: 0 !important; }
+body.ye-hostmode .game-main { position: relative; z-index: 1; height: 100vh; padding: 76px 32px 34px !important; display: flex; flex-direction: column; }
+body.ye-hostmode #view-room { flex: 1; min-height: 0; }
+.confetti { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.confetti i { position: absolute; top: -30px; display: block; animation-name: cf-fall, cf-sway; animation-timing-function: linear, ease-in-out; animation-iteration-count: infinite; animation-direction: normal, alternate; }
+.confetti i.dot { border-radius: 50%; }
+.confetti i.sq { border-radius: 3px; }
+.confetti i.dia { transform: rotate(45deg); border-radius: 2px; }
+@keyframes cf-fall { from { top: -30px; } to { top: 105vh; } }
+@keyframes cf-sway { from { margin-left: -16px; } to { margin-left: 16px; } }
+
+/* 左上離開、右上配樂 */
+.screen-btn {
+  position: fixed; top: 18px; z-index: 5; height: 44px; padding: 0 16px; display: inline-flex; align-items: center; gap: 6px;
+  background: #fff; color: #22222c; border: 3px solid #22222c; border-radius: 14px; box-shadow: 0 4px 0 #22222c;
+  font: inherit; font-size: 16px; font-weight: 900; cursor: pointer;
+}
+.screen-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #22222c; }
+.screen-exit { left: 24px; width: 44px; padding: 0; justify-content: center; }
+.screen-exit svg { width: 22px; height: 22px; }
+.screen-music { right: 24px; }
+.music-hint { position: fixed; top: 76px; right: 28px; z-index: 6; margin: 0; padding: 6px 14px; border-radius: 999px; background: #22222c; color: #fff; font-size: 15px; font-weight: 800; }
+.music-hint::before { content: ""; position: absolute; top: -6px; right: 40px; border: 6px solid transparent; border-top: 0; border-bottom-color: #22222c; }
+
+/* 大廳左卡、玩家欄、右下角控制列都在共用的 party-screen.css（跟拍賣會同一份，老闆 12/09）；這裡只換配色 */
+.ye-app { --ps-ribbon: var(--ye-red); --ps-title: #5a2a1c; --ps-hint: #8a4b00; --ps-soft: #fff0d6; --ps-soft-text: #8a4b00; --ps-soft-edge: #e8b35a; --ps-item: #f6f2ee; }
+.ye-app .host-bar .btn-solid { --face: var(--ye-red); --edge: #a8322a; --text: #fff; }
+
+/* 遊戲中的三欄也換成粗黑框白卡 */
+body.ye-hostmode .ye-screen { height: 100%; min-height: 0; gap: 24px; }
+body.ye-hostmode .ye-col, body.ye-hostmode .ye-stage { background: #fff; border: 4px solid #22222c; border-radius: 28px; box-shadow: 0 10px 0 #22222c; }
+body.ye-hostmode .ye-col-head h2 { font-size: 20px; }
+
+/* 開場獎品秀 */
+.ev-showcase { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; width: min(calc(100% - 28px), 640px); } /* 留邊：彈進來會稍微放大，貼邊會被切到 */
+.ev-show-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 24px;
+  background: var(--ye-paper); border: 3px solid #22222c; border-radius: 18px; box-shadow: 0 5px 0 #22222c;
+  font-size: clamp(22px, 3.6vh, 32px); font-weight: 900; animation: ye-drop .6s cubic-bezier(.2, 1.5, .4, 1) both;
+}
+.ev-show-row.is-top { background: #ffc628; font-size: clamp(30px, 5vh, 46px); padding: 14px 28px; transform-origin: center; }
+.ev-show-count { font-family: Fredoka, system-ui, sans-serif; color: var(--ye-red); }
+@keyframes ye-drop { from { opacity: 0; transform: translateY(-24px) scale(.9); } }
+.ye-pevent.ev-prizes .ev-big-line { font-size: 22px; }
+
+/* 用手機開房（窄螢幕）：三欄改直排，可以捲。平板、小筆電照拍賣會維持兩欄（老闆 12/09） */
+@media (max-width: 600px) {
+  body.ye-hostmode { overflow: auto; }
+  body.ye-hostmode .game-main { height: auto; }
+  .screen-lobby { grid-template-columns: 1fr; height: auto; }
+  .sl-grid { min-height: 200px; }
+  .ye-screen { grid-template-columns: 1fr; height: auto !important; }
+  .ye-stage { min-height: 70vh; }
+  .ye-play { padding-bottom: 72px; }
+}
+
+/* ================= 手機 ================= */
+.ye-phone { display: grid; gap: 12px; }
+.ye-me { display: grid; gap: 12px; }
+.ye-lastball { display: flex; align-items: center; justify-content: center; gap: 12px; }
+.ye-mini-ball {
+  width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center;
+  background: radial-gradient(circle at 22% 20%, rgba(255,255,255,.85) 0 5%, transparent 6%), var(--c, #e4e4ea);
+  border: 3px solid var(--outline); box-shadow: 0 4px 0 var(--outline);
+  font-family: Fredoka, system-ui, sans-serif; font-weight: 700; font-size: 30px; color: var(--ball-ink);
+}
+.ye-mini-ball.is-special { --c: var(--ye-gold); font-size: 28px; }
+.ye-lastball .t-small { font-weight: 800; }
+
+/* 賓果卡：像實體卡片（白紙、紅色抬頭、2px 線條＋4px 底邊） */
+.ye-card { background: var(--ye-paper); border: 2px solid var(--outline); box-shadow: 0 4px 0 var(--outline); border-radius: 18px; padding: 0 10px 10px; overflow: hidden; transition: border-color .3s, box-shadow .3s; }
+.ye-card-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 0 -10px 8px; padding: 8px 14px; background: var(--ye-red); color: #fff; }
+.ye-card-head b { font-size: 18px; font-weight: 900; letter-spacing: .05em; }
+.ye-card-head span { font-weight: 800; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ye-cols { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 6px; }
+.ye-cols span { text-align: center; font-size: 11px; font-weight: 800; color: var(--text-2); }
+.ye-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.ye-cell {
+  position: relative; aspect-ratio: 1; border-radius: 12px; border: 2px solid var(--ye-ink); background: var(--surface);
+  font-family: Fredoka, system-ui, sans-serif; font-weight: 700; font-size: clamp(20px, 6.5vw, 30px); color: var(--ink);
+  display: grid; place-items: center; padding: 0; cursor: default; -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+}
+.ye-cell .n { position: relative; z-index: 1; }
+.ye-cell .stamp { position: absolute; inset: 10%; border-radius: 50%; border: 4px solid var(--ye-red); background: rgba(226, 72, 61, .18); opacity: 0; transform: scale(1.6) rotate(-20deg); transition: opacity .15s, transform .25s cubic-bezier(.2, 1.4, .4, 1); }
+.ye-cell.is-marked .stamp { opacity: 1; transform: rotate(-12deg); }
+.ye-cell.is-marked { color: var(--ye-red); }
+/* 開到你的號碼：發光一圈、點一下蓋章（一直亮到蓋下去） */
+.ye-cell.is-callable { cursor: pointer; border-color: var(--ye-gold); box-shadow: 0 0 0 4px rgba(245, 184, 46, .55); animation: ye-call 1s ease-in-out infinite; }
+@keyframes ye-call { 50% { box-shadow: 0 0 0 8px rgba(245, 184, 46, .25); transform: scale(1.05); } }
+.ye-cell.is-bombed { background: var(--track); color: var(--text-dim); text-decoration: line-through; }
+.ye-cell.is-bombed::after { content: '💥'; position: absolute; right: 2px; top: 0; font-size: 14px; }
+.ye-cell.is-pickable { cursor: pointer; border-style: dashed; border-color: var(--ye-red); }
+.ye-cell.is-pickable:active { transform: scale(.94); }
+/* 聽牌：卡框變金色（不說差哪一格） */
+.ye-card.is-near { border-color: var(--ye-gold); box-shadow: 0 4px 0 #b9851a, 0 0 0 4px rgba(245, 184, 46, .45); }
+.ye-card.is-picking { box-shadow: 0 4px 0 var(--outline), 0 0 0 4px rgba(226, 72, 61, .35); }
+.ye-card.is-done { opacity: .75; }
+.ye-card-status { margin: 10px 0 0; text-align: center; font-weight: 900; min-height: 1.4em; color: var(--ye-red); }
+.ye-card.is-near + .ye-card-status { color: #b9851a; }
+
+.ye-bingo { --h: 64px; font-size: 28px; background: var(--ye-red) !important; color: #fff !important; animation: ye-throb .9s ease-in-out infinite; }
+.ye-won { text-align: center; }
+.ye-won .t-caption { margin: 0; }
+.ye-won-prize { margin: 4px 0; font-size: 30px; font-weight: 900; }
+.ye-won-none { margin: 0; font-weight: 800; color: var(--muted); }
+
+/* 手機上的事件卡 */
+.ye-pevent { text-align: center; display: grid; gap: 8px; padding: 16px; }
+.ye-pevent .ev-chip { font-size: 22px; }
+.ye-pevent .ev-line { margin: 0; font-weight: 700; }
+.ye-pevent .ev-big-line { margin: 0; font-size: 28px; font-weight: 900; }
+.ye-pevent .ev-timer-line { margin: 0; font-size: 24px; font-weight: 900; }
+.ye-pevent .ev-q { font-size: 22px; font-weight: 900; }
+.ye-pevent .ev-tug { font-size: 14px; gap: 8px; }
+.ev-ui { display: grid; gap: 10px; }
+.ev-math-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.ye-big {
+  min-height: 72px; border-radius: 18px; border: 2px solid var(--outline); box-shadow: 0 4px 0 var(--outline);
+  background: var(--yellow-face); color: var(--ink); font-size: 26px; font-weight: 900; font-family: inherit; cursor: pointer;
+  -webkit-user-select: none; user-select: none; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+}
+.ye-big:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--outline); }
+.ye-big.is-tap, .ye-big.is-team0 { min-height: 160px; font-size: 44px; background: var(--ye-red); color: #fff; }
+.ye-big.is-team1 { min-height: 160px; font-size: 44px; background: #2f6fe0; color: #fff; }
+.ye-big.is-wait { min-height: 160px; background: var(--ye-red); color: #fff; }
+.ye-big.is-go { min-height: 160px; background: #3fbf6f; color: #fff; font-size: 48px; }
+.ye-big.is-chicken { min-height: 180px; background: var(--ye-paper); font-size: 28px; }
+.ye-big.is-chicken.is-holding { background: var(--ye-gold); transform: translateY(3px); box-shadow: 0 1px 0 var(--outline); }
+.ye-big.is-seconds { min-height: 120px; font-size: 36px; }
+.ye-big.is-draw { min-height: 120px; font-size: 40px; }
+.ye-big.is-opt { background: var(--surface); }
+.ev-stopwatch { font-family: Fredoka, system-ui, sans-serif; font-size: 40px !important; }
+
+/* 獎品編輯（首頁開房、設定彈窗）：發獎順序兩個選項並排、加獎項置中 */
+.ye-app .seg-2 { display: grid; grid-template-columns: 1fr 1fr; width: 100%; box-sizing: border-box; }
+.ye-prize-add { justify-self: center; display: block; margin: 8px auto 4px; }
+.create-panel .ye-prize-rows { margin-bottom: 4px; }
+.ye-settings .m-body { display: grid; gap: 8px; }
+.ye-settings .m-body h2 { margin: 0; }
+.ye-ball { flex: none; }
+.ye-ballinfo { min-width: 0; max-width: 46ch; }
+
+/* ================= 大螢幕遊戲中（老闆 12/09 第二版）：左邊玩家欄、右邊舞台不要白底、右下角下一步 ================= */
+body.ye-hostmode .ye-screen { display: grid; grid-template-columns: clamp(260px, 22%, 380px) 1fr; gap: 28px; height: 100%; min-height: 0; }
+/* 玩家欄：外觀共用，這裡只放賓果自己的狀態（格數是灰字、聽牌發光、名次黃標） */
+.ps-side .sp-tag { padding: 0; background: none; border: 0; font-size: 12px; color: #6b7280; }
+.ps-side .sp-tag.is-near { color: #b9851a; }
+.ps-side .sp-tag.is-claim { color: var(--ye-red); }
+.ps-side .sp-tag.is-place { color: #22222c; background: #ffc628; border: 2px solid #22222c; padding: 0 8px; }
+.ps-side .sp-item { border: 2px solid transparent; }
+.ps-side .sp-item.is-near { background: #fff3cf; border-color: var(--ye-gold); animation: ye-glow 1.4s ease-in-out infinite; }
+.ps-side .sp-item.is-claimed { background: #ffe1dc; border-color: var(--ye-red); }
+.ps-side .sp-item.is-won { opacity: .6; }
+.ps-side .sp-list.is-many .sp-tag:not(.is-place):not(.is-near):not(.is-claim) { display: none; }
+
+body.ye-hostmode .ye-stage { position: relative; background: none; border: 0; box-shadow: none; border-radius: 0; padding: 0 0 84px; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 0; overflow: hidden; }
+body.ye-hostmode .ye-play { padding-bottom: 0; gap: 3vh; }
+.ye-drawrow { display: flex; align-items: center; justify-content: center; gap: 3vw; }
+
+/* 號碼球：白色、深色數字；特殊球用顏色（--c）、白字（幸運球深字） */
+.ye-ball { --c: #fff; background: radial-gradient(circle at 26% 22%, rgba(255,255,255,.9) 0 6%, transparent 7%), var(--c); color: #22222c; flex: none; }
+.ye-ball.is-special { font-size: clamp(30px, 6vh, 56px); font-weight: 900; font-family: inherit; }
+.ye-ball.is-dark { color: #fff; }
+.ye-ball.is-hidden { visibility: hidden; }
+.ye-ball.is-sm { width: 64px; height: 64px; border-width: 3px; box-shadow: 0 4px 0 #22222c; font-size: 15px; display: inline-grid; place-items: center; border-radius: 50%; border-style: solid; border-color: #22222c; }
+.ye-ball.is-xs { width: 52px; height: 52px; border: 3px solid #22222c; box-shadow: 0 3px 0 #22222c; font-size: 13px; display: inline-grid; place-items: center; border-radius: 50%; justify-self: center; margin: 0 auto; }
+.ye-mini-ball { --c: #fff; color: #22222c; background: radial-gradient(circle at 26% 22%, rgba(255,255,255,.9) 0 6%, transparent 7%), var(--c); }
+.ye-mini-ball.is-special { font-size: 13px; font-weight: 900; }
+.ye-mini-ball.is-dark { color: #fff; }
+
+/* 開過的球：照順序排，沒開的是虛線圓 */
+.ye-board { display: grid; grid-template-columns: repeat(15, 1fr); gap: clamp(4px, .8vh, 8px); width: min(100%, 980px); }
+.ye-slot {
+  display: grid; place-items: center; aspect-ratio: 1; border-radius: 50%; box-sizing: border-box;
+  border: 2px dashed rgba(90, 42, 28, .35); background: rgba(255, 255, 255, .25);
+  font-family: Fredoka, system-ui, sans-serif; font-weight: 700; font-size: clamp(12px, 2.2vh, 22px); color: #22222c;
+}
+.ye-slot.is-on { border: 2px solid #22222c; background: #fff; box-shadow: 0 2px 0 #22222c; }
+.ye-slot.is-last { outline: 4px solid var(--ye-red); outline-offset: 2px; }
+.ev-boss { width: min(100%, 900px); gap: 6px; }
+.ev-boss .ye-slot { cursor: pointer; font-size: 18px; }
+.ev-boss .ye-slot:disabled { opacity: .3; cursor: default; }
+.ev-boss .ye-slot:not(:disabled):hover { transform: scale(1.12); background: #ffc628; }
+
+/* 搖獎機：玻璃球裡的白球在滾，開球、發卡時滾快 */
+.ye-machine { position: relative; width: clamp(150px, 26vh, 240px); display: grid; justify-items: center; flex: none; }
+.ye-machine.is-big { width: clamp(200px, 34vh, 320px); }
+.mc-glass { position: relative; width: 100%; aspect-ratio: 1; border-radius: 50%; border: 4px solid #22222c; background: radial-gradient(circle at 30% 25%, rgba(255,255,255,.95) 0 8%, rgba(255,255,255,.55) 9% 60%, rgba(226,72,61,.08)); overflow: hidden; box-shadow: inset 0 -10px 0 rgba(0,0,0,.06); }
+.mc-ball { position: absolute; left: var(--x); top: var(--y); width: 18%; aspect-ratio: 1; border-radius: 50%; background: #fff; border: 3px solid #22222c; box-sizing: border-box; animation: mc-bob 2.4s ease-in-out infinite; animation-delay: var(--d); }
+.mc-ball:nth-child(4n) { background: #ffc628; } .mc-ball:nth-child(5n) { background: #ee7b6a; } .mc-ball:nth-child(7n) { background: #5b8def; }
+.ye-machine.is-spinning .mc-ball { animation: mc-tumble .5s linear infinite; animation-delay: var(--d); }
+.mc-neck { width: 22%; height: 18px; background: #22222c; margin-top: -4px; }
+.mc-base { width: 70%; height: 34px; background: var(--ye-red); border: 4px solid #22222c; border-radius: 12px 12px 6px 6px; box-shadow: 0 6px 0 #22222c; }
+@keyframes mc-bob { 50% { transform: translateY(-8px); } }
+@keyframes mc-tumble { 0% { transform: translate(0, 0) rotate(0); } 25% { transform: translate(var(--r), -40px) rotate(90deg); } 50% { transform: translate(0, -70px) rotate(180deg); } 75% { transform: translate(calc(var(--r) * -1), -30px) rotate(270deg); } 100% { transform: translate(0, 0) rotate(360deg); } }
+
+
+
+/* 舞台上的事件：直接放在背景上 */
+body.ye-hostmode .ye-event { gap: 2vh; }
+body.ye-hostmode .ye-claims { inset: 0 0 84px; background: rgba(255, 244, 232, .94); border: 4px solid #22222c; border-radius: 28px; box-shadow: 0 10px 0 #22222c; }
+.ev-rule { display: flex; align-items: center; gap: 16px; font-size: clamp(20px, 3vh, 28px); font-weight: 900; }
+.ev-rule p { margin: 0; }
+.ev-rule-head { margin: 0; font-size: clamp(20px, 3vh, 28px); font-weight: 900; }
+.ev-specials { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 16px; width: min(100%, 1100px); }
+.ev-sprule { display: grid; justify-items: center; gap: 8px; text-align: center; padding: 16px 10px; background: #fff; border: 3px solid #22222c; border-radius: 20px; box-shadow: 0 5px 0 #22222c; animation: ye-drop .5s both; }
+.ev-sprule b { font-size: clamp(18px, 2.6vh, 24px); }
+.ev-sprule span:not(.ye-ball):not(.ye-ball span) { font-size: clamp(14px, 2vh, 17px); font-weight: 700; color: #4b5563; }
+.ye-event .ye-ball:not(.is-sm) { width: clamp(140px, 24vh, 220px); aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; border: 4px solid #22222c; box-shadow: 0 8px 0 #22222c; }
+
+/* 結算：每一級一張卡，揭曉前是問號 */
+.ye-result { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2.4vh; }
+.rs-tiers { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; width: min(100%, 980px); }
+.rs-tier { display: flex; align-items: center; gap: 20px; padding: 14px 24px; background: #fff; border: 3px solid #22222c; border-radius: 20px; box-shadow: 0 5px 0 #22222c; }
+.rs-tier.is-top { background: #fff7dc; }
+.rs-tier.is-open.is-top { background: #ffc628; }
+.rs-tier.is-new { animation: ye-drop .6s cubic-bezier(.2, 1.5, .4, 1) both; }
+.rs-name { flex: none; min-width: 4.5em; font-size: clamp(24px, 4vh, 38px); font-weight: 900; }
+.rs-people { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; }
+.rs-people .ye-who b { font-size: clamp(18px, 2.8vh, 26px); }
+.rs-q { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 3px dashed #22222c; font: 700 22px/1 Fredoka, sans-serif; color: #6b7280; }
+.rs-empty { color: #6b7280; font-weight: 800; }
+
+.ye-time { text-align: left !important; }
+.ye-app .seg-3 { display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; box-sizing: border-box; }
+@media (min-width: 601px) { html:has(body.ye-hostmode) { overflow: hidden; } }
+@media (max-width: 600px) {
+  body.ye-hostmode .ye-screen { grid-template-columns: 1fr; }
+  body.ye-hostmode .ye-stage { padding-bottom: 100px; }
+}
+/* 聽牌的光暈往外 4px，名單留邊才不會被 overflow 切掉 */
+.ye-side .sp-list { padding: 6px; margin: -6px; }
+/* 老闆指定號碼：75 顆要整個放得下，球和標題縮小 */
+body.ye-hostmode .ye-event.st-boss { gap: 1.6vh; justify-content: safe center; }
+.ye-event.st-boss .ye-ball:not(.is-sm) { width: clamp(70px, 11vh, 110px); font-size: clamp(18px, 2.6vh, 26px); box-shadow: 0 5px 0 #22222c; }
+.ye-event.st-boss .ev-title { font-size: clamp(30px, 5vh, 48px); }
+.ye-event.st-boss .ev-desc { display: none; }
+.ye-event.st-boss .ev-result { font-size: clamp(22px, 3.2vh, 32px); margin: 0; }
+body.ye-hostmode .ev-boss { display: grid; grid-template-columns: repeat(15, minmax(0, 1fr)); gap: clamp(6px, 1vh, 12px); width: min(100%, 1200px, 118vh); }
+body.ye-hostmode .ev-boss .ye-slot { font-size: clamp(18px, 3.2vh, 32px); }
+
+/* ================= 結算：頒獎台（老闆 12/09） ================= */
+.ye-result { justify-content: flex-end; gap: 2vh; padding-bottom: 0; }
+.ye-result .ev-title { margin: 0 0 auto; padding-top: 2vh; }
+.rs-others { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; max-width: 1000px; }
+.rs-other { display: flex; align-items: center; gap: 12px; padding: 8px 16px; background: #fff; border: 3px solid #22222c; border-radius: 16px; box-shadow: 0 4px 0 #22222c; }
+.rs-other .rs-name { font-size: clamp(16px, 2.4vh, 22px); font-weight: 900; }
+.rs-other.is-new { animation: ye-drop .6s cubic-bezier(.2, 1.5, .4, 1) both; }
+.rs-podium { display: flex; align-items: flex-end; justify-content: center; gap: 0; width: min(100%, 980px); }
+.rs-col { flex: 1 1 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; min-width: 0; }
+.rs-block {
+  width: 100%; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 4px; padding-top: 1.6vh;
+  border: 4px solid #22222c; border-bottom: 0; border-radius: 18px 18px 0 0; background: #fff; box-shadow: inset 0 -10px 0 rgba(0,0,0,.06);
+}
+.rs-p1 .rs-block { height: 30vh; background: #ffc628; }
+.rs-p2 .rs-block { height: 21vh; background: #dfe4ee; margin-right: -4px; }
+.rs-p3 .rs-block { height: 15vh; background: #f2b48a; margin-left: -4px; }
+.rs-rank { font: 700 clamp(48px, 9vh, 96px)/1 Fredoka, system-ui, sans-serif; color: #22222c; }
+.rs-block .rs-name { font-size: clamp(20px, 3.2vh, 32px); font-weight: 900; }
+.rs-col .rs-people { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: 8px 14px; padding: 0 8px 1.4vh; min-height: 8vh; }
+.rs-who { display: grid; justify-items: center; gap: 4px; animation: rs-up .6s cubic-bezier(.2, 1.5, .4, 1) both; }
+.rs-who b { font-size: clamp(16px, 2.4vh, 24px); font-weight: 900; max-width: 9em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rs-p1 .rs-who b { font-size: clamp(20px, 3vh, 30px); }
+.rs-other .rs-people { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; }
+.rs-other .rs-who { display: flex; gap: 6px; }
+.rs-other .rs-who b { font-size: 16px; }
+.rs-col.is-new .rs-block { animation: rs-glow 1.2s ease-in-out 2; }
+@keyframes rs-up { from { opacity: 0; transform: translateY(30px) scale(.8); } }
+@keyframes rs-glow { 50% { filter: brightness(1.15); } }
+/* 玩家欄上方的遊戲名稱（照拍賣會的大廳卡） */
+.ye-left { display: flex; flex-direction: column; min-height: 0; }
+/* 玩家欄照拍賣會：上緣留緞帶標題的空間、撐到底（共用 .ps-screen .ps-side） */
+body.ye-hostmode .ye-left { padding: 18px 0 12px; }
+.ye-left .ye-side { flex: 1; position: relative; min-height: 0; }
+.ye-game { margin: 0; padding-left: 6px; font-size: clamp(24px, 3.6vh, 36px); font-weight: 900; line-height: 1.15; color: #22222c; }
+.rs-block .rs-name { min-width: 0; text-align: center; }
+.rs-p1 .rs-block { height: 36vh; }
+.rs-p2 .rs-block { height: 26vh; }
+.rs-p3 .rs-block { height: 19vh; }
+
+/* 玩法頁：特殊球、小遊戲的說明列表 */
+.rules-def { list-style: none; padding: 0; display: grid; gap: 12px; }
+.rules-def li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+.rules-def li b { font-weight: 900; }
+.rules-ball { display: inline-grid; place-items: center; width: 44px; height: 44px; flex: none; border-radius: 50%; border: 3px solid #22222c; box-shadow: 0 3px 0 #22222c; font-size: 12px; font-weight: 900; color: #fff; }
+.rules-ball.sp-lucky { background: #ffc628; color: #22222c; }
+.rules-ball.sp-bomb { background: #e2483d; }
+.rules-ball.sp-swap { background: #5b8def; }
+.rules-ball.sp-boss { background: #8b6cf0; }
+.rules-ball.sp-rescue { background: #2fb36b; }
+.rules-ball.sp-nearbomb { background: #22222c; }
+/* 特殊球 6 種：3 欄 2 列，卡片改橫的比較省高度 */
+.ev-sprule { grid-template-columns: auto 1fr; justify-items: start; text-align: left; align-items: center; column-gap: 14px; padding: 12px 16px; }
+.ev-sprule .ye-ball { grid-row: span 2; }
+.ev-sprule b { align-self: end; }
+.ev-sprule span:not(.ye-ball):not(.ye-ball span) { align-self: start; }
+/* 玩法說明的特殊球：不要底塊（老闆 12/09），球＋名稱＋說明直接排在背景上 */
+.ev-sprule { background: none; border: 0; box-shadow: none; padding: 6px 4px; }
+.ev-specials { gap: 22px 36px; }
+
+/* 玩法說明第 2 頁：特殊球一顆一顆滾進來（老闆 12/09） */
+.ev-specials { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4vh 40px; width: min(100%, 1100px); }
+/* 球在上、名稱和說明在下，三欄兩排置中（老闆 12/09：左右排會讓標題看起來歪一邊） */
+.ev-sprule { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; padding: 0; animation: none; }
+.ev-sprule .ye-ball.is-sm { width: clamp(64px, 10vh, 96px); height: clamp(64px, 10vh, 96px); font-size: clamp(15px, 2.2vh, 20px); flex: none; }
+.ye-ball.is-roll { animation: sp-roll .9s cubic-bezier(.25, .8, .35, 1) both; animation-delay: var(--d); }
+.ev-sptext { display: grid; gap: 4px; justify-items: center; animation: sp-text .45s ease-out both; animation-delay: calc(var(--d) + .75s); }
+.ev-sptext b { font-size: clamp(22px, 3.4vh, 32px); font-weight: 900; }
+.ev-sptext span { font-size: clamp(16px, 2.3vh, 21px); font-weight: 700; color: #4b5563; }
+@keyframes sp-roll { 0% { opacity: 0; transform: translateX(-60vw) rotate(-720deg); } 15% { opacity: 1; } 85% { transform: translateX(10px) rotate(15deg); } 100% { transform: none; } }
+@keyframes sp-text { from { opacity: 0; transform: translateX(-12px); } }
+
+/* 上下留白照拍賣會（20px），大廳、遊戲中都一樣（遊戲名稱不另外放在玩家欄上面，老闆 12/09） */
+@media (min-width: 601px) {
+  body.ye-hostmode .game-main { padding-top: 20px !important; padding-bottom: 20px !important; }
+}
+
+/* 設定彈窗：完成鈕固定在下面，只有中間捲；捲軸細一點、不要貼在圓角外面（老闆 12/09） */
+dialog.ye-settings[open] { display: flex; flex-direction: column; max-height: calc(100dvh - 32px); overflow: hidden; }
+.ye-settings .m-body { min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #d9d3cb transparent; scrollbar-gutter: stable; margin-right: -10px; padding-right: 10px; }
+.ye-settings .m-body::-webkit-scrollbar { width: 6px; }
+.ye-settings .m-body::-webkit-scrollbar-thumb { background: #d9d3cb; border-radius: 99px; }
+.ye-settings .m-body::-webkit-scrollbar-track { background: transparent; }
+.ye-settings .m-actions { flex: none; }
+
+/* 玩法第 1 頁「每人一張賓果卡」的小卡圖示：紅色卡頭＋格子（不用 emoji） */
+.ev-rule-card { flex: none; width: 56px; height: 64px; border: 3px solid #22222c; border-radius: 10px; box-shadow: 0 4px 0 #22222c; box-sizing: border-box;
+  background: linear-gradient(var(--ye-red) 0 14px, transparent 14px), repeating-linear-gradient(90deg, transparent 0 9px, #22222c33 9px 11px), repeating-linear-gradient(0deg, #fff 0 9px, #22222c33 9px 11px); }
+
+/* ================= 手機上的事件卡：跟大螢幕同一套（獎品秀、玩法、發卡、誰賓果、特殊球），縮成手機尺寸（老闆 12/09） ================= */
+.ye-pevent.is-phone { justify-items: center; color: #22222c; height: auto; gap: 12px; padding: 20px 16px; overflow: visible; background: #fff; border: 3px solid #22222c; border-radius: 22px; box-shadow: 0 6px 0 #22222c; }
+.ye-pevent.is-phone .ev-chip { font-size: 18px; }
+.ye-pevent.is-phone .ev-title { font-size: 30px; line-height: 1.2; }
+.ye-pevent.is-phone .ev-desc { font-size: 16px; }
+.ye-pevent.is-phone .ev-sub, .ye-pevent.is-phone .ev-rule-head { font-size: 15px; }
+.ye-pevent.is-phone .ev-result { font-size: 22px; }
+.ye-pevent.is-phone .ev-showcase { gap: 8px; }
+.ye-pevent.is-phone .ev-show-row { font-size: 18px; padding: 8px 16px; border-width: 3px; box-shadow: 0 4px 0 #22222c; }
+.ye-pevent.is-phone .ev-show-row.is-top { font-size: 22px; padding: 10px 18px; }
+.ye-pevent.is-phone .ev-rule { gap: 12px; font-size: 16px; text-align: left; }
+.ye-pevent.is-phone .ev-rule .ye-ball.is-sm { width: 48px; height: 48px; font-size: 12px; flex: none; }
+.ye-pevent.is-phone .ev-rule-card { width: 44px; height: 50px; }
+.ye-pevent.is-phone .ev-specials { grid-template-columns: 1fr 1fr; gap: 10px; }
+.ye-pevent.is-phone .ev-sprule { padding: 0; gap: 6px; }
+.ye-pevent.is-phone .ev-sprule .ye-ball.is-sm { width: 48px; height: 48px; font-size: 12px; }
+.ye-pevent.is-phone .ev-sptext b { font-size: 16px; }
+.ye-pevent.is-phone .ev-sptext span { font-size: 13px; }
+.ye-pevent.is-phone .ye-machine, .ye-pevent.is-phone .ye-machine.is-big { width: 130px; }
+.ye-pevent.is-phone .ye-ball:not(.is-sm) { width: 96px; font-size: 18px; box-shadow: 0 5px 0 #22222c; }
+.ye-pevent.is-phone .ev-award { font-size: 18px; gap: 10px; }
+.ye-pevent.is-phone .ev-award svg.avatar { width: 36px; height: 36px; }
+.ye-pevent.is-phone .ev-duelers { font-size: 16px; }
+.ye-pevent.is-phone .ev-duelers svg.avatar { width: 32px; height: 32px; }
+.ye-pevent.is-phone .ev-big-line { font-size: 22px; color: var(--ye-red); }
+/* 白卡上的字固定深色（手機開深色模式也一樣） */
+.ye-pevent.is-phone .ev-desc, .ye-pevent.is-phone .ev-sub, .ye-pevent.is-phone .ev-sptext span { color: #4b5563; }
+.ye-pevent.is-phone .ye-who b { color: #22222c; }
+
+/* 開球畫面不要被切到（老闆 12/09，螢幕矮的時候上面的搖獎機、左邊第一顆的紅框被切）：
+   號碼板 15×5 是 3:1，寬度也用螢幕高度限制（最多約 32vh 高）；外面留 8px 給剛開的那顆紅框；放不下時從上面排、不置中切兩頭 */
+body.ye-hostmode .ye-board { width: min(100%, 1280px, 128vh); padding: 8px; box-sizing: border-box; gap: 0.6vh; } /* 開過的球大一點（老闆 12/09） */
+body.ye-hostmode .ye-play { justify-content: safe center; gap: 5vh; } /* 搖獎機和號碼板中間留空 */
+body.ye-hostmode .ye-stage { justify-content: safe center; }
+body.ye-hostmode .ye-drawrow .ye-ball { width: clamp(120px, 26vh, 260px); font-size: clamp(56px, 12vh, 120px); }
+body.ye-hostmode .ye-drawrow .ye-machine { width: clamp(120px, 22vh, 220px); }
+
+/* 玩法第 1 頁：8 個小遊戲排成 4×2 小卡 */
+.ev-minis { list-style: none; margin: 1vh 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; width: min(100%, 900px); }
+.ev-mini-chip { display: grid; justify-items: center; align-content: start; gap: 4px; padding: 14px 10px 12px; background: #fff; border: 3px solid #22222c; border-radius: 18px; box-shadow: 0 5px 0 #22222c; animation: ye-drop .5s both; }
+.ev-mini-chip:nth-child(4n+1) { background: #fff0d6; } .ev-mini-chip:nth-child(4n+2) { background: #ffe1dc; } .ev-mini-chip:nth-child(4n+3) { background: #e6f0ff; } .ev-mini-chip:nth-child(4n) { background: #e3f6ea; }
+.ev-mini-icon { font-size: clamp(28px, 4.4vh, 42px); line-height: 1; }
+.ev-mini-chip b { font-size: clamp(17px, 2.4vh, 22px); font-weight: 900; color: #22222c; white-space: nowrap; }
+.ev-mini-how { font-size: clamp(13px, 1.8vh, 16px); font-weight: 700; color: #4b5563; line-height: 1.35; }
+.ye-pevent.is-phone .ev-minis { grid-template-columns: 1fr 1fr; gap: 8px; }
+.ye-pevent.is-phone .ev-mini-chip { padding: 8px 6px; border-radius: 12px; box-shadow: 0 3px 0 #22222c; }
+.ye-pevent.is-phone .ev-mini-icon { font-size: 22px; }
+.ye-pevent.is-phone .ev-mini-chip b { font-size: 14px; }
+.ye-pevent.is-phone .ev-mini-how { font-size: 11px; }
+/* 卡片下面的提示（「開到你的號碼了！點一下蓋章」），放在卡外（老闆 12/09） */
+.ye-me > .ye-card-status { margin: 0; text-align: center; }
+.ye-me > .ye-card-status:empty { display: none; }
+/* 卡頭：遊戲名稱旁邊標「連幾條賓果」（老闆 12/09），名字靠右 */
+.ye-card-head .ye-card-lines { flex: none; padding: 1px 10px; border-radius: 999px; background: #ffc628; color: #22222c; border: 2px solid #22222c; font-size: 13px; font-weight: 900; }
+.ye-card-head .ye-card-name { margin-left: auto; min-width: 0; }
+.ye-card-head { justify-content: flex-start; }
+
+/* 自動開球倒數：號碼板上下一格變成倒數圈（紅色一圈慢慢少掉，中間是秒數） */
+.ye-slot.is-count { position: relative; border: 0; color: var(--ye-red); background: conic-gradient(var(--ye-red) var(--p, 360deg), rgba(90, 42, 28, .15) 0); }
+.ye-slot.is-count::before { content: ''; position: absolute; inset: 4px; border-radius: 50%; background: #fff8f0; z-index: -1; }
+.ye-slot.is-count { isolation: isolate; }
+/* 小遊戲結果：贏家標黃、排最上面 */
+.ev-rank-row.is-win { background: #ffc628; border-width: 3px; box-shadow: 0 4px 0 #22222c; }
+.ev-rank-row.is-win .ev-place { color: #22222c; }
+
+/* 倒數：設計系統的倒數圈，放在事件卡右上角（老闆 12/09） */
+.ye-event, .ye-pevent { position: relative; }
+.ye-ring { position: absolute; top: 10px; right: 10px; width: 60px; height: 60px; z-index: 2; }
+.ye-ring .num { font-size: 22px; color: var(--ink); }
+body.ye-hostmode .ye-ring { position: relative; top: auto; right: auto; display: inline-block; vertical-align: middle; width: clamp(72px, 11vh, 110px); height: clamp(72px, 11vh, 110px); } /* 大螢幕：倒數排在文字旁邊，不放角落 */
+body.ye-hostmode .ye-ring .num { font-size: clamp(26px, 4vh, 38px); }
+/* 標題不要紅字，紅色留給結果 */
+.ev-chip { color: var(--ink); }
+/* 文案裡的頭像＋暱稱 */
+.ev-result .ye-who, .ev-title .ye-who, .ye-claim-title .ye-who { vertical-align: middle; margin: 0 4px; }
+.ev-result .ye-who b, .ev-title .ye-who b, .ye-claim-title .ye-who b { font-size: inherit; color: var(--ink); }
+/* 少數決開票 */
+.ev-mvotes { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; width: min(calc(100% - 28px), 820px); } /* 留邊：亮起來會放大，貼邊會被切到 */
+.ev-mvote { position: relative; display: grid; gap: 8px; justify-items: center; padding: 22px 16px; border: 3px solid var(--outline); border-radius: 20px; background: var(--surface); box-shadow: 0 6px 0 var(--outline); transition: transform .15s; }
+.ev-mvote b { font-size: clamp(22px, 3.6vh, 36px); font-weight: 900; }
+.ev-mvote-n { font-family: Fredoka, system-ui, sans-serif; font-size: clamp(28px, 5vh, 52px); font-weight: 700; }
+.ev-mvote.is-win { transform: scale(1.05); background: #ffc628; box-shadow: 0 6px 0 var(--outline), 0 0 0 6px #ffc62866; }
+.ev-mvote-tag { position: absolute; top: -16px; left: 50%; transform: translateX(-50%) rotate(-3deg); padding: 2px 14px; border-radius: 8px; background: var(--ye-red); color: #fff; font-weight: 900; border: 2px solid var(--outline); }
+.ev-mvotes.is-spin .ev-mvote { animation: mv-hot .5s steps(1) infinite; }
+.ev-mvotes.is-spin .ev-mvote:last-child { animation-delay: -.25s; }
+@keyframes mv-hot { 0% { background: #ffc628; transform: scale(1.04); } 50% { background: var(--surface); transform: none; } }
+.ye-pevent.is-phone .ev-mvotes { gap: 12px; }
+.ye-pevent.is-phone .ev-mvote { padding: 14px 8px; }
+
+/* 結算：收掉左邊玩家欄，頒獎台佔滿；標題小一點、頭像大一點（老闆 12/09） */
+body.ye-hostmode #view-room[data-phase="done"] .ye-left { display: none; }
+.ye-result .ev-title { font-size: clamp(30px, 5vh, 52px); }
+.rs-col .rs-who b { font-size: clamp(20px, 3vh, 30px); }
+.rs-p1 .rs-who b { font-size: clamp(26px, 4vh, 40px); }
+.rs-podium { width: min(100%, 1200px); }
+/* 台下其他人的排名 */
+.rs-rest { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; max-width: 1200px; }
+.rs-rest-row { display: flex; align-items: center; gap: 10px; padding: 6px 14px 6px 8px; background: #fff; border: 2px solid #22222c; border-radius: 14px; box-shadow: 0 3px 0 #22222c; animation: rs-up .5s cubic-bezier(.2, 1.5, .4, 1) both; color: #22222c; }
+.rs-rest-place { font: 700 20px/1 Fredoka, sans-serif; color: #6b7280; min-width: 1.4em; text-align: center; }
+.rs-rest-row .ye-who b { font-size: 18px; }
+.rs-rest-n { font-weight: 800; color: #6b7280; font-size: 14px; }
+/* 手機結算：不放賓果卡，改看頒獎結果 */
+#view-room[data-phase="done"] .ye-me > .ye-lastball,
+#view-room[data-phase="done"] .ye-me > .ye-card,
+#view-room[data-phase="done"] .ye-me > .ye-card-status,
+#view-room[data-phase="done"] .ye-me > .ye-bingo { display: none !important; }
+.ye-standings { display: grid; gap: 10px; margin-top: 16px; text-align: left; }
+.ye-st-tier { display: grid; gap: 8px; padding: 12px 14px; background: #fff; border: 2px solid #22222c; border-radius: 14px; box-shadow: 0 3px 0 #22222c; color: #22222c; }
+.ye-st-tier.is-top { background: #ffc628; }
+.ye-st-name { font-size: 18px; font-weight: 900; }
+.ye-st-people { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+.ye-st-people .ye-who b { font-size: 16px; }
+.ye-standings .rs-rest { justify-content: stretch; flex-direction: column; flex-wrap: nowrap; }
+.ye-standings .rs-rest-row { animation: none; }
+.ye-standings .rs-rest-row.is-me { background: #fff1d6; }
+.ye-standings .rs-rest-n { margin-left: auto; }
+
+/* 結算：只剩一欄、置中 */
+body.ye-hostmode #view-room[data-phase="done"] .ye-screen { grid-template-columns: 1fr; }
+/* 頒獎台頭像：大小由 --av 決定（看這一級幾個人），線條跟著大小變粗（同大廳的大頭像） */
+.rs-col .rs-who svg.avatar {
+  width: var(--av, 100px) !important; height: var(--av, 100px) !important; border-radius: 50%;
+  border: max(3px, calc(var(--av, 100px) / 36)) solid #22222c !important; box-shadow: 0 max(3px, calc(var(--av, 100px) / 26)) 0 #22222c;
+}
+.rs-col .rs-who svg.avatar [stroke="#22222c"] { stroke-width: max(2px, calc(var(--av, 100px) / 30)); }
+.rs-col .rs-people { justify-content: center; gap: 10px 18px; padding: 0 8px 10px; }
+.rs-col .rs-people.is-many .rs-who b { font-size: clamp(14px, 2vh, 18px); }
+
+/* 結算版面：標題固定在上面不被擠掉，頒獎台吃剩下的高度，台下排名在最下面 */
+body.ye-hostmode .ye-result { justify-content: flex-start; gap: 1.6vh; overflow-x: hidden; overflow-y: auto; padding-bottom: 96px; box-sizing: border-box; } /* 人多就捲動，底下留位置給右下角按鈕 */
+body.ye-hostmode .ye-result > .ev-title { flex: none; margin: 0; padding-top: 1vh; }
+body.ye-hostmode .ye-result > .rs-podium { flex: none; }
+body.ye-hostmode .ye-result > .rs-rest, body.ye-hostmode .ye-result > .ev-sub { flex: none; }
+.ye-result.has-rest .rs-p1 .rs-block { height: 24vh; }
+.ye-result.has-rest .rs-p2 .rs-block { height: 17vh; }
+.ye-result.has-rest .rs-p3 .rs-block { height: 12vh; }
+.ye-result.has-rest .rs-block .rs-rank { font-size: clamp(36px, 7vh, 72px); }
+/* 人多：台下排名改小張 */
+.ye-result.many-rest .rs-rest { gap: 6px; max-width: 1300px; }
+.ye-result.many-rest .rs-rest-row { padding: 3px 10px 3px 4px; gap: 6px; border-radius: 10px; box-shadow: 0 2px 0 #22222c; }
+.ye-result.many-rest .rs-rest-row svg.avatar { width: 26px !important; height: 26px !important; }
+.ye-result.many-rest .rs-rest-row .ye-who b { font-size: 14px; }
+.ye-result.many-rest .rs-rest-place { font-size: 15px; }
+.ye-result.many-rest .rs-rest-n { font-size: 12px; }
+
+/* 發卡動畫：一疊賓果卡往外發成扇形 */
+.ev-deck { position: relative; width: clamp(260px, 46vh, 460px); aspect-ratio: 1.6; }
+.ev-dcard { position: absolute; left: 50%; bottom: 0; width: 34%; aspect-ratio: .78; margin-left: -17%; border: 3px solid #22222c; border-radius: 12px; background: #fff8f0; box-shadow: 0 5px 0 #22222c; overflow: hidden; display: flex; flex-direction: column; transform-origin: 50% 120%; transform: translate(var(--x), var(--y)) rotate(var(--r)); }
+.ev-dcard-head { height: 20%; background: var(--ye-red); border-bottom: 3px solid #22222c; }
+.ev-dcard-grid { flex: 1; margin: 8%; background: radial-gradient(circle, #22222c33 30%, transparent 34%) 0 0 / 20% 20%; }
+.ev-deck.is-dealing .ev-dcard { animation: deal-fly 1.6s cubic-bezier(.3, 1.3, .5, 1) infinite both; }
+.ev-deck.is-done .ev-dcard { animation: deal-fly .7s cubic-bezier(.3, 1.3, .5, 1) both; }
+@keyframes deal-fly { 0% { transform: translate(0, 30%) rotate(0) scale(.7); opacity: 0; } 15% { opacity: 1; } 55%, 100% { transform: translate(var(--x), var(--y)) rotate(var(--r)); } }
+/* 手機發卡：載入中 */
+.ye-loading { display: flex; justify-content: center; gap: 10px; padding: 12px 0 4px; }
+.ye-loading span { width: 14px; height: 14px; border-radius: 50%; background: var(--ye-red); animation: ye-bounce .9s ease-in-out infinite; }
+.ye-loading span:nth-child(2) { animation-delay: .15s; }
+.ye-loading span:nth-child(3) { animation-delay: .3s; }
+@keyframes ye-bounce { 0%, 80%, 100% { transform: translateY(0); opacity: .4; } 40% { transform: translateY(-10px); opacity: 1; } }
+
+/* 開出特殊球：球後面有那顆球顏色的光（光暈畫在球外面，父層不裁切） */
+.ye-drawrow, body.ye-hostmode .ye-ball-view { overflow: visible; }
+body.ye-hostmode .ye-drawrow .ye-ball.is-special { font-size: clamp(32px, 6.5vh, 64px); }
+.ye-ball.is-glow { position: relative; isolation: isolate; animation: ye-glow-pop .5s cubic-bezier(.3, 1.6, .5, 1) both; }
+.ye-ball.is-glow::after { content: ''; position: absolute; inset: -45%; border-radius: 50%; z-index: -1; background: radial-gradient(circle, var(--c) 0 30%, transparent 68%); opacity: .55; animation: ye-glow 1.6s ease-in-out infinite alternate; pointer-events: none; }
+@keyframes ye-glow { from { transform: scale(.9); opacity: .4; } to { transform: scale(1.08); opacity: .7; } }
+@keyframes ye-glow-pop { from { transform: scale(.4); } }
+
+/* 手機倒數圈：跟標題同一列，和下面的按鈕拉開距離 */
+.ye-pevent:has(> .ye-ring) { gap: 14px; }
+.ye-pevent .ye-ring { width: 52px; height: 52px; top: 12px; right: 12px; }
+.ye-pevent .ye-ring .num { font-size: 20px; }
+.ye-pevent:has(.ye-ring) > .ev-chip:first-child, .ye-pevent:has(.ye-ring) > :first-child { min-height: 52px; display: flex; align-items: center; justify-content: center; padding: 0 60px; }
+/* 特殊球、小遊戲球上的字：固定正圓、字不換行，三個字也放得下 */
+body.ye-hostmode .ye-drawrow .ye-ball { aspect-ratio: 1; height: auto; overflow: hidden; }
+body.ye-hostmode .ye-drawrow .ye-ball.is-special { font-size: clamp(26px, 5vh, 50px); white-space: nowrap; }
+/* 選小遊戲的拉霸：大螢幕放大 */
+.ye-slotm { --row: clamp(72px, 11vh, 120px); max-width: 640px; }
+.ye-slotm .slot-reel li { font-size: clamp(24px, 4vh, 40px); }
+.ye-slotm .slot-reel li.on { font-size: clamp(30px, 5vh, 50px); }
+.ye-pevent.is-phone .ye-slotm { --row: 64px; }
+.ye-pevent.is-phone .ye-slotm .slot-reel li { font-size: 20px; }
+.ye-pevent.is-phone .ye-slotm .slot-reel li.on { font-size: 24px; }
+
+/* 停在 10 秒：碼錶，每一位一個底塊（照秒數挑戰） */
+.ye-clock { display: flex; align-items: flex-end; justify-content: center; gap: 6px; margin: 8px 0; }
+.ye-clock-digit { display: grid; place-items: center; width: clamp(46px, 7vh, 90px); height: clamp(66px, 10vh, 126px); border: 2px solid #c9c9d3; border-radius: 14px; background: #e9e9ef; box-shadow: 0 4px 0 #c9c9d3; color: #22222c; font: 800 clamp(44px, 7vh, 86px)/1 Fredoka, Nunito, sans-serif; font-variant-numeric: tabular-nums; }
+.ye-clock-dot { font: 800 clamp(44px, 7vh, 86px)/1 Fredoka, Nunito, sans-serif; padding-bottom: 6px; color: #22222c; }
+.ye-clock.is-hidden .ye-clock-digit { color: #9a9aa6; }
+.ye-pevent.is-phone .ye-clock-digit { width: 52px; height: 74px; font-size: 50px; }
+.ye-pevent.is-phone .ye-clock-dot { font-size: 50px; }
+/* 玩法頁的小遊戲：emoji 一欄，名稱和說明一欄 */
+.rules-def li.rules-mini { display: grid; grid-template-columns: 44px 1fr; align-items: start; gap: 12px; }
+.rules-mini .rules-icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: #fff1d6; border: 2px solid #22222c; font-size: 24px; }
+.rules-mini b { margin-right: 10px; }
+.rules-ball.sp-shuffle { background: #e2483d; }
+/* 玩法頁的小遊戲：emoji 一欄，名稱和說明一欄 */
+.rules-def li.rules-mini { display: grid; grid-template-columns: 44px 1fr; align-items: start; gap: 12px; }
+.rules-mini .rules-icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: #fff1d6; border: 2px solid #22222c; font-size: 24px; }
+.rules-mini b { margin-right: 10px; }
+.rules-ball.sp-shuffle { background: #e2483d; }
+body.ye-hostmode .ye-result:not(.has-rest) { justify-content: safe center; } /* 人少：整塊置中 */
+/* 號碼板的數字大一點（老闆 12/10：太小），倒數圈的秒數一樣大 */
+body.ye-hostmode .ye-board .ye-slot { font-size: clamp(20px, 3.6vh, 36px); }
+body.ye-hostmode .ye-board .ye-slot.is-on { border-width: 3px; box-shadow: 0 3px 0 #22222c; }
+/* 倒數圈：數字和圈疊在同一格置中（大螢幕排在文字旁邊時，數字跑到圈上面去了） */
+.ye-ring { display: inline-grid !important; place-items: center; vertical-align: middle; }
+.ye-ring > svg, .ye-ring > .num { grid-area: 1 / 1; }
+.ye-ring > svg { width: 100%; height: 100%; }
+.ye-ring > .num { position: static; display: block; line-height: 1; font-family: Fredoka, system-ui, sans-serif; font-weight: 700; font-variant-numeric: tabular-nums; }
+.ev-hold { display: flex; align-items: center; justify-content: center; gap: 12px; font-weight: 900; }
+/* 最新開出的球：黑框直接變紅框（老闆 12/10），不另外加外圈 */
+.ye-slot.is-last { outline: 0; border-color: var(--ye-red) !important; box-shadow: 0 3px 0 var(--ye-red) !important; color: var(--ye-red); }
+/* 「幸運球」這類球名不要被擠成直的一字一行 */
+.ye-ballno { white-space: nowrap; }
+/* 結果句：一般字黑色，重點（暱稱）才用紅色（老闆 12/10） */
+.ev-result, .ye-pevent.is-phone .ev-big-line { color: #22222c; }
+.ev-result .ye-who b, .ye-pevent .ev-big-line .ye-who b { color: var(--ye-red); }
+.ev-result .ye-who { margin: 0 4px; }
+/* 號碼板上「下一球倒數」用倒數元件的藍色，不要跟剛開出的紅框搞混（老闆 12/10） */
+.ye-slot.is-count { color: var(--timer); background: conic-gradient(var(--timer) var(--p, 360deg), rgba(90, 42, 28, .15) 0); }
+/* 號碼板上的特殊球、小遊戲球：用那顆球的顏色，字小一點才放得下 */
+.ye-slot.is-sp { background: var(--c); color: #fff; font-family: inherit; font-weight: 900; white-space: nowrap; letter-spacing: -.05em; }
+body.ye-hostmode .ye-board .ye-slot.is-sp { font-size: clamp(11px, 2vh, 20px); }
+.ye-slot.is-sp.is-last { color: #fff; }
+.ye-slot.is-sp[style*="ffc628"], .ye-slot.is-sp[style*="FFC628"] { color: #22222c; }
+/* 抽數字的卡片圖 */
+.ev-numfan { width: clamp(240px, 40vh, 420px); margin: 8px auto 4px; }
+.ev-numfan .ev-dcard { animation: none; }
+.ev-numfan-q { flex: 1; display: grid; place-items: center; font-family: Fredoka, system-ui, sans-serif; font-weight: 700; font-size: clamp(32px, 6vh, 60px); color: var(--ye-red); }
+/* 號碼板上三個字的球名（小遊戲）再小一點，才不會被切 */
+body.ye-hostmode .ye-board .ye-slot.is-long { font-size: clamp(9px, 1.55vh, 15px); letter-spacing: -.08em; }
+/* 聽牌不跳動，只用顏色（老闆 12/10） */
+.ye-person.is-near { animation: none; }
+/* 號碼板上正在開的那一格：寫「開球中」、虛線圈轉起來 */
+.ye-slot.is-drawing { border: 3px dashed var(--timer); color: var(--timer); background: #fff; white-space: nowrap; letter-spacing: -.06em; animation: ye-drawing 1s linear infinite; }
+body.ye-hostmode .ye-board .ye-slot.is-drawing { font-size: clamp(9px, 1.5vh, 14px); font-family: inherit; font-weight: 900; }
+@keyframes ye-drawing { 50% { transform: scale(1.08); } }
+/* 「幾人交了」和倒數圈分兩行：字在上、倒數在下（老闆 12/10，所有小遊戲） */
+.ye-event .ev-count { display: flex; flex-direction: column; align-items: center; gap: 14px; margin-top: 10px; }
+.ye-event .ev-count > span:empty { display: none; }
+.ev-numfan { margin-bottom: 28px; }
+/* 特殊球頁：球小一點、內容太多時可以捲，不會頭尾被切掉（老闆 12/10） */
+#event.ye-event { justify-content: safe center; overflow-y: auto; overflow-x: hidden; padding: 2vh 0 110px; box-sizing: border-box; scrollbar-width: none; }
+#event.ye-event::-webkit-scrollbar { display: none; }
+#event.ev-special .ye-ball:not(.is-sm) { width: clamp(96px, 15vh, 150px); border-width: 3px; box-shadow: 0 6px 0 #22222c; flex-shrink: 0; }
+#event.ev-special .ye-ball:not(.is-sm) span { font-size: clamp(20px, 3.4vh, 32px); }
+#event.ev-special .ev-title { font-size: clamp(36px, 6vh, 60px); }
+#event.ye-event > * { flex-shrink: 0; }
+/* 聽牌：大螢幕左邊玩家欄也不要跳動，只用顏色（老闆 12/10） */
+.ps-side .sp-item.is-near { animation: none; }
+/* 抽數字：手機上五張蓋著的牌 */
+.ye-hand { display: flex; justify-content: center; gap: 8px; margin: 10px 0 4px; }
+.ye-hcard { flex: 1; max-width: 64px; aspect-ratio: .72; padding: 0; display: flex; flex-direction: column; border: 3px solid #22222c; border-radius: 10px; background: #fff8f0; box-shadow: 0 4px 0 #22222c; overflow: hidden; cursor: pointer; transition: transform .15s; }
+.ye-hcard:nth-child(odd) { transform: rotate(-4deg); } .ye-hcard:nth-child(even) { transform: rotate(4deg); }
+.ye-hcard:not(:disabled):active { transform: translateY(-6px) scale(1.05); }
+.ye-hcard-head { height: 18%; background: var(--ye-red); border-bottom: 3px solid #22222c; }
+.ye-hcard-n { flex: 1; display: grid; place-items: center; font-family: Fredoka, system-ui, sans-serif; font-weight: 700; font-size: 26px; color: var(--ye-red); }
+.ye-hand.is-done .ye-hcard:not(.is-pick), .ye-hand .ye-hcard:disabled:not(.is-pick) { opacity: .35; }
+.ye-hcard.is-pick { transform: translateY(-10px) scale(1.12); background: #fff; }
+.ye-hand.is-done .ye-hcard.is-pick .ye-hcard-n { font-size: 20px; color: #22222c; }
+/* 賓果了：一人一行，名次牌放在後面 */
+.ev-bingo-list { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.ev-bingo-list .ev-award { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; justify-content: center; }
+.ev-bingo-who { display: inline-flex; align-items: center; gap: 10px; font-size: clamp(36px, 7vh, 72px); font-weight: 900; line-height: 1.15; }
+.ev-bingo-who .ye-who b { font-size: 1em; }
+.ev-bingo-list.is-many .ev-bingo-who { font-size: clamp(24px, 4.4vh, 44px); }
+.ye-pevent.is-phone .ev-bingo-who, .ye-pevent.is-phone .ev-bingo-list.is-many .ev-bingo-who { font-size: 22px; } .ye-pevent.is-phone .ev-bingo-who svg { width: 32px; height: 32px; }
+/* ===== 結算：獎牌卡（老闆 12/10，取代頒獎台） ===== */
+.ye-result { justify-content: safe center !important; gap: 3vh; overflow: hidden; padding: 3vh 24px 110px; box-sizing: border-box; scrollbar-width: none; }
+.ye-result::-webkit-scrollbar { display: none; }
+.ye-result.has-rest { overflow-y: auto; }
+.ye-result .ev-title { margin: 0 !important; padding: 0 !important; flex-shrink: 0; }
+.rs-medals { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: stretch; gap: 22px; width: min(100%, 1240px); flex-shrink: 0; }
+.rs-card { position: relative; flex: 1 1 260px; max-width: 420px; display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 20px 18px 18px; background: #fff; border: 3px solid #22222c; border-radius: 22px; box-shadow: 0 6px 0 #22222c; }
+.rs-card.rs-t1 { flex-basis: 340px; max-width: 520px; background: #fff7dc; }
+.rs-medals.is-many .rs-card { flex-basis: 200px; }
+.rs-card.is-open.rs-t1 { background: #ffe9a6; }
+.rs-card.is-new { animation: rs-cardpop .7s cubic-bezier(.2, 1.6, .4, 1) both; }
+.rs-head { display: flex; align-items: center; gap: 12px; }
+.rs-medal { position: relative; display: grid; place-items: center; width: clamp(48px, 7vh, 70px); aspect-ratio: 1; flex: none; }
+.rs-ribbon { position: absolute; top: -10%; left: 50%; width: 56%; height: 60%; transform: translateX(-50%); background: linear-gradient(90deg, #e2483d 0 50%, #5b8def 50%); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%); }
+.rs-disc { position: relative; display: grid; place-items: center; width: 82%; aspect-ratio: 1; margin-top: 30%; border-radius: 50%; border: 3px solid #22222c; box-shadow: 0 3px 0 #22222c; font: 700 clamp(20px, 3vh, 30px)/1 Fredoka, system-ui, sans-serif; color: #22222c; background: #8ec5ff; }
+.rs-t1 .rs-disc { background: radial-gradient(circle at 35% 30%, #fff3b0, #ffc628 60%, #e0a10e); }
+.rs-t2 .rs-disc { background: radial-gradient(circle at 35% 30%, #ffffff, #d5dbe6 60%, #a9b2c3); }
+.rs-t3 .rs-disc { background: radial-gradient(circle at 35% 30%, #ffe2c8, #e9a06a 60%, #c27840); }
+.rs-card.is-new .rs-disc { animation: rs-medalspin 1s ease-out both; }
+.rs-card .rs-name { min-width: 0; font-size: clamp(22px, 3.6vh, 36px); font-weight: 900; }
+.rs-t1 .rs-name { font-size: clamp(28px, 4.6vh, 46px); }
+.rs-card .rs-people { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 12px 18px; padding: 0; min-height: 0; }
+.rs-card .rs-who { display: grid; justify-items: center; gap: 6px; }
+.rs-card .rs-who svg, .rs-card .rs-slot { width: var(--av); height: var(--av); }
+.rs-card .rs-who b { font-size: clamp(15px, 2.3vh, 24px); max-width: 7em; }
+.rs-t1 .rs-who b { font-size: clamp(18px, 2.8vh, 30px); }
+.rs-slot { display: grid; place-items: center; border-radius: 50%; border: 3px dashed rgba(34, 34, 44, .35); font: 700 calc(var(--av) * .4)/1 Fredoka, system-ui, sans-serif; color: #9ca3af; background: rgba(255, 255, 255, .6); box-sizing: border-box; }
+.rs-who.is-q, .rs-who.is-empty { animation: none; }
+.rs-who.is-empty b { color: #9ca3af; font-size: clamp(13px, 1.8vh, 18px); }
+.rs-more { align-self: center; font-weight: 900; color: #6b7280; }
+@keyframes rs-cardpop { 0% { transform: scale(.85); } 60% { transform: scale(1.06); box-shadow: 0 6px 0 #22222c, 0 0 0 10px rgba(255, 198, 40, .55); } 100% { transform: none; } }
+@keyframes rs-medalspin { 0% { transform: rotateY(0) scale(.6); } 70% { transform: rotateY(720deg) scale(1.15); } 100% { transform: rotateY(720deg) scale(1); } }
+.rs-burst { position: fixed; inset: 0; pointer-events: none; z-index: 50; overflow: hidden; }
+.rs-burst i { position: absolute; top: -20px; width: 10px; height: 16px; border-radius: 2px; animation: rs-fall 2.4s cubic-bezier(.3, .6, .5, 1) both; }
+@keyframes rs-fall { 0% { transform: translate(0, 0) rotate(0); opacity: 1; } 100% { transform: translate(var(--dx), 105vh) rotate(var(--rot)); opacity: .9; } }
+.rs-rest { flex-shrink: 0; }
+/* 手機的結算排名不受影響 */
+/* 發卡：卡片和下面的字拉開（老闆 12/10：快黏在一起） */
+.ev-deck:not(.ev-numfan) { margin-bottom: 5vh; flex-shrink: 0; }
+/* 賓果：每個人一欄「名次 → 玩家」，多人並排，下面一行「賓果了！」 */
+.ev-bingo-list { flex-direction: row !important; flex-wrap: wrap; justify-content: center; gap: 24px 48px !important; }
+.ev-bingo-list .ev-award { flex-direction: column; gap: 12px !important; }
+.ev-bingo-list .ye-who { flex-direction: column; gap: 8px; }
+.ev-bingo-list .ye-who b { font-size: clamp(28px, 5vh, 52px); font-weight: 900; }
+.ev-bingo-list.is-many .ye-who b { font-size: clamp(20px, 3vh, 30px); }
+.ev-bingo-title { margin: 0; font-size: clamp(44px, 8vh, 84px); color: var(--ye-red); }
+.ye-pevent.is-phone .ev-bingo-list .ye-who b { font-size: 20px; }
+.ye-pevent.is-phone .ev-bingo-title { font-size: 28px; }
+/* 喊賓果：名字一人一行 */
+.ye-claim-people.is-stack { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.ye-claim-people.is-stack .ye-who b { font-size: clamp(32px, 6vh, 60px); font-weight: 900; }
+/* 手機的賓果按鈕：不要放大縮小撐破版面，字小一點 */
+.ye-bingo { font-size: 22px !important; white-space: nowrap; max-width: 100%; box-sizing: border-box; animation: ye-throb2 .9s ease-in-out infinite !important; }
+@keyframes ye-throb2 { 50% { box-shadow: 0 4px 0 #22222c, 0 0 0 6px rgba(226, 72, 61, .35); } }
+/* 手機的最終排名：一人一行，自己那行標黃 */
+.ye-st-row { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border: 2px solid var(--outline); border-radius: 14px; background: #fff; }
+.ye-st-row .ye-st-name { flex: none; min-width: 3em; font-size: 18px; }
+.ye-st-row .ye-who { margin-left: auto; flex-direction: row-reverse; }
+.ye-st-row .rs-empty { margin-left: auto; }
+.ye-st-row.is-me { background: #ffe9a6; border-color: #22222c; box-shadow: 0 3px 0 #22222c; }
+.ye-st-row.is-none { opacity: .6; }
+/* 頒獎結束 */
+.ps-screen .host-bar.is-over, .host-bar.is-over { display: none !important; }
+.ye-home { position: fixed; top: 20px; left: 24px; z-index: 30; }
+.ye-home[hidden] { display: none; }
+/* ===== 結算 v3：一個獎項一列（老闆 12/10） ===== */
+.rs-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; width: min(100%, 1080px); flex-shrink: 0; }
+.rs-row { display: flex; align-items: center; gap: 22px; min-height: clamp(76px, 11vh, 110px); padding: 10px 28px; background: #fff; border: 3px solid #22222c; border-radius: 20px; box-shadow: 0 5px 0 #22222c; box-sizing: border-box; }
+.rs-row:not(.is-open) { background: rgba(255, 255, 255, .55); box-shadow: 0 5px 0 rgba(34, 34, 44, .25); border-color: rgba(34, 34, 44, .35); }
+.rs-row.is-new { animation: rs-cardpop .7s cubic-bezier(.2, 1.6, .4, 1) both; }
+.rs-row .rs-disc { width: clamp(52px, 7.5vh, 72px); margin: 0; flex: none; font-size: clamp(24px, 3.6vh, 36px); }
+.rs-t4 .rs-disc { background: #dfe8ff; }
+.rs-row .rs-name { flex: none; min-width: 4em; font-size: clamp(26px, 4.2vh, 42px); font-weight: 900; text-align: left; }
+.rs-row .rs-people { margin-left: auto; display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 10px 26px; }
+.rs-row .rs-who { display: flex; align-items: center; gap: 10px; animation: rs-up .6s cubic-bezier(.2, 1.5, .4, 1) both; }
+.rs-row .rs-who svg { width: clamp(44px, 7vh, 64px); height: clamp(44px, 7vh, 64px); }
+.rs-row .rs-who b { font-size: clamp(22px, 3.4vh, 34px); font-weight: 900; max-width: 8em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rs-rows.is-many .rs-row { min-height: 64px; }
+.rs-rows.is-many .rs-who svg { width: 40px; height: 40px; }
+.rs-rows.is-many .rs-who b { font-size: 20px; }
+.rs-wait { font: 700 clamp(28px, 4vh, 40px)/1 Fredoka, system-ui, sans-serif; color: #9ca3af; }
+.rs-row .rs-empty { font-size: clamp(18px, 2.6vh, 24px); color: #9ca3af; }
+.ye-result .rs-rest { width: min(100%, 1080px); }
+/* ===== 結算 v4：沒有底色卡片，頭獎在中間（老闆 12/10） ===== */
+.rs-stage { display: flex; flex-direction: column; align-items: center; gap: 5vh; width: min(100%, 1280px); flex-shrink: 0; }
+.rs-top { display: flex; align-items: flex-end; justify-content: center; gap: 4vw; width: 100%; }
+.rs-lower { display: flex; flex-wrap: wrap; justify-content: center; gap: 3vh 4vw; }
+.rs-group { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 2vh; }
+.rs-top .rs-t1 { flex-grow: 1.4; order: 0; }
+.rs-group.is-new { animation: rs-cardpop .7s cubic-bezier(.2, 1.6, .4, 1) both; }
+.rs-group .rs-head { display: flex; align-items: center; gap: 12px; }
+.rs-group .rs-disc { width: clamp(48px, 7vh, 68px); margin: 0; flex: none; font-size: clamp(22px, 3.4vh, 34px); }
+.rs-group.rs-t1 .rs-disc { width: clamp(64px, 9.5vh, 92px); font-size: clamp(30px, 4.6vh, 46px); }
+.rs-t4 .rs-disc { background: #dfe8ff; }
+.rs-group .rs-name { min-width: 0; font-size: clamp(26px, 4.2vh, 42px); font-weight: 900; }
+.rs-group.rs-t1 .rs-name { font-size: clamp(36px, 6vh, 60px); }
+.rs-group .rs-people { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 14px 22px; }
+.rs-group .rs-who { display: grid; justify-items: center; gap: 6px; animation: rs-up .6s cubic-bezier(.2, 1.5, .4, 1) both; }
+.rs-group .rs-who b { font-size: clamp(18px, 2.8vh, 28px); font-weight: 900; max-width: 8em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rs-group.rs-t1 .rs-who b { font-size: clamp(24px, 3.8vh, 38px); }
+.rs-lower .rs-name { font-size: clamp(20px, 3vh, 30px); }
+.rs-lower .rs-who b { font-size: clamp(16px, 2.2vh, 22px); }
+.rs-group .rs-q { display: grid; place-items: center; border-radius: 50%; border: 3px dashed rgba(34, 34, 44, .35); font: 700 32px/1 Fredoka, system-ui, sans-serif; color: #9ca3af; box-sizing: border-box; }
+.rs-group .rs-empty { font-size: clamp(18px, 2.6vh, 26px); color: #9ca3af; font-weight: 800; padding: 2vh 0; }
+/* ===== 結算：回到頒獎台（老闆 12/10）。不捲動；有台下排名才在頒獎完自動往下捲 ===== */
+.ye-result { justify-content: flex-end !important; overflow: hidden !important; padding: 0 24px !important; gap: 2vh !important; }
+.ye-result .ev-title { margin: 0 0 auto !important; padding-top: 2vh !important; }
+.ye-result.has-rest { justify-content: flex-start !important; overflow-y: auto !important; }
+.ye-result.has-rest .ev-title { margin: 0 !important; }
+.ye-result.has-rest .rs-podium { margin-top: auto; }
+.ye-result.has-rest .rs-rest { margin: 4vh 0 12vh; }
+.rs-col .rs-who svg { width: auto; height: auto; }
+/* ===== 結算：回到頒獎台（老闆 12/10）。不捲動；有台下排名才在頒獎完自動往下捲 ===== */
+.ye-result { justify-content: flex-end !important; overflow: hidden !important; padding: 0 24px !important; gap: 2vh !important; }
+.ye-result .ev-title { margin: 0 0 auto !important; padding-top: 2vh !important; }
+.ye-result.has-rest { justify-content: flex-start !important; overflow-y: auto !important; }
+.ye-result.has-rest .ev-title { margin: 0 !important; }
+.ye-result.has-rest .rs-podium { margin-top: auto; flex-shrink: 0; min-height: calc(100vh - 14vh); align-items: flex-end; }
+.ye-result.has-rest .rs-rest { margin: 0 0 12vh; flex-shrink: 0; }
+.rs-rest-title { margin: 5vh 0 0; font-size: clamp(24px, 4vh, 40px); font-weight: 900; flex-shrink: 0; }
+/* 標題＋頒獎台剛好一個畫面，台下排名在下面；不要讓瀏覽器自己捲 */
+.ye-result { overflow-anchor: none; }
+.ye-result.has-rest .rs-podium { min-height: calc(100vh - 210px) !important; margin-top: 0 !important; }
+.ye-result.has-rest > .ev-title { padding-top: 2vh !important; }
+/* 參獎的字不要超出台子 */
+.rs-p1 .rs-block { height: 38vh !important; }
+.rs-p2 .rs-block { height: 28vh !important; }
+.rs-p3 .rs-block { height: 21vh !important; }
+/* 頒獎台：名次和獎項排同一行（老闆 12/10），台子矮也放得下 */
+.rs-block { flex-direction: row !important; align-items: baseline !important; justify-content: center !important; gap: 14px !important; padding-top: 2.4vh !important; }
+.rs-block .rs-rank { font-size: clamp(40px, 7vh, 80px) !important; }
+.rs-block .rs-name { font-size: clamp(22px, 3.6vh, 36px) !important; }
+.rs-p1 .rs-block { height: 32vh !important; }
+.rs-p2 .rs-block { height: 22vh !important; }
+.rs-p3 .rs-block { height: 15vh !important; }
+/* 獎項名稱長（主持人自己打，最多 16 字）：字縮小、名稱自己換行，不擠出台子 */
+.rs-block { padding-left: 16px !important; padding-right: 16px !important; }
+.rs-block .rs-name { min-width: 0 !important; max-width: 100%; overflow-wrap: anywhere; text-wrap: balance; text-align: left !important; line-height: 1.2; }
+.rs-block.is-long .rs-name { font-size: clamp(18px, 2.8vh, 28px) !important; }
+.rs-block.is-xlong .rs-name { font-size: clamp(16px, 2.3vh, 22px) !important; }
+.rs-block { align-items: flex-start !important; }
+.rs-block .rs-rank { line-height: 1; flex: none; }
+.rs-block .rs-name { padding-top: .5em; }
+/* 手機的獎品清單撐滿卡片寬度（老闆 12/10），數量不換行 */
+.ye-pevent.is-phone .ev-showcase { width: calc(100% - 12px) !important; max-width: none; justify-self: center; align-self: center; }
+.ye-pevent.is-phone .ev-show-row { gap: 12px; }
+.ye-pevent.is-phone .ev-show-name { min-width: 0; text-align: left; }
+.ye-pevent.is-phone .ev-show-count { flex: none; white-space: nowrap; }

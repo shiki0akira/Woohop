@@ -1,0 +1,25 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "woohop-yearend",
+  "main": "src/worker.js",
+  "compatibility_date": "2025-11-01",
+
+  // 照數字默契排排站：靜態頁跟 API 走同一個 Worker，`dist` 是 scripts/build.js 產生的，不進版控。
+  // Worker 叫 woohop-yearend（不是 -bingo）：之後的尾牙遊戲（綜藝對抗賽…）也放 /yearend/ 底下
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    // 找不到對應檔案時交給 Worker（/yearend/bingo/ 要依語言轉址、/yearend/bingo/api/* 是 API）
+    "not_found_handling": "none",
+    "run_worker_first": ["/yearend/bingo/api/*"]
+  },
+
+  "durable_objects": {
+    "bindings": [{ "name": "ROOM", "class_name": "YearendRoom" }]
+  },
+
+  // SQLite backend 是 Durable Object 免費方案唯一支援的儲存層
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["YearendRoom"] }],
+
+  "observability": { "enabled": true, "head_sampling_rate": 0.2 }
+}
