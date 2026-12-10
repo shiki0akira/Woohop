@@ -149,19 +149,21 @@
     };
     const row = k => {
       const f = FILTERS[k], id = `lbl-${k}`;
-      const btns = f.values.map((v, i) => `<button class="chip" type="button" aria-pressed="${isOn(k, v)}" data-k="${k}" data-v="${v}">${isOn(k, v) ? '<svg><use href="#i-check"/></svg>' : ''}${esc(f.labels[i])}</button>`).join('');
+      // 單選用分段按鈕、複選用打勾小標籤，兩種長得不一樣（老闆 12/10：原本看不出哪個能複選）
+      const btns = f.values.map((v, i) => f.type === 'one'
+        ? `<button type="button" aria-pressed="${isOn(k, v)}" data-k="${k}" data-v="${v}">${esc(f.labels[i])}</button>`
+        : `<button class="chip" type="button" aria-pressed="${isOn(k, v)}" data-k="${k}" data-v="${v}">${isOn(k, v) ? '<svg><use href="#i-check"/></svg>' : ''}${esc(f.labels[i])}</button>`).join('');
       return `<div class="fdrop" data-drop="${k}">
           <button class="fdrop-btn" type="button" aria-expanded="false" aria-controls="fp-${k}" data-open="${k}"${summary(k) ? ' data-on' : ''}>${chipHtml(k)}</button>
-          <div class="fdrop-panel" id="fp-${k}" hidden><b id="${id}">${esc(f.label)}</b><div class="row" role="group" aria-labelledby="${id}">${btns}</div></div>
+          <div class="fdrop-panel" id="fp-${k}" hidden><b id="${id}">${esc(f.label)}${f.type === 'many' ? `<span class="fdrop-hint">${esc(t.multiHint)}</span>` : ''}</b><div class="${f.type === 'one' ? 'segmented' : 'row'}" role="group" aria-labelledby="${id}">${btns}</div></div>
         </div>`;
     };
     root.innerHTML = `
       <div class="finder">
-        <div class="finder-bar">${filters.map(row).join('')}</div>
+        <div class="finder-bar">${filters.map(row).join('')}<button class="fdrop-clear" type="button" data-clear data-clear-bar hidden><svg aria-hidden="true"><use href="#i-close"/></svg>${esc(t.clear)}</button></div>
         <div class="finder-foot">
           <span class="result-count" aria-live="polite" data-count></span>
           <div class="row">
-            <button class="btn btn-ghost btn-sm" type="button" data-clear>${esc(t.clear)}</button>
             <button class="btn btn-secondary btn-sm" type="button" data-random><svg><use href="#i-dice"/></svg>${esc(t.random)}</button>
           </div>
         </div>
@@ -209,6 +211,7 @@
       const n = all.filter(g => !g.soon).length, soon = all.filter(g => g.soon).length;
       $('[data-count]').innerHTML = fmt(esc(t.found), { n: `<em>${n}</em>` }) + (soon ? `<span class="t-small">${esc(fmt(t.soonCount, { n: soon }))}</span>` : '');
       $('[data-empty]').hidden = all.length > 0;
+      $('[data-clear-bar]').hidden = !filtered; // 有選條件才出現，緊跟在篩選按鈕後面（老闆 12/10：放右邊會被當成隨機）
       const more = $('[data-more]');
       if (more) { more.href = `${moreHref}${query() ? '?' + query() : ''}`; more.hidden = all.length <= limit; }
       // 找遊戲頁把條件寫回網址，重整或分享都會保留（首頁不改網址，保持乾淨的 /{lang}/）
@@ -257,8 +260,8 @@
       if (b) {
         const k = b.dataset.k, v = b.dataset.v, on = b.getAttribute('aria-pressed') === 'true';
         if (FILTERS[k].type === 'one') {
-          b.parentElement.querySelectorAll('button').forEach(x => { x.setAttribute('aria-pressed', 'false'); x.textContent = x.textContent; });
-          if (!on) { b.setAttribute('aria-pressed', 'true'); b.innerHTML = '<svg><use href="#i-check"/></svg>' + esc(b.textContent); }
+          b.parentElement.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', 'false'));
+          if (!on) b.setAttribute('aria-pressed', 'true');
           state[k] = on ? null : v;
           closeDrops(); // 單選：選完就收起來
         } else {

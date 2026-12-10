@@ -711,3 +711,12 @@ a.feature-link .xd-trees { right: auto; left: 30px; } /* 按鈕移到右下角�
 .guide-next .art.guide-hero svg { --ill-sw: 2px; }
   /* 窄螢幕：選項框撐滿篩選列的寬度，靠右的按鈕點開也不會超出畫面 */
   @media (max-width: 600px) { .finder-bar { position: relative; } .fdrop { position: static; } .fdrop-panel { left: 0; right: 0; width: auto; max-width: none; } }
+  .fdrop-panel .segmented { display: flex; width: auto; max-width: none; }
+  .fdrop-panel .segmented button { padding: 0 16px; white-space: nowrap; }
+  .fdrop-hint { margin-left: 8px; font-size: 12px; font-weight: 700; color: var(--text-2); }
+  .fdrop-clear {
+    display: inline-flex; align-items: center; gap: 4px; height: 40px; padding: 0 10px; border: 0; background: none; cursor: pointer;
+    font: inherit; font-size: 14px; font-weight: 800; color: var(--coral-text); text-decoration: underline; text-underline-offset: 3px;
+  }
+  .fdrop-clear[hidden] { display: none; }
+  .fdrop-clear svg { width: 16px; height: 16px; }
