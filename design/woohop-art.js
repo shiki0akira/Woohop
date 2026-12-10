@@ -364,7 +364,7 @@
       ${body('<circle cx="50" cy="84" r="30"/>', '#EE7B6A', '<path d="M70 58a32 32 0 0 1-30 56h40z" fill="#d4685a"/>')}
       <circle cx="50" cy="76" r="15" fill="#fff" stroke="#22222c" stroke-width="2.5"/>
       <text x="50" y="77" text-anchor="middle" dominant-baseline="middle" font-size="15" font-weight="900" fill="#22222c" font-family="Fredoka, Nunito, sans-serif">75</text>
-      ${makeFace('happy', 50, 100, 1.1)}`;
+      ${makeFace('grin', 50, 100, 1.1)}`;
     },
     // 數字默契排排站（2026-11-20）：三張牌從矮到高站成一排（3、42、97），最高那張有表情。
     // 跟動作抽卡、抽題目的「一疊卡」和終極密碼的鎖分得開：這裡是排排站、由小到大
