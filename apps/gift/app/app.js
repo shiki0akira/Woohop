@@ -1981,9 +1981,7 @@
         card.append(chip);
         if (r.line) card.append(node('q', 'rn-line', t('resultLine', { text: r.line })));
       });
-      // 天使與惡魔不寫花多少（跟手機一致，老闆 12/02）
-      var pairMode = s.round && s.round.count > 1;
-      if (!pairMode) card.append(node('small', 'rn-price', spent[id] ? t('price', { price: money(spent[id]) }) : T.resultFree));
+      // 主畫面不寫花多少（老闆 12/10：只看拿到誰的、寫了什麼；價錢留在手機上）
       box.append(card);
     });
     fitWall(box, n);
