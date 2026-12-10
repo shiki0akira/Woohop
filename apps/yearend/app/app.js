@@ -664,6 +664,7 @@
   // 事件換階段：小遊戲的手機狀態歸零、該震的震
   function onStageChange(prev, state) {
     var ev = state.event;
+    if (me && me.host) ballSound(prev, ev);
     if (!ev) return;
     // 新的一場（或退回重來）：手機狀態歸零，不然上一場「已送出」會讓按鈕按了沒反應
     var mk = ev.seq + '|' + ev.type;
@@ -2348,6 +2349,55 @@
       clearTimeout(fuseTimer);
       fuseTimer = 0;
       if (was) boom();
+    }
+  }
+  // 開球、洗球音效（大螢幕，配樂開著才有聲音；老闆 12/10）：搖獎機裡的球喀啦喀啦滾，掉出來「咚」一聲
+  var rattleTimer = 0;
+  function ballSound(prev, ev) {
+    var pe = prev && prev.event;
+    var spinning = function (e) { return !!(e && e.stage === 'spin' && (e.kind === 'draw' || e.kind === 'special')); };
+    var key = function (e) { return e.kind + '|' + (e.seq || '') + '|' + e.at; };
+    if (spinning(ev) && !(spinning(pe) && key(pe) === key(ev))) {
+      clearTimeout(rattleTimer);
+      var end = Date.now() + Math.max(600, (ev.at || 0) - Date.now() || 1500) - 120;
+      var clack = function () {
+        if (Date.now() >= end) { rattleTimer = 0; return; }
+        sfx(function (t) {
+          for (var i = 0; i < 3; i += 1) {
+            var tt = t + Math.random() * 0.07;
+            tone('triangle', 1400 + Math.random() * 1800, tt, 0.12 + Math.random() * 0.1, 0.035, 6000);
+            noise(tt, 0.08, 0.03, 3500);
+          }
+          noise(t, 0.05, 0.12, 900); // 底下一層滾動的沙沙聲
+        });
+        rattleTimer = setTimeout(clack, 55 + Math.random() * 35);
+      };
+      clack();
+      return;
+    }
+    if (spinning(pe) && !spinning(ev)) {
+      clearTimeout(rattleTimer);
+      rattleTimer = 0;
+      var special = pe.kind === 'special';
+      sfx(function (t) {
+        kick(t, 0.7); // 球掉出來
+        tone('sine', special ? 880 : 660, t + 0.06, 0.35, 0.5);
+        tone('sine', special ? 1320 : 990, t + 0.14, 0.28, 0.6);
+        if (special) tone('sine', 1760, t + 0.24, 0.22, 0.8);
+      });
+    }
+    // 洗牌球：每個人的卡被洗過一輪，嘩啦啦的洗牌聲
+    if (ev && ev.kind === 'special' && ev.type === 'shuffle' && ev.stage !== 'spin' && pe && pe.kind === 'special' && pe.stage === 'spin') {
+      setTimeout(function () {
+        sfx(function (t) {
+          for (var i = 0; i < 26; i += 1) {
+            var tt = t + i * 0.028 + Math.random() * 0.01;
+            noise(tt, 0.35 - i * 0.008, 0.04, 2200 + Math.random() * 2500);
+          }
+          noise(t + 0.8, 0.4, 0.12, 600); // 最後敲齊
+          kick(t + 0.8, 0.35);
+        });
+      }, 450);
     }
   }
   function boom() {

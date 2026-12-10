@@ -123,7 +123,7 @@
     people:  { label: t.fPeople,  type: 'one',  values: ['2-4', '5-15', '15-30', '31-99'], labels: t.oPeople },
     // 主持人有多少時間＝上限：一局在這之內的都列出來（5 分鐘、15 分鐘、15 分以上＝不限）
     time:    { label: t.fTime,    type: 'one',  values: ['0', '1', '2'],                  labels: t.oTime, max: [5, 15, Infinity] },
-    phones:  { label: t.fPhones,  type: 'many', values: ['none', 'one', 'each'],          labels: t.oPhones },
+    phones:  { label: t.fPhones,  type: 'one',  values: ['none', 'one', 'each'],          labels: t.oPhones }, // 12/10 改單選
     type:    { label: t.fType,    type: 'many', values: ['warmup', 'know', 'party'],      labels: t.oType },
     purpose: { label: t.fPurpose, type: 'many', values: ['move', 'team', 'sit'],          labels: t.oPurpose },
   };
@@ -184,7 +184,7 @@
     const match = g => {
       if (state.people) { const [a, b] = state.people.split('-').map(Number); if (g.players[1] < a || g.players[0] > b) return false; }
       if (state.time !== null && g.minutes > FILTERS.time.max[Number(state.time)]) return false;
-      if (state.phones.size && !state.phones.has(g.phones)) return false;
+      if (state.phones && state.phones !== g.phones) return false;
       if (state.type.size && !state.type.has(g.type)) return false;
       if (state.purpose.size && !g.purpose.some(p => state.purpose.has(p))) return false;
       return true;

@@ -79,7 +79,7 @@
   .finder-foot { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; border-top: 2px solid var(--line); padding-top: 16px; }
   /* 2026-12-10 老闆：篩選器太佔高度 → 一排小按鈕，點開才出現選項（選了的值寫在按鈕上），結果數和按鈕併到同一排 */
   .finder { gap: 12px; padding: 14px 16px; }
-  @media (min-width: 900px) { .finder { grid-template-columns: 1fr auto; align-items: center; } .finder .finder-foot { border-top: 0; padding-top: 0; } }
+  .finder .finder-foot { padding-top: 12px; } /* 結果數和隨機固定在第二排，選了條件也不會跳 */
   .finder-bar { display: flex; flex-wrap: wrap; gap: 8px; }
   .fdrop { position: relative; }
   .fdrop-btn {
