@@ -191,6 +191,16 @@ const TARGETS = {
       scripts: [], art: (lang) => `window.Woohop.art['gift-zhuyin'](${JSON.stringify(lang)})`, viewBox: '0 0 160 128', artWidth: 500,
     };
   },
+  // 賓果大亂鬥（apps/yearend/app/strings.js 的 LANGS；網址 /yearend/bingo/，縮圖輸出到 public/og）
+  'yearend-bingo': async () => {
+    const { STRINGS: Yb, LANGS: YBL } = await import(pathToFileURL(path.join(ROOT, '..', 'yearend', 'app', 'strings.js')).href);
+    return {
+      out: path.join(ROOT, '..', 'yearend', 'public', 'og'),
+      langs: YBL,
+      title: (lang) => splitTitle(Yb[lang].heroTitle),
+      scripts: [], art: "window.Woohop.art['yearend-bingo']()", viewBox: '0 0 160 128', artWidth: 500,
+    };
+  },
   // 福杯滿溢（apps/warmup/games/cup/app/strings.js 的 LANGS）
   cup: async () => {
     const { STRINGS: Cu, LANGS: CUL } = await import(pathToFileURL(path.join(ROOT, '..', 'warmup', 'games', 'cup', 'app', 'strings.js')).href);

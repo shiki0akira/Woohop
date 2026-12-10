@@ -27,3 +27,4 @@ Sitemap: https://www.vibeweb100.com/lineup-sitemap.xml
 Sitemap: https://www.vibeweb100.com/happiness-sitemap.xml
 Sitemap: https://www.vibeweb100.com/gift-auction-sitemap.xml
 Sitemap: https://www.vibeweb100.com/gift-zhuyin-sitemap.xml
+Sitemap: https://www.vibeweb100.com/yearend-bingo-sitemap.xml

@@ -130,6 +130,16 @@
       "permanent": false
     },
     {
+      "source": "/yearend",
+      "destination": "/yearend/bingo/",
+      "permanent": false
+    },
+    {
+      "source": "/yearend/",
+      "destination": "/yearend/bingo/",
+      "permanent": false
+    },
+    {
       "source": "/gift/",
       "destination": "/gift/auction/",
       "permanent": false
@@ -405,6 +415,54 @@
     {
       "source": "/gift/zhuyin/og/:file([a-zA-Z-]+\\.png)",
       "destination": "https://woohop-zhuyin.shiki0akira.workers.dev/gift/zhuyin/og/:file"
+    },
+    {
+      "source": "/yearend-bingo-sitemap.xml",
+      "destination": "https://woohop-yearend.shiki0akira.workers.dev/yearend/bingo/sitemap.xml"
+    },
+    {
+      "source": "/yearend/bingo",
+      "destination": "https://woohop-yearend.shiki0akira.workers.dev/yearend/bingo"
+    },
+    {
+      "source": "/yearend/bingo/",
+      "destination": "https://woohop-yearend.shiki0akira.workers.dev/yearend/bingo/"
+    },
+    {
+      "source": "/yearend/bingo/:lang(zh-TW|en|de|fr|ja|ko|es|zh-CN)",
+      "destination": "https://woohop-yearend.shiki0akira.workers.dev/yearend/bingo/:lang"
+    },
+    {
+      "source": "/yearend/bingo/:lang(zh-TW|en|de|fr|ja|ko|es|zh-CN)/",
+      "destination": "https://woohop-yearend.shiki0akira.workers.dev/yearend/bingo/:lang/"
+    },
+    {
+      "source": "/yearend/bingo/:lang(zh-TW|en|de|fr|ja|ko|es|zh-CN)/:page(rules)",
+      "destination": "https://woohop-yearend.shiki0akira.workers.dev/yearend/bingo/:lang/:page"
+    },
+    {
+      "source": "/yearend/bingo/:lang(zh-TW|en|de|fr|ja|ko|es|zh-CN)/:page(rules)/",
+      "destination": "https://woohop-yearend.shiki0akira.workers.dev/yearend/bingo/:lang/:page/"
+    },
+    {
+      "source": "/yearend/bingo/api/:path*",
+      "destination": "https://woohop-yearend.shiki0akira.workers.dev/yearend/bingo/api/:path*"
+    },
+    {
+      "source": "/yearend/bingo/vendor/:path*",
+      "destination": "https://woohop-yearend.shiki0akira.workers.dev/yearend/bingo/vendor/:path*"
+    },
+    {
+      "source": "/yearend/bingo/:file(app.css|app.js|header.js|favicon.svg|apple-touch-icon.png|sitemap.xml)",
+      "destination": "https://woohop-yearend.shiki0akira.workers.dev/yearend/bingo/:file"
+    },
+    {
+      "source": "/yearend/bingo/woohop/:file(woohop.css|site.css|game.css|party-screen.css|woohop-art.js|site.js|game.js|party-screen.js)",
+      "destination": "https://woohop-yearend.shiki0akira.workers.dev/yearend/bingo/woohop/:file"
+    },
+    {
+      "source": "/yearend/bingo/og/:file([a-zA-Z-]+\\.png)",
+      "destination": "https://woohop-yearend.shiki0akira.workers.dev/yearend/bingo/og/:file"
     },
     {
       "source": "/lineup-sitemap.xml",

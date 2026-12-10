@@ -41,13 +41,13 @@ const OUT = path.resolve('dist');
 // 不給 Google 收錄、不放進 sitemap 的頁面。帶領指南列表 2026-11-24 起開放（老闆：有兩篇文章、列表改成一排一篇，可以做 SEO 了）
 const NOINDEX = new Set([]);
 // 改了 assets/ 底下的檔案要換這個版本號，瀏覽器才會抓新的（檔名後面的 ?v=）
-const ASSET_VERSION = '2026-12-08u';
+const ASSET_VERSION = '2026-12-10a';
 // 分享縮圖改版時加一：LINE、Facebook 認圖片網址快取，檔名不變的話會一直顯示舊圖（2026-10-23 改成置中版 → 2）
 const OG_VERSION = 2;
 
 const fmt = (s, v) => s.replace(/\{(\w+)\}/g, (_, k) => (k in v ? v[k] : ''));
 const url = (lang, page) => `${SITE}/${lang}/${PAGES[page]}`;
-const gameUrl = (lang, key) => (key === 'avalon' ? `/avalon/${lang}` : key === 'gift-auction' ? `/gift/auction/${lang}/` : key === 'gift-zhuyin' ? `/gift/zhuyin/${lang}/` : `/${key}/${lang}/`); // 特例要跟 assets/site.js 的 gameUrl 一致
+const gameUrl = (lang, key) => (key === 'avalon' ? `/avalon/${lang}` : key === 'gift-auction' ? `/gift/auction/${lang}/` : key === 'gift-zhuyin' ? `/gift/zhuyin/${lang}/` : key === 'yearend-bingo' ? `/yearend/bingo/${lang}/` : `/${key}/${lang}/`); // 特例要跟 assets/site.js 的 gameUrl 一致
 // JSON 嵌進 <script>：把 < 跳成 <，文案裡萬一有 </script> 才不會提早關掉標籤
 const jsonForScript = (data) => JSON.stringify(data).replace(/</g, '\\u003c');
 
@@ -120,7 +120,7 @@ ${extra.map((f) => `    <script src="/assets/${f}${v}"></script>`).join('\n')}`;
 
 /* ---------- 遊戲清單（靜態版，給爬蟲與沒開 JS 的人；JS 會換成有插圖、能篩選的版本） ---------- */
 
-const GAME_KEYS = ['match', 'bingo', 'bomb', 'buzzer', 'bamboo', 'stairs', 'orchard', 'reverse', 'statue', 'charades', 'charades-relay', 'drawing-relay', 'sneaky-artist', 'truths', 'cup', 'seconds', 'never', 'password', 'lineup', 'roulette', 'undercover', 'gift-auction', 'gift-zhuyin', 'avalon'];
+const GAME_KEYS = ['match', 'bingo', 'bomb', 'buzzer', 'bamboo', 'stairs', 'orchard', 'reverse', 'statue', 'charades', 'charades-relay', 'drawing-relay', 'sneaky-artist', 'truths', 'cup', 'seconds', 'never', 'password', 'lineup', 'roulette', 'undercover', 'gift-auction', 'gift-zhuyin', 'yearend-bingo', 'avalon'];
 // 這個語言真的玩得到的遊戲（竹筍目前只有 zh-TW，見 locales.mjs 的 GAME_LANGS）
 const gameKeysFor = (lang) => GAME_KEYS.filter((k) => gameInLang(k, lang));
 function staticGames(s, lang, keys = gameKeysFor(lang)) {
@@ -399,7 +399,7 @@ ${scripts(s, lang, 'games', ['games.js'])}
 }
 
 /* ---------- 特別企劃（2026-12-01 取代破冰組合）：跟著節日、聚會場合的遊戲，一檔一段 ---------- */
-const specialsGameUrl = (key, lang) => (key.startsWith('gift-') ? `/gift/${key.slice(5)}/${lang}/` : `/${key}/${lang}/`);
+const specialsGameUrl = (key, lang) => (key.startsWith('gift-') ? `/gift/${key.slice(5)}/${lang}/` : key === 'yearend-bingo' ? `/yearend/bingo/${lang}/` : `/${key}/${lang}/`);
 
 // 聖誕檔期大卡的底：上面一串三角旗、飄雪、下面雪丘＋幾棵小樹、星星。
 // 跟遊戲主畫面同一套聖誕色，向量色塊不描線（老闆 11/28：聖誕圖示用色塊不要線條）。卡片寬度會變，所以分成上緣、左下、右下三塊各自貼邊
@@ -438,6 +438,7 @@ function specialsFeature(s, lang, key, headTag = 'h3') {
   const [name, desc] = s.games[key];
   const xmas = key.startsWith('gift-'); // 聖誕檔期（交換禮物系列）：底換成聖誕裝飾，卡片長得一樣
   const zhuyin = key === 'gift-zhuyin'; // 按鈕文字和標籤各遊戲自己的
+  const yearend = key === 'yearend-bingo';
   // 2026-12-02 老闆：插圖不要底色和框、分成左插圖右文字兩塊，整張卡都能點（hover 整塊浮起來）
   // 2026-12-07 老闆：兩張聖誕卡不要都紅色，注音猜禮物用聖誕綠＋另一套裝飾
   return `<a class="feature ${zhuyin ? 'mint xmas-green' : 'coral'} feature-link${xmas ? ' is-xmas' : ''}" href="${specialsGameUrl(key, lang)}" data-special="${key}">
@@ -447,8 +448,8 @@ function specialsFeature(s, lang, key, headTag = 'h3') {
               <p>${esc(desc)}</p>
               ${key === 'gift-auction' && s.specialsModes ? `<div class="feature-modes"><span class="fm-title">${esc(s.specialsModesTitle)}</span><ul>${s.specialsModes.map(([t, d]) => `<li><b>${esc(t)}</b><span>${esc(d)}</span></li>`).join('')}</ul></div>` : ''}
               <div class="feature-foot">
-                <div class="row">${(zhuyin ? s.specialsBadgesZhuyin : s.specialsBadges).map((b) => `<span class="badge b-new">${esc(b)}</span>`).join('')}</div>
-                <span class="btn btn-lg ${zhuyin ? 'g-mint' : 'g-coral'}">${esc(zhuyin ? s.specialsCtaZhuyin : s.specialsCta)}</span>
+                <div class="row">${(zhuyin ? s.specialsBadgesZhuyin : yearend ? s.specialsBadgesYearend : s.specialsBadges).map((b) => `<span class="badge b-new">${esc(b)}</span>`).join('')}</div>
+                <span class="btn btn-lg ${zhuyin ? 'g-mint' : 'g-coral'}">${esc(zhuyin ? s.specialsCtaZhuyin : yearend ? s.specialsCtaYearend : s.specialsCta)}</span>
               </div>
             </div>
             ${xmas ? xmasDeco(zhuyin ? 'balls' : 'flags') : '<svg class="w-row" viewBox="0 0 354 48" aria-hidden="true" data-w-row="#EE7B6A"></svg>'}
@@ -770,7 +771,7 @@ ${scripts(s, lang, key, ['game.js', 'tools.js'], { navPage: 'tools', tool })}
 const mailLink = '<a class="link footer-mail" data-u="woohop" data-d="vibeweb100.com" hidden><span></span></a>';
 // 隱私權政策、服務條款的段落：**粗體**、[文字](網址)；{mail}、{contact}、{privacy}、{rooms} 換成實際內容
 const legal = (s, lang, p) => {
-  const rooms = new Intl.ListFormat(lang, { type: 'conjunction' }).format(['buzzer', 'match', 'bingo', 'sneaky-artist', 'truths', 'lineup', 'gift-auction', 'gift-zhuyin'].map((k) => s.games[k][0]));
+  const rooms = new Intl.ListFormat(lang, { type: 'conjunction' }).format(['buzzer', 'match', 'bingo', 'sneaky-artist', 'truths', 'lineup', 'gift-auction', 'gift-zhuyin', 'yearend-bingo'].map((k) => s.games[k][0]));
   return rich(p.replace('{rooms}', rooms))
     .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, t, href) => {
       const h = { '{contact}': `${local(lang, 'about')}#contact`, '{privacy}': local(lang, 'privacy') }[href] || href;

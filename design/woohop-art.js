@@ -348,6 +348,24 @@
       <text x="90" y="30" text-anchor="middle" font-size="22" font-weight="900" fill="#22222c" font-family="Fredoka, Nunito, sans-serif">?</text>
       ${tile(12, 74, c1)}${tile(46, 68, c2)}`;
     },
+    // 賓果大亂鬥（2026-12-10，尾牙）：前面一顆紅色號碼球（白圈寫 75、有表情）滾出來，後面一張藍色 5×5 賓果卡、蓋了一排章，
+    // 右上一顆紫色特殊球冒星星。跟幸福賓果（黃色九宮格卡＋頂端笑臉）分得開：主角是號碼球、卡是藍的
+    'yearend-bingo': () => {
+      const cells = [];
+      for (let r = 0; r < 5; r += 1) for (let c = 0; c < 5; c += 1) {
+        const x = 70 + c * 14, y = 24 + r * 14, hit = r === 2;
+        cells.push(`<rect x="${x}" y="${y}" width="11" height="11" rx="2.5" fill="${hit ? '#EE7B6A' : '#ffffff'}" stroke="#22222c" stroke-width="1.6"/>`);
+      }
+      return `
+      ${ground}${burst(24, 24, '#FFC628')}${ring(150, 104, '#4FB59A')}${dot(16, 72, '#F3A4FB', 4)}${plus(56, 14, '#7489E6')}
+      ${body('<rect x="62" y="14" width="86" height="86" rx="10"/>', '#aebcf3', '<path d="M134 8h20v98h-20z" fill="#8799E9"/>')}
+      ${cells.join('')}
+      ${burst(146, 16, '#F3A4FB')}${body('<circle cx="146" cy="16" r="9"/>', '#b48cf0', '', false)}
+      ${body('<circle cx="50" cy="84" r="30"/>', '#EE7B6A', '<path d="M70 58a32 32 0 0 1-30 56h40z" fill="#d4685a"/>')}
+      <circle cx="50" cy="76" r="15" fill="#fff" stroke="#22222c" stroke-width="2.5"/>
+      <text x="50" y="77" text-anchor="middle" dominant-baseline="middle" font-size="15" font-weight="900" fill="#22222c" font-family="Fredoka, Nunito, sans-serif">75</text>
+      ${makeFace('happy', 50, 100, 1.1)}`;
+    },
     // 數字默契排排站（2026-11-20）：三張牌從矮到高站成一排（3、42、97），最高那張有表情。
     // 跟動作抽卡、抽題目的「一疊卡」和終極密碼的鎖分得開：這裡是排排站、由小到大
     lineup: () => {
