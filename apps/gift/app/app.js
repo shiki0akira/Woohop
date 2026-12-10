@@ -1457,10 +1457,10 @@
       el['vote-ring'].classList.toggle('is-urgent', vl <= 3);
     }
     if (s.phase === 'lot' && s.lot && !s.lot.open) {
-      // 介紹：120 秒倒數，提醒大家看清楚、想好要不要搶；倒數完自動開始出價（老闆 11/30）
+      // 介紹倒數（秒數照介紹方式和題目，伺服器給 introMs），提醒大家看清楚、想好要不要搶；倒數完自動開始出價（老闆 11/30）
       el['lot-timer'].hidden = !s.lot.introEndsAt;
       var il = Math.max(0, Math.ceil((s.lot.introEndsAt - now) / 1000));
-      var ifr = Math.max(0, Math.min(1, (s.lot.introEndsAt - now) / 120000));
+      var ifr = Math.max(0, Math.min(1, (s.lot.introEndsAt - now) / (s.lot.introMs || 120000)));
       el['lot-ring-arc'].setAttribute('stroke-dashoffset', (314.16 * (1 - ifr)).toFixed(1));
       if (el['lot-ring-num'].textContent !== String(il)) el['lot-ring-num'].textContent = String(il);
       el['lot-ring'].classList.toggle('is-urgent', il <= 3);
@@ -1921,6 +1921,7 @@
           top.append(node('b', '', giftLabel(r.round, r.gift)));
           card.append(top);
           if (r.owner) card.append(node('small', 'rp-owner', t('resultOwner', { nickname: nameOf(r.owner) })));
+          if (r.line) card.append(node('q', 'res-line', t('resultLine', { text: r.line })));
           pair.append(card);
         });
         li.append(pair);
@@ -1936,6 +1937,8 @@
         gifts.append(tag);
       });
       li.append(gifts);
+      // 匿名爆料：主人寫的那一句也列出來（老闆 12/10）
+      mine.forEach(function (r) { if (r.line) li.append(node('q', 'res-line', t('resultLine', { text: r.line }))); });
       li.append(node('small', '', t('resultSpent', { money: money(spent[p.id] || 0), left: money(s.money ? s.money[p.id] : 0) })));
       list.append(li);
     });
@@ -1976,6 +1979,7 @@
         var pairChip = r.round === 'angel' || r.round === 'devil';
         chip.append(node('span', 'rn-gift-t', r.owner ? t(pairChip ? 'resultOwner' : 'ringGot', { nickname: nameOf(r.owner) }) : giftLabel(r.round, r.gift)));
         card.append(chip);
+        if (r.line) card.append(node('q', 'rn-line', t('resultLine', { text: r.line })));
       });
       // 天使與惡魔不寫花多少（跟手機一致，老闆 12/02）
       var pairMode = s.round && s.round.count > 1;

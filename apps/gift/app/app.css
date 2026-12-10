@@ -1132,3 +1132,10 @@ button.pick-card:hover, button.pick-card:focus-visible { z-index: 2; }
 /* 主畫面左欄：拿到禮物的人標黃（玩家欄其他外觀在共用的 party-screen.css） */
 .ps-side .sp-item.is-won { opacity: 1; background: #fff6d6; }
 .ps-side .sp-item.is-won .sp-tag { background: #ffc628; color: #22222c; border-color: #22222c; }
+
+/* 匿名爆料寫的那一句（結果頁，老闆 12/10）：q 不要瀏覽器自己的引號，引號放在字串裡 */
+.res-line, .rn-line { quotes: none; font-weight: 800; overflow-wrap: anywhere; }
+.res-line::before, .res-line::after, .rn-line::before, .rn-line::after { content: none; }
+.res-line { font-size: 14px; }
+.rn-line { max-width: 100%; font-size: 13px; line-height: 1.3; color: #22222c; }
+.done-wall .rn-line { font-size: calc(13px * var(--s, 1)); }

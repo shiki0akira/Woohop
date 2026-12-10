@@ -138,6 +138,26 @@ export const PROMPTS = [
 ];
 export const INTRO_MAX = 24; // 匿名爆料寫的那一句最多幾個字
 
+/*
+ * 每件禮物的介紹秒數，照介紹方式和題目分（老闆 12/10：原本一律 120 秒太長）
+ *   主持人動作題（搖一搖、撕開包裝）：主持人動手就好 → 40 秒
+ *   現身說法：主人上台講 → 90 秒
+ *   匿名爆料：大螢幕秀一句、大家猜是誰帶的 → 30 秒（老闆 12/10）
+ */
+export function introMs(mode, promptKey) {
+  const p = PROMPTS.find((x) => x.key === promptKey);
+  if (p && p.kind === 'host') return 40000;
+  return mode === 'stage' ? 90000 : 30000;
+}
+
+// 匿名爆料主人寫的那一句（結果頁要列出來；現身說法、主持人動作題都是空字串）
+export function secretLine(game, gift) {
+  if (!game || game.intro !== 'secret') return '';
+  const pr = game.prompts && game.prompts[game.owner[gift]];
+  const p = pr && PROMPTS.find((x) => x.key === pr.key);
+  return p && p.kind === 'write' && pr.text ? pr.text : '';
+}
+
 export function promptsFor(mode) {
   return PROMPTS.filter((p) => mode === 'stage' || !p.stageOnly);
 }

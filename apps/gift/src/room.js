@@ -19,14 +19,13 @@
  * 計時用 DO 的 alarm：倒數到、揭曉結束、對決開場／結束、閒置清房，都排在同一個 alarm（取最早的那個）。
  */
 
-import { cleanBudget, cleanMaxPlayers, cleanMode, cleanText, roundsFor, shuffle, applyBid, resolveLot, closestTo, newCylinder, STEPS, INTRO_MODES, PROMPTS, INTRO_MAX, promptsFor, tallyChoice, promptCandidates, ladderPlan, ANGEL_DEVIL_OPEN } from './game.js';
+import { cleanBudget, cleanMaxPlayers, cleanMode, cleanText, roundsFor, shuffle, applyBid, resolveLot, closestTo, newCylinder, STEPS, INTRO_MODES, PROMPTS, INTRO_MAX, promptsFor, tallyChoice, promptCandidates, ladderPlan, ANGEL_DEVIL_OPEN, introMs, secretLine } from './game.js';
 
 const IDLE_MS = 3 * 60 * 60 * 1000; // 3 小時沒有人動作就清空房間
 const MIN_BIDDERS = 2;
 const MAX_NICKNAME_LENGTH = 16;
 const FIRST_MS = 15000; // 一件禮物開拍後，第一個人出價前的倒數（沒人出價就流標）
 const BID_MS = 15000; // 每次有人出價重新倒數（老闆 11/30：10 秒太趕，改 15 秒）
-const INTRO_MS = 120000; // 每件禮物的介紹時間：倒數完自動開始出價，主持人可以提早（老闆 11/30）
 const SWAP_SPIN_MS = 5000; // 剩自己的禮物：轉輪盤決定跟誰換，轉完揭曉
 const DUEL_INTRO_MS = 7500; // 對決開場：輪盤轉 4 秒＋停在結果 3 秒多（老闆 11/30：轉完馬上跳掉看不懂）
 const DUELS = ['seconds', 'card', 'popper'];
@@ -525,7 +524,7 @@ export class GiftRoom {
     for (const id of l.people) {
       const gift = l.map[id];
       g.won[id] = gift;
-      g.results.push({ round: g.rounds[g.roundIdx], gift, winner: id, price: 0, how: 'ladder', owner: g.owner[gift] || null });
+      g.results.push({ round: g.rounds[g.roundIdx], gift, winner: id, price: 0, how: 'ladder', owner: g.owner[gift] || null, line: secretLine(g, gift) });
     }
     l.stage = 'done';
     l.at = 0; // 爬完停在這裡，主持人按下一步才看結果（老闆 12/02：不要 15 秒自動跳）
@@ -546,7 +545,7 @@ export class GiftRoom {
     room.phase = 'lot';
     room.result = null;
     room.duel = null;
-    room.lot = { gift, price: 0, leader: null, tie: [], bids: 0, open: false, endsAt: 0, introEndsAt: Date.now() + INTRO_MS, retry: room.game.retry };
+    room.lot = { gift, price: 0, leader: null, tie: [], bids: 0, open: false, endsAt: 0, introEndsAt: Date.now() + introMs(room.game.intro, room.game.promptKey), retry: room.game.retry };
     this.checkpoint(room);
   }
 
@@ -603,7 +602,7 @@ export class GiftRoom {
     g.money[winner] -= price;
     g.won[winner] = room.lot.gift;
     const owner = g.owner[room.lot.gift] || null; // 成交才公布是誰帶的禮物（老闆 11/28）
-    g.results.push({ round: g.rounds[g.roundIdx], gift: room.lot.gift, winner, price, how, owner });
+    g.results.push({ round: g.rounds[g.roundIdx], gift: room.lot.gift, winner, price, how, owner, line: secretLine(g, room.lot.gift) });
     room.phase = 'result';
     room.duel = null;
     room.result = { gift: room.lot.gift, winner, price, how, owner };
@@ -647,6 +646,7 @@ export class GiftRoom {
     const theirs = r.gift;
     r.gift = gift;
     r.owner = g.owner[gift] || null;
+    r.line = secretLine(g, gift);
     g.won[other] = gift;
     room.lot = { gift: theirs, price: 0, leader: null, tie: [], bids: 0, open: false, endsAt: 0, retry: true };
     this.sell(room, id, 0, 'swap');
@@ -762,7 +762,7 @@ export class GiftRoom {
       Object.assign(room, structuredClone(snap));
       // 已經寫好的介紹不要因為退回去就不見（草稿另外存在 room.drafts，不跟快照走）
       if (room.game && room.game.promptKey) this.applyDrafts(room);
-      if (room.phase === 'lot' && room.lot && !room.lot.open) room.lot.introEndsAt = Date.now() + INTRO_MS;
+      if (room.phase === 'lot' && room.lot && !room.lot.open) room.lot.introEndsAt = Date.now() + introMs(room.game.intro, room.game.promptKey);
       if (room.phase === 'swap' && room.swap) { room.swap.target = null; room.swap.at = 0; }
       if (!('ladder' in snap)) room.ladder = null;
       if (room.phase === 'vote') {
@@ -1131,7 +1131,7 @@ function publicState(room, online, screens) {
   state.round = { key: g.rounds[g.roundIdx], index: g.roundIdx, count: g.rounds.length, total: g.total, left: g.queue.length + g.requeue.length, lotNo: g.lotNo, retry: g.retry };
   if (room.phase === 'lot') {
     const l = room.lot;
-    state.lot = { gift: l.gift, price: l.price, bids: l.bids, tieCount: l.tie.length, open: !!l.open, endsAt: l.endsAt, retry: l.retry, eligible: eligibleCount(room, l.gift), introEndsAt: l.introEndsAt || 0 };
+    state.lot = { gift: l.gift, price: l.price, bids: l.bids, tieCount: l.tie.length, open: !!l.open, endsAt: l.endsAt, retry: l.retry, eligible: eligibleCount(room, l.gift), introEndsAt: l.introEndsAt || 0, introMs: introMs(g.intro, g.promptKey) };
     // 這件禮物的介紹題目（匿名爆料連主人寫的那一句；不帶主人是誰）
     const pr = g.prompts[g.owner[l.gift]];
     if (pr) state.lot.intro = { key: pr.key, text: g.intro === 'secret' ? pr.text : '' };
