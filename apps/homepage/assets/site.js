@@ -38,8 +38,9 @@
 
   /* ================= 遊戲資料 =================
    * players：最少～最多人；minutes：一局大約幾分鐘（卡片標「3 分一局」、「有多少時間」篩選、排破冰組合都用它）
-   * phones：none / one / each；purpose：warmup / know / move（動動身體）/ team（分隊比賽）/ sit（坐著就能玩），可以複數（2026-11-04 從兩個擴充成五個）；
-   * 桌遊助手不是破冰遊戲，留空，選了目的就不會出現。卡片的標籤只看 warmup / know
+   * phones：none / one / each；type：warmup（暖場）/ know（認識彼此）/ party（派對，帶一整段活動）三選一，卡片右上的標籤就是它；
+   * purpose（玩法）：move（動動身體）/ team（分隊比賽）/ sit（坐著就能玩），可以複數（2026-12-10 老闆：目的和玩法拆開）。
+   * 桌遊助手（阿瓦隆）不是破冰遊戲，type 留 null，選了類型就不會出現
    * added：上線日期（首頁沒篩選時「最新」那兩張照這個排；2026-10 改版前就有的遊戲不填）
    * 幸福模擬器不是遊戲（獨立專案），不在這裡，只在首頁專區與頁尾。
    */
@@ -52,39 +53,39 @@
   const RANK = ['reverse', 'gift-auction', 'gift-zhuyin', 'yearend-bingo', 'avalon', 'seconds', 'buzzer', 'charades', 'roulette', 'undercover', 'drawing-relay', 'bomb', 'password', 'cup', 'orchard', 'charades-relay', 'bamboo', 'never', 'statue', 'stairs', 'match', 'sneaky-artist', 'lineup', 'bingo', 'truths'];
   // RANK:END
   const GAMES = [
-    { key: 'match',   players: [5, 30], minutes: 8,  phones: 'each', purpose: ['know'],           color: '#F3A4FB' },
-    { key: 'bingo',   players: [8, 50], minutes: 12, phones: 'each', purpose: ['know'],           color: '#FFC628' },
-    { key: 'bomb',    players: [4, 15], minutes: 5,  phones: 'one',  purpose: ['warmup', 'know', 'sit'], color: '#EE7B6A' },
-    { key: 'buzzer',  players: [5, 50], minutes: 5,  phones: 'each', purpose: ['warmup', 'team'], color: '#FF9419' },
-    { key: 'bamboo',  players: [4, 20], minutes: 3,  phones: 'none', purpose: ['warmup', 'move', 'sit'], color: '#4FB59A', added: '2026-10-20' },
-    { key: 'avalon',  players: [5, 10], minutes: 40, phones: 'one',  purpose: [],                 color: '#3D54B6', boardgame: true },
+    { key: 'match',   players: [5, 30], minutes: 8,  phones: 'each', type: 'know', purpose: [],           color: '#F3A4FB' },
+    { key: 'bingo',   players: [8, 50], minutes: 12, phones: 'each', type: 'know', purpose: [],           color: '#FFC628' },
+    { key: 'bomb',    players: [4, 15], minutes: 5,  phones: 'one',  type: 'warmup', purpose: ['sit'], color: '#EE7B6A' },
+    { key: 'buzzer',  players: [5, 50], minutes: 5,  phones: 'each', type: 'warmup', purpose: ['team'], color: '#FF9419' },
+    { key: 'bamboo',  players: [4, 20], minutes: 3,  phones: 'none', type: 'warmup', purpose: ['move', 'sit'], color: '#4FB59A', added: '2026-10-20' },
+    { key: 'avalon',  players: [5, 10], minutes: 40, phones: 'one',  type: null, purpose: [],                 color: '#3D54B6', boardgame: true },
     // 企劃書第 3 階段：不用手機的遊戲＋帶領播放器
-    { key: 'orchard', players: [4, 30], minutes: 5,  phones: 'none', purpose: ['warmup', 'sit'],  color: '#FF9419', added: '2026-10-22' },
-    { key: 'stairs',  players: [4, 30], minutes: 3,  phones: 'none', purpose: ['warmup', 'move', 'sit'], color: '#7489E6', added: '2026-10-21' },
-    { key: 'reverse', players: [2, 20], minutes: 10, phones: 'one',  purpose: ['warmup', 'sit'],  color: '#F3A4FB', added: '2026-10-23' },
-    { key: 'statue',  players: [4, 50], minutes: 10, phones: 'none', purpose: ['warmup', 'move'], color: '#FFC628', added: '2026-10-28' },
-    { key: 'charades', players: [2, 30], minutes: 10, phones: 'one', purpose: ['warmup', 'move'], color: '#7489E6', added: '2026-10-28' },
-    { key: 'charades-relay', players: [3, 30], minutes: 15, phones: 'one', purpose: ['warmup', 'move', 'team'], color: '#4FB59A', added: '2026-11-03' },
-    { key: 'drawing-relay', players: [3, 30], minutes: 15, phones: 'one', purpose: ['warmup', 'team', 'sit'], color: '#FFC628', added: '2026-11-03' },
+    { key: 'orchard', players: [4, 30], minutes: 5,  phones: 'none', type: 'warmup', purpose: ['sit'],  color: '#FF9419', added: '2026-10-22' },
+    { key: 'stairs',  players: [4, 30], minutes: 3,  phones: 'none', type: 'warmup', purpose: ['move', 'sit'], color: '#7489E6', added: '2026-10-21' },
+    { key: 'reverse', players: [2, 20], minutes: 10, phones: 'one',  type: 'warmup', purpose: ['sit'],  color: '#F3A4FB', added: '2026-10-23' },
+    { key: 'statue',  players: [4, 50], minutes: 10, phones: 'none', type: 'warmup', purpose: ['move'], color: '#FFC628', added: '2026-10-28' },
+    { key: 'charades', players: [2, 30], minutes: 10, phones: 'one', type: 'warmup', purpose: ['move'], color: '#7489E6', added: '2026-10-28' },
+    { key: 'charades-relay', players: [3, 30], minutes: 15, phones: 'one', type: 'warmup', purpose: ['move', 'team'], color: '#4FB59A', added: '2026-11-03' },
+    { key: 'drawing-relay', players: [3, 30], minutes: 15, phones: 'one', type: 'warmup', purpose: ['team', 'sit'], color: '#FFC628', added: '2026-11-03' },
     // 福杯滿溢：一支手機傳著玩，但也可以改成真的杯子和水（主持人準備道具），所以手機標成 none（跟竹筍、上樓下樓一樣）
-    { key: 'cup', players: [2, 12], minutes: 5, phones: 'none', purpose: ['warmup', 'sit'], color: '#7489E6', added: '2026-11-09' },
+    { key: 'cup', players: [2, 12], minutes: 5, phones: 'none', type: 'warmup', purpose: ['sit'], color: '#7489E6', added: '2026-11-09' },
     // 秒數挑戰：主要是一支手機輪流按（一起按是每人一支，但篩選只能標一個值，照預設玩法標 one）
-    { key: 'seconds', players: [2, 20], minutes: 3, phones: 'one', purpose: ['warmup', 'sit'], color: '#FFC628', added: '2026-11-12' },
-    { key: 'never', players: [3, 15], minutes: 15, phones: 'one', purpose: ['warmup', 'know', 'sit'], color: '#FFC628', added: '2026-11-17' },
-    { key: 'password', players: [3, 20], minutes: 5, phones: 'one', purpose: ['warmup', 'sit'], color: '#7489E6', added: '2026-11-17' },
-    { key: 'lineup', players: [2, 15], minutes: 15, phones: 'each', purpose: ['know', 'team', 'sit'], color: '#4FB59A', added: '2026-11-20' },
-    { key: 'roulette', players: [2, 20], minutes: 10, phones: 'one', purpose: ['warmup', 'sit'], color: '#F3A4FB', added: '2026-11-23' },
-    { key: 'undercover', players: [4, 20], minutes: 15, phones: 'one', purpose: ['know', 'sit'], color: '#7489E6', added: '2026-11-23' },
+    { key: 'seconds', players: [2, 20], minutes: 3, phones: 'one', type: 'warmup', purpose: ['sit'], color: '#FFC628', added: '2026-11-12' },
+    { key: 'never', players: [3, 15], minutes: 15, phones: 'one', type: 'know', purpose: ['sit'], color: '#FFC628', added: '2026-11-17' },
+    { key: 'password', players: [3, 20], minutes: 5, phones: 'one', type: 'warmup', purpose: ['sit'], color: '#7489E6', added: '2026-11-17' },
+    { key: 'lineup', players: [2, 15], minutes: 15, phones: 'each', type: 'know', purpose: ['team', 'sit'], color: '#4FB59A', added: '2026-11-20' },
+    { key: 'roulette', players: [2, 20], minutes: 10, phones: 'one', type: 'warmup', purpose: ['sit'], color: '#F3A4FB', added: '2026-11-23' },
+    { key: 'undercover', players: [4, 20], minutes: 15, phones: 'one', type: 'know', purpose: ['sit'], color: '#7489E6', added: '2026-11-23' },
     // 房間型：每人一支手機，一間 3～8 人
-    { key: 'sneaky-artist', players: [2, 8], minutes: 10, phones: 'each', purpose: ['warmup', 'sit'], color: '#7489E6', added: '2026-11-04' },
+    { key: 'sneaky-artist', players: [2, 8], minutes: 10, phones: 'each', type: 'warmup', purpose: ['sit'], color: '#7489E6', added: '2026-11-04' },
     // 兩真一假：房間型、每人一支手機（玩法頁也寫了不用手機也能玩，但篩選照網站實際玩法標 each，老闆 11/12）
-    { key: 'truths', players: [2, 15], minutes: 15, phones: 'each', purpose: ['know', 'sit'], color: '#F3A4FB', added: '2026-11-12' },
+    { key: 'truths', players: [2, 15], minutes: 15, phones: 'each', type: 'know', purpose: ['sit'], color: '#F3A4FB', added: '2026-11-12' },
     // 交換禮物拍賣會：房間型、每人一支手機，可以多一台電腦／平板當主畫面（特別企劃・聖誕）
-    { key: 'gift-auction', players: [4, 40], minutes: 30, phones: 'each', purpose: ['know', 'sit'], color: '#EE7B6A', added: '2026-12-01' },
+    { key: 'gift-auction', players: [4, 40], minutes: 30, phones: 'each', type: 'party', purpose: ['sit'], color: '#EE7B6A', added: '2026-12-01' },
     // 注音猜禮物：活動前大家用手機出題（每人一支），聚會當天一台電腦投影揭曉（特別企劃・聖誕，先只有 zh-TW）
-    { key: 'gift-zhuyin', players: [3, 40], minutes: 20, phones: 'each', purpose: ['know', 'sit'], color: '#FFC628', added: '2026-12-07' },
+    { key: 'gift-zhuyin', players: [3, 40], minutes: 20, phones: 'each', type: 'party', purpose: ['sit'], color: '#FFC628', added: '2026-12-07' },
     // 賓果大亂鬥：尾牙、春酒的賓果抽獎，主持人一台電腦投影、每人一支手機（特別企劃・尾牙，先只有 zh-TW）
-    { key: 'yearend-bingo', players: [2, 50], minutes: 30, phones: 'each', purpose: ['warmup', 'sit'], color: '#7489E6', added: '2026-12-10' },
+    { key: 'yearend-bingo', players: [2, 50], minutes: 30, phones: 'each', type: 'party', purpose: ['sit'], color: '#7489E6', added: '2026-12-10' },
   ].map(g => ({
     ...g, rank: RANK.includes(g.key) ? RANK.indexOf(g.key) : RANK.length,
     name: t.games[g.key][0], desc: t.games[g.key][1], url: gameUrl(g.key),
@@ -100,9 +101,9 @@
   /* ================= 遊戲卡片 ================= */
   // 標籤一律一行（長語言也不會折成兩排、把卡片撐高）：人數用人形圖示代替「人／personas」，其他兩個只放字（圖示一個要 16px，放三個反而塞不下）
   const tagChip = (icon, text) => `<span><svg aria-hidden="true"><use href="#${icon}"/></svg>${esc(text)}</span>`;
-  const card = (g, purposes = new Set()) => {
+  const card = g => {
     const tag = g.soon ? 'div' : 'a';
-    const badge = g.soon ? ['b-soon', t.soon] : g.boardgame ? ['b-info', t.badgeBoard] : (g.purpose.find(p => purposes.has(p) && (p === 'warmup' || p === 'know')) || g.purpose.find(p => p === 'warmup' || p === 'know')) === 'know' ? ['b-info', t.badgeKnow] : ['b-new', t.badgeWarm];
+    const badge = g.soon ? ['b-soon', t.soon] : g.boardgame ? ['b-info', t.badgeBoard] : ({ know: ['b-info', t.badgeKnow], party: ['b-host', t.badgeParty] })[g.type] || ['b-new', t.badgeWarm];
     return `<${tag} class="game${g.soon ? ' soon' : ''}" ${g.soon ? '' : `href="${g.url}"`} data-key="${g.key}">
       <span class="badge ${badge[0]} purpose">${esc(badge[1])}</span>
       <div class="art">${artSvg(g.key)}</div>
@@ -123,7 +124,8 @@
     // 主持人有多少時間＝上限：一局在這之內的都列出來（5 分鐘、15 分鐘、15 分以上＝不限）
     time:    { label: t.fTime,    type: 'one',  values: ['0', '1', '2'],                  labels: t.oTime, max: [5, 15, Infinity] },
     phones:  { label: t.fPhones,  type: 'many', values: ['none', 'one', 'each'],          labels: t.oPhones },
-    purpose: { label: t.fPurpose, type: 'many', values: ['warmup', 'know', 'move', 'team', 'sit'], labels: t.oPurpose },
+    type:    { label: t.fType,    type: 'many', values: ['warmup', 'know', 'party'],      labels: t.oType },
+    purpose: { label: t.fPurpose, type: 'many', values: ['move', 'team', 'sit'],          labels: t.oPurpose },
   };
   // featured：沒選任何條件時排在最前面的遊戲 key（首頁用：熱門兩個＋最新兩個）
   const finder = (root, { filters = Object.keys(FILTERS), limit = Infinity, moreHref = null, featured = [] } = {}) => {
@@ -133,17 +135,29 @@
       const v = params.get(k);
       state[k] = FILTERS[k].type === 'one' ? (FILTERS[k].values.includes(v) ? v : null) : new Set(v ? v.split(',').filter(x => FILTERS[k].values.includes(x)) : []);
     }
+    // 舊網址 ?purpose=warmup,know：12/10 以前暖場、認識彼此放在 purpose，搬到類型
+    for (const x of (params.get('purpose') || '').split(',')) if (FILTERS.type.values.includes(x) && filters.includes('type')) state.type.add(x);
     const isOn = (k, v) => (FILTERS[k].type === 'one' ? state[k] === v : state[k].has(v));
+    // 2026-12-10 老闆：篩選器太佔高度，改成一排小按鈕（人數、時間…），點開才出現選項；選了的值直接寫在按鈕上
+    const summary = k => {
+      const f = FILTERS[k], on = f.values.filter(v => isOn(k, v));
+      return on.length ? on.map(v => f.labels[f.values.indexOf(v)]).join('、') : '';
+    };
+    const chipHtml = k => {
+      const val = summary(k);
+      return `<span class="fdrop-name">${esc(t.fShort[k])}</span>${val ? `<span class="fdrop-val">${esc(val)}</span>` : ''}<svg class="fdrop-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+    };
     const row = k => {
       const f = FILTERS[k], id = `lbl-${k}`;
-      const btns = f.values.map((v, i) => f.type === 'one'
-        ? `<button type="button" aria-pressed="${isOn(k, v)}" data-k="${k}" data-v="${v}">${esc(f.labels[i])}</button>`
-        : `<button class="chip" type="button" aria-pressed="${isOn(k, v)}" data-k="${k}" data-v="${v}">${isOn(k, v) ? '<svg><use href="#i-check"/></svg>' : ''}${esc(f.labels[i])}</button>`).join('');
-      return `<div class="finder-row"><b id="${id}">${esc(f.label)}</b><div class="${f.type === 'one' ? 'segmented' : 'row'}" role="group" aria-labelledby="${id}">${btns}</div></div>`;
+      const btns = f.values.map((v, i) => `<button class="chip" type="button" aria-pressed="${isOn(k, v)}" data-k="${k}" data-v="${v}">${isOn(k, v) ? '<svg><use href="#i-check"/></svg>' : ''}${esc(f.labels[i])}</button>`).join('');
+      return `<div class="fdrop" data-drop="${k}">
+          <button class="fdrop-btn" type="button" aria-expanded="false" aria-controls="fp-${k}" data-open="${k}"${summary(k) ? ' data-on' : ''}>${chipHtml(k)}</button>
+          <div class="fdrop-panel" id="fp-${k}" hidden><b id="${id}">${esc(f.label)}</b><div class="row" role="group" aria-labelledby="${id}">${btns}</div></div>
+        </div>`;
     };
     root.innerHTML = `
       <div class="finder">
-        ${filters.map(row).join('')}
+        <div class="finder-bar">${filters.map(row).join('')}</div>
         <div class="finder-foot">
           <span class="result-count" aria-live="polite" data-count></span>
           <div class="row">
@@ -169,6 +183,7 @@
       if (state.people) { const [a, b] = state.people.split('-').map(Number); if (g.players[1] < a || g.players[0] > b) return false; }
       if (state.time !== null && g.minutes > FILTERS.time.max[Number(state.time)]) return false;
       if (state.phones.size && !state.phones.has(g.phones)) return false;
+      if (state.type.size && !state.type.has(g.type)) return false;
       if (state.purpose.size && !g.purpose.some(p => state.purpose.has(p))) return false;
       return true;
     };
@@ -190,7 +205,7 @@
       // 最後照 RANK（熱門＋新上線的加權排名）排，選了條件也一樣
       const all = GAMES.filter(g => match(g) && !(filtered && g.soon))
         .sort((a, b) => (a.soon ? 1 : 0) - (b.soon ? 1 : 0) || rank(a) - rank(b) || (byTime ? b.minutes - a.minutes : 0) || a.rank - b.rank);
-      $('[data-results]').innerHTML = all.slice(0, limit).map(g => card(g, state.purpose)).join('');
+      $('[data-results]').innerHTML = all.slice(0, limit).map(g => card(g)).join('');
       const n = all.filter(g => !g.soon).length, soon = all.filter(g => g.soon).length;
       $('[data-count]').innerHTML = fmt(esc(t.found), { n: `<em>${n}</em>` }) + (soon ? `<span class="t-small">${esc(fmt(t.soonCount, { n: soon }))}</span>` : '');
       $('[data-empty]').hidden = all.length > 0;
@@ -203,6 +218,7 @@
     const clear = () => {
       for (const k of Object.keys(FILTERS)) state[k] = FILTERS[k].type === 'one' ? null : new Set();
       root.querySelectorAll('[data-k]').forEach(b => { b.setAttribute('aria-pressed', 'false'); b.textContent = b.textContent; });
+      for (const k of filters) syncChip(k);
       render();
     };
     const pickRandom = () => {
@@ -215,19 +231,42 @@
       track('random_game', { game: g.key, source: page });
       render(g.key);
     };
+    const syncChip = k => {
+      const btn = root.querySelector(`[data-open="${k}"]`);
+      if (!btn) return;
+      btn.innerHTML = chipHtml(k);
+      btn.toggleAttribute('data-on', !!summary(k));
+    };
+    const closeDrops = except => root.querySelectorAll('.fdrop-btn[aria-expanded="true"]').forEach(x => {
+      if (x === except) return;
+      x.setAttribute('aria-expanded', 'false');
+      root.querySelector('#fp-' + x.dataset.open).hidden = true;
+    });
+    document.addEventListener('click', e => { if (!root.contains(e.target) || !e.target.closest('.fdrop')) closeDrops(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDrops(); });
     root.addEventListener('click', e => {
+      const opener = e.target.closest('[data-open]');
+      if (opener) {
+        const open = opener.getAttribute('aria-expanded') !== 'true';
+        closeDrops(opener);
+        opener.setAttribute('aria-expanded', String(open));
+        root.querySelector('#fp-' + opener.dataset.open).hidden = !open;
+        return;
+      }
       const b = e.target.closest('[data-k]');
       if (b) {
         const k = b.dataset.k, v = b.dataset.v, on = b.getAttribute('aria-pressed') === 'true';
         if (FILTERS[k].type === 'one') {
-          b.parentElement.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', 'false'));
-          if (!on) b.setAttribute('aria-pressed', 'true');
+          b.parentElement.querySelectorAll('button').forEach(x => { x.setAttribute('aria-pressed', 'false'); x.textContent = x.textContent; });
+          if (!on) { b.setAttribute('aria-pressed', 'true'); b.innerHTML = '<svg><use href="#i-check"/></svg>' + esc(b.textContent); }
           state[k] = on ? null : v;
+          closeDrops(); // 單選：選完就收起來
         } else {
           b.setAttribute('aria-pressed', String(!on));
           b.innerHTML = (!on ? '<svg><use href="#i-check"/></svg>' : '') + esc(b.textContent);
           on ? state[k].delete(v) : state[k].add(v);
         }
+        syncChip(k);
         render();
         return;
       }

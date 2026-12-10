@@ -77,6 +77,28 @@
   /* 窄螢幕時按鈕本身不能比格子寬，不然會把整頁撐寬（左右只留 6px）；長語言折成兩行時高度跟著字長，上下留內距 */
   .finder .segmented button, .plan .segmented button { height: auto; min-height: 40px; padding: 6px; line-height: 1.25; }
   .finder-foot { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; border-top: 2px solid var(--line); padding-top: 16px; }
+  /* 2026-12-10 老闆：篩選器太佔高度 → 一排小按鈕，點開才出現選項（選了的值寫在按鈕上），結果數和按鈕併到同一排 */
+  .finder { gap: 12px; padding: 14px 16px; }
+  @media (min-width: 900px) { .finder { grid-template-columns: 1fr auto; align-items: center; } .finder .finder-foot { border-top: 0; padding-top: 0; } }
+  .finder-bar { display: flex; flex-wrap: wrap; gap: 8px; }
+  .fdrop { position: relative; }
+  .fdrop-btn {
+    display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 12px 0 14px; border-radius: 999px; cursor: pointer;
+    font: inherit; font-size: 15px; font-weight: 800; color: var(--text); background: var(--surface); border: 2px solid var(--edge-n); box-shadow: 0 2px 0 var(--edge-n);
+  }
+  .fdrop-btn:hover { background: var(--sunken); }
+  .fdrop-btn[data-on] { background: var(--blue-face); border-color: var(--blue-edge); box-shadow: 0 2px 0 var(--blue-edge); color: var(--blue-text); }
+  .fdrop-val { font-weight: 900; max-width: 14em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .fdrop-btn[data-on] .fdrop-name::after { content: '：'; }
+  .fdrop-caret { width: 16px; height: 16px; flex: none; transition: transform .15s; }
+  .fdrop-btn[aria-expanded="true"] .fdrop-caret { transform: rotate(180deg); }
+  .fdrop-panel {
+    position: absolute; z-index: 20; top: calc(100% + 8px); left: 0; display: grid; gap: 10px; width: max-content; max-width: min(92vw, 520px);
+    padding: 14px; border-radius: var(--r-md); background: var(--surface); border: 2px solid var(--edge-n); box-shadow: var(--raise-n), 0 12px 28px rgba(20, 20, 40, .14);
+  }
+  .fdrop-panel[hidden] { display: none; }
+  .fdrop-panel > b { font-size: 14px; }
+  .fdrop-panel .row { gap: 8px; }
   .result-count { font-weight: 800; }
   .result-count em { font-style: normal; color: var(--blue-text); font-size: 22px; font-variant-numeric: tabular-nums; }
   .results { margin-top: 18px; }
@@ -687,3 +709,5 @@ a.feature-link .xd-trees { right: auto; left: 30px; } /* 按鈕移到右下角�
 .guide-next .guide-link { max-width: none; }
 .guide-next .art.guide-hero { width: 120px; height: 72px; aspect-ratio: auto; padding: 4px; }
 .guide-next .art.guide-hero svg { --ill-sw: 2px; }
+  /* 窄螢幕：選項框撐滿篩選列的寬度，靠右的按鈕點開也不會超出畫面 */
+  @media (max-width: 600px) { .finder-bar { position: relative; } .fdrop { position: static; } .fdrop-panel { left: 0; right: 0; width: auto; max-width: none; } }
