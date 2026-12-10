@@ -358,13 +358,7 @@ body.gift-screen { overflow: hidden; }
   position: relative; padding-left: calc(clamp(260px, 22%, 380px) + 36px) !important; height: 100%;
 }
 #view-room.is-screen .screen-players { position: absolute; left: 0; top: 18px; bottom: 12px; height: auto !important; width: clamp(260px, 22%, 380px); overflow: visible; }
-#view-room.is-screen .screen-players .sp-list { max-height: 100%; overflow: hidden; }
-/* 人多（兩欄）：撐滿左欄高度、不留白，每列最高 64px（老闆 12/02） */
-#view-room.is-screen .screen-players { display: flex; flex-direction: column; }
-#view-room.is-screen .screen-players .sp-list.is-many { flex: 0 1 calc(var(--rows, 10) * 64px); min-height: 0; grid-auto-rows: minmax(0, 1fr); }
-/* 一欄（12 人以內）也一樣：螢幕不夠高就把每列縮小，最後一個人不會被切掉（老闆 12/02） */
-#view-room.is-screen .screen-players .sp-list:not(.is-many) { flex: 0 1 calc(var(--rows, 10) * 60px); min-height: 0; grid-auto-rows: minmax(0, 1fr); }
-#view-room.is-screen .screen-players .sp-list:not(.is-many) .sp-item { min-height: 0; overflow: hidden; padding-top: 2px; padding-bottom: 2px; }
+/* 左欄的緞帶標題、名單撐滿高度：共用 party-screen.css 的 .ps-screen .ps-side */
 #view-room.is-screen .auction-stage, #view-room.is-screen .duel-panel, #view-room.is-screen .results-panel {
   background: transparent !important; border: 0 !important; box-shadow: none !important;
 }
@@ -376,13 +370,6 @@ body.gift-screen { overflow: hidden; }
   background: #ffc628; border: 4px solid #22222c; border-radius: 16px; box-shadow: 0 6px 0 #22222c; transform: rotate(-2deg);
 }
 .lot-say:not([hidden]) { font-weight: 800; }
-/* 左欄標題「玩家」：跟房號卡的「聖誕特別企劃」同一種緞帶 */
-#view-room.is-screen .screen-players { padding-top: 40px !important; }
-#view-room.is-screen .screen-players h2 {
-  position: absolute; top: -18px; left: 50%; transform: translateX(-50%) rotate(-3deg); margin: 0 !important; white-space: nowrap;
-  padding: 6px 22px; background: #ee7b6a; color: #fff !important; font-size: 18px !important; font-weight: 900; letter-spacing: .1em;
-  border: 3px solid #22222c; border-radius: 10px; box-shadow: 0 4px 0 #22222c;
-}
 /* 主畫面：「拍賣・第幾件」移到右上角、音樂開關左邊（老闆 11/28） */
 #view-room.is-screen .stage-head { position: fixed; top: 24px; right: 200px; z-index: 5; }
 #view-room.is-screen .stage-head .lot-progress { font-size: 16px; color: #23415a; }

@@ -103,11 +103,23 @@ button.sl-settings:not(:disabled) .sl-tagpart { text-decoration: underline dotte
 .ps-side .sp-list.is-many .sp-item svg.avatar { width: 24px !important; height: 24px !important; border-width: 2px !important; }
 .ps-side .sp-list.is-crowd { gap: 3px 4px; grid-auto-rows: 34px; }
 .ps-side .sp-list.is-crowd .sp-item { padding: 2px 6px; border-radius: 9px; min-height: 0; font-size: 13px; }
+/* 大螢幕上：標題做成跟房號卡同一種緞帶、壓在卡片上緣；名單撐滿欄高，每列平分（一欄最高 60px、兩欄 64px），
+   螢幕不夠高就一起縮，最後一個人不會被切掉（拍賣會 12/02 定的，賓果 12/09 共用）。JS 要設 --rows（兩欄時是人數的一半） */
+.ps-screen .ps-side { display: flex; flex-direction: column; padding-top: 40px !important; overflow: visible; }
+.ps-screen .ps-side h2 {
+  position: absolute; top: -18px; left: 50%; transform: translateX(-50%) rotate(-3deg); margin: 0 !important; white-space: nowrap;
+  padding: 6px 22px; background: var(--ps-ribbon); color: #fff !important; font-size: 18px !important; font-weight: 900; letter-spacing: .1em;
+  border: 3px solid #22222c; border-radius: 10px; box-shadow: 0 4px 0 #22222c;
+}
+.ps-screen .ps-side .sp-list { max-height: 100%; overflow: hidden; }
+.ps-screen .ps-side .sp-list.is-many { flex: 0 1 calc(var(--rows, 10) * 64px); min-height: 0; grid-auto-rows: minmax(0, 1fr); }
+.ps-screen .ps-side .sp-list:not(.is-many) { flex: 0 1 calc(var(--rows, 10) * 60px); min-height: 0; grid-auto-rows: minmax(0, 1fr); }
+.ps-screen .ps-side .sp-list:not(.is-many) .sp-item { min-height: 0; overflow: hidden; padding-top: 2px; padding-bottom: 2px; }
 
 /* ---------- 3. 右下角控制列 ---------- */
 /* 平常只有「<」「>」小方塊，滑鼠移上去才展開成完整文字（老闆 11/30）；可以按的主要步驟（.is-cta）直接展開＋輕輕跳 */
 .ps-screen .host-bar { position: fixed; right: 28px; bottom: 24px; z-index: 5; display: flex; align-items: center; gap: 10px; width: auto; }
-.ps-screen .host-bar[hidden] { display: none; }
+.ps-screen .host-bar[hidden], .ps-screen .host-bar .btn[hidden] { display: none; }
 .ps-screen .host-bar .btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 60px; min-height: 60px; padding: 0; }
 .ps-screen .host-bar .btn:disabled { opacity: .45; }
 .ps-screen .bar-arrow { flex: none; width: 26px; height: 26px; }
