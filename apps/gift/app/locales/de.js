@@ -82,7 +82,7 @@ export default {
   modeHintAngelDevil: 'Jeder bringt zwei mit: einen Engel (ein schönes Geschenk) und einen Teufel (ein Scherzgeschenk). Erst die Engel, dann mit dem Rest die Teufel!',
   budgetLabel: 'Taler pro Person',
   startGameButton: 'Spiel starten',
-  startNeed: 'Ihr braucht mindestens {n} Bietende zum Starten.',
+  startNeed: 'Ihr braucht mindestens {n} Bietende zum Starten (noch {lack})',
   startGameHint: 'Nach dem Start kann niemand mehr beitreten (es gibt so viele Geschenke wie Mitspieler).',
   lobbyWaitTitle: 'Warten auf die Spielleitung',
   lobbyWaitDesc: 'Leg dein Geschenk nach vorne. Sobald es losgeht, bietest du am Handy.',

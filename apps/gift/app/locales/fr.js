@@ -82,7 +82,7 @@ export default {
   modeHintAngelDevil: 'Chacun en apporte deux : un ange (un joli cadeau) et un démon (un cadeau farceur). Les anges d\'abord, puis les démons avec ce qu\'il reste !',
   budgetLabel: 'Jetons par joueur',
   startGameButton: 'Lancer la partie',
-  startNeed: 'Il faut au moins {n} enchérisseurs pour commencer.',
+  startNeed: 'Il faut au moins {n} enchérisseurs pour commencer (encore {lack})',
   startGameHint: 'Personne ne peut rejoindre après le début (il y a autant de cadeaux que de joueurs).',
   lobbyWaitTitle: 'En attente de l\'animateur',
   lobbyWaitDesc: 'Posez votre cadeau devant. Dès que ça commence, vous enchérissez sur votre téléphone.',

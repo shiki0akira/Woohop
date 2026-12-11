@@ -791,7 +791,7 @@
     var enough = s.players.length >= s.minPlayers;
     el['start-game'].disabled = !enough;
     el['start-need'].hidden = enough;
-    el['start-need'].textContent = t('startNeed', { n: s.minPlayers });
+    el['start-need'].textContent = t('startNeed', { n: s.minPlayers, lack: s.minPlayers - s.players.length });
     // 開始遊戲也是右下角那顆（跟拍賣會一樣）
     el['next-text'].textContent = T.startGameButton;
     el['next'].disabled = !enough;

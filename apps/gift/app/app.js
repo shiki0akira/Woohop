@@ -81,7 +81,7 @@
       'settings-tag', 'screen-open', 'screen-copy', 'screen-count', 'screen-how', 'join-screen',
       'tags-mine', 'tags-count', 'tags-go', 'vote-panel', 'vote-options', 'vote-skip', 'vote-timer', 'vote-ring', 'vote-ring-arc', 'vote-ring-num', 'vote-status', 'vote-result', 'vote-host', 'vote-decide', 'vote-slot', 'vote-reel', 'vote-title', 'vote-desc', 'vote-round', 'vote-devil-tip', 'round-panel', 'round-chip', 'round-art', 'round-title', 'round-desc', 'round-tip', 'round-go', 'break-panel', 'break-art', 'break-you', 'break-list', 'break-go', 'ladder-panel', 'ladder', 'ladder-tally', 'tally-art', 'tally-title', 'tally-desc', 'tally-you', 'tally-list', 'ladder-title', 'ladder-desc', 'ladder-you', 'ladder-wait', 'ladder-go', 'tags-intro', 'lot-intro', 'lot-timer', 'lot-ring', 'lot-ring-arc', 'lot-ring-num', 'screen-lobby', 'sl-code', 'sl-qr', 'sl-settings', 'sl-title', 'sl-grid', 'screen-music', 'screen-later', 'tags-screen-tip', 'screen-players', 'sp-list', 'open-lot',
       'player-count', 'player-list', 'mode-hint', 'host-plays-room', 'start-game', 'start-need',
-      'settings-dialog', 'settings-done', 'host-bar', 'bar-back', 'bar-back-to', 'bar-next', 'bar-next-text', 'settings-mode', 'settings-host-plays', 'sl-wait', 'music-hint', 'write-skip', 'tags-title', 'tags-desc', 'tags-host-hint', 'tags-wait', 'done-ring', 'stage-duel', 'duel-slot', 'duel-reel', 'duel-game', 'duel-picked', 'step-chip', 'swap-panel', 'swap-title', 'swap-desc', 'swap-wheel', 'swap-status', 'swap-spin', 'vote-next', 'vote-wait', 'vote-decide-box', 'duel-art', 'duel-cylinder',
+      'settings-dialog', 'settings-done', 'host-bar', 'bar-back', 'bar-back-to', 'bar-next', 'bar-next-text', 'bar-need', 'settings-mode', 'settings-host-plays', 'sl-wait', 'music-hint', 'write-skip', 'tags-title', 'tags-desc', 'tags-host-hint', 'tags-wait', 'done-ring', 'stage-duel', 'duel-slot', 'duel-reel', 'duel-game', 'duel-picked', 'step-chip', 'swap-panel', 'swap-title', 'swap-desc', 'swap-wheel', 'swap-status', 'swap-spin', 'vote-next', 'vote-wait', 'vote-decide-box', 'duel-art', 'duel-cylinder',
       'stage', 'round-tag', 'lot-progress', 'lot-art', 'lot-name', 'lot-say', 'lot-price', 'lot-meta', 'lot-call',
       'reveal', 'reveal-who', 'reveal-line', 'reveal-next',
       'duel-panel', 'duel-who', 'duel-wheel', 'duel-rule', 'duel-stage', 'duel-actions', 'duel-winner', 'duel-force',
@@ -663,6 +663,11 @@
     }
     return null;
   }
+  // 人數不夠：開始鍵鎖住，旁邊寫還差幾個人
+  function needText(s) {
+    var lack = s.minBidders - s.players.filter(function (x) { return x.bidder; }).length;
+    return s.phase === 'lobby' && lack > 0 ? t('startNeed', { n: s.minBidders, lack: lack }) : '';
+  }
   function renderBack(s) {
     var bar = el['host-bar'];
     // 手機主持人在大廳用原本的「開始拍賣」；主畫面主持台在大廳也用控制列
@@ -677,6 +682,7 @@
     el['bar-next-text'].textContent = n ? n.label : '';
     el['bar-next'].disabled = !n || !n.button;
     el['bar-next'].dataset.button = n && n.button ? n.button : '';
+    el['bar-need'].textContent = needText(s);
     bar.classList.toggle('is-cta', (s.phase === 'result' || s.phase === 'round' || s.phase === 'break' || s.phase === 'ladder' || (s.phase === 'duel' && s.duel.stage === 'done')) && !!(n && n.button));
   }
   function goNext() {
@@ -793,7 +799,7 @@
       var enough = bidders >= s.minBidders;
       el['start-game'].disabled = !enough;
       el['start-need'].hidden = enough;
-      el['start-need'].textContent = t('startNeed', { n: s.minBidders });
+      el['start-need'].textContent = needText(s);
       el['screen-open'].href = screenLink();
       // 主持人在電腦上：直接開新分頁；在手機上：叫他用電腦到網頁輸入房號（老闆 11/28）
       var desktop = isDesktop();
@@ -1243,6 +1249,8 @@
         // 主持人／玩家標籤（主持人不出價的話寫「主持人・不出價」）
         var tag = p.id === s.hostId ? T.hostBadge + (p.bidder ? '' : '・' + T.notBidderTag) : T.playerBadge;
         li.append(node('span', 'badge sl-badge' + (p.id === s.hostId ? ' b-host' : ' b-player'), tag));
+        // 開房的那台主畫面可以把人移出去（另外開來投影的主畫面只看不按）
+        if (me.host && p.id !== s.hostId) li.append(kickButton(p, 'sl-kick'));
         grid.append(li);
         if (!slSeen[p.id] && Object.keys(slSeen).length) popSound();
         slSeen[p.id] = true;
@@ -1317,6 +1325,18 @@
     window.addEventListener('resize', draw);
   }
 
+  function kickButton(player, cls) {
+    var kick = node('button', cls, '✕');
+    kick.type = 'button';
+    kick.setAttribute('aria-label', t('kickAria', { nickname: player.nickname }));
+    kick.addEventListener('click', function () {
+      askConfirm(t('kickConfirmTitle', { nickname: player.nickname }), T.kickConfirmDesc, T.kickConfirmOk, function () {
+        send({ t: 'kick', playerId: player.id });
+      });
+    });
+    return kick;
+  }
+
   function renderPlayers(list, players) {
     list.replaceChildren();
     players.forEach(function (player) {
@@ -1328,15 +1348,7 @@
       if (!player.bidder) item.append(node('span', 't-caption', T.notBidderTag));
       if (!player.online) item.append(node('span', 't-caption', T.offlineTag));
       if (me.host && player.id !== me.id) {
-        var kick = node('button', 'btn btn-sm btn-ghost kick', '✕');
-        kick.type = 'button';
-        kick.setAttribute('aria-label', t('kickAria', { nickname: player.nickname }));
-        kick.addEventListener('click', function () {
-          askConfirm(t('kickConfirmTitle', { nickname: player.nickname }), T.kickConfirmDesc, T.kickConfirmOk, function () {
-            send({ t: 'kick', playerId: player.id });
-          });
-        });
-        item.append(kick);
+        item.append(kickButton(player, 'btn btn-sm btn-ghost kick'));
       }
       list.append(item);
     });

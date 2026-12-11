@@ -1139,3 +1139,5 @@ button.pick-card:hover, button.pick-card:focus-visible { z-index: 2; }
 .res-line { font-size: 14px; }
 .rn-line { max-width: 100%; font-size: 13px; line-height: 1.3; color: #22222c; }
 .done-wall .rn-line { font-size: calc(13px * var(--s, 1)); }
+/* 大廳提示還差幾個人：手機主持人另外有 #start-need，控制列上的只給主畫面 */
+#view-room:not(.is-screen) .ps-bar-note { display: none; }

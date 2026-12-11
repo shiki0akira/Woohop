@@ -82,7 +82,7 @@ export default {
   modeHintAngelDevil: '1人2つ持参：天使（いいプレゼント）と悪魔（ネタのプレゼント）。先に天使、残ったお金で悪魔を！',
   budgetLabel: '1人の持ち金',
   startGameButton: 'ゲーム開始',
-  startNeed: '入札する人が {n} 人以上いないと始められません。',
+  startNeed: '入札する人が {n} 人以上で始められます（あと {lack} 人）',
   startGameHint: '開始後は参加できません（プレゼントの数は開始時の人数）。',
   lobbyWaitTitle: '幹事の開始を待っています',
   lobbyWaitDesc: '持ってきたプレゼントを前に置いてください。始まったらスマホで入札できます。',

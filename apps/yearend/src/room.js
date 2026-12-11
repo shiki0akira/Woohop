@@ -169,12 +169,23 @@ export class YearendRoom {
     }
   }
 
-  async webSocketClose() {
+  // 斷線的那條連線這時候還在 getWebSockets() 裡，先清掉身分，才會馬上顯示離線
+  forget(ws) {
+    try {
+      ws.serializeAttachment(null);
+    } catch {
+      /* 已經關了 */
+    }
+  }
+
+  async webSocketClose(ws) {
+    this.forget(ws);
     const room = await this.loadRoom();
     if (room) this.broadcast(room);
   }
 
-  async webSocketError() {
+  async webSocketError(ws) {
+    this.forget(ws);
     const room = await this.loadRoom();
     if (room) this.broadcast(room);
   }

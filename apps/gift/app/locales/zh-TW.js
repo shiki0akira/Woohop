@@ -82,7 +82,7 @@ export default {
   modeHintAngelDevil: '每人帶兩件：一件天使（好禮物）、一件惡魔（整人禮物）。先拍天使，剩下的錢拍惡魔！',
   budgetLabel: '每人多少錢',
   startGameButton: '開始遊戲',
-  startNeed: '至少要 {n} 個出價的人才能開始。',
+  startNeed: '至少 {n} 個出價的人才能開始，還差 {lack} 人',
   startGameHint: '開始之後就不能再加入（禮物數是開始時的人數）。',
   lobbyWaitTitle: '等主持人開始',
   lobbyWaitDesc: '把你帶來的禮物放到前面。開始之後，你的手機就能出價了。',

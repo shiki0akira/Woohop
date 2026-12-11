@@ -82,7 +82,7 @@ export default {
   modeHintAngelDevil: 'Cada uno trae dos: un ángel (un buen regalo) y un demonio (un regalo de broma). Primero los ángeles, luego los demonios con lo que te quede.',
   budgetLabel: 'Monedas por persona',
   startGameButton: 'Empezar',
-  startNeed: 'Hacen falta al menos {n} personas pujando para empezar.',
+  startNeed: 'Hacen falta al menos {n} personas pujando (por llegar: {lack})',
   startGameHint: 'Después de empezar nadie más puede unirse (hay tantos regalos como personas).',
   lobbyWaitTitle: 'Esperando a quien organiza',
   lobbyWaitDesc: 'Deja tu regalo delante. En cuanto empiece, pujas desde tu móvil.',

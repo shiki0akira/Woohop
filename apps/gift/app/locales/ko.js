@@ -81,7 +81,7 @@ export default {
   modeHintAngelDevil: '한 사람이 두 개씩: 천사(좋은 선물)와 악마(장난 선물). 천사를 먼저 경매하고, 남은 돈으로 악마를!',
   budgetLabel: '1인당 금액',
   startGameButton: '게임 시작',
-  startNeed: '입찰할 사람이 {n}명 이상이어야 시작할 수 있어요.',
+  startNeed: '입찰할 사람이 {n}명 이상이어야 시작할 수 있어요 ({lack}명 더)',
   startGameHint: '시작 후에는 참가할 수 없어요(선물 수는 시작할 때의 인원).',
   lobbyWaitTitle: '진행자가 시작하길 기다리는 중',
   lobbyWaitDesc: '가져온 선물을 앞에 놓아 주세요. 시작하면 휴대폰으로 입찰할 수 있어요.',

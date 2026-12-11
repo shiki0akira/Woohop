@@ -140,7 +140,7 @@ export default {
   resultRestTitle: '其他人的排名',
   resultWaitPhone: '頒獎中，看大螢幕！',
   resultYouWait: '你是第 {n} 位賓果，等你的獎揭曉…',
-  startNeed: '至少要 {n} 個人才能開始。',
+  startNeed: '至少 {n} 人才能開始，還差 {lack} 人',
   lobbyWaitTitle: '等主持人開始',
   lobbyWaitDesc: '人到齊之後，主持人一按開始，你的手機就會出現一張賓果卡。',
 

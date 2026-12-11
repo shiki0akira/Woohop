@@ -82,7 +82,7 @@ export default {
   modeHintAngelDevil: 'Everyone brings two: an angel (a nice gift) and a devil (a gag gift). Angels go first, then you bid on devils with what\'s left!',
   budgetLabel: 'Coins per player',
   startGameButton: 'Start game',
-  startNeed: 'You need at least {n} bidders to start.',
+  startNeed: 'You need at least {n} bidders to start ({lack} to go)',
   startGameHint: 'Nobody can join after you start (the number of gifts is the number of players).',
   lobbyWaitTitle: 'Waiting for the host',
   lobbyWaitDesc: 'Put the gift you brought up front. Once the game starts, you can bid from your phone.',

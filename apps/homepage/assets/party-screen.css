@@ -69,16 +69,17 @@ button.sl-settings:not(:disabled) .sl-tagpart { text-decoration: underline dotte
 }
 .sl-face svg.avatar [stroke="#22222c"] { stroke-width: max(2px, calc(var(--av, 120px) / 30)); }
 .sl-person.is-new .sl-face { animation: sl-pop .6s cubic-bezier(.3, 1.6, .5, 1) both, sl-float 3.2s ease-in-out .6s infinite; }
-.sl-person.is-offline { opacity: .4; }
+.sl-person.is-offline > :not(.sl-kick) { opacity: .4; }
 .sl-name { max-width: calc(var(--av, 120px) + 20px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: clamp(14px, calc(var(--av, 120px) / 6), 22px); font-weight: 900; color: var(--ps-title); }
 .sl-badge { margin-top: -2px; }
 .sl-badge.b-player { background: var(--ps-soft); color: var(--ps-soft-text); border-color: var(--ps-soft-edge); }
 .sl-grid.is-crowd .sl-badge.b-player { display: none; }
 /* 人多時主持人標籤疊在頭像下緣，不另外佔一行（每格一樣高才放得下 40 人） */
 .sl-grid.is-crowd .sl-badge.b-host { position: absolute; left: 50%; top: calc(var(--av, 120px) - 12px); transform: translateX(-50%); margin: 0; font-size: 11px; padding: 1px 8px; }
-/* 主持人移除玩家：滑鼠移到頭像上才出現 */
+/* 主持人移除玩家：滑鼠移到頭像上才出現；斷線的人（變淡）直接看得到，平板沒有滑鼠也一直顯示（老闆 12/11） */
 .sl-kick { position: absolute; top: 0; right: 4px; width: 28px; height: 28px; border-radius: 50%; border: 2px solid #22222c; background: #fff; color: #22222c; font-weight: 900; cursor: pointer; opacity: 0; transition: opacity .15s; }
-.sl-person:hover .sl-kick, .sl-kick:focus-visible { opacity: 1; }
+.sl-person:hover .sl-kick, .sl-person.is-offline .sl-kick, .sl-kick:focus-visible { opacity: 1; }
+@media (hover: none) { .sl-kick { opacity: 1; } }
 @keyframes sl-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
 @keyframes sl-pop { 0% { transform: scale(0); } 100% { transform: scale(1); } }
 @media (prefers-reduced-motion: reduce) { .sl-face, .sl-person.is-new .sl-face { animation: none; } }
@@ -138,5 +139,8 @@ button.sl-settings:not(:disabled) .sl-tagpart { text-decoration: underline dotte
 }
 @keyframes ps-cta-bounce { 0%, 70%, 100% { transform: translateY(0); } 80% { transform: translateY(-8px); } 90% { transform: translateY(0); } }
 @media (prefers-reduced-motion: reduce) { .ps-screen .host-bar.is-cta .bar-next { animation: none; } }
-/* 控制列左邊的一句提示（例如「至少要 2 個人才能開始」） */
-.ps-bar-note { margin: 0; font-size: 18px; font-weight: 800; color: var(--ps-hint); }
+/* 大廳：開始鍵直接寫出「開始遊戲」。人數不夠時鎖住，上面貼一張寫還差幾個人（老闆 12/11） */
+.ps-screen:is([data-phase="lobby"], :has([data-phase="lobby"])) .host-bar .bar-next { width: auto; padding: 6px 22px; }
+.ps-screen:is([data-phase="lobby"], :has([data-phase="lobby"])) .host-bar .bar-next .bar-text { display: grid; }
+.ps-bar-note { position: absolute; right: 0; bottom: calc(100% + 14px); width: max-content; max-width: calc(100vw - 56px); box-sizing: border-box; margin: 0; padding: 8px 18px; border: 3px solid #22222c; border-radius: 14px; background: #ffc628; color: #22222c; font-size: 18px; font-weight: 900; box-shadow: 0 4px 0 #22222c; }
+.ps-bar-note:empty, .ps-bar-note[hidden] { display: none; }
