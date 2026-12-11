@@ -5,7 +5,7 @@ export default {
   "desc": "Wichtel-Auktion, Geschenk-Initialen, Klauwichteln, Würfel, Links-Rechts-Geschichte … mit Personenzahl, Dauer, Stimmung und Ablauf.",
   "h1": "Wichteln mal anders: 10 Wichtelspiele im Vergleich, vom Losen bis zur Online-Auktion",
   "seoTitle": "Wichtelspiele: 10 Ideen im Vergleich (Weihnachtsfeier & Firma) | Woohop",
-  "seoDesc": "Wichteln mal anders: Wichtel-Auktion, Geschenk-Initialen, Lose mit Aktionskarten, Klauwichteln, Würfel-Schnappen, Links-Rechts-Geschichte, Blind-Wichteln, klassisches Wichteln, Adjektiv-Wichteln und Losen – mit Personenzahl, Dauer, Stimmung und Ablauf.",
+  "seoDesc": "Wichteln mal anders: Wichtel-Auktion, Geschenk-Initialen, Räuberwichteln mit Aktionskarten, Klauwichteln, Würfel-Schnappen, Links-Rechts-Geschichte, Blind-Wichteln, klassisches Wichteln, Adjektiv-Wichteln und Losen – mit Personenzahl, Dauer, Stimmung und Ablauf.",
   "lead": [
     "Weihnachtsfeier, Firmenfeier, Jahresabschluss im Verein – gewichtelt wird fast immer, und jedes Jahr nur Lose ziehen wird schnell langweilig. Hier sind 10 Wichtelspiele: von der **Auktion, die auch online funktioniert**, über das gerade beliebte **Geschenk-Initialen** bis zum Klauwichteln, bei dem Geschenke die Besitzer wechseln. Zu jedem Spiel stehen Personenzahl, Dauer, Stimmung und der Ablauf Schritt für Schritt.",
     "Die Stimmung bewerten wir mit 1 bis 5 Sternen: ★ heißt ruhig und schnell, ★★★★★ heißt, der ganze Raum schreit. Erst in der Tabelle eins aussuchen, dann unten nachlesen, wie es geht."
@@ -18,7 +18,7 @@ export default {
         "rows": [
           ["gift-auction", "4–40", "ca. 30 Min. bei 16", "★★★★★", "Browser, ein Handy pro Person"],
           ["Geschenk-Initialen", "3–40", "2–3 Min. pro Geschenk", "★★★★☆", "Aufgaben vor dem Einkauf"],
-          ["Lose mit Aktionskarten", "6–30", "20–40 Min.", "★★★★☆", "Lose + Aktionskarten"],
+          ["gift-steal", "3–40", "20–40 Min.", "★★★★★", "Ein Handy pro Person"],
           ["Klauwichteln (White Elephant)", "6–30", "20–40 Min.", "★★★★★", "Lose"],
           ["Würfel-Schnappen", "6–20", "15–30 Min.", "★★★★★", "Zwei Würfel"],
           ["Links-Rechts-Wichtelgeschichte", "6–30", "10–15 Min.", "★★★★☆", "Eine Geschichte"],
@@ -49,8 +49,8 @@ export default {
       ],
       "tip": "Taler gut einteilen – wer früh zu viel ausgibt, schaut am Ende nur zu. Nach dem ersten Geschenk kurz daran erinnern, wie viel noch übrig ist. Der Modus „Engel & Teufel“ (jeder bringt ein gutes und ein schlechtes Geschenk) kommt bald."
     },
-    { "h2": "Gerade beliebt: Anfangsbuchstaben und Aktionskarten" },
-    { "p": "Geschenk-Initialen gibt es bei Woohop schon online: Alle wünschen sich etwas am Handy, das Rätsel entsteht automatisch, gelost wird mit einem Klick, und am Fest deckt ihr auf der Leinwand auf. Lose mit Aktionskarten sind noch in Arbeit – bis dahin klappt es mit Zettel und Stift genauso." },
+    { "h2": "Gerade beliebt: Geschenk-Initialen und Räuberwichteln" },
+    { "p": "Beide Spiele gibt es bei Woohop online: Geschenk-Initialen beginnt schon vor dem Einkauf und endet mit der Auflösung auf der Leinwand. Beim Räuberwichteln bringen alle einfach ein verpacktes Geschenk mit – Aktionskarten und Ziehung laufen am Handy." },
     {
       "game": "gift-zhuyin",
       "need": "3–40 Personen・am Fest 2–3 Min. pro Geschenk・Stimmung ★★★★☆・Ein bis zwei Wochen vorher starten",
@@ -64,17 +64,18 @@ export default {
       "tip": "Die Wünsche müssen vor dem Einkauf da sein, also mindestens eine Woche vorher anfangen. Tipps, 24 Beispiel-Rätsel und Screenshots zu jedem Schritt: [So geht Geschenk-Initialen](guide:gift-zhuyin-how-to-play)."
     },
     {
-      "method": "Lose mit Aktionskarten",
-      "badge": "Online-Version kommt",
-      "need": "6–30 Personen・20–40 Min.・Stimmung ★★★★☆・Lose + Aktionskarten",
-      "p": ["Normales Losen, aber alle haben ein paar **Aktionskarten**: Geschenk jemand anderem zuschieben, mit der Person davor tauschen oder ein schon ausgepacktes Geschenk klauen. Glück plus ein bisschen Taktik – sicher ist nichts bis zum Schluss."],
+      "game": "gift-steal",
+      "need": "3–40 Personen・20–40 Min.・Stimmung ★★★★★・Ein Handy pro Person (großer Bildschirm ist ein Plus)",
+      "p": ["Räuberwichteln mit **Aktionskarten**: Reihum wird ein Geschenk gezogen, aber alle haben eine geheime Karte. Damit gibst du dein Geschenk weiter, tauschst mit der Person vor dir oder klaust ein gerade ausgepacktes Geschenk. Glück plus ein bisschen Taktik – sicher ist nichts bis zum Schluss."],
       "steps": [
-        "**Geschenke nummerieren**: Jedes Geschenk bekommt eine Nummer, gern zufällig verteilt.",
-        "**Aktionskarten austeilen**: Ein bis zwei pro Person, etwa „Zuschieben: Gib dein gezogenes Geschenk an jemand beliebigen“ oder „Tauschen: mit der Person vor dir“.",
-        "**Ab Nummer 1 ziehen**: Reihum eine Nummer ziehen und das Geschenk nehmen. In deinem Zug darfst du eine Karte spielen.",
-        "**Spätere dürfen klauen**: Statt zu ziehen, darfst du ein schon ausgepacktes Geschenk nehmen; wer beklaut wurde, zieht neu."
+        "**Raum öffnen**: Die Spielleitung öffnet [Räuberwichteln](game:gift-steal), alle scannen den QR-Code. Handys reichen; am Laptop oder Tablet geöffnet wird das Gerät zum Hauptbildschirm.",
+        "**Geschenke nummerieren**: Dein Handy zeigt die Nummer deines Geschenks. Draufschreiben, nach vorne legen und nicht verraten, welches deins ist.",
+        "**Aktionskarte ziehen**: Eine pro Person, nur du siehst sie. Es gibt sechs: Klauen, Weitergeben, Tauschen, Schild, Zwei zur Wahl und Verkuppeln.",
+        "**Nach vorne kommen und ziehen**: Wer aufgerufen wird, zieht ein Geschenk und packt es sofort aus, nie das eigene. Danach darf eine Karte gespielt werden.",
+        "**10 Sekunden zum Klauen**: Gefällt dir eins? Zugreifen! Wollen es mehrere, entscheidet ein kurzes Minispiel. Ein Schild kann den Diebstahl abwehren.",
+        "**Letzte Karten**: Sind alle Geschenke gezogen, hat jede ungenutzte Karte noch eine Chance. Dann seht ihr, wer was bekommen hat."
       ],
-      "tip": "Nicht zu viele Karten verteilen, ein bis zwei pro Person reichen. Jedes Geschenk höchstens zweimal klauen lassen, sonst endet es nie."
+      "tip": "Mit Zettel und Stift klappt es auch: Nummern und Karten vorbereiten, ein bis zwei pro Person reichen. Jedes Geschenk höchstens zweimal klauen lassen, sonst endet es nie."
     },
     { "h2": "Direkt am Tag: die lautesten Spiele" },
     { "p": "Hier reicht es, wenn alle mit Geschenk auftauchen. Die Spielleitung bringt nur ein paar Kleinigkeiten mit." },
@@ -157,7 +158,7 @@ export default {
         "Geschenke nummerieren, alle ziehen eine Nummer und nehmen das passende Geschenk.",
         "Oder umgekehrt: Namen aus dem Hut ziehen und das Geschenk dieser Person nehmen."
       ],
-      "tip": "Etwas mehr Spaß: Vor dem Auspacken raten lassen, von wem das Geschenk ist – oder gleich die Lose mit Aktionskarten von oben spielen."
+      "tip": "Etwas mehr Spaß: Vor dem Auspacken raten lassen, von wem das Geschenk ist – oder gleich das Räuberwichteln mit Aktionskarten von oben spielen."
     },
     { "h2": "Vorher klären" },
     {

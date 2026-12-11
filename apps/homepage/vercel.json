@@ -369,6 +369,54 @@
       "destination": "https://woohop-gift.shiki0akira.workers.dev/gift/auction/og/:file"
     },
     {
+      "source": "/gift-steal-sitemap.xml",
+      "destination": "https://woohop-gift-steal.shiki0akira.workers.dev/gift/steal/sitemap.xml"
+    },
+    {
+      "source": "/gift/steal",
+      "destination": "https://woohop-gift-steal.shiki0akira.workers.dev/gift/steal"
+    },
+    {
+      "source": "/gift/steal/",
+      "destination": "https://woohop-gift-steal.shiki0akira.workers.dev/gift/steal/"
+    },
+    {
+      "source": "/gift/steal/:lang(zh-TW|en|de|fr|ja|ko|es|zh-CN)",
+      "destination": "https://woohop-gift-steal.shiki0akira.workers.dev/gift/steal/:lang"
+    },
+    {
+      "source": "/gift/steal/:lang(zh-TW|en|de|fr|ja|ko|es|zh-CN)/",
+      "destination": "https://woohop-gift-steal.shiki0akira.workers.dev/gift/steal/:lang/"
+    },
+    {
+      "source": "/gift/steal/:lang(zh-TW|en|de|fr|ja|ko|es|zh-CN)/:page(rules)",
+      "destination": "https://woohop-gift-steal.shiki0akira.workers.dev/gift/steal/:lang/:page"
+    },
+    {
+      "source": "/gift/steal/:lang(zh-TW|en|de|fr|ja|ko|es|zh-CN)/:page(rules)/",
+      "destination": "https://woohop-gift-steal.shiki0akira.workers.dev/gift/steal/:lang/:page/"
+    },
+    {
+      "source": "/gift/steal/api/:path*",
+      "destination": "https://woohop-gift-steal.shiki0akira.workers.dev/gift/steal/api/:path*"
+    },
+    {
+      "source": "/gift/steal/vendor/:path*",
+      "destination": "https://woohop-gift-steal.shiki0akira.workers.dev/gift/steal/vendor/:path*"
+    },
+    {
+      "source": "/gift/steal/:file(app.css|app.js|header.js|favicon.svg|apple-touch-icon.png|sitemap.xml)",
+      "destination": "https://woohop-gift-steal.shiki0akira.workers.dev/gift/steal/:file"
+    },
+    {
+      "source": "/gift/steal/woohop/:file(woohop.css|site.css|game.css|party-screen.css|woohop-art.js|site.js|game.js|party-screen.js)",
+      "destination": "https://woohop-gift-steal.shiki0akira.workers.dev/gift/steal/woohop/:file"
+    },
+    {
+      "source": "/gift/steal/og/:file([a-zA-Z-]+\\.png)",
+      "destination": "https://woohop-gift-steal.shiki0akira.workers.dev/gift/steal/og/:file"
+    },
+    {
       "source": "/gift-zhuyin-sitemap.xml",
       "destination": "https://woohop-zhuyin.shiki0akira.workers.dev/gift/zhuyin/sitemap.xml"
     },

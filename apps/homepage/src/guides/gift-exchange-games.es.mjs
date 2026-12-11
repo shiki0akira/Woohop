@@ -5,7 +5,7 @@ export default {
   "desc": "Subasta de regalos, Iniciales del regalo, amigo invisible con robo, dados, cuento de izquierda y derecha… con jugadores, tiempo, ambiente y reglas.",
   "h1": "Amigo invisible original: 10 juegos para intercambiar regalos, del sorteo a la subasta online",
   "seoTitle": "Ideas para el amigo invisible: 10 juegos comparados (Navidad y empresa) | Woohop",
-  "seoDesc": "Ideas para un amigo invisible original: subasta de regalos, Iniciales del regalo, sorteo con cartas de poder, amigo invisible con robo, dados, cuento de izquierda y derecha, regalo a ciegas, amigo invisible clásico, intercambio de adjetivos y sorteo con números – con jugadores, tiempo, ambiente y reglas.",
+  "seoDesc": "Ideas para un amigo invisible original: subasta de regalos, Iniciales del regalo, El regalo robado, amigo invisible con robo, dados, cuento de izquierda y derecha, regalo a ciegas, amigo invisible clásico, intercambio de adjetivos y sorteo con números – con jugadores, tiempo, ambiente y reglas.",
   "lead": [
     "Cena de Navidad, comida de empresa, fiesta de fin de año: el intercambio de regalos no falta nunca, pero sacar papelitos cada año acaba aburriendo. Aquí tienes 10 juegos para intercambiar regalos, desde una **subasta que se puede jugar online** y el juego **Iniciales del regalo**, que está de moda, hasta el amigo invisible con robo, donde los regalos cambian de manos sin parar. Cada uno con número de personas, duración, nivel de ambiente y reglas paso a paso.",
     "El ambiente va de 1 a 5 estrellas: ★ es tranquilo y rápido, ★★★★★ es toda la sala gritando. Elige uno en la tabla y luego lee cómo dirigirlo."
@@ -18,7 +18,7 @@ export default {
         "rows": [
           ["gift-auction", "4–40", "unos 30 min con 16", "★★★★★", "Un navegador, un móvil por persona"],
           ["Iniciales del regalo", "3–40", "2–3 min por regalo", "★★★★☆", "Pistas antes de comprar"],
-          ["Sorteo con cartas de poder", "6–30", "20–40 min", "★★★★☆", "Números + cartas"],
+          ["gift-steal", "3–40", "20–40 min", "★★★★★", "Un móvil por persona"],
           ["Amigo invisible con robo (White Elephant)", "6–30", "20–40 min", "★★★★★", "Números"],
           ["Dados y a por el regalo", "6–20", "15–30 min", "★★★★★", "Dos dados"],
           ["Cuento de izquierda y derecha", "6–30", "10–15 min", "★★★★☆", "Un cuento"],
@@ -49,8 +49,8 @@ export default {
       ],
       "tip": "Administra tus monedas: quien lo gasta todo al principio acaba mirando. Tras el primer regalo, recuerda a todos que revisen cuánto les queda. El modo «Ángel y demonio» (cada uno trae un regalo bueno y uno malo) llega pronto."
     },
-    { "h2": "Lo que está de moda: iniciales y cartas de poder" },
-    { "p": "Iniciales del regalo ya está online en Woohop: cada uno pide su regalo desde el móvil, la pista se crea sola, quien organiza sortea con un toque y en la fiesta lo reveláis en la pantalla grande. El sorteo con cartas de poder todavía está en camino; mientras tanto, con papel y boli funciona igual de bien." },
+    { "h2": "Lo que está de moda: Iniciales del regalo y El regalo robado" },
+    { "p": "Los dos se juegan online en Woohop. Iniciales del regalo empieza antes de ir de compras y acaba con la revelación en la pantalla grande; para El regalo robado basta con llegar con un regalo envuelto: las cartas y el sorteo van en el móvil." },
     {
       "game": "gift-zhuyin",
       "need": "3–40 personas・2–3 min por regalo en la fiesta・Ambiente ★★★★☆・Empieza una o dos semanas antes",
@@ -64,17 +64,18 @@ export default {
       "tip": "Los deseos tienen que estar antes de ir de compras, así que empieza al menos una semana antes. Consejos, 24 ejemplos de pistas y capturas de cada paso: [Cómo jugar a Iniciales del regalo](guide:gift-zhuyin-how-to-play)."
     },
     {
-      "method": "Sorteo con cartas de poder",
-      "badge": "Versión online en camino",
-      "need": "6–30 personas・20–40 min・Ambiente ★★★★☆・Números + cartas de poder",
-      "p": ["Un sorteo normal, pero cada uno tiene algunas **cartas de poder**: dar tu regalo a otra persona, cambiar con quien jugó antes o robar un regalo ya abierto. Estrategia además de suerte: nada es seguro hasta el final."],
+      "game": "gift-steal",
+      "need": "3–40 personas・20–40 min・Ambiente ★★★★★・Un móvil por persona (mejor aún con pantalla grande)",
+      "p": ["Un amigo invisible con robo y **cartas de acción**: por turnos se saca un regalo, pero cada uno tiene una carta secreta para dárselo a otra persona, cambiarlo con quien jugó antes o robar un regalo recién abierto. Estrategia además de suerte: nada es seguro hasta el final."],
       "steps": [
-        "**Numerar los regalos**: un número en cada regalo, al azar.",
-        "**Repartir cartas**: una o dos por persona, como «Dar: regala el que te tocó a quien quieras» o «Cambiar: con quien jugó antes».",
-        "**Sortear desde el 1**: por turnos se saca un número y se coge ese regalo. En tu turno puedes jugar una carta.",
-        "**Los siguientes pueden robar**: en vez de sacar número, puedes quedarte un regalo ya abierto; a quien le roban vuelve a sacar."
+        "**Abrir una sala**: quien dirige abre [El regalo robado](game:gift-steal) y todos escanean el código QR. Con los móviles basta; si lo abres en un portátil o tableta, ese aparato será la pantalla principal.",
+        "**Numerar los regalos**: tu móvil muestra el número de tu regalo. Escríbelo encima, déjalo delante y no digas cuál es el tuyo.",
+        "**Sacar una carta de acción**: una por persona y solo la ves tú. Hay seis: Robar, Regalar, Cambiar, Escudo, Dos a elegir y Celestina.",
+        "**Salir a sacar regalo**: cuando te llamen, saca un regalo y ábrelo en el momento; nunca te toca el tuyo. Después puedes jugar tu carta.",
+        "**10 segundos para robar**: ¿te gusta? ¡A por él! Si lo quieren varios, decide un minijuego. Un Escudo puede parar el robo.",
+        "**Últimas cartas**: cuando no quedan regalos, quien no haya usado su carta tiene una última oportunidad. Y a ver quién se lleva qué."
       ],
-      "tip": "No repartas demasiadas cartas: una o dos por persona bastan. Limita cada regalo a dos robos para que el juego termine."
+      "tip": "Con papel y boli también funciona: prepara números y cartas, una o dos por persona bastan. Limita cada regalo a dos robos para que el juego termine."
     },
     { "h2": "El mismo día: los más animados" },
     { "p": "Basta con que cada uno llegue con su regalo. Quien organiza solo lleva un par de cosas." },
@@ -157,7 +158,7 @@ export default {
         "Numerad los regalos; cada uno saca un número y coge ese regalo.",
         "O al revés: sacad nombres de un bote y coged el regalo de esa persona."
       ],
-      "tip": "Para darle chispa, que cada uno adivine quién trajo el regalo antes de abrirlo, o pasaos al sorteo con cartas de poder de arriba."
+      "tip": "Para darle chispa, que cada uno adivine quién trajo el regalo antes de abrirlo, o pasaos a El regalo robado de arriba."
     },
     { "h2": "Antes de empezar" },
     {

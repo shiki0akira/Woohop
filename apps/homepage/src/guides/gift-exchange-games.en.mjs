@@ -5,7 +5,7 @@ export default {
   "desc": "Gift Auction, Gift Initials, White Elephant, Left-Right story… with group size, time, how wild it gets and step-by-step rules.",
   "h1": "Gift exchange ideas: 10 games compared, from drawing numbers to an online auction",
   "seoTitle": "10 Gift Exchange Games Compared (Christmas & Office Party Ideas) | Woohop",
-  "seoDesc": "Fun gift exchange ideas: Gift Auction, Gift Initials, power-card draw, White Elephant, dice grab, Left-Right story, blindfold grab, Secret Santa, adjective swap and drawing numbers — with group size, time, energy level and rules.",
+  "seoDesc": "Fun gift exchange ideas: Gift Auction, Gift Initials, Steal the Gift, White Elephant, dice grab, Left-Right story, blindfold grab, Secret Santa, adjective swap and drawing numbers — with group size, time, energy level and rules.",
   "lead": [
     "Christmas parties, office parties, end-of-year get-togethers — the gift exchange is always on the program, and drawing numbers gets old fast. Here are 10 gift exchange games, from an **auction you can play online** and the trendy **Gift Initials** to the classic steal-fest White Elephant. Each one lists group size, time, how lively it gets and step-by-step rules.",
     "Energy is rated from 1 to 5 stars: ★ is calm and quick, ★★★★★ is the whole room shouting. Pick one from the table, then read how to run it."
@@ -18,7 +18,7 @@ export default {
         "rows": [
           ["gift-auction", "4–40", "~30 min for 16", "★★★★★", "A browser, one phone each"],
           ["Gift Initials", "3–40", "2–3 min per gift", "★★★★☆", "Prompts before shopping"],
-          ["Draw with Power Cards", "6–30", "20–40 min", "★★★★☆", "Numbers + power cards"],
+          ["gift-steal", "3–40", "20–40 min", "★★★★★", "One phone each"],
           ["White Elephant (Yankee Swap)", "6–30", "20–40 min", "★★★★★", "Numbers"],
           ["Dice Grab", "6–20", "15–30 min", "★★★★★", "Two dice"],
           ["Left-Right Christmas Story", "6–30", "10–15 min", "★★★★☆", "A story"],
@@ -49,8 +49,8 @@ export default {
       ],
       "tip": "Save your money — overspend early and you'll be watching from the sidelines. After the first gift, remind everyone to check how much they have left. An Angel & Devil mode (everyone brings one good and one bad gift) is coming soon."
     },
-    { "h2": "Trending now: Gift Initials and power cards" },
-    { "p": "Woohop has already built Gift Initials online: everyone makes a wish on their phone, the clue is created for you, the host draws with one tap, and you reveal it on the big screen on party day. The power-card draw is still in the works — until then, pen and paper work fine." },
+    { "h2": "Trending now: Gift Initials and Steal the Gift" },
+    { "p": "Woohop has built both of these online. Gift Initials starts before anyone shops and ends with a big-screen reveal; Steal the Gift only needs everyone to show up with a wrapped gift — the action cards and the draw are on your phones." },
     {
       "game": "gift-zhuyin",
       "need": "3–40 players・2–3 min per gift on the day・Energy ★★★★☆・Start one to two weeks before the party",
@@ -64,17 +64,18 @@ export default {
       "tip": "Wishes need to be in before anyone shops, so start at least a week ahead. For clue tips, 24 example clues and screenshots of every step, see [How to play Gift Initials](guide:gift-zhuyin-how-to-play)."
     },
     {
-      "method": "Draw with Power Cards",
-      "badge": "Online version coming",
-      "need": "6–30 players・20–40 min・Energy ★★★★☆・Numbers + power cards",
-      "p": ["A regular number draw, but everyone also holds a few **power cards**: give your gift to someone else, swap with the previous player, or steal a gift that's already been opened. Strategy on top of luck — and nothing is safe until the very end."],
+      "game": "gift-steal",
+      "need": "3–40 players・20–40 min・Energy ★★★★★・One phone each (a big screen is a bonus)",
+      "p": ["Think White Elephant with **action cards**. You still take turns drawing gifts, but everyone holds one secret card: give your gift away, swap with the previous player, or steal a gift someone just unwrapped. Strategy on top of luck — and nothing is safe until the very end."],
       "steps": [
-        "**Number the gifts**: label each gift with a number, in random order.",
-        "**Hand out power cards**: one or two each, such as \"Give: hand the gift you drew to anyone\" or \"Swap: trade with the previous player\".",
-        "**Draw from number 1**: take turns drawing a number and taking that gift. You may play a card on your turn.",
-        "**Later players can steal**: instead of drawing, you can take a gift that's already been opened; the person you stole from draws again."
+        "**Open a room**: the host opens [Steal the Gift](game:gift-steal) and everyone scans the QR code. Phones are all you need; open it on a laptop or tablet and that becomes the main screen.",
+        "**Number the gifts**: your phone shows your gift’s number. Write it on the gift and put it up front — don’t say which one is yours.",
+        "**Draw an action card**: one each, and only you can see it. There are six: Steal, Give Away, Swap, Shield, Double Draw and Meddler.",
+        "**Come up and draw**: when your name is called, draw a gift and unwrap it on the spot. You never draw your own. Then you may play your card.",
+        "**10 seconds to steal**: see one you love? Grab it. If several people go for it, a quick mini game decides. A Shield can block the steal.",
+        "**Last cards**: once every gift is drawn, anyone with an unused card gets one final chance. Then see who ended up with what."
       ],
-      "tip": "Don't hand out too many cards — one or two each is plenty. Cap each gift at two steals so the game can end."
+      "tip": "Pen and paper work too: make number slips and power cards, one or two each is plenty. Cap each gift at two steals so the game can end."
     },
     { "h2": "Play on the day: the loudest ones" },
     { "p": "These only need everyone to show up with a gift. The host brings a few small things." },
@@ -157,7 +158,7 @@ export default {
         "Number the gifts; everyone draws a number and takes that gift.",
         "Or flip it: draw names from a hat and take that person's gift."
       ],
-      "tip": "For a bit more fun, make people guess who brought the gift before they unwrap it — or upgrade to Draw with Power Cards above."
+      "tip": "For a bit more fun, make people guess who brought the gift before they unwrap it — or upgrade to Steal the Gift above."
     },
     { "h2": "Before you start" },
     {

@@ -348,6 +348,22 @@
       <text x="90" y="30" text-anchor="middle" font-size="22" font-weight="900" fill="#22222c" font-family="Fredoka, Nunito, sans-serif">?</text>
       ${tile(12, 74, c1)}${tile(46, 68, c2)}`;
     },
+    // 禮物爭奪戰（2026-12-11）：粉色禮物盒嚇一跳，右上一隻藍袖子的手伸下來搶，左後兩張功能牌（護盾、交換）。
+    // 跟拍賣會（紅禮物＋木槌）、注音猜禮物（藍禮物＋注音方塊）分得開：主角是被搶的粉色禮物和那隻手
+    'gift-steal': () => `
+      ${ground}${burst(24, 22, '#FFC628')}${dot(150, 104, '#4FB59A', 4)}${plus(62, 14, '#7489E6')}${ring(12, 88, '#EE7B6A')}
+      <g transform="rotate(-16 34 66)">${body('<rect x="14" y="34" width="36" height="50" rx="6"/>', '#aebcf3', '', false)}<path d="M32 45q7 5 13 5 1 18-13 25-14-7-13-25 6 0 13-5z" fill="#7489E6" ${K}/></g>
+      <g transform="rotate(4 56 58)">${body('<rect x="38" y="20" width="36" height="50" rx="6"/>', '#FFC628', '', false)}<path d="M56 25l3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1z" fill="#fff" ${K}/></g>
+      ${body('<rect x="48" y="72" width="64" height="44" rx="7"/>', '#F3A4FB', '<path d="M98 66h24v56H98z" fill="#e48aee"/>')}
+      ${body('<rect x="42" y="58" width="76" height="18" rx="6"/>', '#F3A4FB', '<path d="M102 52h24v28h-24z" fill="#e48aee"/>')}
+      ${body('<rect x="73" y="58" width="14" height="58"/>', '#FFC628', '', false)}
+      ${makeFace('wow', 62, 94, 1.3)}
+      <path d="M80 58q-12-14-19-5t19 5" fill="#FFC628" ${K}/>
+      <g transform="rotate(28 112 40)">
+        ${body('<rect x="98" y="-12" width="28" height="34" rx="3"/>', '#7489E6', '', false)}
+        <path d="M96 18h32v15q8 6 7 20-1 7-6 6-5-2-5-11 0 17-6 17-6 0-5-15-1 15-7 14-6 0-5-16-2 10-7 8-5-2-3-15 1-14 5-23z" fill="#ffd9b8" ${K}/>
+      </g>
+      <path d="M140 60l9 4M134 74l6 8M84 34l-6-7" fill="none" stroke="#EE7B6A" stroke-linecap="round" vector-effect="non-scaling-stroke" style="stroke-width:var(--ill-sw, 4px)"/>`,
     // 賓果大亂鬥（2026-12-10，尾牙）：前面一顆紅色號碼球（白圈寫 75、有表情）滾出來，後面一張藍色 5×5 賓果卡、蓋了一排章，
     // 右上一顆紫色特殊球冒星星。跟幸福賓果（黃色九宮格卡＋頂端笑臉）分得開：主角是號碼球、卡是藍的
     'yearend-bingo': () => {

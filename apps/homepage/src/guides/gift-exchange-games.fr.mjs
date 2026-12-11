@@ -5,7 +5,7 @@ export default {
   "desc": "Enchères de cadeaux, Initiales cadeau, cadeau pirate, dés, histoire gauche-droite… avec nombre de joueurs, durée, ambiance et déroulé.",
   "h1": "Échange de cadeaux : 10 jeux comparés, du tirage au sort aux enchères en ligne",
   "seoTitle": "Idées d’échange de cadeaux : 10 jeux comparés (Noël, entreprise) | Woohop",
-  "seoDesc": "Idées originales pour un échange de cadeaux : enchères, Initiales cadeau, tirage avec cartes bonus, cadeau pirate, course aux dés, histoire gauche-droite, cadeau à l’aveugle, Secret Santa, échange aux adjectifs et tirage au sort – nombre de joueurs, durée, ambiance et règles.",
+  "seoDesc": "Idées originales pour un échange de cadeaux : enchères, Initiales cadeau, Le Cadeau volé, cadeau pirate, course aux dés, histoire gauche-droite, cadeau à l’aveugle, Secret Santa, échange aux adjectifs et tirage au sort – nombre de joueurs, durée, ambiance et règles.",
   "lead": [
     "Repas de Noël, soirée d’entreprise, fête de fin d’année : l’échange de cadeaux est incontournable, mais tirer au sort chaque année finit par lasser. Voici 10 jeux d’échange de cadeaux, des **enchères jouables en ligne** au jeu **Initiales cadeau**, très à la mode, jusqu’au cadeau pirate où l’on se vole les paquets. Pour chacun : nombre de joueurs, durée, niveau d’ambiance et déroulé étape par étape.",
     "L’ambiance est notée de 1 à 5 étoiles : ★ c’est calme et rapide, ★★★★★ c’est toute la salle qui crie. Choisissez dans le tableau, puis lisez comment l’animer."
@@ -18,7 +18,7 @@ export default {
         "rows": [
           ["gift-auction", "4 à 40", "env. 30 min à 16", "★★★★★", "Un navigateur, un téléphone chacun"],
           ["Initiales cadeau", "3 à 40", "2–3 min par cadeau", "★★★★☆", "Des énigmes avant les achats"],
-          ["Tirage avec cartes bonus", "6 à 30", "20–40 min", "★★★★☆", "Numéros + cartes bonus"],
+          ["gift-steal", "3 à 40", "20–40 min", "★★★★★", "Un téléphone chacun"],
           ["Cadeau pirate (White Elephant)", "6 à 30", "20–40 min", "★★★★★", "Des numéros"],
           ["Course aux dés", "6 à 20", "15–30 min", "★★★★★", "Deux dés"],
           ["Histoire gauche-droite", "6 à 30", "10–15 min", "★★★★☆", "Une histoire"],
@@ -49,8 +49,8 @@ export default {
       ],
       "tip": "Gérez vos jetons : qui dépense tout au début regarde la fin depuis les gradins. Après le premier cadeau, rappelez à chacun de vérifier son solde. Le mode « Ange et démon » (un bon et un mauvais cadeau chacun) arrive bientôt."
     },
-    { "h2": "Très à la mode : Initiales cadeau et cartes bonus" },
-    { "p": "Initiales cadeau existe déjà en ligne chez Woohop : chacun fait son vœu sur son téléphone, la devinette se crée toute seule, l’organisateur fait le tirage en un clic et, le jour J, on révèle tout sur grand écran. Le tirage avec cartes bonus est encore en préparation – en attendant, papier et stylo suffisent." },
+    { "h2": "Très à la mode : Initiales cadeau et Le Cadeau volé" },
+    { "p": "Les deux se jouent en ligne chez Woohop. Initiales cadeau commence avant les achats et se termine par la révélation sur grand écran ; pour Le Cadeau volé, il suffit d’arriver avec un cadeau emballé : les cartes et le tirage sont sur les téléphones." },
     {
       "game": "gift-zhuyin",
       "need": "3 à 40 joueurs・2–3 min par cadeau le jour J・Ambiance ★★★★☆・À lancer une à deux semaines avant",
@@ -64,17 +64,18 @@ export default {
       "tip": "Les vœux doivent arriver avant les achats : commencez au moins une semaine à l’avance. Conseils, 24 exemples de devinettes et captures de chaque étape : [Comment jouer à Initiales cadeau](guide:gift-zhuyin-how-to-play)."
     },
     {
-      "method": "Tirage avec cartes bonus",
-      "badge": "Version en ligne bientôt",
-      "need": "6 à 30 joueurs・20–40 min・Ambiance ★★★★☆・Numéros + cartes bonus",
-      "p": ["Un tirage classique, mais chacun a quelques **cartes bonus** : donner son cadeau à quelqu’un d’autre, échanger avec le joueur précédent, ou voler un cadeau déjà ouvert. Un peu de stratégie en plus de la chance – rien n’est acquis avant la fin."],
+      "game": "gift-steal",
+      "need": "3 à 40 joueurs・20–40 min・Ambiance ★★★★★・Un téléphone chacun (grand écran en bonus)",
+      "p": ["Un cadeau pirate avec des **cartes action** : chacun tire un cadeau à son tour, mais tout le monde a une carte secrète pour donner son cadeau, l’échanger avec le joueur précédent ou voler un cadeau qui vient d’être ouvert. Un peu de stratégie en plus de la chance – rien n’est acquis avant la fin."],
       "steps": [
-        "**Numéroter les cadeaux** : un numéro sur chaque cadeau, dans le désordre.",
-        "**Distribuer les cartes** : une ou deux par personne, par exemple « Donner : offre le cadeau tiré à qui tu veux » ou « Échanger : avec le joueur précédent ».",
-        "**Tirer à partir du 1** : chacun son tour tire un numéro et prend le cadeau. On peut jouer une carte pendant son tour.",
-        "**Les suivants peuvent voler** : au lieu de tirer, on peut prendre un cadeau déjà ouvert ; la personne volée retire un numéro."
+        "**Ouvrir une salle** : l’animateur ouvre [Le Cadeau volé](game:gift-steal) et chacun scanne le QR code. Les téléphones suffisent ; sur ordinateur ou tablette, l’appareil devient l’écran principal.",
+        "**Numéroter les cadeaux** : votre téléphone affiche le numéro de votre cadeau. Écrivez-le dessus, posez-le devant et ne dites pas lequel est le vôtre.",
+        "**Tirer une carte action** : une par personne, vous seul la voyez. Il y en a six : Vol, Don, Échange, Bouclier, Double tirage et Entremetteur.",
+        "**Venir tirer un cadeau** : à l’appel de votre nom, tirez un cadeau et ouvrez-le tout de suite, jamais le vôtre. Vous pouvez ensuite jouer votre carte.",
+        "**10 secondes pour voler** : il vous plaît ? Foncez ! Si plusieurs le veulent, un mini-jeu départage. Un Bouclier peut bloquer le vol.",
+        "**Dernières cartes** : quand tout est tiré, chaque carte restante a une dernière chance. Puis on découvre qui repart avec quoi."
       ],
-      "tip": "Pas trop de cartes, une ou deux par personne suffisent. Limitez chaque cadeau à deux vols pour pouvoir terminer."
+      "tip": "Ça marche aussi avec papier et stylo : des numéros et des cartes bonus, une ou deux par personne suffisent. Limitez chaque cadeau à deux vols pour pouvoir terminer."
     },
     { "h2": "Le jour J : les plus animés" },
     { "p": "Il suffit que chacun arrive avec son cadeau. L’animateur prévoit juste quelques petites choses." },
@@ -157,7 +158,7 @@ export default {
         "Numérotez les cadeaux, chacun tire un numéro et prend le cadeau correspondant.",
         "Ou l’inverse : tirez des noms dans un chapeau et prenez le cadeau de cette personne."
       ],
-      "tip": "Pour pimenter : faites deviner qui a apporté le cadeau avant de l’ouvrir, ou passez au tirage avec cartes bonus ci-dessus."
+      "tip": "Pour pimenter : faites deviner qui a apporté le cadeau avant de l’ouvrir, ou passez au Cadeau volé ci-dessus."
     },
     { "h2": "Avant de commencer" },
     {

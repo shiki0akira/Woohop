@@ -674,6 +674,18 @@
   .xd-balls { height: 44px; }
   .feature.is-xmas .badge.b-new { background: var(--surface); } /* 標籤跟卡片同色會糊在一起，給白底（老闆 12/07） */
   .feature.xmas-green .badge.b-new { background: var(--surface); color: var(--mint-text); border-color: var(--mint-edge); }
+  /* 第三張聖誕卡（禮物爭奪戰，12/11）：冬天的藍底、藍按鈕、上緣一串燈泡 */
+  .feature.blue { background: var(--blue-face); border-color: var(--blue-edge); box-shadow: 0 4px 0 var(--blue-edge); }
+  .feature.blue .art-box { border-color: var(--blue-edge); }
+  .feature.blue h3, .feature.blue p { color: var(--blue-text); }
+  .feature.blue .feature-foot .btn { height: auto; min-height: var(--h); max-width: 280px; padding: 10px 28px; white-space: normal; text-wrap: balance; word-break: auto-phrase; text-align: center; line-height: 1.35; }
+  .feature.xmas-blue.is-xmas { padding-top: 48px; background: linear-gradient(180deg, #eaf0ff 0%, var(--blue-face) 100%); }
+  :root[data-theme="dark"] .feature.xmas-blue.is-xmas { background: linear-gradient(180deg, #1c2440 0%, var(--blue-face) 100%); }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .feature.xmas-blue.is-xmas { background: linear-gradient(180deg, #1c2440 0%, var(--blue-face) 100%); } }
+  .feature.xmas-blue.is-xmas .feature-foot .btn { --face: #4a5fc4; --edge: var(--blue-edge); --text: #fff; }
+  .xd-lights { height: 34px; }
+  .feature.xmas-blue .badge.b-new { color: var(--blue-text); border-color: var(--blue-edge); }
+  a.feature-link.blue:hover { box-shadow: 0 7px 0 var(--blue-edge); }
   a.feature-link.mint:hover { box-shadow: 0 7px 0 var(--mint-edge); }
 
 /* 活動攻略文章的截圖：主畫面滿版、手機畫面窄的並排（2026-12-01 拍賣會怎麼帶） */
