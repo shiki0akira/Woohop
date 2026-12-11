@@ -924,7 +924,8 @@ button.pick-card:hover, button.pick-card:focus-visible { z-index: 2; }
 :root[data-theme="dark"] .soon-tag { background: #3a3a48; color: #b8b8c6; }
 
 /* 玩法頁詳細版 */
-.rules-defs { list-style: none; padding-left: 0; display: grid; gap: 10px; }
+.rules-defs { gap: 10px; }
+.rules-defs li::marker { color: var(--game-edge); }
 .rules-defs b { margin-right: 4px; }
 .rules-faq .faq-item { border-top: 1px solid var(--line, #e3e5ee); padding: 10px 0; }
 .rules-faq .faq-item:first-of-type { border-top: 0; }
