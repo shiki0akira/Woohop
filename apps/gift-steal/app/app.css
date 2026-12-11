@@ -1,0 +1,805 @@
+/*
+ * 禮物爭奪戰自己的樣式：大廳、主畫面、對決、結果照交換禮物拍賣會（apps/gift/app/app.css），台上和功能牌在最後面。色票、按鈕、彈窗、輸入框、頭像、房號來自 Woohop 全站的
+ * woohop.css＋site.css＋game.css（唯一來源在 apps/homepage/assets，build 時複製進來），這裡只排這個遊戲的東西。
+ * 首頁、大廳、離開房間的版面照數字默契排排站（apps/lineup/app/app.css）。主畫面（?screen=1）在最後面。
+ */
+
+/* 這個遊戲的代表色：珊瑚紅（聖誕） */
+.gift-app { --game-edge: var(--coral-edge); }
+/* 卡片、格子的框線：淺色用插圖的深描邊；深色模式那個顏色跟底色太近看不到（老闆 11/20），換成亮一點的灰 */
+.gift-app { --lu-edge: var(--outline); }
+:root[data-theme="dark"] .gift-app { --lu-edge: #6c6c80; }
+
+#view-join, #view-room, #view-error { padding-top: 20px; }
+/* 房間裡的區塊用 [hidden] 開關（app.js 依 phase 設），game.css 的 .view 是 flex 直排，藏起來的不能佔位 */
+.gift-app [hidden] { display: none !important; }
+/* 主持人才有的按鈕（[data-host]）、只給玩家看的提示（[data-player]） */
+#view-room:not(.is-host) [data-host] { display: none !important; }
+#view-room.is-host [data-player], #view-room.is-screen [data-player], #view-room.is-screen [data-noscreen] { display: none !important; }
+
+.gift-app .center { text-align: center; display: grid; justify-items: center; gap: 12px; }
+.gift-app .center h1 { margin: 0; font-size: 26px; }
+.gift-app .center p { margin: 0; color: var(--muted); }
+.gift-app .hint { margin: 8px 0 0; text-align: center; }
+
+/* ---------- 首頁：開房、加入（照偷渡畫家） ---------- */
+.gift-app .input { max-width: none; }
+.gift-app .panel > .btn-block { margin-top: 16px; }
+.gift-app .code-input { gap: 8px; }
+.gift-app .code-input input { flex: 1 1 0; min-width: 0; max-width: 72px; }
+
+/* ---------- 加入：挑頭像、填暱稱（照搶答） ---------- */
+.join-title { margin: 0 0 4px; font-size: 24px; font-weight: 900; }
+.gift-app .avatar-picker { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.gift-app .avatar-option { min-width: 0; }
+.gift-app .avatar-option svg.avatar { width: 100%; height: 100%; }
+.gift-app svg.avatar { flex: none; border-radius: 50%; border: 2px solid var(--outline); box-sizing: border-box; width: auto; height: auto; display: block; }
+
+/* ---------- 等待大廳（照搶答） ---------- */
+.gift-app .room-code-card { max-width: none; margin-bottom: 4px; }
+@media (min-width: 640px) {
+  .gift-app .room-code-card {
+    grid-template-columns: 1fr auto; column-gap: 32px; row-gap: 12px;
+    grid-template-areas: 'cap qr' 'code qr' 'actions qr' 'hint qr';
+    justify-items: start; text-align: left; align-items: center; padding: 28px 32px;
+  }
+  .gift-app .room-code-card > .t-caption { grid-area: cap; }
+  .gift-app .room-code-card > .room-code { grid-area: code; }
+  .gift-app .room-code-card > .qr { grid-area: qr; width: 188px; height: 188px; }
+  .gift-app .room-code-card > .share-actions { grid-area: actions; justify-content: flex-start; }
+  .gift-app .room-code-card > .t-small { grid-area: hint; }
+}
+.share-actions { justify-content: center; gap: 8px; }
+.share-actions .btn { margin-bottom: 3px; }
+.qr-box svg { display: block; width: 100%; height: 100%; }
+.play-status { text-align: center; }
+.play-status h1 { margin: 0; font-size: clamp(24px, 6vw, 30px); font-weight: 900; }
+.play-status > p { margin: 6px 0 0; color: var(--muted); }
+.gift-app .player-list { max-width: none; margin-top: 12px; }
+.gift-app .player { gap: 10px; padding: 8px 10px; }
+.gift-app .player svg.avatar { width: 32px; height: 32px; }
+.gift-app .player .name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: block; }
+.gift-app .player .badge, .gift-app .player .t-caption { flex: none; white-space: nowrap; }
+.gift-app .player .kick { --h: 32px; width: 32px; padding: 0; color: var(--muted); }
+.gift-app .badge.b-done { background: var(--mint-face); color: var(--mint-text); border-color: var(--mint-edge); }
+.gift-app .badge.b-wait { background: var(--surface); color: var(--muted); }
+.start-block { display: grid; gap: 10px; margin-top: 18px; }
+.start-block .hint { margin: 0; }
+.start-block .start-need { color: var(--ink); font-weight: 800; }
+
+/* 開房：照喜好二選一的「開一個房間」設人數上限（數量增減是設計系統的 .stepper，本體在 woohop.css） */
+.create-panel h2 { margin-bottom: 14px; }
+.create-panel .stepper { margin-bottom: 4px; }
+.create-panel .stepper button:disabled { opacity: .4; cursor: default; }
+.create-panel .hint { text-align: left; }
+.settings-tag { font-weight: 800; color: var(--coral-text); }
+/* 大廳裡主持人選每人幾張（分段選項 .seg 在 game.css，照終極密碼的密碼範圍） */
+.seg-item.is-disabled { opacity: .4; }
+.seg-item.is-disabled input { cursor: default; }
+
+/*
+ * ---------- 房間裡：手機和電腦都要一個畫面放得下、不用捲（老闆 11/20） ----------
+ * 區塊之間、panel 內距都比全站小一號；那一排一排 6 格、不左右滑
+ */
+#view-room:not([data-phase="lobby"]) { gap: 12px; padding-top: 12px; }
+.gift-app:has(#view-room:not([hidden]):not([data-phase="lobby"])) .game-main { padding-bottom: 8px; }
+#view-room:not([data-phase="lobby"]) .panel { padding: 14px 16px 16px; margin-bottom: 0; }
+#view-room .panel-head h2 { margin: 0; font-size: 17px; }
+/* 拍賣台內容多：區塊不准被壓扁（overflow:hidden 會讓 flex 子項縮到被裁掉），放不下就捲 */
+#view-room > * { flex-shrink: 0; }
+
+/* ---------- 開房：主持人要不要一起交換禮物 ---------- */
+.gift-app .switch.host-plays { display: flex; align-items: center; gap: 12px; margin-top: 14px; line-height: 1.3; }
+.gift-app .switch .track { flex: none; }
+.settings-block { display: grid; gap: 8px; margin-top: 18px; }
+.settings-block .field-label { margin: 6px 0 0; }
+.settings-block .hint { text-align: left; margin: 0; }
+.gift-app .seg-2 { grid-template-columns: repeat(2, 1fr); }
+.gift-app .seg-3 { grid-template-columns: repeat(3, 1fr); }
+.screen-panel h2 { margin: 0 0 4px; font-size: 17px; }
+.screen-panel .hint { text-align: left; }
+.screen-panel .row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+
+/* ---------- 拍賣台 ---------- */
+/* 倒數條：拍賣台最上面一條，跟著剩幾秒縮短 */
+.stage-head { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 10px; }
+.round-tag { padding: 2px 10px; border-radius: var(--r-pill); font-size: 13px; font-weight: 800; background: var(--coral-face); color: var(--coral-text); border: 2px solid var(--coral-edge); }
+@keyframes bump { 0% { transform: scale(1.25); } 100% { transform: none; } }
+.lot-call { margin: 0; min-height: 1.3em; font-size: 24px; font-weight: 900; color: var(--coral-edge); font-variant-numeric: tabular-nums; }
+.lot-call.is-calling { animation: bump .35s ease-out; }
+
+/* ---------- 我的出價 ---------- */
+
+/* ---------- 同價對決 ---------- */
+.duel-panel { display: grid; justify-items: center; gap: 8px; text-align: center; }
+.duel-title { margin: 0 !important; font-size: 26px !important; font-weight: 900; color: var(--coral-text); }
+.duel-who { margin: 0; font-weight: 800; }
+.duel-rule { margin: 0; min-height: 1.3em; color: var(--muted); font-size: 14px; }
+.duel-stage { display: grid; justify-items: center; gap: 8px; width: 100%; }
+.duel-stage .hint { margin: 0; }
+.duel-actions { width: 100%; }
+.duel-big { margin: 0; font-size: 22px; font-weight: 900; }
+.duel-clock { margin: 0; font-size: 48px; font-weight: 900; font-variant-numeric: tabular-nums; }
+.duel-note { margin: 0; font-weight: 800; }
+.duel-note.is-bang { color: var(--coral-text); font-size: 20px; }
+.duel-list { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; font-weight: 800; font-variant-numeric: tabular-nums; }
+.duel-list .is-win { color: var(--coral-text); }
+.pull-btn { --face: var(--pink-face); --edge: var(--pink-edge); --text: var(--pink-text); }
+.duel-winner { margin: 0; font-size: 26px; font-weight: 900; color: var(--coral-text); }
+
+/* ---------- 結果 ---------- */
+.results-panel { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; } /* minmax：外語長標題不要把手機版撐寬 */
+.done-title { margin: 0; text-align: center; font-size: 28px; font-weight: 900; }
+.results-panel > .hint { margin: 0; }
+.results-list { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.results-list li { display: grid; gap: 4px; padding: 8px 12px; border-radius: var(--r-sm); background: var(--hover-faint); }
+.results-list li.is-me { outline: 2px solid var(--coral-edge); }
+.res-head { display: flex; align-items: center; gap: 8px; }
+.gift-app .res-head svg.avatar { width: 28px; height: 28px; }
+.res-gifts { display: flex; flex-wrap: wrap; gap: 6px; }
+.res-gift { padding: 2px 8px; border-radius: var(--r-pill); font-size: 13px; font-weight: 800; background: var(--surface); border: 2px solid var(--edge-n); }
+.results-list small { color: var(--muted); font-weight: 700; }
+
+/* 彩帶 */
+.confetti { position: fixed; inset: 0; z-index: 50; overflow: hidden; pointer-events: none; }
+.confetti i { position: absolute; display: block; border-radius: 2px; will-change: transform, opacity; }
+
+/* ---------- 主畫面（?screen=1，接投影）：寬、字大、不用捲（老闆 11/27） ---------- */
+.gift-screen .game-main, .gift-screen .game-bar-host { max-width: 1280px; }
+.gift-screen .site-footer, .gift-screen footer { display: none; }
+#view-room.is-screen .lot-call { font-size: clamp(32px, 6vh, 56px); }
+#view-room.is-screen .duel-title { font-size: 44px !important; }
+#view-room.is-screen .duel-who, #view-room.is-screen .duel-big { font-size: 26px; }
+@media (min-width: 900px) {
+  /* 主畫面大廳：房號、QR 放大給大家掃 */
+  #view-room.is-screen[data-phase="lobby"] .room-code-card > .qr { width: 300px; height: 300px; }
+}
+
+/* ---------- 首頁：開主畫面 ---------- */
+.join-screen { margin-top: 8px; }
+
+/* ---------- 主持人：派對主畫面面板＋縮圖 ---------- */
+.screen-panel-body { display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: center; }
+.screen-thumb { width: 150px; height: auto; display: block; border-radius: 10px; }
+.screen-how { margin: 8px 0 0; font-weight: 700; }
+@media (max-width: 520px) {
+  .screen-panel-body { grid-template-columns: 1fr; }
+  .screen-thumb { order: -1; width: 100%; max-width: 220px; justify-self: center; }
+}
+
+/* ---------- 發號碼 ---------- */
+.tags-panel { display: grid; justify-items: center; gap: 8px; text-align: center; }
+.tags-title { margin: 0 !important; font-size: 26px !important; }
+.tags-panel > .hint { margin: 0; }
+.tags-mine { display: grid; justify-items: center; gap: 4px; margin: 8px 0; }
+.tags-label { font-weight: 800; color: var(--muted); }
+.tags-art { width: 140px; }
+.tags-art svg { display: block; width: 100%; height: auto; overflow: visible; }
+.tags-number { font-size: 56px; font-weight: 900; line-height: 1.1; color: var(--coral-text); font-family: Fredoka, Nunito, sans-serif; }
+.tags-screen { margin: 0; font-size: 22px; font-weight: 900; }
+.tags-count { margin: 0; font-weight: 800; color: var(--muted); }
+.lot-call.is-intro { color: var(--muted); }
+
+/* ---------- 主畫面（?screen=1）：沒有頂欄、左邊大家、右邊拍賣台、聖誕背景（老闆 11/28） ---------- */
+.gift-screen .navbar, .gift-screen .game-bar-host { display: none !important; }
+.gift-screen .game-main { max-width: none !important; width: 100% !important; padding-left: 32px !important; padding-right: 32px !important; padding-top: 28px; box-sizing: border-box; }
+#view-room.is-screen:not([data-phase="lobby"]):not([data-phase="done"]) {
+  display: grid !important; grid-template-columns: minmax(220px, 300px) 1fr; grid-auto-rows: min-content; gap: 20px; align-items: start;
+}
+#view-room.is-screen .screen-players { grid-column: 1; grid-row: 1 / span 20; }
+#view-room.is-screen > :not(.screen-players) { grid-column: 2; }
+.screen-players h2 { margin: 0 0 10px; font-size: 18px; }
+.sp-list { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.sp-item { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: var(--r-sm); background: var(--hover-faint); font-weight: 800; }
+.gift-app .sp-item svg.avatar { width: 28px; height: 28px; flex: none; }
+.sp-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sp-tag { flex: none; font-size: 12px; color: var(--muted); }
+.sp-item.is-won { opacity: .55; }
+.sp-item.is-won .sp-tag { color: var(--mint-text); opacity: 1; }
+#view-room.is-screen .tags-panel { padding: 48px 28px !important; }
+#view-room.is-screen .tags-title { font-size: clamp(32px, 6vh, 56px) !important; }
+#view-room.is-screen .tags-count { font-size: 22px; }
+
+/* 主畫面背景：淡藍＋飄雪（老闆 11/28：不要太搶眼）。雪花是色塊（圓點、六角星），不用線條 */
+body.gift-screen { background: linear-gradient(180deg, #d6ecfa 0%, #eaf6fd 100%) fixed !important; }
+body.gift-screen .game-main { position: relative; z-index: 1; }
+.snow { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.snow i { position: absolute; top: -30px; display: block; animation-name: snow-fall, snow-sway; animation-timing-function: linear, ease-in-out; animation-iteration-count: infinite; animation-direction: normal, alternate; }
+.snow i.dot { border-radius: 50%; background: #fff; }
+.snow i svg { display: block; width: 100%; height: 100%; }
+@keyframes snow-fall { from { transform: translateY(-30px); } to { transform: translateY(105vh); } }
+@keyframes snow-sway { from { margin-left: -14px; } to { margin-left: 14px; } }
+/* 主畫面對決時：拍賣台縮成一行（禮物＋價格），對決區才放得下、不用捲 */
+#view-room.is-screen[data-phase="duel"] .stage-head { display: none; }
+
+/* 開始之後也能開主畫面 */
+.screen-later { margin-top: 4px; color: var(--muted); }
+.tags-screen-tip { margin: 0; font-size: 14px; font-weight: 800; color: var(--coral-text); }
+
+/* ---------- 主畫面：一頁放得下、不捲動（只給電腦／平板，老闆 11/28） ---------- */
+body.gift-screen { overflow: hidden; }
+.gift-screen .game-main { height: 100vh; padding-top: 20px !important; padding-bottom: 20px !important; box-sizing: border-box; display: flex; flex-direction: column; }
+#view-room.is-screen { flex: 1; min-height: 0; padding-top: 0 !important; overflow: hidden; }
+#view-room.is-screen[data-phase="lobby"] { display: block !important; }
+
+/* 拍賣中：左欄人多就分兩欄、更小 */
+.sp-list.is-many { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4px; } /* 一半一半，太長的名字用…（老闆 12/02） */
+.sp-list.is-many .sp-item { min-width: 0; }
+.sp-list.is-many .sp-item { padding: 3px 6px; font-size: 13px; }
+.sp-list.is-many .sp-tag { display: none; }
+.sp-list.is-crowd .sp-item svg.avatar { width: 20px !important; height: 20px !important; }
+#view-room.is-screen .screen-players { max-height: 100%; overflow: hidden; }
+/* 結果：多欄排，不捲動 */
+#view-room.is-screen .results-list { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+#view-room.is-screen[data-phase="done"] .results-panel { max-height: 100%; overflow: hidden; }
+/* 配樂開關：右下角 */
+.screen-music { position: fixed; right: 20px; top: 20px; z-index: 5; }
+
+/* 主畫面用滿整個螢幕寬（外層 .page 有 max-width，接投影不需要，老闆 11/28） */
+.gift-screen .page { max-width: none !important; width: auto !important; margin: 0 !important; }
+
+/* 派對主畫面面板：按鈕帶 icon、連線數放在按鈕右邊（老闆 11/28） */
+.screen-row { align-items: center; }
+.screen-row .btn svg { width: 16px; height: 16px; flex: none; }
+.screen-count { font-size: 14px; font-weight: 800; color: var(--mint-text); }
+.screen-thumb { width: 180px; }
+/* 縮圖的螢幕外框：深色模式下改淺一點，不然跟面板融在一起 */
+:root[data-theme="dark"] .screen-thumb .tf { fill: #8a8aa0; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .screen-thumb .tf { fill: #8a8aa0; } }
+
+/* ---------- 主畫面：左欄「玩家」跟房號卡同一個風格（粗黑框、厚底影），發號碼頁右邊不要白底、置中（老闆 11/28） ---------- */
+#view-room.is-screen .screen-players { align-self: stretch; } /* 外觀用共用的 .ps-side（party-screen.css） */
+#view-room.is-screen:not([data-phase="lobby"]):not([data-phase="done"]) { grid-template-columns: clamp(260px, 22%, 380px) 1fr; grid-template-rows: auto; height: calc(100% - 14px); }
+
+/* 發號碼：右邊透明、上下左右置中 */
+#view-room.is-screen:is([data-phase="tags"]) .tags-panel {
+  align-self: stretch; display: flex !important; flex-direction: column; justify-content: center; align-items: center;
+  background: transparent !important; border: 0 !important; box-shadow: none !important; margin: 0 !important;
+}
+#view-room.is-screen .tags-panel > .hint { display: none; }
+#view-room.is-screen .tags-title { color: #22222c; }
+#view-room.is-screen .tags-screen { font-size: clamp(26px, 4.4vh, 44px); color: #23415a; }
+#view-room.is-screen .tags-count { font-size: clamp(20px, 3vh, 30px); color: #4a6a85; }
+/* 拍賣台、對決：跟左欄同一套粗黑框 */
+#view-room.is-screen .duel-panel { border: 4px solid #22222c !important; border-radius: 28px !important; box-shadow: 0 10px 0 #22222c !important; background: #fff; }
+#view-room.is-screen:is([data-phase="tags"]) { grid-template-rows: 1fr; }
+#view-room.is-screen:is([data-phase="tags"]) .tags-panel { height: 100%; }
+#view-room.is-screen .screen-players { height: calc(100% - 12px); }
+#view-room.is-screen:is([data-phase="tags"]) .screen-players { grid-row: 1; }
+.sp-host { flex: none; font-size: 11px; padding: 1px 8px; }
+.sp-list.is-many .sp-host { display: none; }
+
+/* ---------- 主畫面：右邊都不要底色、上下置中（跟大廳一樣），左欄固定在左邊（老闆 11/28） ---------- */
+#view-room.is-screen:not([data-phase="lobby"]):not([data-phase="done"]) {
+  display: flex !important; flex-direction: column; justify-content: center; align-items: stretch; gap: 16px;
+  position: relative; padding-left: calc(clamp(260px, 22%, 380px) + 36px) !important; height: 100%;
+}
+#view-room.is-screen .screen-players { position: absolute; left: 0; top: 18px; bottom: 12px; height: auto !important; width: clamp(260px, 22%, 380px); overflow: visible; }
+/* 左欄的緞帶標題、名單撐滿高度：共用 party-screen.css 的 .ps-screen .ps-side */
+#view-room.is-screen .draw-stage, #view-room.is-screen .cards-panel, #view-room.is-screen .duel-panel, #view-room.is-screen .results-panel {
+  background: transparent !important; border: 0 !important; box-shadow: none !important;
+}
+#view-room.is-screen .duel-title { color: #22222c; }
+/* 主畫面：「拍賣・第幾件」移到右上角、音樂開關左邊（老闆 11/28） */
+#view-room.is-screen .stage-head { position: fixed; top: 24px; right: 200px; z-index: 5; }
+#view-room.is-screen .stage-head .round-tag { font-size: 15px; padding: 3px 12px; }
+
+/* 倒數：用設計系統的倒數圈，拿掉拍賣台上面那條倒數條（老闆 11/28） */
+.lot-timer { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 4px; }
+.lot-timer[hidden] { display: none !important; }
+.lot-ring { width: 64px; height: 64px; flex: none; }
+.lot-ring .num { font-size: 24px; }
+.lot-timer .lot-call { min-height: 0; font-size: 22px; }
+#view-room.is-screen .lot-ring { width: clamp(90px, 13vh, 130px); height: clamp(90px, 13vh, 130px); }
+#view-room.is-screen .lot-ring .num { font-size: clamp(32px, 5vh, 46px); }
+#view-room.is-screen .lot-timer { gap: 24px; }
+.lot-ring .num { color: var(--ink, #22222c); }
+#view-room.is-screen .lot-ring .num { color: #22222c; }
+#view-room.is-screen .lot-ring .track { stroke: #ffffffb3; }
+.lot-ring.is-urgent .num { color: #d4685a; }
+
+/* ---------- 投票選介紹方式 ---------- */
+
+/* ---------- 介紹題目（手機） ---------- */
+
+/* ---------- 拍賣台：介紹題目 ---------- */
+
+/* ---------- 主畫面：投票 ---------- */
+
+/* 題目全部列出：手機兩欄、主畫面三欄 */
+.tags-prompt { margin: 6px 0 0; padding: 8px 20px; border-radius: 14px; background: #ffc628; color: #22222c; border: 3px solid #22222c; box-shadow: 0 5px 0 #22222c; font-weight: 900; font-size: clamp(18px, 3vh, 28px); }
+
+/* 主持人「上一步」 */
+.host-back { gap: 6px; }
+.host-back svg { width: 18px; height: 18px; }
+
+/* 房間設定（頂欄齒輪） */
+.settings-dialog .m-body { text-align: left; }
+.settings-dialog .seg { margin-bottom: 16px; width: 100%; min-width: 260px; justify-self: stretch; }
+.settings-dialog .seg-item { padding: 0 18px; }
+.settings-dialog .host-plays { margin-top: 4px; }
+
+/* 頂欄「設定」只在大廳主持人時出現（首頁沒有設定可改） */
+body:not([data-game-settings]) #game-settings { display: none !important; }
+
+/* 對決小畫面 */
+.duel-art { display: grid; place-items: center; }
+.duel-art svg { width: 150px; height: auto; overflow: visible; }
+#view-room.is-screen .duel-art svg { width: clamp(180px, 26vh, 260px); }
+.duel-art.is-shake svg { animation: duel-shake .4s ease-in-out 2; }
+@keyframes duel-shake { 25% { transform: rotate(-6deg); } 75% { transform: rotate(6deg); } }
+@media (prefers-reduced-motion: reduce) { .duel-art.is-shake svg { animation: none; } }
+.duel-cylinder { display: flex; justify-content: center; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.duel-cylinder li { position: relative; width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--edge-n, #22222c); background: var(--track, #eceef3); }
+.duel-cylinder li.is-next { background: #F3A4FB; transform: scale(1.15); }
+.duel-cylinder li.is-safe { opacity: .45; }
+.duel-cylinder li.is-safe::after { content: "✓"; position: absolute; inset: 0; display: grid; place-items: center; font-size: 12px; font-weight: 900; }
+#view-room.is-screen .duel-cylinder li { width: 34px; height: 34px; border: 3px solid #22222c; }
+
+/* ---------- 主持人控制列（老闆 11/30） ---------- */
+.host-bar { position: sticky; bottom: 10px; z-index: 5; display: grid; grid-template-columns: 1fr 1.4fr; gap: 10px; }
+.host-bar[hidden] { display: none; }
+.host-bar .btn { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 60px; padding: 6px 14px; }
+/* 箭頭用圖示庫的返回鍵（文字的 ‹ › 會跟字的基線歪掉），下一步轉 180 度 */
+.bar-arrow { flex: none; width: 22px; height: 22px; }
+.bar-arrow.is-next { transform: rotate(180deg); }
+.bar-text { display: grid; justify-items: center; line-height: 1.2; min-width: 0; }
+.bar-text b { font-size: 17px; font-weight: 900; }
+.bar-text small { font-size: 11px; font-weight: 700; opacity: .75; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.host-bar .btn:disabled { opacity: .45; }
+/* 收進控制列的主持人按鈕：原本的位置藏起來（按鈕還在，控制列按的就是它們） */
+#view-room.has-bar #tags-go, #view-room.has-bar #duel-force, #view-room.has-bar #again { display: none !important; }
+#view-room.is-screen #screen-later, #view-room.is-screen #tags-screen-tip { display: none !important; }
+
+/* 音樂被瀏覽器擋住時的小提示（音樂按鈕正下方） */
+.music-hint { position: fixed; top: 84px; right: 28px; z-index: 6; margin: 0; padding: 6px 14px; border-radius: 999px; background: #22222c; color: #fff; font-size: 15px; font-weight: 800; }
+.music-hint::before { content: ""; position: absolute; top: -6px; right: 40px; border: 6px solid transparent; border-top: 0; border-bottom-color: #22222c; }
+
+/* ---------- 發號碼（手機）：禮物和號碼一排、題目卡（老闆 11/30） ---------- */
+.tags-mine.is-row { grid-template-columns: auto auto; align-items: center; justify-content: center; gap: 14px; }
+.tags-mine.is-row .tags-art { width: 108px; }
+.tags-side { display: grid; justify-items: start; gap: 0; }
+.tags-mine.is-row .tags-number { font-size: 60px; }
+
+/* 主畫面背景的 W 陣列：在雪花下面、比底色深一點點 */
+.screen-tiles { position: fixed; inset: 0; z-index: 0; width: 100vw; height: 100vh; pointer-events: none; fill: rgba(96, 150, 205, .09); }
+
+/* 三個關鍵字：手機三個欄位、寫好後三顆標籤；拍賣介紹時一顆一顆彈出來 */
+@keyframes kw-pop { 0% { opacity: 0; transform: scale(.2) rotate(-14deg); } 100% { opacity: 1; } }
+
+/* 匿名局：沒有紙筆的提示 */
+.tags-nopen { margin: 0; padding: 8px 16px; border-radius: 12px; border: 2px dashed #22222c55; background: #ffffff99; font-weight: 800; color: #4b5563; }
+#view-room.is-screen .tags-nopen { font-size: clamp(16px, 2.2vh, 22px); }
+
+/* ---------- 11/30 第二批 ---------- */
+/* 1. 寫介紹／填號碼：步驟標籤、不一樣的插圖 */
+.step-chip { display: inline-block; padding: 4px 14px; border: 3px solid #22222c; border-radius: 999px; font-size: 14px; font-weight: 900; color: #22222c; box-shadow: 0 3px 0 #22222c; }
+.step-chip:empty { display: none; }
+.step-chip.is-write { background: #c3d1fb; }
+.step-chip.is-tags { background: #8fd3bf; }
+.step-chip.is-gold { background: #ffc628; }
+#view-room.is-screen .step-chip { font-size: clamp(16px, 2.4vh, 22px); padding: 6px 20px; }
+@keyframes typing { 0%, 60%, 100% { transform: translateY(0); opacity: .4; } 30% { transform: translateY(-5px); opacity: 1; } }
+@keyframes label-hop { 0%, 70%, 100% { transform: translateY(0); } 80% { transform: translateY(-10px) rotate(-3deg); } }
+
+/* 2. 介紹：題目卡跟下面的倒數拉開 */
+.lot-call.is-intro { color: #4a6a85; font-size: 18px; max-width: 28em; }
+#view-room.is-screen .lot-call.is-intro { font-size: clamp(18px, 2.8vh, 26px); }
+
+/* 4. 對決：名字前面放頭像；左欄「對決中」 */
+.duel-who { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 12px; }
+.duel-who-chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 12px 3px 4px; border: 2px solid #22222c; border-radius: 999px; background: #fff; color: #22222c; }
+#view-room.is-screen .duel-who-chip svg.avatar { width: 44px !important; height: 44px !important; }
+#view-room.is-screen .duel-who-chip b { font-size: 24px; }
+.sp-duel { margin-left: auto; padding: 2px 10px; border-radius: 999px; font-weight: 900; background: #ffe0d9; color: #b3402f; }
+.sp-duel.is-out { background: #eceef3; color: #6b6b78; }
+.sp-list.is-many .sp-duel { display: inline-block; font-size: 11px; padding: 1px 6px; }
+
+/* 6. 目標秒數：跟秒數挑戰一樣的黃框 */
+.target-card { display: grid; justify-items: center; gap: 2px; min-width: 220px; padding: 10px 28px 12px; border: 3px solid #7a5a12; border-radius: 18px; background: #fff1c9; box-shadow: 0 6px 0 #7a5a12; color: #22222c; }
+.target-label { font-size: 14px; font-weight: 900; color: #5b4510; }
+.target-num { display: inline-flex; align-items: baseline; gap: 4px; font: 800 52px/1 Fredoka, Nunito, sans-serif; }
+.target-num small { font-size: 18px; font-weight: 900; font-family: inherit; }
+#view-room.is-screen .target-card { min-width: 320px; padding: 14px 40px 16px; border-width: 4px; }
+#view-room.is-screen .target-num { font-size: clamp(56px, 9vh, 88px); }
+
+/* 5. 對決：主畫面左右分（左邊禮物和價錢、右邊對決），整塊放得下 */
+#view-room.is-screen[data-phase="duel"] { flex-direction: row !important; align-items: center !important; gap: 28px !important; }
+#view-room.is-screen[data-phase="duel"] .duel-panel { flex: 1; min-width: 0; max-height: 100%; }
+#view-room.is-screen[data-phase="duel"] .duel-art svg { width: clamp(150px, 22vh, 220px); }
+
+/* 7. 轉輪盤交換 */
+.swap-panel { display: grid; justify-items: center; gap: 10px; text-align: center; }
+.swap-title { margin: 0 !important; font-size: 22px !important; font-weight: 900; }
+.swap-desc { margin: 0; }
+.swap-wheel { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 6px 0; padding: 0; list-style: none; }
+.swap-wheel li { display: grid; justify-items: center; gap: 4px; padding: 10px 12px; border: 3px solid #22222c; border-radius: 18px; background: #fff; color: #22222c; font-weight: 900; box-shadow: 0 5px 0 #22222c; transition: transform .1s; }
+.swap-wheel li.is-spin { background: #ffc628; transform: scale(1.08); }
+.swap-wheel li.is-win { background: #ffd84d; transform: scale(1.12); box-shadow: 0 5px 0 #22222c, 0 0 32px 8px rgba(255, 198, 40, .6); }
+.swap-status { margin: 0; font-size: 20px; font-weight: 900; color: var(--coral-text); min-height: 1.4em; }
+#view-room.is-screen .swap-title { font-size: clamp(30px, 5vh, 48px) !important; color: #22222c; }
+#view-room.is-screen .swap-desc { font-size: clamp(18px, 2.6vh, 24px); color: #4a6a85; }
+#view-room.is-screen .swap-wheel { gap: 22px; }
+#view-room.is-screen .swap-wheel li svg.avatar { width: 88px !important; height: 88px !important; }
+#view-room.is-screen .swap-wheel li { font-size: 22px; padding: 14px 18px; border-width: 4px; }
+#view-room.is-screen .swap-status { font-size: clamp(26px, 4vh, 40px); }
+#view-room.is-screen .swap-panel { background: transparent !important; border: 0 !important; box-shadow: none !important; }
+
+/* 10. 結果：最敢花一排、主畫面的結果圈 */
+#view-room.is-screen[data-phase="done"] .results-panel { display: flex; flex-direction: column; align-items: center; height: calc(100% - 14px); gap: 8px; }
+#view-room.is-screen[data-phase="done"] .done-title { font-size: clamp(32px, 5vh, 48px) !important; margin: 0 !important; }
+.done-ring { position: relative; flex: 1; width: 100%; min-height: 0; }
+.rn-name { font-weight: 900; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rn-gift { padding: 2px 10px; border: 2px solid #22222c; border-radius: 999px; background: #ffc628; font-size: 13px; font-weight: 900; white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+.rn-price { font-size: 13px; font-weight: 800; color: #4a6a85; }
+.done-ring.is-l .ring-node { --av: 76px; width: 180px; } .done-ring.is-l .rn-name { font-size: 22px; } .done-ring.is-l .rn-gift { font-size: 15px; }
+.done-ring.is-m .ring-node { --av: 58px; width: 150px; } .done-ring.is-m .rn-name { font-size: 18px; }
+.done-ring.is-s .ring-node { --av: 44px; width: 96px; } .done-ring.is-s .rn-name { font-size: 14px; } .done-ring.is-s .rn-price { font-size: 11px; }
+.done-ring.is-xs .ring-node { --av: 32px; width: 70px; gap: 0; } .done-ring.is-xs .rn-name { font-size: 12px; } .done-ring.is-xs .rn-price { font-size: 10px; }
+@keyframes ring-pop { from { transform: scale(.3); opacity: 0; } }
+
+/* 結果：標題旁邊聖誕樹、卡片牆 */
+.done-head { display: flex; align-items: center; justify-content: center; gap: 14px; }
+.done-tree { display: block; width: 90px; }
+.done-tree svg { width: 100%; height: auto; overflow: visible; }
+.done-head-text { display: grid; justify-items: start; min-width: 0; }
+.done-merry { font-size: 20px; font-weight: 900; color: #d9473a; }
+#view-room.is-screen .done-tree { width: clamp(110px, 16vh, 170px); }
+#view-room.is-screen .done-merry { font-size: clamp(24px, 4vh, 40px); }
+.done-wall { position: static; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); align-content: center; gap: 14px; width: min(100%, calc(var(--cols) * 230px)); }
+.wall-card { display: grid; justify-items: center; align-content: start; gap: 4px; padding: 12px 8px; background: #fff; border: 3px solid #22222c; border-radius: 18px; box-shadow: 0 6px 0 #22222c; color: #22222c; text-align: center; min-width: 0; transform: rotate(var(--tilt, 0deg)); animation: wall-pop .5s cubic-bezier(.3, 1.6, .5, 1) both; }
+.wall-card svg.avatar { width: var(--av) !important; height: var(--av) !important; border: 3px solid #22222c !important; border-radius: 50%; }
+.wall-card .rn-name { max-width: 100%; }
+.done-wall.is-l .wall-card { --av: 84px; padding: 16px 10px; } .done-wall.is-l .rn-name { font-size: 24px; } .done-wall.is-l .rn-gift { font-size: 16px; } .done-wall.is-l .rn-price { font-size: 15px; }
+.done-wall.is-m .wall-card { --av: 58px; } .done-wall.is-m .rn-name { font-size: 18px; }
+.done-wall.is-s { gap: 10px; } .done-wall.is-s .wall-card { --av: 40px; padding: 8px 6px; border-radius: 14px; box-shadow: 0 4px 0 #22222c; } .done-wall.is-s .rn-name { font-size: 14px; } .done-wall.is-s .rn-gift { font-size: 11px; padding: 1px 8px; } .done-wall.is-s .rn-price { font-size: 11px; }
+@keyframes wall-pop { from { transform: scale(.4) rotate(-8deg); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .wall-card { animation: none; } }
+
+/* ---------- 11/30 第三批 ---------- */
+.lot-call { white-space: pre-line; }
+.lot-call.is-intro { text-align: left; }
+/* 主畫面對決：左欄放標題＋誰對決，右邊遊戲區有白底卡 */
+#view-room.is-screen[data-phase="duel"] .duel-panel > .duel-title, #view-room.is-screen[data-phase="duel"] .duel-panel > .duel-who { display: none; }
+#view-room.is-screen[data-phase="duel"] .duel-panel { background: #ffffffe6 !important; border: 4px solid #22222c !important; border-radius: 28px !important; box-shadow: 0 10px 0 #22222c !important; padding: 22px 26px !important; }
+.duel-who-chip.is-out { opacity: .4; text-decoration: line-through; }
+.duel-who-chip.is-turn { background: #ffc628; box-shadow: 0 0 0 4px #ee7b6a; }
+/* 抽牌：一排蓋著的牌，點一張；人多就疊起來 */
+.pick-deck { display: flex; justify-content: center; flex-wrap: nowrap; padding: 8px 4px 4px; max-width: 100%; }
+.pick-card { position: relative; flex: none; display: grid; place-items: center; width: 64px; height: 90px; margin: 0 4px; border: 3px solid #22222c; border-radius: 12px; background: repeating-linear-gradient(45deg, #7489e6 0 8px, #6577d8 8px 16px); box-shadow: 0 4px 0 #22222c; color: #fff; font: inherit; cursor: default; transition: transform .15s; }
+button.pick-card { cursor: pointer; }
+button.pick-card:hover, button.pick-card:focus-visible { transform: translateY(-8px); }
+.pick-card .pc-face { font: 800 28px/1 Fredoka, Nunito, sans-serif; }
+.pick-card.is-taken { background: #c3d1fb; color: #22222c; }
+.pick-card.is-mine { box-shadow: 0 4px 0 #22222c, 0 0 0 4px #ee7b6a; }
+.pick-card.is-open { background: #fff; color: #22222c; animation: card-flip .5s ease both; }
+.pick-card.is-win { background: #ffd84d; transform: translateY(-10px) scale(1.08); box-shadow: 0 6px 0 #22222c, 0 0 28px 6px rgba(255, 198, 40, .6); }
+@keyframes card-flip { from { transform: rotateY(90deg); } }
+.pc-who { position: absolute; bottom: -12px; left: 50%; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 3px; padding: 1px 6px 1px 2px; border: 2px solid #22222c; border-radius: 999px; background: #fff; color: #22222c; font-size: 11px; white-space: nowrap; }
+.pc-who svg.avatar { width: 18px !important; height: 18px !important; }
+.pick-deck { padding-bottom: 18px; }
+#view-room.is-screen .pick-card { width: 92px; height: 128px; border-width: 4px; border-radius: 16px; }
+#view-room.is-screen .pick-card .pc-face { font-size: 42px; }
+#view-room.is-screen .pc-who { font-size: 15px; bottom: -16px; }
+#view-room.is-screen .pc-who svg.avatar { width: 26px !important; height: 26px !important; }
+@media (prefers-reduced-motion: reduce) { .pick-card.is-open { animation: none; } }
+
+.create-mode { margin-bottom: 4px; }
+
+/* 寫介紹／填號碼：各自一張大插圖（老闆 11/30：兩頁要看得出換頁） */
+.step-art { width: clamp(240px, 34vh, 360px); margin: 8px 0 14px; animation: sl-float 3.2s ease-in-out infinite; }
+.step-art svg { display: block; width: 100%; height: auto; overflow: visible; }
+@media (prefers-reduced-motion: reduce) { .step-art { animation: none; } }
+.tags-side { justify-items: center; }
+.tags-mine .tags-number { font-size: 60px; }
+
+/* ---------- 對決：分兩塊、開場拉霸、人多頭像格子（老闆 11/30） ---------- */
+.duel-head-panel { display: grid; justify-items: center; gap: 8px; text-align: center; }
+.duel-head-panel .duel-title { margin: 0 !important; }
+.duel-slot { --row: 64px; width: 100%; max-width: 360px; }
+.duel-game { margin: 0; padding: 6px 20px; border: 3px solid #22222c; border-radius: 999px; background: #ffc628; color: #22222c; font-size: 20px; font-weight: 900; box-shadow: 0 4px 0 #22222c; }
+#view-room.is-screen .duel-slot { --row: clamp(80px, 12vh, 110px); max-width: 520px; padding: 12px; border: 4px solid #22222c; box-shadow: 0 8px 0 #22222c; }
+#view-room.is-screen .duel-game { font-size: clamp(24px, 3.6vh, 34px); padding: 8px 28px; border-width: 4px; }
+/* 人多：小頭像格子 */
+.duel-who.is-many { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); width: 100%; max-width: 520px; gap: 8px; }
+.duel-who.is-many .duel-who-chip { flex-direction: column; justify-content: center; gap: 2px; padding: 4px; border-radius: 14px; }
+.duel-who.is-many .duel-who-chip b { font-size: 12px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.pick-deck { width: 100%; box-sizing: border-box; }
+button.pick-card:hover, button.pick-card:focus-visible { z-index: 2; }
+.duel-panel, .duel-stage { min-width: 0; }
+.duel-stage > .pick-deck { justify-self: stretch; min-width: 0; overflow: visible; }
+
+/* 對決開場：轉輪盤 */
+.duel-roulette { position: relative; width: min(240px, 70vw); aspect-ratio: 1; margin: 8px auto; }
+.duel-roulette[hidden] { display: none; }
+.dr-disc { position: absolute; inset: 0; }
+.dr-disc svg { display: block; width: 100%; height: 100%; }
+.dr-pointer { position: absolute; z-index: 2; top: -10px; left: 50%; width: 0; height: 0; transform: translateX(-50%); border: 16px solid transparent; border-top: 26px solid #22222c; }
+.dr-pointer::after { content: ""; position: absolute; top: -24px; left: -10px; border: 10px solid transparent; border-top: 16px solid #ee7b6a; }
+.dr-hub { position: absolute; z-index: 2; left: 50%; top: 50%; width: 18%; height: 18%; transform: translate(-50%, -50%); border: 4px solid #22222c; border-radius: 50%; background: #fff; }
+#view-room.is-screen .duel-roulette { width: clamp(280px, 48vh, 420px); }
+/* 輪盤：聖誕版（老闆 11/30：不要白底卡、要跟主畫面一致） */
+.dr-pointer { top: -18px; width: 40px; height: 46px; border: 0; transform: translateX(-50%); filter: drop-shadow(0 3px 0 #22222c); }
+.dr-pointer::after { display: none; }
+.dr-hub { width: 22%; height: 22%; border: 0; border-radius: 0; background: none; filter: drop-shadow(0 3px 0 #22222c); }
+.dr-disc svg { filter: drop-shadow(0 8px 0 #22222c); }
+#view-room.is-screen[data-phase="duel"] .duel-panel:has(.duel-roulette:not([hidden])) { background: transparent !important; border: 0 !important; box-shadow: none !important; }
+.duel-panel:has(.duel-roulette:not([hidden])) { background: transparent; box-shadow: none; border-color: transparent; }
+/* 輪盤：不要底影（轉起來一邊會變粗），放大；停下來顯示「就玩 ○○！」 */
+.dr-disc svg { filter: none; }
+.duel-roulette { width: min(300px, 78vw); margin-bottom: 64px; }
+#view-room.is-screen .duel-roulette { width: clamp(340px, 58vh, 540px); margin-bottom: 84px; }
+.dr-result { position: absolute; left: 50%; top: calc(100% + 14px); transform: translateX(-50%); margin: 0; white-space: nowrap; padding: 6px 22px; border: 3px solid #22222c; border-radius: 999px; background: #ffc628; color: #22222c; font-size: 20px; font-weight: 900; box-shadow: 0 4px 0 #22222c; animation: wall-pop .45s cubic-bezier(.3, 1.6, .5, 1) both; }
+#view-room.is-screen .dr-result { font-size: clamp(24px, 4vh, 36px); padding: 8px 30px; border-width: 4px; }
+
+/* ---------- 暗模式（手機）：後來加的元件寫死了白底，補上暗色版（老闆 11/30）。主畫面固定淺色不受影響 ---------- */
+:root[data-theme="dark"] #view-room:not(.is-screen) .duel-who-chip { background: var(--surface); color: var(--ink); border-color: #6b7099; }
+:root[data-theme="dark"] #view-room:not(.is-screen) .duel-who-chip.is-turn { background: #ffc628; color: #22222c; }
+:root[data-theme="dark"] #view-room:not(.is-screen) .swap-wheel li { background: var(--surface); color: var(--ink); border-color: #6b7099; box-shadow: 0 5px 0 #14141a; }
+:root[data-theme="dark"] #view-room:not(.is-screen) .swap-wheel li.is-spin, :root[data-theme="dark"] #view-room:not(.is-screen) .swap-wheel li.is-win { background: #ffc628; color: #22222c; }
+:root[data-theme="dark"] #view-room:not(.is-screen) .pick-card { border-color: #6b7099; box-shadow: 0 4px 0 #14141a; }
+:root[data-theme="dark"] #view-room:not(.is-screen) .pick-card.is-taken { background: #3a3f6b; color: var(--ink); }
+:root[data-theme="dark"] #view-room:not(.is-screen) .pick-card.is-open { background: var(--surface); color: var(--ink); }
+:root[data-theme="dark"] #view-room:not(.is-screen) .pick-card.is-win { background: #ffd84d; color: #22222c; }
+:root[data-theme="dark"] #view-room:not(.is-screen) .pc-who { background: var(--surface); color: var(--ink); border-color: #6b7099; }
+:root[data-theme="dark"] #view-room:not(.is-screen) .target-card { background: #3d3424; color: var(--ink); border-color: #b08a2e; box-shadow: 0 6px 0 #14141a; }
+:root[data-theme="dark"] #view-room:not(.is-screen) .target-label { color: #ffd98a; }
+/* 天使與惡魔：即將推出（不能選） */
+.seg-item:has(input:disabled) { position: relative; opacity: .55; cursor: not-allowed; }
+.soon-tag { margin-left: 6px; padding: 1px 8px; border-radius: 999px; background: #eceef3; color: #6b6b78; font-size: 11px; font-weight: 900; }
+:root[data-theme="dark"] .soon-tag { background: #3a3a48; color: #b8b8c6; }
+
+/* 玩法頁詳細版 */
+.rules-defs { gap: 10px; }
+.rules-defs li::marker { color: var(--game-edge); }
+.rules-defs b { margin-right: 4px; }
+.rules-faq .faq-item { border-top: 1px solid var(--line, #e3e5ee); padding: 10px 0; }
+.rules-faq .faq-item:first-of-type { border-top: 0; }
+.rules-faq summary { cursor: pointer; font-weight: 800; }
+.rules-faq details p { margin: 8px 0 0; color: var(--text-2, #4b5563); }
+/* 玩法兩格等寬；「即將推出」放不下就換到下一行（外語比較長） */
+.seg.seg-2 { grid-template-columns: 1fr 1fr; }
+.seg-item:has(input:disabled) { flex-wrap: wrap; gap: 2px 6px; height: auto; min-height: 44px; padding: 4px 6px; text-align: center; white-space: normal; line-height: 1.2; }
+.seg-item:has(input:disabled) .soon-tag { margin-left: 0; }
+/* 結果牆：大小跟著 --s 縮放（app.js 的 fitWall 依人數和螢幕算） */
+.done-wall { --s: 1; gap: calc(14px * var(--s)); width: 100%; align-content: center; overflow: hidden; }
+.done-wall .wall-card { --av: calc(76px * var(--s)); gap: calc(4px * var(--s)); padding: calc(12px * var(--s)) calc(8px * var(--s)); border-radius: calc(18px * var(--s)); box-shadow: 0 calc(6px * var(--s)) 0 #22222c; }
+.done-wall .rn-name { font-size: calc(20px * var(--s)); }
+.done-wall .rn-gift { font-size: calc(14px * var(--s)); padding: calc(2px * var(--s)) calc(10px * var(--s)); }
+.done-wall .rn-price { font-size: calc(13px * var(--s)); }
+.done-wall { box-sizing: border-box; padding: 10px 18px 16px; margin: 0 auto; justify-content: center; }
+.done-wall .rn-gift { max-width: 100%; box-sizing: border-box; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* 玩法頁最後：連到交換禮物玩法文章 */
+.rules-guide { margin: 4px 0 16px; text-align: center; font-weight: 800; font-size: 16px; }
+
+/* ---------- 天使與惡魔：每一輪的開場、中場、爬梯子（老闆 12/02：要像抽卡那樣有旋轉光芒、天使降臨／惡魔登場要生動） ---------- */
+/* 光芒（老闆 12/02）：沒有框、沒有黑邊，顏色和光線都從中間往外漸層，碰到邊緣之前就完全透明（不會被切出一條線） */
+.burst { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden;
+  background: radial-gradient(ellipse closest-side at 50% var(--by), #ffd76a 0%, #f6b03f 38%, rgba(240,160,50,.5) 70%, rgba(240,160,50,0) 100%);
+  -webkit-mask-image: radial-gradient(ellipse closest-side at 50% var(--by), #000 30%, rgba(0,0,0,.5) 70%, transparent 100%);
+  mask-image: radial-gradient(ellipse closest-side at 50% var(--by), #000 30%, rgba(0,0,0,.5) 70%, transparent 100%); }
+.burst::before { content: ""; position: absolute; left: 50%; top: var(--by); width: 300vmax; height: 300vmax; margin: -150vmax 0 0 -150vmax;
+  background: repeating-conic-gradient(from 0deg, rgba(255,255,255,.34) 0deg 9deg, transparent 9deg 22.5deg); animation: burst-spin 26s linear infinite; }
+@keyframes burst-spin { to { transform: rotate(360deg); } }
+
+/* 天使：從上面降下來（翅膀拍、光環上下飄、星星一閃一閃），落地時一道白光 */
+@keyframes angel-in { 0% { transform: translateY(-150%) scale(.5) rotate(-8deg); opacity: 0; } 50% { opacity: 1; } 100% { transform: none; opacity: 1; } }
+@keyframes ra-float { 50% { transform: translateY(-9px); } }
+@keyframes ra-flash { 0% { opacity: 0; } 20% { opacity: .85; } 100% { opacity: 0; } }
+@keyframes ra-flap { from { transform: rotate(10deg); } to { transform: rotate(-18deg); } }
+@keyframes ra-halo { 50% { transform: translateY(-6px) scale(1.06); } }
+@keyframes ra-glow { 50% { transform: scale(1.14); opacity: .25; } }
+@keyframes ra-flicker { 0%, 100% { opacity: .35; } 40% { opacity: .15; transform: scale(1.08); } 55% { opacity: .45; } }
+@keyframes ra-twinkle { 0%, 100% { transform: scale(.2); opacity: 0; } 50% { transform: scale(1.1); opacity: 1; } }
+
+/* 惡魔：從下面冒出來、一團紫煙、整塊震一下，之後尾巴甩、三叉戟晃 */
+@keyframes ra-shake { 20% { transform: translateX(-7px) rotate(-.6deg); } 40% { transform: translateX(7px) rotate(.6deg); } 60% { transform: translateX(-4px); } 80% { transform: translateX(4px); } }
+@keyframes devil-in { 0% { transform: translateY(70%) scale(.3); opacity: 0; } 55% { transform: translateY(-6%) scale(1.08); opacity: 1; } 70% { transform: rotate(-6deg); } 82% { transform: rotate(5deg); } 92% { transform: rotate(-2deg); } 100% { transform: none; opacity: 1; } }
+@keyframes ra-wobble { 25% { transform: rotate(-2.5deg); } 75% { transform: rotate(2.5deg); } }
+@keyframes ra-tail { from { transform: rotate(-8deg); } to { transform: rotate(10deg); } }
+@keyframes ra-fork { from { transform: rotate(-7deg); } to { transform: rotate(5deg) translateY(-5px); } }
+@keyframes ra-smoke { 0% { transform: scale(.2); opacity: 0; } 30% { opacity: .95; } 100% { transform: scale(1.5) translateY(-26px); opacity: 0; } }
+@keyframes ra-smoke-loop { 0%, 100% { opacity: 0; transform: scale(.6); } 50% { opacity: .55; transform: scale(1) translateY(-10px); } }
+
+/* 字：標題像蓋章一樣蓋下來，其他跟著浮上來 */
+@keyframes ra-stamp { 0% { transform: scale(2.6); opacity: 0; } 100% { transform: none; opacity: 1; } }
+@keyframes ra-rise { from { transform: translateY(14px); opacity: 0; } }
+
+/* 中場：金幣疊上去、錢包晃，每個人一列（剩多少錢＋長條） */
+.ba-coin { animation: ba-drop .5s cubic-bezier(.3,1.5,.5,1) both; }
+@keyframes ba-drop { from { transform: translateY(-70px); opacity: 0; } }
+.ba-purse { transform-box: fill-box; transform-origin: 50% 100%; animation: ba-purse 1.2s ease-in-out infinite alternate; }
+@keyframes ba-purse { to { transform: rotate(-7deg); } }
+@keyframes br-in { from { transform: translateX(-30px); opacity: 0; } }
+.br-who { grid-area: who; display: flex; align-items: center; gap: 8px; min-width: 0; }
+.gift-app .br-who svg.avatar { width: 32px; height: 32px; flex: none; }
+.br-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.br-gift { flex: none; font-size: 12px; font-weight: 900; padding: 2px 8px; border-radius: 999px; background: #fff3c4; color: #8a5a00; }
+.br-bar { grid-area: bar; height: 10px; border-radius: 999px; background: #f1e6cf; overflow: hidden; }
+.br-bar i { display: block; height: 100%; width: var(--w); border-radius: 999px; background: linear-gradient(90deg, #ffc628, #ff9419); animation: br-grow 1s ease-out both; }
+@keyframes br-grow { from { width: 0; } }
+.br-money { grid-area: money; font-size: 18px; font-weight: 900; min-width: 4.5em; text-align: right; }
+
+@media (prefers-reduced-motion: reduce) {
+}
+
+/* 結算：天使／惡魔要一眼分得出來（老闆 12/02）。天使金底、惡魔深紫白字，前面都有圖示＋字 */
+.rn-gift { display: inline-flex; align-items: center; }
+.res-gift { display: inline-flex; align-items: center; }
+
+/* 結算卡片：名字長的時候標籤不要超出卡片（12/02 多人測試） */
+.rn-gift { max-width: 100%; box-sizing: border-box; min-width: 0; }
+.rn-gift-t { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* 中場插圖：槌子敲兩下、木座冒光線 */
+.ba-gavel { transform-box: view-box; transform-origin: 160px 46px; animation: ba-knock 1.6s ease-in-out .3s infinite; }
+.ba-hit { opacity: 0; animation: ba-hit 1.6s ease-out .3s infinite; }
+@keyframes ba-knock { 0%, 40%, 100% { transform: rotate(18deg); } 18%, 52% { transform: rotate(0); } 28% { transform: rotate(10deg); } }
+@keyframes ba-hit { 0%, 14% { opacity: 0; } 19%, 54% { opacity: 1; } 34%, 70%, 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .ba-gavel, .ba-hit { animation: none; } }
+
+/* 主畫面左欄：拿到禮物的人標黃（玩家欄其他外觀在共用的 party-screen.css） */
+.ps-side .sp-item.is-won { opacity: 1; background: #fff6d6; }
+.ps-side .sp-item.is-won .sp-tag { background: #ffc628; color: #22222c; border-color: #22222c; }
+
+/* ==================== 禮物爭奪戰 ==================== */
+
+/* ---------- 功能牌：牌面 ---------- */
+.fcard { --fc: #ffd84d; display: grid; justify-items: center; align-content: start; gap: 6px; width: 190px; box-sizing: border-box; padding: 12px 12px 14px; background: #fff; color: #22222c; border: 4px solid #22222c; border-radius: 20px; box-shadow: 0 7px 0 #22222c; text-align: center; }
+.fcard.is-steal { --fc: #ee7b6a; }
+.fcard.is-assign { --fc: #ffc628; }
+.fcard.is-swap { --fc: #8fd3bf; }
+.fcard.is-shield { --fc: #a9b8f5; }
+.fcard.is-two { --fc: #ffb877; }
+.fcard.is-match { --fc: #f3a4fb; }
+.fc-name { padding: 2px 16px; border: 3px solid #22222c; border-radius: 999px; background: var(--fc); font-size: 22px; font-weight: 900; line-height: 1.3; white-space: nowrap; }
+.fc-art { width: 100%; border-radius: 12px; background: color-mix(in srgb, var(--fc) 32%, #fff); }
+.fc-art svg { display: block; width: 82%; margin: 6px auto; height: auto; overflow: visible; }
+.fc-desc { margin: 2px 0 0; font-size: 14px; font-weight: 700; line-height: 1.5; text-align: left; }
+.fcard.is-small { width: 92px; gap: 4px; padding: 6px; border-width: 3px; border-radius: 12px; box-shadow: 0 4px 0 #22222c; flex: none; }
+.fcard.is-small .fc-name { padding: 0 6px; border-width: 2px; font-size: 13px; }
+.fcard.is-used { filter: grayscale(1); opacity: .45; }
+
+/* 牌背：紅底斜紋＋白色雪花 */
+.fcard-back { position: relative; display: grid; place-items: center; box-sizing: border-box; width: 100%; aspect-ratio: 5 / 7; padding: 0; border: 3px solid #22222c; border-radius: 12px; background: repeating-linear-gradient(45deg, #d9473a 0 8px, #c93c30 8px 16px); box-shadow: 0 4px 0 #22222c; transform: rotate(var(--r, 0deg)); font: inherit; transition: transform .15s; }
+.fcard-back > svg:not(.avatar) { width: 58%; height: auto; }
+button.fcard-back { cursor: pointer; }
+button.fcard-back:hover, button.fcard-back:focus-visible { transform: translateY(-8px) rotate(0deg); }
+.fcard-back.is-taken { background: none; border-style: dashed; border-color: var(--muted); box-shadow: none; opacity: .75; }
+.fcard-back.is-taken svg.avatar { width: 62%; height: auto; }
+.fcard-back.is-show { width: 92px; flex: none; transform: rotate(5deg); }
+
+/* ---------- 抽功能牌 ---------- */
+.cards-panel { display: grid; justify-items: center; gap: 10px; text-align: center; }
+.cards-panel > .hint { margin: 0; }
+.cards-deck { --w: 68px; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 12px; width: 100%; padding: 8px 0; box-sizing: border-box; }
+.cards-deck[hidden] { display: none; }
+.cards-deck .fcard-back { width: var(--w); flex: none; }
+.cards-deck.is-lots { --w: 50px; gap: 12px 8px; }
+@media (min-width: 640px) { .cards-deck { --w: 100px; gap: 18px 16px; } .cards-deck.is-lots { --w: 72px; } }
+.cards-got { margin: 8px 0 10px; animation: wall-pop .5s cubic-bezier(.3, 1.6, .5, 1) both; }
+.cards-got .fcard { width: 240px; }
+
+/* ---------- 台上 ---------- */
+.draw-stage { position: relative; display: grid; justify-items: center; gap: 8px; text-align: center; overflow: hidden; }
+.ds-body { display: grid; justify-items: center; gap: 8px; width: 100%; }
+.ds-title { margin: 0 !important; font-size: 24px !important; font-weight: 900; line-height: 1.3; text-wrap: balance; overflow-wrap: anywhere; }
+.ds-sub { margin: 0; font-size: 15px; font-weight: 700; color: var(--muted); text-wrap: balance; }
+.ds-sub.is-strong { color: var(--ink); font-weight: 900; }
+.ds-said { margin: 0; padding: 6px 16px; border: 3px solid #22222c; border-radius: 14px; background: #ffc628; color: #22222c; font-size: 16px; font-weight: 900; box-shadow: 0 4px 0 #22222c; text-wrap: balance; }
+.ds-chip { padding: 3px 14px; border: 3px solid #22222c; border-radius: 999px; background: #ee7b6a; color: #22222c; font-size: 14px; font-weight: 900; }
+.ds-gift { width: 150px; }
+.ds-gift svg, .ds-pot svg { display: block; width: 100%; height: auto; overflow: visible; }
+.ds-pot { width: 124px; }
+.ds-pair { display: flex; align-items: center; justify-content: center; gap: 14px; max-width: 100%; }
+.ds-pair .fcard { width: 114px; padding: 8px; gap: 4px; border-radius: 16px; }
+.ds-pair .fc-name { font-size: 16px; padding: 0 12px; }
+.ds-pair .ds-gift { width: 130px; }
+.ds-vs { font: 800 26px/1 Fredoka, Nunito, sans-serif; color: var(--coral-text); }
+.is-pop { animation: wall-pop .5s cubic-bezier(.3, 1.6, .5, 1) both; }
+.person-chip { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; min-width: 0; padding: 3px 14px 3px 4px; border: 2px solid #22222c; border-radius: 999px; background: #fff; color: #22222c; }
+.person-chip b { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 16px; font-weight: 900; }
+.person-chip small { flex: none; font-size: 12px; font-weight: 800; color: #5b5b6b; }
+.gift-app .person-chip svg.avatar { width: 30px; height: 30px; }
+.person-chip.is-holder { background: #ffc628; }
+.person-chip.is-big { flex-direction: column; gap: 4px; padding: 0; border: 0; background: none; color: inherit; }
+.person-chip.is-big b { display: none; }
+.gift-app .person-chip.is-big svg.avatar { width: 72px; height: 72px; border-width: 3px; }
+.ds-flow { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 10px; max-width: 100%; }
+.ds-arrow { font-weight: 900; color: var(--muted); }
+.ds-pot.is-shake { animation: pot-shake .42s ease-in-out infinite; transform-origin: 50% 90%; }
+.ds-pot.is-shake .pot-stick { animation: stick-hop .42s ease-in-out infinite; }
+@keyframes pot-shake { 0%, 100% { transform: rotate(-9deg); } 50% { transform: rotate(9deg) translateY(-4px); } }
+@keyframes stick-hop { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+.draw-stage .lot-call:empty { display: none; }
+
+/* ---------- 手機：我的牌、我的按鈕 ---------- */
+.hand-panel { display: grid; gap: 12px; }
+.hand-act { display: grid; gap: 10px; text-align: center; }
+.hand-act:empty { display: none; }
+.hand-act .hint { margin: 0; }
+.hand-panel.is-hot { border: 3px solid var(--coral-edge); }
+.act-title { margin: 0; font-size: 20px; font-weight: 900; text-wrap: balance; }
+.act-two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.act-grab { --h: 88px; font-size: 38px; --face: #ee7b6a; --edge: #22222c; --text: #22222c; animation: ps-cta-bounce 1.2s ease-in-out infinite; }
+.act-people { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; max-height: 46vh; overflow-y: auto; }
+.act-person { display: grid; justify-items: center; gap: 2px; width: 100%; padding: 8px 4px; border: 2px solid var(--edge-n); border-radius: 14px; background: var(--surface); color: var(--ink); font: inherit; cursor: pointer; }
+.act-person b { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; font-weight: 900; }
+.act-person small { font-size: 12px; font-weight: 700; color: var(--muted); }
+.gift-app .act-person svg.avatar { width: 40px; height: 40px; }
+.act-person:disabled { opacity: .32; filter: grayscale(1); cursor: default; }
+.act-person.is-on { background: #ffc628; border-color: #22222c; color: #22222c; }
+.act-person.is-on small { color: #22222c; }
+.hand-row { display: flex; align-items: center; gap: 14px; }
+.hand-row:empty { display: none; }
+.hand-info { min-width: 0; display: grid; gap: 3px; }
+.hand-name { font-size: 16px; font-weight: 900; }
+.hand-desc { margin: 0; font-size: 13px; line-height: 1.5; color: var(--muted); }
+.hand-gift { margin: 0; font-size: 14px; font-weight: 800; }
+
+/* ---------- 有人出牌：跳一張大牌 ---------- */
+.card-flash { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; pointer-events: none; }
+.card-flash:not(:empty) { background: color-mix(in srgb, var(--bg, #14151f) 78%, transparent); }
+.gift-screen .card-flash { left: 23%; }
+.gift-screen .card-flash:not(:empty) { background: radial-gradient(closest-side, #d3e7f5f2 60%, #d3e7f500); }
+.card-flash:empty { display: none; }
+.cf-in { display: grid; justify-items: center; gap: 18px; padding: 0 16px; animation: cf-in 1.9s cubic-bezier(.3, 1.4, .5, 1) both; }
+.cf-in .fcard { width: 210px; }
+.cf-text { margin: 0; padding: 8px 22px; border: 4px solid #22222c; border-radius: 16px; background: #ffc628; color: #22222c; font-size: 20px; font-weight: 900; box-shadow: 0 6px 0 #22222c; transform: rotate(-2deg); text-align: center; text-wrap: balance; }
+@keyframes cf-in { 0% { transform: scale(.2) rotate(-18deg); opacity: 0; } 18% { transform: scale(1.06) rotate(2deg); opacity: 1; } 26%, 84% { transform: none; opacity: 1; } 100% { transform: scale(1.15) translateY(-30px); opacity: 0; } }
+
+/* ---------- 對決：搶哪一件 ---------- */
+.duel-gift { width: 84px; }
+.duel-gift svg { display: block; width: 100%; height: auto; overflow: visible; }
+.duel-prize { margin: 0; font-weight: 900; }
+
+/* ---------- 主畫面 ---------- */
+#view-room.is-screen .draw-stage, #view-room.is-screen .cards-panel { background: transparent !important; border: 0 !important; box-shadow: none !important; margin: 0 !important; }
+#view-room.is-screen .ds-body { gap: clamp(10px, 2vh, 20px); }
+#view-room.is-screen .ds-title { font-size: clamp(34px, 6.4vh, 64px) !important; color: #22222c; }
+#view-room.is-screen .ds-sub { font-size: clamp(18px, 3vh, 28px); color: #23415a; }
+#view-room.is-screen .ds-said { font-size: clamp(20px, 3.4vh, 32px); padding: 10px 28px; border-width: 4px; }
+#view-room.is-screen .ds-chip { font-size: clamp(18px, 2.6vh, 24px); }
+#view-room.is-screen .ds-gift { width: clamp(180px, 34vh, 360px); }
+#view-room.is-screen .ds-pot { width: clamp(150px, 32vh, 320px); }
+#view-room.is-screen .ds-body.is-draw .ds-pot { width: clamp(200px, 46vh, 460px); }
+#view-room.is-screen .ds-pair { gap: 40px; }
+#view-room.is-screen .ds-pair .fcard { width: clamp(170px, 30vh, 280px); padding: 14px; border-width: 5px; }
+#view-room.is-screen .ds-pair .fc-name { font-size: clamp(22px, 3.6vh, 34px); }
+#view-room.is-screen .ds-pair .ds-gift { width: clamp(170px, 32vh, 320px); }
+#view-room.is-screen .fcard-back.is-show { width: clamp(120px, 20vh, 190px); }
+#view-room.is-screen .ds-vs { font-size: clamp(36px, 6vh, 60px); }
+#view-room.is-screen .person-chip:not(.is-big) { padding: 5px 22px 5px 6px; border-width: 3px; }
+#view-room.is-screen .person-chip b { font-size: clamp(20px, 3.2vh, 30px); }
+#view-room.is-screen .person-chip small { font-size: clamp(15px, 2.2vh, 20px); }
+#view-room.is-screen .person-chip svg.avatar { width: clamp(36px, 5.4vh, 52px); height: clamp(36px, 5.4vh, 52px); border-width: 3px; }
+#view-room.is-screen .person-chip.is-big svg.avatar { width: clamp(90px, 15vh, 150px); height: clamp(90px, 15vh, 150px); border-width: 5px; }
+#view-room.is-screen .ds-arrow { font-size: 30px; color: #23415a; }
+#view-room.is-screen .draw-stage .lot-timer { margin-top: 8px; }
+#view-room.is-screen .draw-stage .lot-call { color: #c23a2c; }
+.gift-screen .cf-in .fcard { width: clamp(260px, 46vh, 420px); border-width: 6px; border-radius: 30px; box-shadow: 0 12px 0 #22222c; }
+.gift-screen .cf-in .fc-name { font-size: clamp(34px, 6vh, 56px); }
+.gift-screen .cf-text { font-size: clamp(28px, 5vh, 48px); padding: 12px 36px; }
+#view-room.is-screen .cards-deck { display: flex; flex-wrap: wrap; justify-content: center; gap: 22px 18px; max-width: 1100px; }
+#view-room.is-screen .cards-deck .fcard-back { width: clamp(76px, 15vh, 124px); border-width: 4px; }
+#view-room.is-screen .cards-deck.is-lots { gap: 12px; }
+#view-room.is-screen .cards-deck.is-lots .fcard-back { width: clamp(54px, 10vh, 84px); }
+#view-room.is-screen .fcard-back.is-taken { border-color: #7fa3bf; opacity: 1; gap: 0; align-content: center; }
+#view-room.is-screen .fb-name { max-width: 94%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; font-weight: 900; color: #23415a; }
+/* 左欄：輪到的人亮起來 */
+.ps-side .sp-item.is-now { background: #ffc628; }
+/* 對決：左邊誰在搶、搶哪一件，右邊遊戲 */
+#view-room.is-screen[data-phase="duel"] .duel-head-panel { flex: 0 0 26%; background: transparent !important; border: 0 !important; box-shadow: none !important; }
+#view-room.is-screen[data-phase="duel"] .duel-head-panel .duel-title { font-size: clamp(24px, 4.4vh, 38px) !important; color: #22222c; white-space: nowrap; }
+#view-room.is-screen[data-phase="duel"] .duel-who { flex-direction: column; }
+#view-room.is-screen .duel-gift { width: clamp(120px, 20vh, 200px); }
+#view-room.is-screen .duel-prize { font-size: clamp(20px, 3vh, 28px); color: #23415a; }
+@media (prefers-reduced-motion: reduce) { .ds-pot.is-shake, .ds-pot.is-shake .pot-stick, .is-pop, .cards-got, .act-grab { animation: none; } .cf-in { animation-name: none; } }
+#view-room.is-screen .cards-panel > .hint:not(#cards-count) { font-size: clamp(18px, 2.8vh, 26px); color: #23415a; font-weight: 700; }
+/* 手機主持人的結果頁：先看結果，控制列（有「再玩一次」）放最下面 */
+#view-room:not(.is-screen)[data-phase="done"] .host-bar { order: 8; }
+#view-room:not(.is-screen)[data-phase="done"] .screen-later { order: 9; }
+#view-room.has-bar[data-phase="done"] #again { display: none; }
+#view-room:not(.is-screen) .ps-bar-note { display: none; }
