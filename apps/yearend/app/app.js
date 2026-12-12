@@ -23,6 +23,7 @@
   var RECONNECT_MAX_MS = 8000;
   var MAX_PLAYERS = 50;
   var AUTO_BINGO_MS = 10000;
+  var AUTO_DRAW_MS = 5000; // 自動開球的間隔，跟 src/room.js 的 AUTO_MS 一致（倒數圈的比例用）
   var autoBingoAt = 0;
   var SPECIAL_TYPES = ['lucky', 'shuffle', 'swap', 'boss', 'rescue', 'nearbomb'];
   // 特殊球用顏色分（老闆 12/09：一般號碼球都是白的，特殊球不用 emoji），球上寫短名稱
@@ -1043,7 +1044,7 @@
       return;
     }
     var left = Math.max(0, autoDeadline - Date.now());
-    autoSlot.style.setProperty('--p', (left / 10000 * 360).toFixed(1) + 'deg');
+    autoSlot.style.setProperty('--p', (left / AUTO_DRAW_MS * 360).toFixed(1) + 'deg');
     var text = autoSeconds();
     if (autoSlot.textContent !== text) autoSlot.textContent = text;
   }

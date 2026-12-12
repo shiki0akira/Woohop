@@ -38,7 +38,7 @@ const FUSE = [5000, 12000]; // 引信多長（隨機，不公開）
 const TUG_BROADCAST_MS = 350;
 const MAX_UNDO = 40;
 const MINI_HOLD_MS = 30000; // 小遊戲結算畫面停 30 秒才自動開下一球（老闆 12/10），主持人可以先按
-const AUTO_MS = 8000; // 沒事的時候每 8 秒自動開下一球（老闆 12/10：10 改 8），號碼板上下一格畫倒數圈
+const AUTO_MS = 5000; // 沒事的時候每 5 秒自動開下一球（老闆 12/10：10 改 8；12/12：8 改 5），號碼板上下一格畫倒數圈；app.js 的 AUTO_DRAW_MS 要一致
 const MAX_TAPS_PER_MSG = 40;
 
 export class YearendRoom {

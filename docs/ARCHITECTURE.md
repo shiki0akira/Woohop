@@ -170,7 +170,7 @@ Woohop/
 | gift（交換禮物拍賣會） | 已上線（2026-12-01，8 語） | Cloudflare Workers | 聖誕特別企劃：每人一樣多的錢、手機匿名出價搶禮物；電腦／平板開房就是主畫面兼主持台，同價輪盤抽小遊戲對決；天使與惡魔兩輪玩法 2026-12-02 上線。外語名 Gift Auction／Wichtel-Auktion／プレゼント交換オークション⋯。路徑 /gift/auction/，Worker woohop-gift，首頁「特別企劃」（/specials/，取代破冰組合）主打 |
 | zhuyin（注音猜禮物） | 已上線（2026-12-07，8 語） | Cloudflare Workers | 聖誕特別企劃：活動前大家用手機出「想要的禮物」轉成注音、主辦抽題，每人照抽到的注音買禮物；聚會當天電腦投影一題一題揭曉。全部 HTTP（沒有 WebSocket），活動保留 30 天；寄信走 Gmail＋Apps Script。其他語言要另外設計玩法（拼音首字母、初聲⋯），首頁先標即將推出。路徑 /gift/zhuyin/，Worker woohop-zhuyin |
 | gift-steal（禮物爭奪戰） | 已上線（2026-12-11，8 語） | Cloudflare Workers | 聖誕特別企劃第三款（原名進階抽籤）：每人一張功能牌（搶、指定、交換、護盾、二選一、亂點鴛鴦），輪流上台抽禮物當場拆、10 秒內可以搶，同搶用小遊戲對決，不會拿到自己帶的。只用手機能玩完，也能多一台主畫面（共用 party-screen）。WebSocket＋Durable Object，3～40 人。路徑 /gift/steal/，Worker woohop-gift-steal。 |
-| yearend（賓果大亂鬥） | 已上線（2026-12-10，先只有 zh-TW） | Cloudflare Workers | 尾牙特別企劃：主持人電腦投影開球，每人手機一張 5×5 賓果卡自己蓋章；每 5 球一場小遊戲（8 種）、特殊球（幸運、交換、炸彈、洗牌…），前 1/8 自選一格；沒事每 8 秒自動開球；結算用頒獎台一級一級揭曉。WebSocket＋Durable Object，2～50 人，大螢幕共用 party-screen。路徑 /yearend/bingo/，Worker woohop-yearend |
+| yearend（賓果大亂鬥） | 已上線（2026-12-10，先只有 zh-TW） | Cloudflare Workers | 尾牙特別企劃：主持人電腦投影開球，每人手機一張 5×5 賓果卡自己蓋章；每 5 球一場小遊戲（8 種）、特殊球（幸運、交換、炸彈、洗牌…），前 1/8 自選一格；沒事每 5 秒自動開球；結算用頒獎台一級一級揭曉。WebSocket＋Durable Object，2～50 人，大螢幕共用 party-screen。路徑 /yearend/bingo/，Worker woohop-yearend |
 | web100_04_HappyBingo | 已上線 | Cloudflare Workers | 找人配對的破冰賓果，路徑 /bingo/；接法同搶答。上線時只有 zh-TW／en，2026-08-26 補齊 8 種語言 |
 | web100_05_TimeBomb | 已上線 | Cloudflare Workers | 一台手機傳著玩的定時炸彈，路徑 /bomb/；8 種語言。2026-10-23 起跟其他暖場遊戲合在 `apps/warmup` 的同一個 Worker（`woohop-warmup`）。**純前端卻走 Workers**，是第 4 節那條規則的例外，理由見下方 |
 | bamboo（竹筍竹筍蹦蹦出） | 已上線（2026-10-20） | Cloudflare Workers | 第一個不用手機的遊戲（手機只在主持人手上帶領），路徑 /bamboo/；8 種語言（zh-TW 先上，同一天補齊；遊戲名用各地類似遊戲的名稱）。接法同定時炸彈（assets-only Worker） |
