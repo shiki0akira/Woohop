@@ -75,7 +75,7 @@ export default {
         "**10 segundos para robar**: ¿te gusta? ¡A por él! Si lo quieren varios, decide un minijuego. Un Escudo puede parar el robo.",
         "**Últimas cartas**: cuando no quedan regalos, quien no haya usado su carta tiene una última oportunidad. Y a ver quién se lleva qué."
       ],
-      "tip": "Con papel y boli también funciona: prepara números y cartas, una o dos por persona bastan. Limita cada regalo a dos robos para que el juego termine."
+      "tip": "Con papel y boli también funciona: prepara números y cartas, una o dos por persona bastan. Limita cada regalo a dos robos para que el juego termine. Todas las cartas, el paso a paso para organizarlo y capturas de cada momento: [Cómo se juega a El regalo robado](guide:gift-steal-how-to-play)."
     },
     { "h2": "El mismo día: los más animados" },
     { "p": "Basta con que cada uno llegue con su regalo. Quien organiza solo lleva un par de cosas." },

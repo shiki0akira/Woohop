@@ -160,12 +160,12 @@
       "permanent": true
     },
     {
-      "source": "/:lang(zh-TW|en|de|fr|ja|ko|es|zh-CN)/guides/:slug(no-props-indoor-icebreakers|big-group-icebreakers|gift-exchange-games|gift-auction-how-to-host|gift-auction-angel-devil|gift-zhuyin-how-to-play)",
+      "source": "/:lang(zh-TW|en|de|fr|ja|ko|es|zh-CN)/guides/:slug(no-props-indoor-icebreakers|big-group-icebreakers|gift-exchange-games|gift-auction-how-to-host|gift-auction-angel-devil|gift-zhuyin-how-to-play|gift-steal-how-to-play)",
       "destination": "/:lang/guides/:slug/",
       "permanent": true
     },
     {
-      "source": "/:lang(zh-TW|en|de|fr|ja|ko|es|zh-CN)/guides/:slug(no-props-indoor-icebreakers|big-group-icebreakers|gift-exchange-games|gift-auction-how-to-host|gift-auction-angel-devil|gift-zhuyin-how-to-play)/index.html",
+      "source": "/:lang(zh-TW|en|de|fr|ja|ko|es|zh-CN)/guides/:slug(no-props-indoor-icebreakers|big-group-icebreakers|gift-exchange-games|gift-auction-how-to-host|gift-auction-angel-devil|gift-zhuyin-how-to-play|gift-steal-how-to-play)/index.html",
       "destination": "/:lang/guides/:slug/",
       "permanent": true
     },
@@ -877,7 +877,7 @@
       "destination": "/:lang/tools/:tool/index.html"
     },
     {
-      "source": "/:lang(zh-TW|en|de|fr|ja|ko|es|zh-CN)/guides/:slug(no-props-indoor-icebreakers|big-group-icebreakers|gift-exchange-games|gift-auction-how-to-host|gift-auction-angel-devil|gift-zhuyin-how-to-play)/",
+      "source": "/:lang(zh-TW|en|de|fr|ja|ko|es|zh-CN)/guides/:slug(no-props-indoor-icebreakers|big-group-icebreakers|gift-exchange-games|gift-auction-how-to-host|gift-auction-angel-devil|gift-zhuyin-how-to-play|gift-steal-how-to-play)/",
       "destination": "/:lang/guides/:slug/index.html"
     },
     {

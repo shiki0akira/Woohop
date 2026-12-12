@@ -75,7 +75,7 @@ export default {
         "**10 secondes pour voler** : il vous plaît ? Foncez ! Si plusieurs le veulent, un mini-jeu départage. Un Bouclier peut bloquer le vol.",
         "**Dernières cartes** : quand tout est tiré, chaque carte restante a une dernière chance. Puis on découvre qui repart avec quoi."
       ],
-      "tip": "Ça marche aussi avec papier et stylo : des numéros et des cartes bonus, une ou deux par personne suffisent. Limitez chaque cadeau à deux vols pour pouvoir terminer."
+      "tip": "Ça marche aussi avec papier et stylo : des numéros et des cartes bonus, une ou deux par personne suffisent. Limitez chaque cadeau à deux vols pour pouvoir terminer. Toutes les cartes, le déroulé pour l’animateur et des captures de chaque étape : [Comment jouer au Cadeau volé](guide:gift-steal-how-to-play)."
     },
     { "h2": "Le jour J : les plus animés" },
     { "p": "Il suffit que chacun arrive avec son cadeau. L’animateur prévoit juste quelques petites choses." },

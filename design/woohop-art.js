@@ -827,6 +827,24 @@
         tile(138, chars[0]) + tile(195, chars[1]) + tile(252, chars[2]) +
         gift + W.burst(318, 30, '#FFC628') + W.plus(132, 24, '#4FB59A') + W.ring(412, 34, '#F3A4FB') + W.dot(304, 104, '#FFC628', 4);
     },
+    // 禮物爭奪戰怎麼玩：中間一個跳起來的禮物，兩邊各一張功能牌（閃電＝搶、盾牌＝護盾），左右兩個人都想要（2026-12-12）
+    'gift-steal-how-to-play': function () {
+      var card = function (x, y, rot, c, icon) {
+        return '<g transform="rotate(' + rot + ' ' + (x + 22) + ' ' + (y + 30) + ')">' +
+          body('<rect x="' + x + '" y="' + y + '" width="44" height="60" rx="7"/>', '#fff', '', false) +
+          '<rect x="' + (x + 6) + '" y="' + (y + 6) + '" width="32" height="48" rx="4" fill="' + c + '"/>' + icon(x + 22, y + 30) + '</g>';
+      };
+      var bolt = function (cx, cy) { return '<path d="M' + (cx + 3) + ' ' + (cy - 15) + 'l-11 17h9l-4 13 12-18h-9z" fill="#fff" stroke="#22222c" stroke-width="2.5" stroke-linejoin="round"/>'; };
+      var shield = function (cx, cy) { return '<path d="M' + cx + ' ' + (cy - 14) + 'l12 5v8q0 10 -12 16q-12 -6 -12 -16v-8z" fill="#fff" stroke="#22222c" stroke-width="2.5" stroke-linejoin="round"/>'; };
+      var gift = body('<rect x="190" y="50" width="60" height="50" rx="5"/>', '#EE7B6A', '', false) +
+        body('<rect x="184" y="36" width="72" height="18" rx="5"/>', '#EE7B6A', '', false) +
+        '<rect x="214" y="38" width="12" height="60" fill="#FFC628"/>' + line('M220 36q-16 -18 -22 -4q-2 6 22 4q16 -18 22 -4q2 6 -22 4');
+      var motion = '<path d="M178 70h-12M180 84h-16M262 70h12M260 84h16" fill="none" stroke="#FFC628" stroke-width="4" stroke-linecap="round"/>';
+      return line('M14 118h412') + '<ellipse cx="220" cy="116" rx="26" ry="4" fill="#22222c" opacity=".15"/>' +
+        person(58, 82, 17, '#7489E6', 'happy', 'up') + person(366, 82, 17, '#4FB59A', 'grin', 'up') +
+        card(118, 38, -12, '#FF9419', bolt) + card(282, 40, 12, '#7489E6', shield) + gift + motion +
+        W.burst(160, 22, '#FFC628') + W.plus(292, 18, '#4FB59A') + W.ring(30, 30, '#F3A4FB') + W.dot(420, 40, '#FFC628', 4);
+    },
     // 30 人以上：上面一塊大螢幕顯示排名，下面兩排擠滿大家的頭，有人舉手
     'big-group-icebreakers': function () {
       var screen = body('<rect x="146" y="6" width="148" height="66" rx="8"/>', '#aebcf3') +

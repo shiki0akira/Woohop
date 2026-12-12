@@ -75,7 +75,7 @@ export default {
         "**10 Sekunden zum Klauen**: Gefällt dir eins? Zugreifen! Wollen es mehrere, entscheidet ein kurzes Minispiel. Ein Schild kann den Diebstahl abwehren.",
         "**Letzte Karten**: Sind alle Geschenke gezogen, hat jede ungenutzte Karte noch eine Chance. Dann seht ihr, wer was bekommen hat."
       ],
-      "tip": "Mit Zettel und Stift klappt es auch: Nummern und Karten vorbereiten, ein bis zwei pro Person reichen. Jedes Geschenk höchstens zweimal klauen lassen, sonst endet es nie."
+      "tip": "Mit Zettel und Stift klappt es auch: Nummern und Karten vorbereiten, ein bis zwei pro Person reichen. Jedes Geschenk höchstens zweimal klauen lassen, sonst endet es nie. Alle Karten, der Ablauf für die Spielleitung und Screenshots zu jedem Schritt: [So geht Räuberwichteln](guide:gift-steal-how-to-play)."
     },
     { "h2": "Direkt am Tag: die lautesten Spiele" },
     { "p": "Hier reicht es, wenn alle mit Geschenk auftauchen. Die Spielleitung bringt nur ein paar Kleinigkeiten mit." },

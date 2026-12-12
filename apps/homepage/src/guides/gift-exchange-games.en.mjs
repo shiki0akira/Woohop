@@ -75,7 +75,7 @@ export default {
         "**10 seconds to steal**: see one you love? Grab it. If several people go for it, a quick mini game decides. A Shield can block the steal.",
         "**Last cards**: once every gift is drawn, anyone with an unused card gets one final chance. Then see who ended up with what."
       ],
-      "tip": "Pen and paper work too: make number slips and power cards, one or two each is plenty. Cap each gift at two steals so the game can end."
+      "tip": "Pen and paper work too: make number slips and power cards, one or two each is plenty. Cap each gift at two steals so the game can end. Card-by-card rules, the host’s flow and screenshots of every step: [How to play Steal the Gift](guide:gift-steal-how-to-play)."
     },
     { "h2": "Play on the day: the loudest ones" },
     { "p": "These only need everyone to show up with a gift. The host brings a few small things." },

@@ -35,7 +35,8 @@ export const ARTICLES = [
   { slug: 'no-props-indoor-icebreakers', type: 'scene', published: '2026-11-23', updated: '2026-11-23', color: '#4FB59A', langs: await load('no-props-indoor-icebreakers') },
   { slug: 'gift-auction-how-to-host', type: 'beginner', published: '2026-12-01', updated: '2026-12-01', color: '#EE7B6A', langs: await load('gift-auction-how-to-host') },
   { slug: 'gift-auction-angel-devil', type: 'beginner', published: '2026-12-02', updated: '2026-12-02', color: '#7c5cc4', langs: await load('gift-auction-angel-devil') },
-  { slug: 'gift-exchange-games', type: 'scene', published: '2026-12-01', updated: '2026-12-11', color: '#EE7B6A', langs: await load('gift-exchange-games') },
+  { slug: 'gift-exchange-games', type: 'scene', published: '2026-12-01', updated: '2026-12-12', color: '#EE7B6A', langs: await load('gift-exchange-games') },
+  { slug: 'gift-steal-how-to-play', type: 'beginner', published: '2026-12-12', updated: '2026-12-12', color: '#FF9419', langs: await load('gift-steal-how-to-play') },
   { slug: 'gift-zhuyin-how-to-play', type: 'beginner', published: '2026-12-08', updated: '2026-12-08', color: '#4FB59A', langs: await load('gift-zhuyin-how-to-play') },
   { slug: 'big-group-icebreakers', type: 'scene', published: '2026-11-23', updated: '2026-11-23', color: '#FF9419', langs: await load('big-group-icebreakers') },
 ];
