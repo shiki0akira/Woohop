@@ -32,6 +32,7 @@ const load = async (slug) => Object.fromEntries(await Promise.all(LANGS
 // 情境主圖：依文章主題畫在 woohop-art.js 的 guideScene（鍵是 slug，新文章要畫一張）；color：主圖底色（淡淡一層）
 // 分享縮圖：node scripts/og-image.mjs guide:{slug} → og/guides/{slug}/{lang}.png（有這個檔案，文章頁的 og:image 才會用它）
 export const ARTICLES = [
+  { slug: 'yearend-party-games', type: 'scene', published: '2026-12-14', updated: '2026-12-14', color: '#FFC628', langs: await load('yearend-party-games') },
   { slug: 'no-props-indoor-icebreakers', type: 'scene', published: '2026-11-23', updated: '2026-11-23', color: '#4FB59A', langs: await load('no-props-indoor-icebreakers') },
   { slug: 'gift-auction-how-to-host', type: 'beginner', published: '2026-12-01', updated: '2026-12-01', color: '#EE7B6A', langs: await load('gift-auction-how-to-host') },
   { slug: 'gift-auction-angel-devil', type: 'beginner', published: '2026-12-02', updated: '2026-12-02', color: '#7c5cc4', langs: await load('gift-auction-angel-devil') },

@@ -845,6 +845,26 @@
         card(118, 38, -12, '#FF9419', bolt) + card(282, 40, 12, '#7489E6', shield) + gift + motion +
         W.burst(160, 22, '#FFC628') + W.plus(292, 18, '#4FB59A') + W.ring(30, 30, '#F3A4FB') + W.dot(420, 40, '#FFC628', 4);
     },
+    // 尾牙遊戲推薦：中間大螢幕上一張賓果卡（連成一條線），左邊開球的搖獎機、右邊一座獎盃，前面兩個人舉手歡呼（2026-12-14）
+    'yearend-party-games': function () {
+      var cells = '';
+      for (var r = 0; r < 3; r++) for (var c = 0; c < 4; c++) {
+        var on = r === 1 || (r === 0 && c === 2) || (r === 2 && c === 0);
+        cells += '<rect x="' + (180 + c * 22) + '" y="' + (18 + r * 18) + '" width="18" height="14" rx="3" fill="' + (on ? '#EE7B6A' : '#ffeec8') + '"/>';
+      }
+      var screen = body('<rect x="164" y="6" width="120" height="76" rx="8"/>', '#fff', '', false) + cells + line('M224 82v10');
+      var cage = body('<circle cx="86" cy="48" r="26"/>', '#fff', '', false) +
+        W.dot(76, 54, '#FFC628', 6) + W.dot(92, 58, '#4FB59A', 6) + W.dot(86, 42, '#7489E6', 6) +
+        body('<rect x="72" y="74" width="28" height="12" rx="3"/>', '#EE7B6A', '', false);
+      var ball = body('<circle cx="122" cy="96" r="11"/>', '#FFC628', '', false) +
+        '<text x="122" y="101" text-anchor="middle" font-size="12" font-weight="900" fill="#22222c" font-family="sans-serif">7</text>';
+      var cup = body('<path d="M338 34h40v14q0 20 -20 22q-20 -2 -20 -22z"/>', '#FFC628', '', false) +
+        line('M338 40q-12 0 -10 10q2 8 12 8M378 40q12 0 10 10q-2 8 -12 8') +
+        body('<rect x="352" y="70" width="12" height="12"/>', '#FFC628', '', false) + body('<rect x="342" y="82" width="32" height="10" rx="2"/>', '#9a6b3f', '', false);
+      return line('M14 118h412') + screen + cage + ball + cup +
+        person(190, 100, 14, '#7489E6', 'happy', 'up') + person(262, 100, 14, '#4FB59A', 'grin', 'up') +
+        W.burst(310, 20, '#FFC628') + W.plus(140, 22, '#4FB59A') + W.ring(30, 30, '#F3A4FB') + W.dot(414, 96, '#EE7B6A', 4);
+    },
     // 30 人以上：上面一塊大螢幕顯示排名，下面兩排擠滿大家的頭，有人舉手
     'big-group-icebreakers': function () {
       var screen = body('<rect x="146" y="6" width="148" height="66" rx="8"/>', '#aebcf3') +
