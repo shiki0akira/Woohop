@@ -732,3 +732,20 @@ a.feature-link .xd-trees { right: auto; left: 30px; } /* 按鈕移到右下角�
   }
   .fdrop-clear[hidden] { display: none; }
   .fdrop-clear svg { width: 16px; height: 16px; }
+
+/*
+ * 玩法頁最下面的「你可能也會喜歡」（chrome.mjs 的 relatedGames，2026-12-14）
+ * 放在窄欄的 main 外面，跟找遊戲頁一樣寬（1080px）：寬螢幕一排四張；
+ * 手機改成橫向一列用滑的，不會一張疊一張把頁面拉很長。
+ */
+.related-games { width: min(1080px, calc(100% - 32px)); margin: 8px auto 0; padding: 32px 0 56px; }
+.related-games h2 { margin: 0 0 16px; font-size: 24px; }
+.related-games .game-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 900px) {
+  .related-games .game-grid {
+    display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory;
+    margin: 0 -16px; padding: 0 16px 6px; scroll-padding: 0 16px; scrollbar-width: none;
+  }
+  .related-games .game-grid::-webkit-scrollbar { display: none; }
+  .related-games .game-grid > * { flex: 0 0 min(280px, 78vw); scroll-snap-align: start; }
+}

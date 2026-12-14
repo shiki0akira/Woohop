@@ -379,5 +379,12 @@
   const today = new Date().toISOString().slice(0, 10);
   document.querySelectorAll('[data-new-until]').forEach(el => { el.hidden = today > el.dataset.newUntil; });
 
+  /* ================= 玩法頁的「你可能也會喜歡」：爬蟲版的純文字連結換成遊戲卡（chrome.mjs 的 relatedGames） ================= */
+  document.querySelectorAll('.related-games [data-games]').forEach(grid => {
+    const games = grid.getAttribute('data-games').split(',').map(k => GAMES.find(g => g.key === k)).filter(Boolean);
+    if (games.length) grid.innerHTML = games.map(card).join('');
+    grid.addEventListener('click', e => { const a = e.target.closest('a.game'); if (a) track('related_game_click', { from: window.WOOHOP.page, to: a.dataset.key }); });
+  });
+
   window.Site = { GAMES, card, artSvg, finder, nav, track, fmt, esc, pageUrl };
 })();

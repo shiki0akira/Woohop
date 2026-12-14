@@ -30,7 +30,7 @@ import { SLOT, checkSlot } from '../../homepage/src/slot-prompts.mjs';
 // Woohop 全站共用的導覽列、頁尾與樣式：唯一來源在首頁（apps/homepage），build 時直接拿來用，
 // 改首頁那份就是全站一起改。樣式與程式複製進 dist/{遊戲}/woohop/，跟遊戲一起部署（不跨網域引用）
 import { STRINGS as SITE_STRINGS } from '../../homepage/src/locales.mjs';
-import { navbar, footer, gameBar, THEME_HEAD } from '../../homepage/src/chrome.mjs';
+import { navbar, footer, gameBar, THEME_HEAD, relatedGames } from '../../homepage/src/chrome.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const shared = join(root, 'shared');
@@ -44,6 +44,7 @@ const RAW_TOKENS = new Set([
   'gameBarHtml',
   'woohopHeader',
   'woohopFooter',
+  'relatedGamesHtml',
   'woohopJson',
   'hreflang',
   'stringsJson',
@@ -238,6 +239,8 @@ function tokensFor(ctx, game, lang, page, pagePath, assetVersion) {
     // 全站導覽列與頁尾。遊戲代號不是首頁的分頁，所以導覽列不會標任何一項為目前頁面
     woohopHeader: navbar(SITE_STRINGS[lang], lang, id, langHref),
     woohopFooter: footer(SITE_STRINGS[lang], lang, id, langHref),
+    // 玩法頁最下面的「你可能也會喜歡」（chrome.mjs 的 RELATED 有列的遊戲才有，其他是空字串）
+    relatedGamesHtml: relatedGames(SITE_STRINGS[lang], lang, id),
     // 給 site.js（導覽列互動）用的當頁文案；遊戲頁的 page_view 由 app.js 依畫面送
     // 規則頁沒有畫面切換，交給 site.js 載入時送
     woohopJson: toScriptJson({ lang, page: id, t: SITE_STRINGS[lang], langs: LANGS, ownPageView: !page.dir }),

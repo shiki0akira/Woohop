@@ -5,7 +5,8 @@
 // （home / games / specials / guides，遊戲頁傳別的值就不標）；
 // langHref(l) 是語言選單裡每個語言要連去的網址（預設是首頁同一頁的其他語言）。
 
-import { LANGS, LANG_NAMES } from './locales.mjs';
+import { readFileSync } from 'node:fs';
+import { LANGS, LANG_NAMES, gameInLang } from './locales.mjs';
 
 // tools 是「桌遊助手」總覽（阿瓦隆＋小工具，2026-10-22），下面三頁是小工具
 export const PAGES = {
@@ -163,4 +164,61 @@ export function gameBar(s, lang, opts) {
       <div class="grabber"></div>
       <div class="sheet-list">${links.map(([t, h]) => `<a class="btn btn-secondary btn-block" href="${h}">${esc(t)}</a>`).join('')}<a class="btn btn-ghost btn-block nav-report" href="${report}">${ICON_REPORT}${esc(s.reportIssue)}</a></div>
     </dialog>`;
+}
+
+/*
+ * 玩法頁最下面的「你可能也會喜歡」（2026-12-14）。
+ * 靜態輸出純文字連結給爬蟲（內部連結），site.js 載入後換成首頁同款的遊戲卡（data-games）。
+ *
+ * 推薦自動算分（老闆 12/14 定）：遊戲資料只有一份，就是 assets/site.js 的 GAMES，這裡建置時直接讀那段文字，
+ * 不另外抄一份。分數：手機一樣 +4、類型一樣 +3、用途每重疊一個 +1、人數範圍重疊 +0～2、一局時間差 5 分內 +1；
+ * 上線 30 天內的新遊戲 +2.5（以建置那天算，新遊戲上線後重新部署的遊戲頁就會推它）；同分照 RANK（熱門）排。
+ * 桌遊（阿瓦隆）不推。RELATED 可以手動指定某個遊戲的推薦，寫了就排在最前面、剩下的位置照分數補。
+ */
+export const RELATED = {};
+const RELATED_COUNT = 4;
+const NEW_DAYS = 30;
+const SITE_JS = readFileSync(new URL('../assets/site.js', import.meta.url), 'utf8');
+const between = (a, b) => { const i = SITE_JS.indexOf(a); const j = SITE_JS.indexOf(b, i); if (i < 0 || j < 0) throw new Error('chrome.mjs 讀不到 site.js 的 ' + a); return SITE_JS.slice(i + a.length, j); };
+export const GAME_META = new Function('return [' + between('const GAMES = [', '].map(') + ']')();
+const RANK_KEYS = new Function('return [' + between('const RANK = [', '];') + ']')();
+const rankOf = (k) => (RANK_KEYS.includes(k) ? RANK_KEYS.indexOf(k) : RANK_KEYS.length);
+
+export function relatedKeys(id, lang, today = new Date()) {
+  const me = GAME_META.find((g) => g.key === id);
+  if (!me) return [];
+  const ok = (g) => g.key !== id && !g.boardgame && !g.soon && gameInLang(g.key, lang);
+  const isNew = (g) => g.added && (today - new Date(g.added)) / 864e5 <= NEW_DAYS;
+  const score = (g) => {
+    let s = 0;
+    if (g.phones === me.phones) s += 4;
+    if (g.type && g.type === me.type) s += 3;
+    s += g.purpose.filter((p) => me.purpose.includes(p)).length;
+    const lo = Math.max(g.players[0], me.players[0]), hi = Math.min(g.players[1], me.players[1]);
+    if (hi >= lo) s += 2 * (hi - lo + 1) / (Math.min(g.players[1] - g.players[0], me.players[1] - me.players[0]) + 1);
+    if (Math.abs(g.minutes - me.minutes) <= 5) s += 1;
+    if (isNew(g)) s += 2.5;
+    return s;
+  };
+  const manual = (RELATED[id] || []).filter((k) => GAME_META.some((g) => g.key === k && ok(g)));
+  const auto = GAME_META.filter((g) => ok(g) && !manual.includes(g.key))
+    .map((g) => ({ k: g.key, s: score(g) }))
+    .sort((a, b) => b.s - a.s || rankOf(a.k) - rankOf(b.k))
+    .map((x) => x.k);
+  return [...manual, ...auto].slice(0, RELATED_COUNT);
+}
+
+const RELATED_HEADING = {
+  'zh-TW': '你可能也會喜歡', en: 'You might also like', de: 'Das könnte dir auch gefallen', fr: 'Vous aimerez aussi',
+  ja: 'こちらもおすすめ', ko: '이런 게임도 있어요', es: 'También te puede gustar', 'zh-CN': '你可能也会喜欢',
+};
+const relatedUrl = (lang, key) => (key === 'avalon' ? `/avalon/${lang}` : key === 'gift-auction' ? `/gift/auction/${lang}/` : key === 'gift-zhuyin' ? `/gift/zhuyin/${lang}/` : key === 'gift-steal' ? `/gift/steal/${lang}/` : key === 'yearend-bingo' ? `/yearend/bingo/${lang}/` : `/${key}/${lang}/`);
+export function relatedGames(s, lang, id) {
+  const keys = relatedKeys(id, lang).filter((k) => s.games[k]);
+  if (!keys.length) return '';
+  const links = keys.map((k) => `<a class="game" href="${relatedUrl(lang, k)}"><h3>${esc(s.games[k][0])}</h3><p>${esc(s.games[k][1])}</p></a>`).join('');
+  return `<section class="related-games">
+        <h2>${esc(RELATED_HEADING[lang] || RELATED_HEADING.en)}</h2>
+        <div class="game-grid" data-games="${keys.join(',')}">${links}</div>
+      </section>`;
 }

@@ -28,7 +28,7 @@ import { AVATARS } from '../app/avatars.js';
 // Woohop 全站共用的導覽列、頁尾、遊戲內頂欄與樣式：唯一來源在首頁（apps/homepage），build 時直接拿來用，
 // 改首頁那份就是全站一起改。樣式與程式複製進 dist/lineup/woohop/，跟這個遊戲一起部署（不跨網域引用）
 import { STRINGS as SITE_STRINGS } from '../../homepage/src/locales.mjs';
-import { navbar, footer, gameBar, THEME_HEAD } from '../../homepage/src/chrome.mjs';
+import { navbar, footer, gameBar, THEME_HEAD, relatedGames } from '../../homepage/src/chrome.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
@@ -40,6 +40,7 @@ const SITE_ASSET_FILES = ['woohop.css', 'site.css', 'game.css', 'woohop-art.js',
 const RAW_TOKENS = new Set([
   'woohopHeader',
   'woohopFooter',
+  'relatedGamesHtml',
   'woohopJson',
   'gameBarHtml',
   'heroTitleHtml',
@@ -170,6 +171,8 @@ function tokensFor(lang, page, assetVersion) {
     // 語言選單連到「這個遊戲同一頁」的其他語言
     woohopHeader: navbar(SITE_STRINGS[lang], lang, 'lineup', (l) => pagePath(l, page)),
     woohopFooter: footer(SITE_STRINGS[lang], lang, 'lineup', (l) => pagePath(l, page)),
+    // 玩法頁最下面的「你可能也會喜歡」（chrome.mjs 的 relatedGames，自動算分）
+    relatedGamesHtml: relatedGames(SITE_STRINGS[lang], lang, 'lineup'),
     // 給 site.js（導覽互動）用的當頁文案；遊戲頁的 page_view 由 app.js 依畫面送，玩法頁交給 site.js
     woohopJson: toScriptJson({ lang, page: 'lineup', t: SITE_STRINGS[lang], langs: LANGS, ownPageView: !page.dir }),
     // 遊戲內頂欄（全站共用，見 apps/homepage/src/chrome.mjs 的 gameBar）

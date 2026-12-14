@@ -48,6 +48,7 @@
 - [ ] `apps/feedback/src/feedback.js` 的 `GAMES`（聯絡表單「跟哪個遊戲有關」），要部署 feedback Worker
 - [ ] 改了 `assets/` 的檔案就換 `prerender.js` 的 `ASSET_VERSION`
 - [ ] 改了 `scripts/og-image.mjs` 的 `TARGETS`（見下一段）
+- [ ] 玩法頁的「你可能也會喜歡」：新遊戲的 `app/rules.html` 在 `</main>` 後面放 `{{relatedGamesHtml}}`；房間型的 build 還要 import `relatedGames`、把 `relatedGamesHtml` 加進 `RAW_TOKENS`、token 寫 `relatedGames(SITE_STRINGS[lang], lang, '{GAMES 的 key}')`（照抄 `apps/yearend/scripts/build.js`）。推薦是建置時自動算分，**其他遊戲要重新部署才會推到這個新遊戲**（見第 5 段第 2 步，新遊戲 30 天內有加分）
 - [ ] `node scripts/prerender.js` 跑過，`dist/zh-TW/games/index.html` 找得到新遊戲名
 
 ## 4. 插圖與分享縮圖
@@ -60,7 +61,7 @@
 ## 5. 部署順序
 
 1. **遊戲的 Worker 先上**（暖場：`cd apps/warmup && npm run deploy`；房間型：`cd apps/{代號} && npm run deploy`，第一次會建出新 Worker）
-2. 共用檔（`apps/homepage/assets` 的 css／js、`chrome.mjs`）有改到的話，**每個會複製它們的遊戲都要重新部署**：`apps/warmup`、`buzzer`、`match`、`bingo`（新的房間型也算）
+2. 共用檔（`apps/homepage/assets` 的 css／js、`chrome.mjs`）有改到的話，**每個會複製它們的遊戲都要重新部署**：`apps/warmup`、`buzzer`、`match`、`bingo`、`lineup`、`sneaky-artist`、`truths`、`gift`、`gift-steal`、`zhuyin`、`yearend`（新的房間型也算）。**加了新遊戲也要全部重新部署一次**，其他遊戲玩法頁的「你可能也會喜歡」才會算進它
 3. 有改聯絡表單就部署 `apps/feedback`
 4. 最後才 `git push origin main`：首頁靠 Vercel 自動部署，代理規則要等 Worker 已經在了才指得過去
 5. 用 `npx wrangler deployments list` 看每個 Worker 的最新部署時間是不是今天
