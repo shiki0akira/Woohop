@@ -172,6 +172,7 @@ export default {
     { "h2": "FAQ" },
     {
       "faq": [
+        ["What is a Christmas gift auction game?", "Everyone gets the same play money and bids on wrapped gifts one at a time; the highest bid takes the gift. It’s also called a Secret Santa auction. Gift Auction runs it on phones, so there’s no play money to print."],
         ["Can we do a gift exchange online?", "Yes. Gift Auction runs in the browser, no app needed. On a video call, the host shares their screen and everyone joins on their phone with the room code. After the auction, mail each gift to its winner."],
         ["How do we run a gift exchange with 30+ people?", "Drawing numbers is fastest. For something lively where every gift gets seen, use Gift Auction — everyone bids on their phone, up to 40 players. White Elephant drags with big groups; split into two or three circles."],
         ["How do we make sure nobody gets their own gift?", "Remove your own number when drawing, or draw names instead. In the Left-Right story, swap with a neighbor. In Gift Auction you can't bid on your own gift, and if it's the last one left, a wheel swaps it with someone else."],

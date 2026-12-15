@@ -274,7 +274,7 @@ export default {
   rulesSeoTitle: "Le Cadeau volé, règles du jeu : 6 cartes action, vol et bouclier - Woohop",
   rulesSeoDesc: "Les règles du Cadeau volé, l'échange de cadeaux avec cartes action : Vol, Don, Échange, Bouclier, Double tirage et Entremetteur, que faire quand plusieurs personnes volent en même temps, un texte à lire par l'animateur et les questions fréquentes.",
   rulesHeading: "Comment jouer au Cadeau volé",
-  rulesIntro: "D'habitude, une fois le cadeau tiré, c'est fini. Ici, chacun a en plus une carte action : le cadeau est ouvert sur-le-champ, puis donné, échangé ou volé la seconde d'après. Ne vous attachez pas trop vite !",
+  rulesIntro: "D'habitude, une fois le cadeau tiré, c'est fini. Ici, chacun a en plus une carte action : le cadeau est ouvert sur-le-champ, puis donné, échangé ou volé la seconde d'après. Ne vous attachez pas trop vite ! C’est le vol de cadeau (le « Secret Santa voleur », ou éléphant blanc), avec des cartes action et les téléphones qui gèrent les tours.",
   rulesFacts: [
     [
       "Joueurs",

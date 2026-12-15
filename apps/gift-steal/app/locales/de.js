@@ -274,7 +274,7 @@ export default {
   rulesSeoTitle: "Räuberwichteln Regeln: 6 Aktionskarten, Klauen & Schild einfach erklärt - Woohop",
   rulesSeoDesc: "Die Regeln für Räuberwichteln mit Aktionskarten: was Klauen, Weitergeben, Tauschen, Schild, Zwei zur Wahl und Verkuppeln können, was passiert, wenn mehrere gleichzeitig klauen, dazu ein Text zum Vorlesen und häufige Fragen.",
   rulesHeading: "So geht Räuberwichteln",
-  rulesIntro: "Beim normalen Wichteln ist nach dem Ziehen Schluss. Hier hat jeder noch eine Aktionskarte: Die Geschenke werden sofort ausgepackt und dann weitergegeben, getauscht oder eine Sekunde später geklaut. Freu dich also nicht zu früh!",
+  rulesIntro: "Beim normalen Wichteln ist nach dem Ziehen Schluss. Hier hat jeder noch eine Aktionskarte: Die Geschenke werden sofort ausgepackt und dann weitergegeben, getauscht oder eine Sekunde später geklaut. Freu dich also nicht zu früh! Also Räuberwichteln mit Aktionskarten – ganz ohne Würfel, die Handys übernehmen die Reihenfolge.",
   rulesFacts: [
     [
       "Personen",

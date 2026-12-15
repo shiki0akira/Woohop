@@ -329,7 +329,7 @@ export default {
   rulesSeoTitle: 'Règles des Enchères de cadeaux : déroulé, consignes, duels et conseils d\'animation - Woohop',
   rulesSeoDesc: 'Toutes les règles des enchères de cadeaux : afficher la salle au projecteur, deux styles de présentation (Sur scène, Indice secret), les consignes, les enchères anonymes sur téléphone, les duels en cas d\'égalité, que faire si votre propre cadeau reste, le mode Ange et Démon en deux manches — plus un texte pour l\'animateur et une FAQ.',
   rulesHeading: 'Comment jouer aux Enchères de cadeaux',
-  rulesIntro: 'Un échange de cadeaux, ce n\'est pas forcément un tirage au sort ! Aux enchères, chacun reçoit autant de jetons, les cadeaux sont présentés puis mis en vente un par un, et on enchérit anonymement depuis son téléphone. Dépensez avec sagesse : une fois un cadeau remporté, on n\'enchérit plus, et celui qui vous fait envie n\'est peut-être pas encore passé.',
+  rulesIntro: 'Un échange de cadeaux, ce n\'est pas forcément un tirage au sort ! Aux enchères, chacun reçoit autant de jetons, les cadeaux sont présentés puis mis en vente un par un, et on enchérit anonymement depuis son téléphone. Dépensez avec sagesse : une fois un cadeau remporté, on n\'enchérit plus, et celui qui vous fait envie n\'est peut-être pas encore passé. Le principe des enchères de Noël, sans billets de jeu à imprimer.',
   rulesFacts: [
     ['Joueurs', '3 à 40, idéal entre 8 et 20'],
     ['Durée', '20 à 40 minutes'],

@@ -197,6 +197,7 @@ export default {
     },
     {
       "faq": [
+        ["¿Es lo mismo que el amigo invisible robado?", "Casi. La base es la del amigo invisible robado (amigo secreto robado o elefante blanco): abrir un regalo nuevo o robar uno. El regalo robado añade cartas de acción, y el móvil se encarga del orden y de la cuenta atrás."],
         [
           "¿Hace falta proyector?",
           "No. Toda la partida se puede jugar solo con móviles, también quien organiza. Una pantalla grande añade letras grandes, animaciones y música."

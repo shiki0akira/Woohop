@@ -274,7 +274,7 @@ export default {
   rulesSeoTitle: "Cómo se juega a El regalo robado: 6 cartas de acción, robos y escudo - Woohop",
   rulesSeoDesc: "Reglas de El regalo robado, un intercambio de regalos con cartas de acción al estilo del elefante blanco: qué hacen Robar, Regalar, Cambiar, Escudo, Dos a elegir y Celestina, qué pasa si varias personas roban a la vez, un texto para quien organiza y preguntas frecuentes.",
   rulesHeading: "Cómo se juega a El regalo robado",
-  rulesIntro: "En un intercambio normal, en cuanto sacas el regalo se acaba todo. Aquí cada uno tiene además una carta de acción: el regalo se abre en el momento y se puede dar, cambiar o robar un segundo después. ¡No te encariñes demasiado pronto!",
+  rulesIntro: "En un intercambio normal, en cuanto sacas el regalo se acaba todo. Aquí cada uno tiene además una carta de acción: el regalo se abre en el momento y se puede dar, cambiar o robar un segundo después. ¡No te encariñes demasiado pronto! Es el clásico amigo invisible robado (o amigo secreto robado, también llamado elefante blanco), pero con cartas de acción y el móvil llevando los turnos.",
   rulesFacts: [
     [
       "Personas",

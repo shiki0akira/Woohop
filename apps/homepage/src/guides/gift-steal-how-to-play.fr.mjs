@@ -197,6 +197,7 @@ export default {
     },
     {
       "faq": [
+        ["Est-ce le même jeu que le vol de cadeau ?", "Presque. La base est celle du vol de cadeau (Secret Santa voleur, éléphant blanc) : ouvrir un nouveau cadeau ou en voler un. Le Cadeau volé ajoute des cartes action, et les téléphones gèrent l’ordre et le compte à rebours."],
         [
           "Faut-il un projecteur ?",
           "Non. Toute la partie se joue sur téléphones, y compris pour l’animateur. Un grand écran ajoute de gros textes, des animations et de la musique."

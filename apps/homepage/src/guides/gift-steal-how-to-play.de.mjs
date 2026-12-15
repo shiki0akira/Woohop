@@ -197,6 +197,7 @@ export default {
     },
     {
       "faq": [
+        ["Ist das dasselbe wie Räuberwichteln?", "Im Kern ja: ein neues Geschenk auspacken oder eins klauen. Dazu kommen Aktionskarten, und statt Würfeln wie beim Würfelwichteln regeln die Handys Reihenfolge und Countdown."],
         [
           "Brauchen wir einen Beamer?",
           "Nein. Ihr könnt das ganze Spiel nur mit Handys spielen, auch die Spielleitung. Ein großer Bildschirm bringt große Schrift, Animationen und Musik dazu."

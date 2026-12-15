@@ -329,7 +329,7 @@ export default {
   rulesSeoTitle: 'How to Play Gift Auction: Rules, Intro Prompts, Tie Duels & Hosting Tips - Woohop',
   rulesSeoDesc: 'Full rules for the gift exchange auction: putting the room on a projector, the two intro styles (Show & Tell, Secret Clues), the prompts, anonymous phone bidding, tie-breaker duels, what happens if your own gift is left over, the two-round Angel & Devil mode — plus a script for the host and FAQs.',
   rulesHeading: 'How to play Gift Auction',
-  rulesIntro: 'A gift exchange doesn\'t have to be a random draw! In the auction, everyone gets the same play money, gifts are introduced and auctioned one by one, and everyone bids anonymously from their own phone. Spend wisely: once you win a gift you can\'t bid again, and the one you really want might still be coming.',
+  rulesIntro: 'A gift exchange doesn\'t have to be a random draw! In the auction, everyone gets the same play money, gifts are introduced and auctioned one by one, and everyone bids anonymously from their own phone. Spend wisely: once you win a gift you can\'t bid again, and the one you really want might still be coming. Also known as a Christmas gift auction game or Secret Santa auction — no printed play money needed.',
   rulesFacts: [
     ['Players', '3–40, best with 8–20'],
     ['Time', '20–40 minutes'],

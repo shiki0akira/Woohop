@@ -274,7 +274,7 @@ export default {
   rulesSeoTitle: "How to Play Steal the Gift: 6 Action Cards, Stealing & Shield Rules - Woohop",
   rulesSeoDesc: "Full rules for Steal the Gift, a White Elephant–style exchange with action cards: what Steal, Give Away, Swap, Shield, Double Draw and Meddler do, what happens when several people steal at once, plus a script for the host and an FAQ.",
   rulesHeading: "How to play Steal the Gift",
-  rulesIntro: "Most gift exchanges are over once you've drawn. Here everyone also holds an action card: gifts are unwrapped on the spot, then given away, swapped, or stolen a second later. Don't get attached to anything!",
+  rulesIntro: "Most gift exchanges are over once you've drawn. Here everyone also holds an action card: gifts are unwrapped on the spot, then given away, swapped, or stolen a second later. Don't get attached to anything! It’s a White Elephant (also called Yankee Swap or Dirty Santa) with action cards, and the phones keep track of whose turn it is.",
   rulesFacts: [
     [
       "Players",

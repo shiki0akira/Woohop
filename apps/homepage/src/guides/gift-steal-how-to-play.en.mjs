@@ -197,6 +197,7 @@ export default {
     },
     {
       "faq": [
+        ["Is this the same as White Elephant?", "Close. At heart it’s a White Elephant (Yankee Swap / Dirty Santa): open a new gift or steal one. Steal the Gift adds action cards, and the phones handle the order and countdowns."],
         [
           "Do we need a projector?",
           "No. You can play the whole game on phones, and the host runs it from a phone too. A big screen adds large text, animation and music."

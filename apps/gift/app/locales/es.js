@@ -329,7 +329,7 @@ export default {
   rulesSeoTitle: 'Cómo jugar a la Subasta de regalos: reglas, consignas, duelos y consejos - Woohop',
   rulesSeoDesc: 'Reglas completas de la subasta de regalos: proyectar la sala, dos estilos de presentación (Al escenario, Pista secreta), las consignas, pujar en secreto desde el móvil, duelos de empate, qué pasa si sobra tu propio regalo, el modo Ángel y Demonio en dos rondas, más un texto para quien organiza y preguntas frecuentes.',
   rulesHeading: 'Cómo se juega a la Subasta de regalos',
-  rulesIntro: '¡Un intercambio de regalos no tiene por qué ser un sorteo! En la subasta, todos reciben las mismas monedas, los regalos se presentan y se subastan uno a uno, y se puja en secreto desde el propio móvil. Gasta con cabeza: en cuanto ganas un regalo ya no pujas más, y el que de verdad quieres puede que aún no haya salido.',
+  rulesIntro: '¡Un intercambio de regalos no tiene por qué ser un sorteo! En la subasta, todos reciben las mismas monedas, los regalos se presentan y se subastan uno a uno, y se puja en secreto desde el propio móvil. Gasta con cabeza: en cuanto ganas un regalo ya no pujas más, y el que de verdad quieres puede que aún no haya salido. Como una subasta de regalos de Navidad, pero sin billetes de mentira que imprimir.',
   rulesFacts: [
     ['Personas', 'De 3 a 40, mejor entre 8 y 20'],
     ['Duración', '20 a 40 minutos'],
