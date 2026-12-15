@@ -134,6 +134,7 @@ export default {
     { "h2": "Frequently asked questions" },
     {
       "faq": [
+        ["Can I draw my own wish?", "No. When the host runs the draw, everyone is placed in a circle and each person gets someone else’s wish — nobody draws their own, and no wish goes to two people."],
         ["How many people can play Gift Initials?", "3 to 40. With a big group the party-day reveal takes longer — about 2–3 minutes per gift."],
         ["Does everyone have to leave an email?", "No. After the draw, the host posts a “see your clue” link in the group; open it on the same phone you used to make your wish to see what to buy. If you leave an email, your clue comes straight to your inbox, and the results after the party."],
         ["How long is the event kept?", "30 days from when it’s created. On party day, just open your host link and start the reveal — no need to set it up again."],

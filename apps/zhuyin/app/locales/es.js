@@ -217,6 +217,7 @@ export default {
     ['Duración', 'Pedidos antes + 2–3 minutos por regalo en la fiesta'],
     ['Necesitas', 'Un regalo por persona y un ordenador para la pantalla grande'],
     ['Móviles', 'Uno por persona (pedir el regalo y ver tu pista)'],
+    ["Sorteo", "Nadie saca su propio deseo: la asignación es automática"],
   ],
   rulesHowHeading: 'Cómo se juega',
   rulesHowSteps: [

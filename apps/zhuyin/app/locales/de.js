@@ -217,6 +217,7 @@ export default {
     ['Dauer', 'Wünsche vorab + 2–3 Minuten pro Geschenk am Fest'],
     ['Ihr braucht', 'Ein Geschenk pro Person und einen Computer für den großen Bildschirm'],
     ['Handys', 'Eins pro Person (Wunsch eintragen, Rätsel ansehen)'],
+    ["Auslosung", "Niemand zieht den eigenen Wunsch – die Zuteilung ist automatisch"],
   ],
   rulesHowHeading: 'Spielablauf',
   rulesHowSteps: [

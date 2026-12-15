@@ -287,7 +287,8 @@ export default {
     [
       "Ihr braucht",
       "Pro Person ein verpacktes Geschenk und ein Handy; für den Beamer einen Laptop"
-    ]
+    ],
+    ["Eigenes Geschenk", "Niemand bekommt sein eigenes Geschenk zurück"],
   ],
   rulesHowHeading: "Ablauf",
   rulesHowSteps: [

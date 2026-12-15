@@ -129,6 +129,7 @@ export default {
     { "h2": "Häufige Fragen" },
     {
       "faq": [
+        ["Kann ich mein eigenes Geschenk bekommen?", "Nein. Auf das eigene Geschenk kann man nicht bieten. Bleibt am Ende nur das eigene übrig, entscheidet ein Glücksrad, mit wem getauscht wird – niemand nimmt sein eigenes Geschenk mit nach Hause."],
         ["Brauchen wir einen Beamer?", "Nein. Es geht auch nur mit Handys: Die Spielleitung öffnet den Raum am Handy, das ebenfalls Zurück und Weiter hat. Mit großem Bildschirm macht es aber mehr Spaß."],
         ["Geht das auch online?", "Ja. Im Videocall teilt die Spielleitung den großen Bildschirm, alle treten mit dem Raumcode am Handy bei. Nach der Auktion werden die Geschenke an die Gewinner verschickt. Online passt „Geheimtipp“ besser, weil niemand auftreten muss."],
         ["Klappt es auch in kleiner Runde?", "Ab 4 Personen. Mit wenigen Leuten gibt es weniger Geschenke zum Bieten; dann macht „Auf die Bühne“ meist mehr Spaß."],

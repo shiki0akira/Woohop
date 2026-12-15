@@ -217,6 +217,7 @@ export default {
     ['Time', 'Wishes beforehand + 2–3 minutes per gift on the day'],
     ['You need', 'One gift per person and a computer that can show on a big screen'],
     ['Phones', 'One each (to write a wish and see your clue)'],
+    ["The draw", "Nobody draws their own wish — pairing is automatic"],
   ],
   rulesHowHeading: 'How to play',
   rulesHowSteps: [

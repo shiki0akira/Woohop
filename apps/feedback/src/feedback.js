@@ -41,13 +41,14 @@ export function validate(body) {
   if (!type) return { ok: false, error: 'type' };
   if (message.length < MESSAGE_MIN || message.length > MESSAGE_MAX) return { ok: false, error: 'message' };
   if (email && !EMAIL_RE.test(email)) return { ok: false, error: 'email' };
-  // 外站要連結的推銷信（2026-12 收到好幾封德文／英文）：內容帶外站網址又沒留信箱，就不寄
-  if (!email && EXTERNAL_LINK_RE.test(message)) return { ok: true, skip: 'external-link' };
+  // 外站要連結的推銷信（2026-12 收到好幾封德文／英文）：內容帶外站網址又沒留信箱。
+  // 老闆想看別人在做什麼，所以照寄，只在主旨標【疑似廣告】，讀信時再過濾
+  const suspect = !email && EXTERNAL_LINK_RE.test(message);
 
   return {
     ok: true,
     data: {
-      type, game, message, email,
+      type, game, message, email, suspect,
       lang: LANGS.includes(body.lang) ? body.lang : '',
       // 從哪一頁點進來的（只收本站路徑），回報問題時知道是哪一頁
       from: typeof body.from === 'string' && /^\/[\w\-./]*$/.test(body.from) ? body.from.slice(0, 200) : '',
@@ -70,7 +71,7 @@ const header = (text) => `=?UTF-8?B?${b64(text).replace(/\r\n/g, '')}?=`;
  */
 export function buildMime(data, { from, to, ua = '', now = new Date(), id = crypto.randomUUID() }) {
   const label = TYPE_LABEL[data.type];
-  const subject = `[Woohop ${label}]${data.game ? ` ${data.game}` : ''} ${data.message.replace(/\s+/g, ' ').slice(0, 40)}`;
+  const subject = `${data.suspect ? '【疑似廣告】' : ''}[Woohop ${label}]${data.game ? ` ${data.game}` : ''} ${data.message.replace(/\s+/g, ' ').slice(0, 40)}`;
   const body = [
     `類型：${label}`,
     `遊戲：${data.game || '（沒選）'}`,

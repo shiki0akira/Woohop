@@ -287,7 +287,8 @@ export default {
     [
       "准备",
       "每人一件包好的礼物、一部手机；想投屏的话加一台电脑"
-    ]
+    ],
+    ["自己的礼物", "保证不会拿回自己带的礼物"],
   ],
   rulesHowHeading: "怎么玩",
   rulesHowSteps: [

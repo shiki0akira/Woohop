@@ -134,6 +134,7 @@ export default {
     { "h2": "Questions fréquentes" },
     {
       "faq": [
+        ["Est-ce que je peux tirer mon propre vœu ?", "Non. Au tirage, tout le monde est placé en cercle et chacun reçoit le vœu de quelqu’un d’autre : personne ne tire le sien, et aucun vœu n’est attribué deux fois."],
         ["Combien de personnes peuvent jouer à Initiales cadeau ?", "De 3 à 40. Avec un grand groupe, la révélation prend plus de temps : environ 2 à 3 minutes par cadeau."],
         ["Faut-il obligatoirement laisser un e-mail ?", "Non. Après le tirage, l’organisateur envoie un lien « voir ma devinette » dans le groupe ; ouvrez-le sur le téléphone avec lequel vous avez fait votre vœu. Avec un e-mail, la devinette arrive directement dans votre boîte, et le résultat après la fête."],
         ["Combien de temps l’événement est-il conservé ?", "30 jours après sa création. Le jour J, il suffit d’ouvrir le lien organisateur pour lancer la révélation, sans rien recréer."],

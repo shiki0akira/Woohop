@@ -129,6 +129,7 @@ export default {
     { "h2": "Preguntas frecuentes" },
     {
       "faq": [
+        ["¿Me puede tocar mi propio regalo?", "No. No se puede pujar por el regalo que trajiste y, si al final solo queda el tuyo, una ruleta decide con quién cambiarlo: nadie se lleva a casa su propio regalo."],
         ["¿Hace falta proyector?", "No. Se puede jugar solo con móviles: quien organiza abre la sala en su móvil, que también tiene atrás y siguiente. Con pantalla grande, simplemente es más divertido."],
         ["¿Se puede jugar online?", "Sí. Por videollamada, quien organiza comparte la pantalla grande y todos entran desde el móvil con el código. Después de la subasta, se envía cada regalo a quien lo ganó. Online funciona mejor la Pista secreta, porque nadie tiene que salir."],
         ["¿Funciona con pocas personas?", "Desde 4. Con poca gente hay menos regalos por los que pujar, así que «Al escenario» suele ser más divertido."],

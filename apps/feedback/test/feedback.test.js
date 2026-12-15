@@ -14,9 +14,9 @@ test('正常內容會通過', () => {
 test('蜜罐有填、或填太快：假裝成功但不寄', () => {
   assert.equal(validate({ ...good, website: 'http://spam' }).skip, 'honeypot');
   assert.equal(validate({ ...good, elapsed: 500 }).skip, 'too-fast');
-  assert.equal(validate({ ...good, email: '', message: 'Hi team, would you consider a link to https://humans.win/ ?' }).skip, 'external-link');
-  assert.equal(validate({ ...good, email: '', message: 'Spielvorschlag … https://daily360game.com/' }).skip, 'external-link');
-  assert.ok(validate({ ...good, email: '', message: 'https://www.vibeweb100.com/gift/zhuyin/zh-TW/ 這是我們主辦的遊戲' }).data);
+  assert.equal(validate({ ...good, email: '', message: 'Hi team, would you consider a link to https://humans.win/ ?' }).data.suspect, true);
+  assert.equal(validate({ ...good, email: '', message: 'Spielvorschlag … https://daily360game.com/' }).data.suspect, true);
+  assert.equal(validate({ ...good, email: '', message: 'https://www.vibeweb100.com/gift/zhuyin/zh-TW/ 這是我們主辦的遊戲' }).data.suspect, false);
   assert.ok(validate({ ...good, email: 'a@b.co', message: '推薦這個 https://example.com/game 很好玩' }).data);
 });
 

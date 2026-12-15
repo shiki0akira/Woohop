@@ -134,6 +134,7 @@ export default {
     { "h2": "Preguntas frecuentes" },
     {
       "faq": [
+        ["¿Me puede tocar mi propio deseo?", "No. En el sorteo, todos quedan en un círculo y cada persona recibe el deseo de otra: a nadie le toca el suyo y ningún deseo se repite."],
         ["¿Cuántas personas pueden jugar a Iniciales del regalo?", "De 3 a 40. Con un grupo grande, la revelación tarda más: unos 2-3 minutos por regalo."],
         ["¿Hay que dejar el correo sí o sí?", "No. Después del sorteo, quien organiza manda al grupo un enlace para ver la pista; ábrelo en el mismo móvil con el que pediste tu regalo. Si dejas el correo, la pista te llega directamente y, después de la fiesta, también el resultado."],
         ["¿Cuánto tiempo se guarda el evento?", "30 días desde que se crea. En la fiesta basta con abrir el enlace de organizador y empezar la revelación, sin volver a configurar nada."],

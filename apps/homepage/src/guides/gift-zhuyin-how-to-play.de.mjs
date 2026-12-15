@@ -134,6 +134,7 @@ export default {
     { "h2": "Häufige Fragen" },
     {
       "faq": [
+        ["Kann ich meinen eigenen Wunsch ziehen?", "Nein. Bei der Auslosung werden alle in einen Kreis gesetzt, und jede Person bekommt den Wunsch von jemand anderem – niemand zieht den eigenen, und kein Wunsch wird doppelt vergeben."],
         ["Wie viele können bei Geschenk-Initialen mitmachen?", "3 bis 40. Bei großen Gruppen dauert das Aufdecken länger – etwa 2–3 Minuten pro Geschenk."],
         ["Müssen alle eine E-Mail angeben?", "Nein. Nach dem Losen schickt der Gastgeber einen „Rätsel ansehen“-Link in die Gruppe; auf demselben Handy öffnen, mit dem man sich etwas gewünscht hat. Mit E-Mail kommt das Rätsel direkt ins Postfach und nach dem Fest auch das Ergebnis."],
         ["Wie lange bleibt das Event gespeichert?", "30 Tage ab dem Erstellen. Am Fest einfach den Gastgeber-Link öffnen und aufdecken – nichts muss neu eingerichtet werden."],

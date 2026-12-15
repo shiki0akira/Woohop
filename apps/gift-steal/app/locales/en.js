@@ -287,7 +287,8 @@ export default {
     [
       "You need",
       "A wrapped gift and a phone per person; a laptop if you want it on the big screen"
-    ]
+    ],
+    ["Your own gift", "You never end up with the gift you brought"],
   ],
   rulesHowHeading: "How to play",
   rulesHowSteps: [

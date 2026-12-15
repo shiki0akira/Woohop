@@ -287,7 +287,8 @@ export default {
     [
       "Matériel",
       "Un cadeau emballé et un téléphone par personne ; un ordinateur pour le grand écran"
-    ]
+    ],
+    ["Votre cadeau", "Personne ne repart avec le cadeau qu’il a apporté"],
   ],
   rulesHowHeading: "Déroulé",
   rulesHowSteps: [

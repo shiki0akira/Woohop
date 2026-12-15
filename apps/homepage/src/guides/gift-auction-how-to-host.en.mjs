@@ -130,6 +130,7 @@ export default {
     { "h2": "FAQ" },
     {
       "faq": [
+        ["Can I end up with my own gift?", "No. You can’t bid on the gift you brought, and if yours is the only one left at the end, a bonus wheel swaps it with someone else — nobody takes their own gift home."],
         ["Do we need a projector?", "No. You can play with phones only: the host opens the room on a phone, which has back and next buttons too. A big screen just makes it more fun."],
         ["Can we play online?", "Yes. On a video call, the host shares the big screen and everyone joins on their phone with the room code. After the auction, mail each gift to its winner. Secret Clues works better online, since nobody has to present."],
         ["Does it work with a small group?", "From 4 players. With few people there are fewer gifts to bid on, so Show & Tell is usually more fun — everyone takes a turn presenting."],

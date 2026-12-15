@@ -334,6 +334,7 @@ export default {
     ['Personas', 'De 3 a 40, mejor entre 8 y 20'],
     ['Duración', '20 a 40 minutos'],
     ['Necesitáis', 'Un regalo envuelto y un móvil por persona; un portátil para la pantalla grande'],
+    ["Tu regalo", "Nadie se queda con el regalo que trajo"],
   ],
   rulesHowHeading: 'Cómo se juega',
   rulesHowSteps: [

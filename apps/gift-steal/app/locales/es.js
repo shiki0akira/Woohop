@@ -287,7 +287,8 @@ export default {
     [
       "Necesitáis",
       "Un regalo envuelto y un móvil por persona; un portátil para la pantalla grande"
-    ]
+    ],
+    ["Tu regalo", "Nadie se queda con el regalo que trajo"],
   ],
   rulesHowHeading: "Cómo se juega",
   rulesHowSteps: [

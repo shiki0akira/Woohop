@@ -334,6 +334,7 @@ export default {
     ['Personen', '3–40, am besten 8–20'],
     ['Dauer', '20–40 Minuten'],
     ['Ihr braucht', 'Pro Person ein verpacktes Geschenk und ein Handy; für den Beamer einen Laptop'],
+    ["Eigenes Geschenk", "Niemand bekommt sein eigenes Geschenk zurück"],
   ],
   rulesHowHeading: 'Ablauf',
   rulesHowSteps: [

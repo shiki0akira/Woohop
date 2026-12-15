@@ -217,6 +217,7 @@ export default {
     ['Durée', 'Vœux à l’avance + 2 à 3 minutes par cadeau le jour J'],
     ['Matériel', 'Un cadeau par personne et un ordinateur à afficher sur grand écran'],
     ['Téléphones', 'Un chacun (faire son vœu, voir sa devinette)'],
+    ["Tirage", "Personne ne tire son propre vœu : l’attribution est automatique"],
   ],
   rulesHowHeading: 'Déroulement',
   rulesHowSteps: [

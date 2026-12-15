@@ -129,6 +129,7 @@ export default {
     { "h2": "Questions fréquentes" },
     {
       "faq": [
+        ["Est-ce que je peux récupérer mon propre cadeau ?", "Non. On ne peut pas enchérir sur le cadeau qu’on a apporté, et s’il ne reste que le vôtre à la fin, une roue décide avec qui l’échanger : personne ne repart avec son propre cadeau."],
         ["Faut-il un projecteur ?", "Non. On peut jouer seulement avec des téléphones : l’animateur ouvre la salle sur son téléphone, qui a aussi Retour et Suivant. Un grand écran rend juste la partie plus festive."],
         ["Peut-on jouer en ligne ?", "Oui. En visio, l’animateur partage le grand écran et chacun rejoint sur son téléphone avec le code. Après les enchères, on envoie chaque cadeau à son gagnant. En ligne, l’Indice secret marche mieux, personne n’a à passer devant."],
         ["Ça marche en petit groupe ?", "Dès 4 joueurs. À peu nombreux, il y a moins de cadeaux à se disputer : « Sur scène » est souvent plus drôle."],

@@ -334,6 +334,7 @@ export default {
     ['Joueurs', '3 à 40, idéal entre 8 et 20'],
     ['Durée', '20 à 40 minutes'],
     ['Matériel', 'Un cadeau emballé et un téléphone par personne ; un ordinateur pour le grand écran'],
+    ["Votre cadeau", "Personne ne repart avec le cadeau qu’il a apporté"],
   ],
   rulesHowHeading: 'Déroulé',
   rulesHowSteps: [
