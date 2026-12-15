@@ -170,7 +170,8 @@
   function rememberHost() {
     var list = readHosts().filter(function (x) { return x.e !== code; });
     var old = readHosts().filter(function (x) { return x.e === code; })[0];
-    list.unshift({ e: code, h: hostKey, t: old ? old.t : Date.now() });
+    // 同一天開好幾場也分得出來：連人數、預算一起記
+    list.unshift({ e: code, h: hostKey, t: old ? old.t : Date.now(), n: (host && host.expected) || 0, b: (host && host.budget) || '' });
     writeStore(HOSTS_KEY, JSON.stringify(list.slice(0, 5)));
   }
 
@@ -522,7 +523,7 @@
     el['my-events'].hidden = !mineList.length;
     el['my-events-list'].textContent = '';
     mineList.forEach(function (x) {
-      var link = node('a', 'btn btn-secondary btn-block', t('myEventsItem', { date: dateText(x.t) }));
+      var link = node('a', 'btn btn-secondary btn-block', t('myEventsItem', { date: dateText(x.t), detail: [x.n ? t('myEventsPeople', { n: x.n }) : '', x.b || ''].filter(Boolean).join(LANG === 'zh-TW' || LANG === 'zh-CN' || LANG === 'ja' ? '・' : ' · ') || x.e }));
       link.href = pageUrl('e=' + x.e + '&h=' + x.h);
       el['my-events-list'].append(link);
     });
