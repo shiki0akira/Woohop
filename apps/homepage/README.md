@@ -39,6 +39,7 @@ Woohop 系列小遊戲/小工具的入口首頁，純 HTML/CSS/JS，不用框架
 | 終極密碼 | [www.vibeweb100.com/password](https://www.vibeweb100.com/password/zh-TW/) | `apps/warmup/games/password` | 已上線（2026-11-17，8 語） |
 | 俄羅斯輪盤 | [www.vibeweb100.com/roulette](https://www.vibeweb100.com/roulette/zh-TW/) | `apps/warmup/games/roulette` | 已上線（2026-11-23，8 語） |
 | 誰是臥底 | [www.vibeweb100.com/undercover](https://www.vibeweb100.com/undercover/zh-TW/) | `apps/warmup/games/undercover` | 已上線（2026-11-23，8 語） |
+| 狼人殺主持人助手 | [www.vibeweb100.com/werewolf](https://www.vibeweb100.com/werewolf/zh-TW/) | `apps/warmup/games/werewolf` | 已上線（2026-12-15，8 語） |
 | web100_06_HappinessSimulator | [www.vibeweb100.com/happiness](https://www.vibeweb100.com/happiness/zh-TW/) | [GitHub](https://github.com/shiki0akira/web100_06_HappinessSimulator)（獨立） | 已上線 |
 
 ## 架構說明
