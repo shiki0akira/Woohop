@@ -186,6 +186,22 @@
           <button id="round-go" type="button" hidden></button>
         </section>
 
+        <!-- 匿名爆料：開拍前的禮物一覽（號碼＋那一句），大家想好要搶哪件（老闆 12/15） -->
+        <section class="panel gifts-panel" id="gifts-panel" data-show="gifts">
+          <div class="gifts-head">
+            <span class="round-tag" id="gifts-tag"></span>
+          </div>
+          <h2 class="gifts-title">{{giftsTitle}}</h2>
+          <p class="gifts-desc">{{giftsDesc}}</p>
+          <p class="gifts-question" id="gifts-question"></p>
+          <ol class="gifts-list" id="gifts-list"></ol>
+          <!-- 倒數：跟拍賣台同一套 .timer-ring（老闆 12/15） -->
+          <div class="lot-timer gifts-timer" id="gifts-timer">
+            <div class="timer-ring lot-ring" id="gifts-ring"><svg viewBox="0 0 120 120"><circle class="track" cx="60" cy="60" r="50" fill="none" stroke-width="12"/><circle class="arc" id="gifts-ring-arc" cx="60" cy="60" r="50" fill="none" stroke-width="12" stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="0"/></svg><div class="num" id="gifts-ring-num"></div></div>
+            <p class="lot-call is-intro">{{giftsTimer}}</p>
+          </div>
+        </section>
+
         <!-- 天使輪拍完的中場：公開大家剩多少錢（老闆 12/02：比較有話題），還不是結算 -->
         <section class="panel break-panel" id="break-panel" data-show="break">
           <div class="round-body">
@@ -262,7 +278,7 @@
         </section>
 
         <!-- 主畫面左欄：大家（誰拿到了、誰還在搶；出價一樣匿名） -->
-        <aside class="panel ps-side screen-players" id="screen-players" data-show="round break ladder vote write tags lot result duel swap" data-screen>
+        <aside class="panel ps-side screen-players" id="screen-players" data-show="round break ladder vote write tags gifts lot result duel swap" data-screen>
           <h2>{{screenPlayersTitle}}</h2>
           <ul class="sp-list" id="sp-list"></ul>
         </aside>

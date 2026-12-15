@@ -1142,3 +1142,52 @@ button.pick-card:hover, button.pick-card:focus-visible { z-index: 2; }
 .done-wall .rn-line { font-size: calc(13px * var(--s, 1)); }
 /* 大廳提示還差幾個人：手機主持人另外有 #start-need，控制列上的只給主畫面 */
 #view-room:not(.is-screen) .ps-bar-note { display: none; }
+
+/* ---------- 禮物一覽（匿名爆料，開拍前）：號碼＋那一句，一次看完 ---------- */
+.gifts-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 28px; }
+.gifts-timer { margin-top: 14px; }
+.gifts-title { margin: 8px 0 2px; text-align: center; }
+.gifts-desc { margin: 0; text-align: center; color: var(--muted); text-wrap: pretty; }
+.gifts-question { margin: 10px 0 0; text-align: center; font-weight: 800; }
+.gifts-list { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+.gift-card { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 2px solid #22222c; border-radius: 16px; background: #fff; color: #22222c; box-shadow: 0 4px 0 #22222c; }
+.gift-card.is-mine { opacity: .6; }
+.gift-card-art { flex: 0 0 64px; }
+.gift-card-art svg { display: block; width: 64px; height: auto; }
+.gift-card-body { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.gift-card-no { font-size: 14px; }
+.gift-card-text { margin: 0; font-weight: 800; font-size: 17px; overflow-wrap: anywhere; }
+.gift-card-text.is-empty { color: var(--muted); font-weight: 600; }
+.gift-card-mine { align-self: flex-start; padding: 1px 8px; border-radius: 999px; font-size: 12px; font-weight: 800; background: var(--yellow-face); color: var(--yellow-text); border: 2px solid var(--yellow-edge); }
+/* 主畫面不要白底卡片（老闆 12/15），直接放在天空藍背景上 */
+#view-room.is-screen .gifts-panel { background: none !important; border: 0 !important; box-shadow: none !important; padding: 8px 12px !important; align-self: center; justify-self: stretch; width: 100%; box-sizing: border-box; }
+#view-room.is-screen .gifts-panel::before, #view-room.is-screen .gifts-panel::after { content: none; }
+#view-room.is-screen .gifts-title { font-size: 34px; }
+#view-room.is-screen .gifts-list { grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); gap: 14px; }
+/* 主畫面：倒數圈放左上角，禮物多的時候整頁才放得下 */
+#view-room.is-screen .gifts-panel { position: relative; min-height: 0; }
+#view-room.is-screen .gifts-timer { position: absolute; left: 12px; top: 6px; margin: 0; gap: 10px; }
+#view-room.is-screen .gifts-timer .lot-ring { width: 84px; height: 84px; }
+#view-room.is-screen .gifts-timer .lot-ring .num { font-size: 30px; }
+#view-room.is-screen .gifts-timer .lot-call { font-size: 18px; max-width: 9em; text-align: left; line-height: 1.3; }
+#view-room.is-screen .gifts-head { min-height: 0; }
+#view-room.is-screen .gifts-panel.is-many .gifts-title { font-size: 28px; margin-top: 0; }
+#view-room.is-screen .gifts-panel.is-many .gifts-list { gap: 10px; }
+#view-room.is-screen .gifts-panel.is-many .gift-card { padding: 8px 10px; gap: 8px; box-shadow: 0 3px 0 #22222c; }
+#view-room.is-screen .gifts-panel.is-many .gift-card-art { flex-basis: 44px; }
+#view-room.is-screen .gifts-panel.is-many .gift-card-art svg { width: 44px; }
+#view-room.is-screen .gifts-panel.is-many .gift-card-text { font-size: 17px; }
+#view-room.is-screen .gifts-panel.is-many .gift-card-kw .kw-chip { font-size: 15px; padding: 1px 8px; }
+#view-room.is-screen .gifts-panel.is-crowd .gifts-desc { display: none; }
+#view-room.is-screen .gifts-panel.is-crowd .gift-card { padding: 6px 8px; border-radius: 12px; }
+#view-room.is-screen .gifts-panel.is-crowd .gift-card-art { display: none; }
+#view-room.is-screen .gifts-panel.is-crowd .gift-card-no { font-size: 13px; }
+#view-room.is-screen .gifts-panel.is-crowd .gift-card-text { font-size: 15px; }
+#view-room.is-screen .gifts-panel.is-crowd .gift-card-kw { gap: 4px; }
+#view-room.is-screen .gifts-panel.is-crowd .gift-card-kw .kw-chip { font-size: 13px; padding: 0 6px; box-shadow: 0 2px 0 #22222c; }
+#view-room.is-screen .gift-card-text { font-size: 22px; }
+#view-room.is-screen .gifts-desc { font-size: 18px; }
+#view-room.is-screen .gifts-question { font-size: 20px; }
+.gift-card-kw { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+.gift-card-kw .kw-chip { font-size: 14px; padding: 2px 10px; border-width: 2px; box-shadow: 0 2px 0 #22222c; }
+#view-room.is-screen .gift-card-kw .kw-chip { font-size: 18px; }

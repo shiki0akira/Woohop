@@ -24,6 +24,8 @@ import { cleanBudget, cleanMaxPlayers, cleanMode, cleanText, roundsFor, shuffle,
 const IDLE_MS = 3 * 60 * 60 * 1000; // 3 小時沒有人動作就清空房間
 const MIN_BIDDERS = 2;
 const MAX_NICKNAME_LENGTH = 16;
+// 匿名爆料（要打字的題目）：開拍前先把所有禮物和那一句列成一覽，讓大家想好要搶哪件（老闆 12/15：不然容易流標）
+const GIFT_LIST_MS = 60000;
 const FIRST_MS = 15000; // 一件禮物開拍後，第一個人出價前的倒數（沒人出價就流標）
 const BID_MS = 15000; // 每次有人出價重新倒數（老闆 11/30：10 秒太趕，改 15 秒）
 const SWAP_SPIN_MS = 5000; // 剩自己的禮物：轉輪盤決定跟誰換，轉完揭曉
@@ -75,6 +77,7 @@ export class GiftRoom {
     const times = [(room.lastActive || Date.now()) + IDLE_MS];
     if (room.phase === 'lot' && room.lot && room.lot.open) times.push(room.lot.endsAt);
     if (room.phase === 'lot' && room.lot && !room.lot.open && room.lot.introEndsAt) times.push(room.lot.introEndsAt);
+    if (room.phase === 'gifts' && room.game && room.game.listEndsAt) times.push(room.game.listEndsAt);
     if (room.phase === 'swap' && room.swap && room.swap.at) times.push(room.swap.at);
     if (room.phase === 'duel' && room.duel && room.duel.at) times.push(room.duel.at);
     if (room.phase === 'vote' && room.vote && !room.vote.result) times.push(room.vote.endsAt);
@@ -428,8 +431,9 @@ export class GiftRoom {
 
   // 主持人：禮物介紹完了，開始出價（倒數從這裡開始）
   async handleOpenLot(room) {
-    if (room.phase !== 'lot' || room.lot.open) return;
-    this.openLot(room);
+    if (room.phase === 'gifts') this.beginFromList(room);
+    else if (room.phase !== 'lot' || room.lot.open) return;
+    else this.openLot(room);
     await this.saveRoom({ touch: true });
     this.broadcast(room);
   }
@@ -548,7 +552,23 @@ export class GiftRoom {
     g.requeue = [];
     g.retry = false;
     g.won = {};
+    // 匿名爆料有寫的那一句：先放禮物一覽，60 秒或主持人按開始才拍第一件
+    if (g.intro === 'secret' && g.queue.some((n) => secretLine(g, n))) {
+      room.phase = 'gifts';
+      g.listEndsAt = Date.now() + GIFT_LIST_MS;
+      room.lot = null;
+      room.result = null;
+      room.duel = null;
+      this.checkpoint(room);
+      return;
+    }
     this.startLot(room, g.queue.shift());
+  }
+
+  beginFromList(room) {
+    if (room.phase !== 'gifts') return;
+    room.game.listEndsAt = 0;
+    this.startLot(room, room.game.queue.shift());
   }
 
   startLot(room, gift) {
@@ -775,6 +795,7 @@ export class GiftRoom {
       if (room.game && room.game.promptKey) this.applyDrafts(room);
       if (room.phase === 'lot' && room.lot && !room.lot.open) room.lot.introEndsAt = Date.now() + introMs(room.game.intro, room.game.promptKey);
       if (room.phase === 'swap' && room.swap) { room.swap.target = null; room.swap.at = 0; }
+      if (room.phase === 'gifts') room.game.listEndsAt = Date.now() + GIFT_LIST_MS;
       if (!('ladder' in snap)) room.ladder = null;
       if (room.phase === 'vote') {
         room.vote.votes = {};
@@ -935,6 +956,7 @@ export class GiftRoom {
     for (let guard = 0; guard < 5; guard += 1) {
       if (room.phase === 'vote' && !room.vote.result && room.vote.stage === 'preview' && now >= room.vote.endsAt) this.beginVoting(room);
       else if (room.phase === 'vote' && !room.vote.result && now >= room.vote.endsAt) this.finishVote(room);
+      else if (room.phase === 'gifts' && room.game.listEndsAt && now >= room.game.listEndsAt) this.beginFromList(room);
       else if (room.phase === 'lot' && !room.lot.open && room.lot.introEndsAt && now >= room.lot.introEndsAt) this.openLot(room);
       else if (room.phase === 'lot' && room.lot.open && now >= room.lot.endsAt) this.resolve(room);
       else if (room.phase === 'swap' && room.swap.target && now >= room.swap.at) this.swapLast(room, room.swap.id, room.swap.gift, room.swap.target);
@@ -1140,6 +1162,10 @@ function publicState(room, online, screens) {
     state.tags = { ready: done.length, need: writers.length, writers, done };
   }
   state.round = { key: g.rounds[g.roundIdx], index: g.roundIdx, count: g.rounds.length, total: g.total, left: g.queue.length + g.requeue.length, lotNo: g.lotNo, retry: g.retry };
+  if (room.phase === 'gifts') {
+    // 禮物一覽：號碼＋匿名爆料那一句（不帶主人是誰）
+    state.giftList = { endsAt: g.listEndsAt || 0, ms: GIFT_LIST_MS, promptKey: g.promptKey, items: [...g.queue].sort((a, b) => a - b).map((gift) => ({ gift, text: secretLine(g, gift) })) };
+  }
   if (room.phase === 'lot') {
     const l = room.lot;
     state.lot = { gift: l.gift, price: l.price, bids: l.bids, tieCount: l.tie.length, open: !!l.open, endsAt: l.endsAt, retry: l.retry, eligible: eligibleCount(room, l.gift), introEndsAt: l.introEndsAt || 0, introMs: introMs(g.intro, g.promptKey) };

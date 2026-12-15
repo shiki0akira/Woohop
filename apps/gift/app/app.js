@@ -79,7 +79,7 @@
       'join-title', 'avatar-picker', 'nickname', 'enter-room', 'nickname-error',
       'share-card', 'host-room-code', 'copy-link', 'share-link', 'qr-box',
       'settings-tag', 'screen-open', 'screen-copy', 'screen-count', 'screen-how', 'join-screen',
-      'tags-mine', 'tags-count', 'tags-go', 'vote-panel', 'vote-options', 'vote-skip', 'vote-timer', 'vote-ring', 'vote-ring-arc', 'vote-ring-num', 'vote-status', 'vote-result', 'vote-host', 'vote-decide', 'vote-slot', 'vote-reel', 'vote-title', 'vote-desc', 'vote-round', 'vote-devil-tip', 'round-panel', 'round-chip', 'round-art', 'round-title', 'round-desc', 'round-tip', 'round-go', 'break-panel', 'break-art', 'break-you', 'break-list', 'break-go', 'ladder-panel', 'ladder', 'ladder-tally', 'tally-art', 'tally-title', 'tally-desc', 'tally-you', 'tally-list', 'ladder-title', 'ladder-desc', 'ladder-you', 'ladder-wait', 'ladder-go', 'tags-intro', 'lot-intro', 'lot-timer', 'lot-ring', 'lot-ring-arc', 'lot-ring-num', 'screen-lobby', 'sl-code', 'sl-qr', 'sl-settings', 'sl-title', 'sl-grid', 'screen-music', 'screen-later', 'tags-screen-tip', 'screen-players', 'sp-list', 'open-lot',
+      'tags-mine', 'tags-count', 'tags-go', 'vote-panel', 'vote-options', 'vote-skip', 'vote-timer', 'vote-ring', 'vote-ring-arc', 'vote-ring-num', 'vote-status', 'vote-result', 'vote-host', 'vote-decide', 'vote-slot', 'vote-reel', 'vote-title', 'vote-desc', 'vote-round', 'vote-devil-tip', 'round-panel', 'round-chip', 'round-art', 'round-title', 'round-desc', 'round-tip', 'round-go', 'break-panel', 'break-art', 'break-you', 'break-list', 'break-go', 'ladder-panel', 'ladder', 'ladder-tally', 'tally-art', 'tally-title', 'tally-desc', 'tally-you', 'tally-list', 'ladder-title', 'ladder-desc', 'ladder-you', 'ladder-wait', 'ladder-go', 'tags-intro', 'lot-intro', 'lot-timer', 'lot-ring', 'lot-ring-arc', 'lot-ring-num', 'screen-lobby', 'sl-code', 'sl-qr', 'sl-settings', 'sl-title', 'sl-grid', 'screen-music', 'screen-later', 'tags-screen-tip', 'screen-players', 'sp-list', 'open-lot', 'gifts-panel', 'gifts-tag', 'gifts-timer', 'gifts-ring', 'gifts-ring-arc', 'gifts-ring-num', 'gifts-question', 'gifts-list',
       'player-count', 'player-list', 'mode-hint', 'host-plays-room', 'start-game', 'start-need',
       'settings-dialog', 'settings-done', 'host-bar', 'bar-back', 'bar-back-to', 'bar-next', 'bar-next-text', 'bar-need', 'settings-mode', 'settings-host-plays', 'sl-wait', 'music-hint', 'write-skip', 'tags-title', 'tags-desc', 'tags-host-hint', 'tags-wait', 'done-ring', 'stage-duel', 'duel-slot', 'duel-reel', 'duel-game', 'duel-picked', 'step-chip', 'swap-panel', 'swap-title', 'swap-desc', 'swap-wheel', 'swap-status', 'swap-spin', 'vote-next', 'vote-wait', 'vote-decide-box', 'duel-art', 'duel-cylinder',
       'stage', 'round-tag', 'lot-progress', 'lot-art', 'lot-name', 'lot-say', 'lot-price', 'lot-meta', 'lot-call',
@@ -623,6 +623,7 @@
     if (b.phase === 'lobby') return T.backLobby;
     if (b.phase === 'vote') return b.kind === 'prompt' ? T.backVotePrompt : T.backVoteMode;
     if (b.phase === 'tags') return T.backTags;
+    if (b.phase === 'gifts') return T.backGifts;
     if (b.phase === 'write') return T.backWrite;
     if (b.phase === 'lot') return t('backLot', { n: b.lotNo });
     if (b.phase === 'result') return t('backResult', { n: b.lotNo });
@@ -648,6 +649,7 @@
     }
     if (p === 'write') return { label: T.barSkipWrite, button: 'write-skip' };
     if (p === 'tags') return { label: T.barBeginAuction, button: 'tags-go' };
+    if (p === 'gifts') return { label: T.barBeginAuction, button: 'open-lot' };
     if (p === 'lot') return s.lot.open ? { label: T.barSettle, button: 'end-lot' } : { label: T.openLot, button: 'open-lot' };
     if (p === 'result') return { label: s.round && !s.round.left && s.round.index >= s.round.count - 1 ? T.seeResults : T.nextLot, button: 'next-lot' };
     if (p === 'swap') return { label: T.swapSpinForce, button: s.swap && !s.swap.target ? 'swap-spin' : null };
@@ -757,6 +759,7 @@
     if (s.phase === 'duel') renderDuel(s);
     if (s.phase === 'swap') renderSwap(s);
     if (s.phase === 'round') renderRound(s);
+    if (s.phase === 'gifts') renderGifts(s);
     if (s.phase === 'break') renderBreak(s);
     if (s.phase === 'ladder') renderLadder(s);
     // 5. 對決時手機只放對決（禮物和價錢收起來）；主畫面左右分：左邊禮物、右邊對決
@@ -1468,6 +1471,14 @@
       if (el['vote-ring-num'].textContent !== String(vl)) el['vote-ring-num'].textContent = String(vl);
       el['vote-ring'].classList.toggle('is-urgent', vl <= 3);
     }
+    if (s.phase === 'gifts' && s.giftList) {
+      el['gifts-timer'].hidden = !s.giftList.endsAt;
+      var gl = Math.max(0, Math.ceil((s.giftList.endsAt - now) / 1000));
+      var gf = Math.max(0, Math.min(1, (s.giftList.endsAt - now) / (s.giftList.ms || 60000)));
+      el['gifts-ring-arc'].setAttribute('stroke-dashoffset', (314.16 * (1 - gf)).toFixed(1));
+      if (el['gifts-ring-num'].textContent !== String(gl)) el['gifts-ring-num'].textContent = String(gl);
+      el['gifts-ring'].classList.toggle('is-urgent', gl <= 3);
+    }
     if (s.phase === 'lot' && s.lot && !s.lot.open) {
       // 介紹倒數（秒數照介紹方式和題目，伺服器給 introMs），提醒大家看清楚、想好要不要搶；倒數完自動開始出價（老闆 11/30）
       el['lot-timer'].hidden = !s.lot.introEndsAt;
@@ -1511,7 +1522,7 @@
   }
   var ticker = 0;
   function syncTicker() {
-    var want = lastState && (lastState.phase === 'vote' || lastState.phase === 'lot' || lastState.phase === 'result' || lastState.phase === 'duel' || lastState.phase === 'swap');
+    var want = lastState && (lastState.phase === 'vote' || lastState.phase === 'gifts' || lastState.phase === 'lot' || lastState.phase === 'result' || lastState.phase === 'duel' || lastState.phase === 'swap');
     if (want && !ticker) ticker = setInterval(tick, 100);
     if (!want && ticker) { clearInterval(ticker); ticker = 0; }
     tick();
@@ -2166,6 +2177,45 @@
     panel.className = 'panel round-panel is-' + k;
     void panel.offsetWidth;
     panel.classList.add('is-in');
+  }
+
+  /* 禮物一覽（匿名爆料）：號碼＋那一句，一次看完，自己帶的標出來 */
+  var giftsSig = '';
+  function renderGifts(s) {
+    var gl = s.giftList;
+    var key = s.round.key;
+    el['gifts-tag'].textContent = T[key === 'angel' ? 'roundAngel' : key === 'devil' ? 'roundDevil' : 'roundNormal'];
+    el['gifts-tag'].className = 'round-tag is-' + key;
+    el['gifts-tag'].hidden = key !== 'angel' && key !== 'devil';
+    el['gifts-question'].textContent = gl.promptKey && PROMPT_TEXT[gl.promptKey] ? T[PROMPT_TEXT[gl.promptKey]] : '';
+    var mine = you && you.myGift;
+    var sig = key + '|' + mine + '|' + gl.items.map(function (x) { return x.gift + ':' + x.text; }).join('|');
+    if (sig === giftsSig) return;
+    giftsSig = sig;
+    var list = el['gifts-list'];
+    list.replaceChildren();
+    // 主畫面人多也要一頁放得下：欄數跟著禮物數加，卡片變小（老闆 12/15 問人多長怎樣；上限 40 人）
+    var n = gl.items.length;
+    list.style.setProperty('--cols', n <= 8 ? 4 : n <= 15 ? 5 : n <= 24 ? 6 : n <= 32 ? 7 : 8);
+    el['gifts-panel'].classList.toggle('is-many', n > 8);
+    el['gifts-panel'].classList.toggle('is-crowd', n > 20);
+    gl.items.forEach(function (x) {
+      var li = node('li', 'gift-card' + (x.gift === mine ? ' is-mine' : ''));
+      var art = node('div', 'gift-card-art');
+      art.setAttribute('aria-hidden', 'true');
+      art.innerHTML = '<svg viewBox="0 0 160 126">' + giftBox(key === 'devil' ? '#5b4b8a' : GIFT_COLORS[(x.gift - 1) % GIFT_COLORS.length], String(x.gift), 'smile', key) + '</svg>';
+      li.append(art);
+      var body = node('div', 'gift-card-body');
+      body.append(node('b', 'gift-card-no', giftLabel(key, x.gift)));
+      if (x.text && gl.promptKey === 'keywords') {
+        var kw = node('div', 'gift-card-kw');
+        splitWords(x.text).forEach(function (w) { kw.append(node('span', 'kw-chip', w)); });
+        body.append(kw);
+      } else body.append(node('p', 'gift-card-text' + (x.text ? '' : ' is-empty'), x.text || T.lotIntroEmpty));
+      if (x.gift === mine) body.append(node('span', 'gift-card-mine', T.giftsMine));
+      li.append(body);
+      list.append(li);
+    });
   }
 
   var breakSig = '';
