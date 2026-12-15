@@ -7,6 +7,7 @@
  *   GET/POST /gift/zhuyin/api/events/:code/host?h= 主辦頁（名單、抽題、揭曉）
  *   GET  /gift/zhuyin/api/zhuyin?lang=&text=     想要的東西 → 題目縮寫（注音／拼音首字母／초성／字首；日文 text 是讀音）
  *   GET  /gift/zhuyin/api/bank/export?key=       匯出 Email 與匿名題目（BANK_EXPORT_KEY）
+ *   GET  /gift/zhuyin/api/support/host?e=&key=   客服用：用活動代碼查回主辦網址（SUPPORT_KEY）
  *   /gift/zhuyin/ 依語言轉址到 /gift/zhuyin/{lang}/
  */
 import { ZhuyinEvent } from './event.js';
@@ -49,6 +50,14 @@ export default {
     if (url.pathname === `${BASE}/api/bank/export`) {
       if (!env.BANK_EXPORT_KEY || url.searchParams.get('key') !== env.BANK_EXPORT_KEY) return json({ error: 'forbidden' }, 403);
       return env.BANK.get(env.BANK.idFromName('bank')).fetch('https://bank/export');
+    }
+
+    // 客服：主辦弄丟主辦網址、又沒留 Email，用填題連結裡的代碼查回 hostKey（SUPPORT_KEY，沒設就關著）
+    if (url.pathname === `${BASE}/api/support/host`) {
+      if (!env.SUPPORT_KEY || url.searchParams.get('key') !== env.SUPPORT_KEY) return json({ error: 'forbidden' }, 403);
+      const code = (url.searchParams.get('e') || '').toUpperCase();
+      if (!/^[A-Z0-9]{6}$/.test(code)) return json({ error: 'bad_code' }, 400);
+      return env.EVENT.get(env.EVENT.idFromName(code)).fetch('https://event/support');
     }
 
     const match = url.pathname.match(EVENT_PATH);

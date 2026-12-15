@@ -420,3 +420,8 @@ body.is-stage .done-wall.compact .pair { gap: 3px; }
 .bar-arrow.is-next { transform: rotate(180deg); }
 .bar-text b { font-size: 17px; font-weight: 900; }
 .reveal-stage .stage-nav .btn:disabled { opacity: .45; }
+
+/* 首頁：這支手機開過的活動，直接回主辦頁 */
+.my-events-list { display: grid; gap: 10px; }
+.host-saved-hint { display: block; margin-top: 6px; color: var(--muted); }
+#host-my-target { display: inline-block; margin-top: 10px; }

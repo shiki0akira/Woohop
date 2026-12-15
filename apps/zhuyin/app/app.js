@@ -69,7 +69,7 @@
       'mine-results', 'mine-result-list', 'mine-email', 'result-email', 'result-marketing', 'send-result',
       'result-email-done', 'result-email-error',
       'copy-host', 'copy-see', 'share-see', 'host-email-state', 'host-email-form', 'host-email-send', 'host-expire',
-      'qr-box', 'copy-fill', 'share-fill', 'host-self-fill', 'player-count', 'player-list', 'players-empty',
+      'qr-box', 'copy-fill', 'share-fill', 'host-self-fill', 'my-events', 'my-events-list', 'host-my-target', 'player-count', 'player-list', 'players-empty',
       'draw', 'draw-need', 'start-reveal', 'undraw',
       'host-rules', 'rule-cards', 'rules-next', 'rules-back',
       'stage-no', 'stage-tiles', 'stage-next-text', 'stage-zhuyin-part', 'stage-say', 'stage-answer', 'stage-want',
@@ -158,6 +158,22 @@
   function pageUrl(query) {
     return location.origin + BASE + '/' + LANG + '/' + (query ? '?' + query : '');
   }
+  /* 主辦開過的活動記在這支手機（woohop-zhuyin-hosts），首頁列出來，關掉主辦頁也回得來 */
+  var HOSTS_KEY = 'woohop-zhuyin-hosts';
+  var KEEP_MS = 30 * 24 * 3600 * 1000; // 活動保留 30 天
+  function readHosts() {
+    var list = [];
+    try { list = JSON.parse(readStore(HOSTS_KEY) || '[]'); } catch (e) { list = []; }
+    var now = Date.now();
+    return (Array.isArray(list) ? list : []).filter(function (x) { return x && CODE_RE.test(x.e) && x.h && now - x.t < KEEP_MS; });
+  }
+  function rememberHost() {
+    var list = readHosts().filter(function (x) { return x.e !== code; });
+    var old = readHosts().filter(function (x) { return x.e === code; })[0];
+    list.unshift({ e: code, h: hostKey, t: old ? old.t : Date.now() });
+    writeStore(HOSTS_KEY, JSON.stringify(list.slice(0, 5)));
+  }
+
   function fillUrl() { return pageUrl('e=' + code); }
   function seeUrl() { return pageUrl('e=' + code + '&s=1'); }
   function hostUrl() { return pageUrl('e=' + code + '&h=' + hostKey); }
@@ -502,6 +518,14 @@
     Leader.lead(el['view-home'].querySelector('.lead-slot'), { index: 0, total: 5, title: T.lead.setup[0], say: '' });
     Leader.hideSay(true);
     renderPlayers();
+    var mineList = readHosts();
+    el['my-events'].hidden = !mineList.length;
+    el['my-events-list'].textContent = '';
+    mineList.forEach(function (x) {
+      var link = node('a', 'btn btn-secondary btn-block', t('myEventsItem', { date: dateText(x.t) }));
+      link.href = pageUrl('e=' + x.e + '&h=' + x.h);
+      el['my-events-list'].append(link);
+    });
   }
 
   function bindHome() {
@@ -907,6 +931,7 @@
     api('/events/' + code + '/host?h=' + hostKey)
       .then(function (data) {
         host = data;
+        rememberHost();
         renderHost();
         showView('host');
         startPoll();
@@ -1023,6 +1048,9 @@
     el['host-email-state'].textContent = h.hostEmail ? t('hostEmailSent', { email: h.hostEmail }) : '';
     el['host-email-form'].hidden = !!h.hostEmail;
     if (!h.hostEmail && !el['host-email'].value) el['host-email'].value = readStore(TOKEN_PREFIX + code + '-email') || '';
+    // 主辦自己也出了題（這支手機有記 token）：抽完給一個看自己題目的連結
+    el['host-my-target'].hidden = !readStore(TOKEN_PREFIX + code);
+    el['host-my-target'].href = fillUrl();
     el['host-expire'].textContent = t('hostExpire', { date: dateText(h.expiresAt) });
 
     if (renderedQr !== code && window.qrcode) {

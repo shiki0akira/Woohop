@@ -25,6 +25,10 @@
         </div>
 
         <!-- 主辦上次開的活動還在（記在這支手機）：直接回去 -->
+        <section class="panel my-events" id="my-events" hidden>
+          <h2>{{myEventsTitle}}</h2>
+          <div class="my-events-list" id="my-events-list"></div>
+        </section>
 
         <!-- 第 1 步：設定人數（照破冰遊戲：步驟頭＋設定卡＋開始鍵） -->
         <div class="lead-slot"></div>
@@ -151,6 +155,7 @@
           </div>
           <span class="t-small">{{fillShareHint}}</span>
           <a class="link t-small" id="host-self-fill" href="#">{{hostSelfFill}}</a>
+          <span class="t-small host-saved-hint">{{hostSavedHint}}</span>
         </section>
 
         <section class="panel" data-screen="collect">
@@ -173,6 +178,7 @@
             <button class="btn btn-secondary btn-sm" id="copy-see" type="button"><svg><use href="#i-copy"/></svg><span class="label">{{copySeeLink}}</span></button>
             <button class="btn btn-secondary btn-sm" id="share-see" type="button" hidden><svg><use href="#i-share"/></svg>{{shareButton}}</button>
           </div>
+          <a class="link t-small" id="host-my-target" href="#" target="_blank" rel="noopener" hidden>{{hostMyTarget}}</a>
         </section>
 
         <!-- 抽好了：這時才給主辦專用網址，填 Email 寄給自己，提醒聚會當天揭曉 -->

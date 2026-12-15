@@ -32,6 +32,8 @@ export class ZhuyinEvent {
       const body = request.method === 'POST' ? await request.json().catch(() => ({})) : {};
 
       if (route === '/info') return json(publicInfo(meta, players));
+      // 只有 worker 的客服路徑（SUPPORT_KEY）會轉進來，公開的 EVENT_PATH 沒有 /support
+      if (route === '/support') return json({ code: meta.code, lang: meta.lang, hostKey: meta.hostKey, phase: meta.phase, players: Object.keys(players).length, expiresAt: meta.expiresAt });
       if (route === '/join') return this.join(meta, players, body);
       if (route === '/me') return this.me(meta, players, url.searchParams.get('p'), request.method, body);
       if (route === '/host') {

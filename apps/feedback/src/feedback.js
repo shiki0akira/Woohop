@@ -24,6 +24,9 @@ const EMAIL_RE = /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/;
  *   { ok: true, skip }    看起來是機器人：假裝成功、不寄（不讓對方知道被擋）
  *   { ok: false, error }  使用者要修正的錯（頁面上本來就擋了，這裡是保險）
  */
+// 不是本站（vibeweb100.com）的網址
+const EXTERNAL_LINK_RE = /(?:https?:\/\/|www\.)(?!(?:www\.)?vibeweb100\.com)[\w-]+\.[\w.-]+/i;
+
 export function validate(body) {
   if (!body || typeof body !== 'object') return { ok: false, error: 'invalid' };
   // 蜜罐：畫面上藏起來的欄位，人不會填
@@ -38,6 +41,8 @@ export function validate(body) {
   if (!type) return { ok: false, error: 'type' };
   if (message.length < MESSAGE_MIN || message.length > MESSAGE_MAX) return { ok: false, error: 'message' };
   if (email && !EMAIL_RE.test(email)) return { ok: false, error: 'email' };
+  // 外站要連結的推銷信（2026-12 收到好幾封德文／英文）：內容帶外站網址又沒留信箱，就不寄
+  if (!email && EXTERNAL_LINK_RE.test(message)) return { ok: true, skip: 'external-link' };
 
   return {
     ok: true,
