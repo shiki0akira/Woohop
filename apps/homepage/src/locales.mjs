@@ -17,6 +17,7 @@ export const DEFAULT_LANG = 'zh-TW';
  * 那個遊戲加了語言之後，回來這裡補上；8 種都有了就整筆拿掉。
  */
 export const GAME_LANGS = {
+  // 狼人殺主持人助手 2026-12-15 繁中先做、同日補齊 8 種語言（簡中叫法官助手、日 GM アシスト、韓늑대인간），已拿掉
   // 賓果大亂鬥 2026-12-10 先上 zh-TW、12/14 補齊 8 種語言（日文名「ビンゴ大会」老闆定），已拿掉
   // 注音猜禮物 2026-12-07 先上 zh-TW、同一天補齊 8 種語言（拼音首字母、初聲、頭文字、字首＋空格），已拿掉
   // 竹筍竹筍蹦蹦出 2026-10-20、上樓下樓 2026-10-21、倒放猜猜看 2026-10-23 補齊 8 種語言，已拿掉
@@ -178,6 +179,7 @@ export const STRINGS = {
       bomb: ["定時炸彈", "一台手機傳著玩，畫面出一題做完就傳給下一個人，爆在誰手上誰就輸。"],
       buzzer: ["搶答遊戲", "多人現場搶答工具，掃 QR code 加入房間即可遊玩。"],
       avalon: ["阿瓦隆語音主持", "設定人數與角色，自動唸出主持人旁白台詞，不用自己背稿，直接開局。"],
+      werewolf: ["狼人殺主持人助手", "一支手機發牌、照語音旁白帶夜晚，記下誰殺誰、誰救誰，玩完出限動回顧卡。"],
       orchard: ['果園菜園動物園', '跟著拍子「拍、拍、說」輪流說出符合主題的東西，重複或說錯類別就輸。'],
       reverse: ['倒放猜猜看', '錄一句話倒過來播，大家學著唸那串怪聲再倒回來聽，猜猜原本說什麼。'],
       statue: ['木頭人動作版', '一二三木頭人，但每個人先抽一張動作卡：騎摩托車、螃蟹走路，用那個動作往前走。'],
@@ -316,6 +318,7 @@ export const STRINGS = {
       bomb: ["Time Bomb", "Pass one phone around: do the task on screen, hand it on — whoever holds it when it blows loses."],
       buzzer: ["Buzzer Game", "A live multiplayer buzzer tool — scan a QR code to join the room."],
       avalon: ["Avalon Voice Narrator", "Set your player count and roles, and the app narrates the host script for you — no memorizing required."],
+      werewolf: ["Werewolf Moderator", "Deal roles on one phone, follow the voice narration through each night, and get recap cards when the game ends."],
       orchard: ['Concentration', 'Clap, clap, name one: take turns naming things in the category — repeat one or go off-topic and you’re out.'],
       reverse: ['Reverse Audio Challenge', 'Record a line, play it in reverse, copy the gibberish and flip it back to guess what was said.'],
       statue: ['Red Light, Green Light: Action Edition', 'Red Light, Green Light — but everyone draws a move card first and has to ride a motorbike or crab-walk their way forward.'],
@@ -454,6 +457,7 @@ export const STRINGS = {
       bomb: ["Zeitbombe", "Ein Handy geht reihum: Aufgabe erledigen, weitergeben — wer es beim Knall hält, verliert."],
       buzzer: ["Buzzer-Spiel", "Ein Live-Buzzer-Tool für mehrere Spieler — per QR-Code dem Raum beitreten."],
       avalon: ["Avalon Sprachassistent", "Spieleranzahl und Rollen einstellen, und der Spielleiter-Text wird automatisch vorgelesen — kein Auswendiglernen nötig."],
+      werewolf: ["Werwolf-Spielleiter", "Rollen auf einem Handy verteilen, die Nacht per Sprachansage leiten und am Ende Rückblick-Karten bekommen."],
       orchard: ['Kategorien-Klatschen', 'Klatsch, klatsch, ein Wort: reihum etwas zum Thema nennen – wer wiederholt oder danebenliegt, ist raus.'],
       reverse: ['Rückwärts-Challenge', 'Einen Satz aufnehmen, rückwärts abspielen, das Kauderwelsch nachsprechen und wieder umdrehen – was wurde gesagt?'],
       statue: ['Ochs am Berg – Bewegungs-Edition', 'Ochs am Berg mit Bewegungskarten: Alle ziehen eine Karte und müssen als Motorradfahrer oder im Krabbengang nach vorne.'],
@@ -592,6 +596,7 @@ export const STRINGS = {
       bomb: ["Bombe à retardement", "Un seul téléphone circule : fais le défi affiché et passe-le ; celui qui l’a quand ça explose a perdu."],
       buzzer: ["Jeu de buzzer", "Un outil de buzzer multijoueur en direct — rejoignez la salle en scannant un QR code."],
       avalon: ["Narrateur vocal Avalon", "Réglez le nombre de joueurs et les rôles : le texte de l’animateur est lu automatiquement, sans rien apprendre par cœur."],
+      werewolf: ["Meneur Loup-Garou", "Distribuez les rôles sur un seul téléphone, suivez la narration vocale et récupérez des cartes souvenir en fin de partie."],
       orchard: ['Catégories en rythme', 'Clap, clap, un mot : chacun son tour cite quelque chose du thème – une répétition ou un hors-sujet, et c’est perdu.'],
       reverse: ['Défi à l’envers', 'On enregistre une phrase, on l’écoute à l’envers, on imite le charabia et on le remet à l’endroit pour deviner.'],
       statue: ['1, 2, 3, soleil ! – version mimes', 'Le 1, 2, 3, soleil ! où chacun tire une carte mime : on avance en moto, en crabe…'],
@@ -730,6 +735,7 @@ export const STRINGS = {
       bomb: ["爆弾ゲーム", "スマホ1台を回して、出たお題をやったら次の人へ。爆発したときに持っていた人の負け。"],
       buzzer: ["早押しゲーム", "QRコードを読み取ってルームに参加する、複数人向けの早押しツール。"],
       avalon: ["アヴァロン音声進行", "人数とロールを選ぶだけで、進行役の台本を自動で読み上げます。"],
+      werewolf: ["人狼ゲームGMアシスト", "スマホ1台で役職配布、音声ナレーションで夜を進行、終わったら振り返りカードも。"],
       orchard: ['古今東西ゲーム', '手拍子 2 回のあとにお題に合う言葉を順番に。かぶったり、お題に合わなかったら負け。'],
       reverse: ['逆再生ゲーム', 'ひと言録音して逆再生。その変な音をまねして録って、もう一度逆再生したら何て言ってた？'],
       statue: ['だるまさんがころんだ（ポーズ版）', 'だるまさんがころんだ、ただし全員お題カードを引いて、バイクやカニ歩きの動きで進む。'],
@@ -868,6 +874,7 @@ export const STRINGS = {
       bomb: ["시한폭탄", "휴대폰 한 대를 돌리며 화면에 뜬 미션을 하고 다음 사람에게. 터질 때 들고 있으면 집니다."],
       buzzer: ["퀴즈 부저", "QR 코드를 스캔해서 방에 입장하는 실시간 다인용 부저 도구."],
       avalon: ["아발론 음성 진행", "인원수와 역할만 설정하면 진행자 대사를 자동으로 읽어줍니다."],
+      werewolf: ["늑대인간 게임 사회자 도우미", "휴대폰 한 대로 직업 배분, 음성 내레이션으로 밤 진행, 끝나면 회고 카드까지."],
       orchard: ['아이엠그라운드 이름 대기', '짝, 짝, 말하기! 박자에 맞춰 주제에 맞는 이름을 돌아가며 대요. 겹치거나 틀리면 탈락.'],
       reverse: ['역재생 챌린지', '한마디 녹음해서 거꾸로 재생! 이상한 소리를 따라 하고 다시 뒤집어서 원래 말을 맞혀요.'],
       statue: ['무궁화 꽃이 피었습니다 동작 버전', '무궁화 꽃이 피었습니다, 단 모두 동작 카드를 뽑아서 오토바이 타기, 꽃게 걸음으로 전진!'],
@@ -1006,6 +1013,7 @@ export const STRINGS = {
       bomb: ["Bomba de tiempo", "Se pasa un solo móvil: haz la prueba de la pantalla y pásalo; quien lo tenga al explotar, pierde."],
       buzzer: ["Juego de timbre", "Una herramienta de timbre en vivo para varios jugadores — escanea un código QR para unirte a la sala."],
       avalon: ["Narrador de voz de Avalon", "Configura el número de jugadores y los roles, y el guion del anfitrión se lee en voz alta automáticamente, sin memorizar nada."],
+      werewolf: ["Narrador de Hombres Lobo", "Reparte los roles con un solo móvil, sigue la narración por voz cada noche y llévate tarjetas resumen al final."],
       orchard: ['Categorías al ritmo', 'Palmas, palmas, palabra: por turnos di algo del tema; si repites o te sales del tema, pierdes.'],
       reverse: ['Reto al revés', 'Graba una frase, escúchala al revés, imita ese galimatías y dale la vuelta para adivinar qué se dijo.'],
       statue: ['Luz roja, luz verde: versión acción', 'Luz roja, luz verde, pero cada uno saca una carta de acción y avanza en moto, como un cangrejo…'],
@@ -1144,6 +1152,7 @@ export const STRINGS = {
       bomb: ["定时炸弹", "一台手机传着玩，屏幕出一题做完就传给下一个人，炸在谁手上谁就输。"],
       buzzer: ["抢答游戏", "多人现场抢答工具，扫 QR code 加入房间即可游玩。"],
       avalon: ["阿瓦隆语音主持", "设置人数与角色，自动念出主持人旁白台词，不用自己背稿，直接开局。"],
+      werewolf: ["狼人杀法官助手", "一部手机发牌、跟着语音旁白带夜晚，记下谁刀谁、谁救谁，玩完出回顾卡。"],
       orchard: ['果园菜园动物园', '跟着节拍“拍、拍、说”轮流说出符合主题的东西，重复或说错类别就输。'],
       reverse: ['倒放挑战', '录一句话倒过来播，大家学着念那串怪声再倒回来听，猜猜原本说什么。'],
       statue: ['一二三木头人动作版', '一二三木头人，但每个人先抽一张动作卡：骑摩托车、螃蟹走路，用那个动作往前走。'],

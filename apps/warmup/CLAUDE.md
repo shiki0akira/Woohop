@@ -19,6 +19,7 @@
 | 終極密碼 | `games/password` | `/password/{lang}/` |
 | 俄羅斯輪盤 | `games/roulette` | `/roulette/{lang}/` |
 | 誰是臥底 | `games/undercover` | `/undercover/{lang}/` |
+| 狼人殺主持人助手（桌遊助手） | `games/werewolf` | `/werewolf/{lang}/` |
 
 房間型的搶答、喜好二選一、幸福賓果（有 Durable Object）不在這裡，各自獨立。
 

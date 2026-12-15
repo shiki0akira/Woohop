@@ -41,7 +41,7 @@ const OUT = path.resolve('dist');
 // 不給 Google 收錄、不放進 sitemap 的頁面。帶領指南列表 2026-11-24 起開放（老闆：有兩篇文章、列表改成一排一篇，可以做 SEO 了）
 const NOINDEX = new Set([]);
 // 改了 assets/ 底下的檔案要換這個版本號，瀏覽器才會抓新的（檔名後面的 ?v=）
-const ASSET_VERSION = '2026-12-14b';
+const ASSET_VERSION = '2026-12-15a';
 // 分享縮圖改版時加一：LINE、Facebook 認圖片網址快取，檔名不變的話會一直顯示舊圖（2026-10-23 改成置中版 → 2）
 const OG_VERSION = 2;
 
@@ -120,7 +120,7 @@ ${extra.map((f) => `    <script src="/assets/${f}${v}"></script>`).join('\n')}`;
 
 /* ---------- 遊戲清單（靜態版，給爬蟲與沒開 JS 的人；JS 會換成有插圖、能篩選的版本） ---------- */
 
-const GAME_KEYS = ['match', 'bingo', 'bomb', 'buzzer', 'bamboo', 'stairs', 'orchard', 'reverse', 'statue', 'charades', 'charades-relay', 'drawing-relay', 'sneaky-artist', 'truths', 'cup', 'seconds', 'never', 'password', 'lineup', 'roulette', 'undercover', 'gift-auction', 'gift-zhuyin', 'gift-steal', 'yearend-bingo', 'avalon'];
+const GAME_KEYS = ['match', 'bingo', 'bomb', 'buzzer', 'bamboo', 'stairs', 'orchard', 'reverse', 'statue', 'charades', 'charades-relay', 'drawing-relay', 'sneaky-artist', 'truths', 'cup', 'seconds', 'never', 'password', 'lineup', 'roulette', 'undercover', 'gift-auction', 'gift-zhuyin', 'gift-steal', 'yearend-bingo', 'avalon', 'werewolf'];
 // 這個語言真的玩得到的遊戲（竹筍目前只有 zh-TW，見 locales.mjs 的 GAME_LANGS）
 const gameKeysFor = (lang) => GAME_KEYS.filter((k) => gameInLang(k, lang));
 function staticGames(s, lang, keys = gameKeysFor(lang)) {
@@ -692,6 +692,9 @@ ${scripts(s, lang, 'guides', ['guides.js'], { navPage: 'guides' })}
 const toolCrumbs = (s, lang, page) => `<nav class="crumbs" aria-label="breadcrumb"><a href="${local(lang, 'home')}">${esc(s.home)}</a><span>›</span>${
   isTool(page) ? `<a href="${local(lang, 'tools')}">${esc(s.tools.h1)}</a><span>›</span><span>${esc(s.tools.items[page].name)}</span>` : `<span>${esc(s.tools.h1)}</span>`
 }</nav>`;
+// 阿瓦隆以外的桌遊助手（狼人殺主持人助手 2026-12-15）：跟阿瓦隆一樣是遊戲頁、排在小工具前面；還沒做的語言不列
+const boardLinks = (s, lang) => ['werewolf'].filter((k) => gameInLang(k, lang))
+  .map((k) => `<a class="game tool-card" href="${gameUrl(lang, k)}" data-board="${k}"><h3>${esc(s.games[k][0])}</h3><p>${esc(s.games[k][1])}</p></a>`).join('');
 const toolLinks = (s, lang) => TOOL_KEYS
   .map((k) => `<a class="game tool-card" href="${local(lang, k)}" data-tool="${k}"><h3>${esc(s.tools.items[k].name)}</h3><p>${esc(s.tools.items[k].short)}</p></a>`)
   .join('');
@@ -708,7 +711,7 @@ function toolsPage(lang) {
         </div>
         <!-- 桌遊和小工具放同一個格子（一進來全部看得到）；數量多了再考慮分類或篩選 -->
         <section>
-          <div class="game-grid tool-grid" id="tool-grid"><a class="game tool-card" href="/avalon/${lang}" data-board="avalon"><h3>${esc(s.games.avalon[0])}</h3><p>${esc(s.games.avalon[1])}</p></a>${toolLinks(s, lang)}</div>
+          <div class="game-grid tool-grid" id="tool-grid"><a class="game tool-card" href="/avalon/${lang}" data-board="avalon"><h3>${esc(s.games.avalon[0])}</h3><p>${esc(s.games.avalon[1])}</p></a>${boardLinks(s, lang)}${toolLinks(s, lang)}</div>
         </section>
       </main>
 ${footer(s, lang, 'tools')}

@@ -1,0 +1,191 @@
+/*
+ * 狼人殺主持人助手自己的樣式。步驟頭、規則卡、拉霸、按鈕、輸入框、開關都在全站共用的 woohop.css＋game.css，
+ * 這裡只排這個遊戲的版面（暱稱、角色卡、旁白卡、選項、回顧卡）。
+ * 跟首頁 site.css 在同一頁，class 避開首頁用過的名字（.hero、.stage、.card⋯）。
+ * 跟頂欄的距離交給 game.css 的共用規格，第一張卡片不要加 margin-top。
+ */
+
+/* 這個遊戲的代表色：藍（夜晚） */
+.werewolf-app { --game-edge: var(--blue-edge); }
+.werewolf-app .panel { padding: 20px; }
+
+/* 頂欄的聲音開關在開場藏起來：開始玩才有聲音（全站規則） */
+.werewolf-app[data-screen="setup"] .game-music { display: none; }
+
+/* 「開始遊戲」「下一步」黏在畫面底部（祖先不能有 overflow: hidden） */
+.btn-start { position: sticky; bottom: 16px; z-index: 2; margin-top: 4px; }
+.btn-start.btn-solid:not(:active) { box-shadow: 0 5px 0 var(--edge), 0 10px 28px #252c4b33; }
+
+/* ---------- 開場：人數、暱稱、自己調 ---------- */
+.setup-panel .field-label:first-child { margin-top: 0; }
+.setup-panel .stepper button { width: 44px; height: 48px; }
+.setup-panel .stepper button:disabled { opacity: .4; cursor: default; }
+.setup-panel .stepper output { min-width: 48px; }
+/* 暱稱：手機一欄、寬一點兩欄 */
+.name-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; counter-reset: n; }
+.name-list li { display: flex; align-items: center; gap: 6px; counter-increment: n; }
+.name-list li::before { content: counter(n); flex: none; width: 22px; text-align: right; font-size: 13px; font-weight: 800; color: var(--muted); font-variant-numeric: tabular-nums; }
+.name-list .input { min-width: 0; flex: 1; }
+@media (max-width: 340px) { .name-list { grid-template-columns: 1fr; } }
+/* 「自己調」收合鍵：跟俄羅斯輪盤一樣 */
+.adv-toggle {
+  display: flex; width: fit-content; align-items: center; gap: 4px; margin-top: 16px; padding: 4px 0;
+  border: 0; background: none; cursor: pointer; font: inherit; font-size: 14px; font-weight: 800;
+}
+.adv-toggle::after { content: ""; width: 8px; height: 8px; border: solid currentColor; border-width: 0 2.5px 2.5px 0; transform: translateY(-2px) rotate(45deg); transition: transform .15s; }
+.adv-toggle[aria-expanded="true"]::after { transform: translateY(2px) rotate(-135deg); }
+/* 暱稱：收在「玩家暱稱（選填）」底下 */
+.adv-panel { display: grid; gap: 8px; margin-top: 8px; padding: 14px 16px 16px; border-radius: var(--r-md); background: var(--hover-faint); }
+.adv-panel .hint { margin: 0; }
+.setup-panel .stepper + .field-label { margin-top: 16px; }
+
+.ww-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
+.ww-muted { margin: 0; font-size: 14px; color: var(--muted); }
+.ww-rules { line-height: 1.6; }
+.ww-wide { width: 100%; }
+.werewolf-app .btn-sm { --h: 40px; font-size: 14px; padding: 0 14px; }
+
+/* 角色配置小標籤 */
+.ww-comp { display: flex; flex-wrap: wrap; gap: 8px; }
+.ww-chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border: 2px solid var(--blue-edge); border-radius: 999px; background: var(--blue-face); color: var(--blue-text); font-size: 15px; }
+.ww-chip.is-wolf { background: var(--coral-face); border-color: var(--coral-edge); color: var(--coral-text); }
+.ww-chip.is-god { background: var(--mint-face); border-color: var(--mint-edge); color: var(--mint-text); }
+.ww-chip span { font-weight: 800; }
+
+/* 暱稱 */
+.ww-names summary { cursor: pointer; font-weight: 800; padding: 6px 0; }
+.ww-name-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 8px; margin-top: 8px; }
+.ww-name-input { width: 100%; height: 44px; padding: 0 10px; border: 2px solid var(--blue-edge); border-radius: var(--r-md); background: var(--surface); color: var(--ink); font: inherit; font-size: 16px; }
+
+/* ---------- 傳手機看角色：按住看（照誰是臥底的看詞卡） ---------- */
+.deal-panel { display: grid; justify-items: center; gap: 10px; text-align: center; }
+.deal-progress { font-size: 14px; font-weight: 800; color: var(--muted); font-variant-numeric: tabular-nums; }
+.deal-panel .deal-name { margin: 0; font-size: 28px; line-height: 1.25; font-weight: 900; overflow-wrap: anywhere; }
+.deal-hint { margin: 0; font-size: 15px; color: var(--muted); }
+.ww-progress { margin: 0; font-size: 14px; font-weight: 800; color: var(--blue-text); }
+.ww-turn { margin: 0; font-size: 26px; }
+.ww-turn.is-wolf { color: var(--coral-edge); }
+.ww-card {
+  position: relative; display: grid; place-items: center; justify-self: center; width: min(300px, 100%); aspect-ratio: 3 / 4;
+  border: 2px solid var(--blue-edge); border-radius: var(--r-lg); background: var(--blue-face); color: var(--ink);
+  box-shadow: 0 5px 0 var(--blue-edge); cursor: pointer; font: inherit;
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+/* 長按看角色時整個畫面都不能被選取（不然卡片外面會出現一塊反白，老闆 12/15） */
+#view-deal { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+#view-deal ::selection { background: transparent; }
+.ww-card:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--blue-edge); }
+.ww-card-cover { font-size: 96px; font-weight: 900; line-height: 1; color: var(--blue-text); font-family: Fredoka, Nunito, sans-serif; }
+.ww-card-face { display: none; }
+.ww-card.is-open { background: var(--surface); }
+.ww-card.is-open .ww-card-cover { display: none; }
+.ww-card.is-open .ww-card-face { display: grid; gap: 10px; padding: 16px; text-align: center; }
+.ww-card.is-open.is-wolf { background: var(--coral-face); border-color: var(--coral-edge); box-shadow: 0 5px 0 var(--coral-edge); }
+/* 神職（預言家、女巫、獵人）綠底，跟主持時的選項同色 */
+.ww-card.is-open.is-god { background: var(--mint-face); border-color: var(--mint-edge); box-shadow: 0 5px 0 var(--mint-edge); }
+.ww-card.is-open.is-wolf .ww-card-role { color: var(--coral-text); }
+.ww-card.is-open.is-god .ww-card-role { color: var(--mint-text); }
+.ww-card-role { font-size: 48px; font-weight: 900; }
+.ww-card-desc { font-size: 15px; font-weight: 700; color: var(--muted); }
+.ww-card-mates { font-size: 16px; font-weight: 800; color: var(--coral-text); }
+
+/* 全部角色（主持人看） */
+.ww-roles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
+.ww-roles li { display: grid; gap: 2px; padding: 8px 12px; border: 2px solid var(--blue-edge); border-radius: var(--r-md); background: var(--surface); }
+.ww-roles li.is-wolf { background: var(--coral-face); border-color: var(--coral-edge); }
+.ww-roles li.is-god { background: var(--mint-face); border-color: var(--mint-edge); }
+.ww-roles li.is-out { opacity: .5; text-decoration: line-through; }
+.ww-roles-name { font-weight: 900; }
+.ww-roles-role { font-size: 14px; font-weight: 700; }
+
+/* ---------- 主持人流程 ---------- */
+.ww-flow-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.ww-phase { margin: 0; font-size: 22px; }
+.ww-phase.is-night { color: var(--indigo-edge); }
+.ww-flow-tools { display: flex; gap: 8px; }
+.ww-say { position: relative; padding: 18px 18px 14px; border: 2px solid var(--blue-edge); border-radius: var(--r-lg); background: var(--blue-face); box-shadow: 0 4px 0 var(--blue-edge); }
+.is-night .ww-say { background: var(--indigo-face); border-color: var(--indigo-edge); box-shadow: 0 4px 0 var(--indigo-edge); }
+.ww-say-text { margin: 0; font-size: 24px; font-weight: 900; line-height: 1.45; color: var(--ink); }
+/* 重播：白底按鈕＋圖示，在深藍的旁白卡上要看得出來是按鈕（老闆 12/15） */
+.ww-replay { margin-top: 12px; gap: 6px; }
+.ww-replay svg { width: 18px; height: 18px; }
+.ww-hint { margin: 0; font-size: 15px; font-weight: 700; color: var(--muted); min-height: 1.4em; }
+.ww-action { display: grid; gap: 12px; }
+.ww-action:empty { display: none; }
+.ww-choices { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 10px; }
+/* 選項是全站的大選項卡（woohop.css 的 .choice）縮小版：右上角圓圈，選了變實心打勾。
+   主持人看得到身分，所以沒選的時候就上色：狼人紅底、神職綠底、平民白底（選了變藍）（老闆 12/15） */
+.ww-choice { min-height: 68px; padding: 10px 26px 10px 8px; gap: 2px; border-radius: var(--r-md); line-height: 1.2; overflow-wrap: anywhere; }
+.ww-choice::after { top: 6px; right: 6px; width: 20px; height: 20px; background-size: 12px; }
+.ww-choice .choice-name { font-size: 16px; }
+.ww-choice .choice-sub { font-size: 12px; }
+.ww-choice.is-wolf { --face: var(--coral-face); --edge: var(--coral-edge); --text: var(--coral-text); --sel-face: var(--coral-face); --sel-edge: var(--coral-edge); --sel-text: var(--coral-text); }
+.ww-choice.is-god, .ww-choice.is-good { --face: var(--mint-face); --edge: var(--mint-edge); --text: var(--mint-text); --sel-face: var(--mint-face); --sel-edge: var(--mint-edge); --sel-text: var(--mint-text); }
+.ww-choice-none { grid-column: 1 / -1; min-height: 56px; }
+/* 出局的人：淡掉、劃線 */
+.ww-choice:disabled { text-decoration: line-through; }
+
+/* 預言家查驗結果：大大的，可以直接把螢幕給預言家看 */
+/* 預言家查驗結果：蓋住整個畫面（連頂欄），只剩一個人的結果，手機可以直接給預言家看 */
+.ww-reveal { position: fixed; inset: 0; z-index: 200; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 24px; background: var(--mint-face); color: var(--mint-text); text-align: center; }
+.ww-reveal[hidden] { display: none; }
+.ww-reveal.is-wolf { background: var(--coral-face); color: var(--coral-text); }
+.ww-reveal-name { margin: 0; font-size: 28px; font-weight: 900; color: var(--ink); overflow-wrap: anywhere; }
+.ww-reveal-icon { font-size: 96px; line-height: 1; }
+.ww-reveal-result { font-size: 48px; font-weight: 900; }
+.ww-reveal-hint { margin: 0 0 8px; font-size: 15px; color: var(--muted); }
+.ww-reveal .btn { min-width: 160px; }
+
+.ww-log summary { cursor: pointer; font-weight: 800; font-size: 14px; color: var(--muted); }
+.ww-log-list { margin: 8px 0 0; padding-left: 20px; font-size: 14px; line-height: 1.7; }
+
+/* ---------- 結束：回顧卡 ---------- */
+.ww-turn.is-good { color: var(--mint-edge); }
+.ww-cards { display: flex; justify-content: safe center; gap: 12px; margin-top: 10px; overflow-x: auto; padding-bottom: 8px; scroll-snap-type: x mandatory; } /* 電腦版置中，手機放不下就橫向滑 */
+.ww-card-shot { position: relative; flex: 0 0 min(260px, 72%); margin: 0; scroll-snap-align: start; }
+/* 右上角的儲存／分享圓鈕 */
+.ww-shot-tools { position: absolute; top: 8px; right: 8px; display: flex; gap: 6px; }
+.ww-shot-btn { display: grid; place-items: center; width: 40px; height: 40px; border: 2px solid var(--edge-n); border-radius: 50%; background: var(--surface); color: var(--ink); box-shadow: 0 3px 0 var(--edge-n); cursor: pointer; padding: 0; }
+.ww-shot-btn:active { transform: translateY(3px); box-shadow: none; }
+.ww-shot-btn svg { width: 20px; height: 20px; }
+.ww-card-shot img { width: 100%; aspect-ratio: 9 / 16; border: 2px solid var(--blue-edge); border-radius: var(--r-md); background: var(--bg); }
+.ww-end-actions:empty { display: none; }
+
+/* 主持流程 */
+.ww-flow { display: grid; gap: 14px; }
+.ww-comp { margin-top: 14px; }
+/* 夜晚：整頁底色暗一點，旁白卡換成靛藍 */
+body.is-night .werewolf-main { --game-edge: var(--indigo-edge); }
+
+/* 結果 */
+.result-panel { display: grid; gap: 10px; }
+/* 結果區：「回顧」標題跟上下靠近一點（格子本身已有 10px 間距，不再加 field-label 的上下距離） */
+.result-panel .field-label { margin: 6px 0 0; }
+.result-panel .ww-cards { margin-top: 0; }
+.win-banner { padding: 16px; border: 2px solid var(--mint-edge); border-radius: var(--r-lg); background: var(--mint-face); color: var(--mint-text); text-align: center; font-size: 26px; }
+.win-banner.is-wolf { border-color: var(--coral-edge); background: var(--coral-face); color: var(--coral-text); }
+.ww-log { margin-top: 12px; }
+.view > .btn-block + .btn-block { margin-top: 10px; }
+
+/* 發言計時器：數字照計時器小工具（site.css 的 .timer-tiles），縮小一點放進旁白卡下面 */
+.ww-timer { display: grid; gap: 12px; justify-items: center; padding: 16px 12px; border: 2px solid var(--edge-n); border-radius: var(--r-lg); background: var(--surface); }
+.ww-timer-label { margin: 0; font-size: 14px; font-weight: 800; color: var(--muted); }
+.ww-timer .timer-digit { width: 48px; height: 68px; font-size: 44px; }
+.ww-timer .timer-sep { font-size: 40px; }
+.ww-timer-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: min(100%, 280px); }
+
+/* 女巫用藥那步：今晚被殺的人，大字紅底 */
+.ww-victim { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; padding: 12px 16px; border: 2px solid var(--coral-edge); border-radius: var(--r-lg); background: var(--coral-face); color: var(--coral-text); }
+.ww-victim-label { font-size: 15px; font-weight: 800; }
+.ww-victim-name { font-size: 30px; font-weight: 900; line-height: 1.2; overflow-wrap: anywhere; }
+
+/* 提前結束：選哪邊贏，三顆直排，「繼續玩」放最下面（老闆 12/15） */
+dialog.modal .m-actions.ww-end-actions { grid-template-columns: 1fr; }
+
+/* 角色卡上的插圖 */
+.ww-card-art { display: block; width: min(200px, 70%); height: auto; justify-self: center; }
+
+/* 狼王開關 */
+.ww-king-switch { margin-top: 14px; }
+#king-hint { margin-top: 6px; }

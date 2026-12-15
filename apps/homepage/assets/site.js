@@ -59,6 +59,8 @@
     { key: 'buzzer',  players: [5, 50], minutes: 5,  phones: 'each', type: 'warmup', purpose: ['team'], color: '#FF9419' },
     { key: 'bamboo',  players: [4, 20], minutes: 3,  phones: 'none', type: 'warmup', purpose: ['move', 'sit'], color: '#4FB59A', added: '2026-10-20' },
     { key: 'avalon',  players: [5, 10], minutes: 40, phones: 'one',  type: null, purpose: [],                 color: '#3D54B6', boardgame: true },
+    // 狼人殺主持人助手：跟阿瓦隆一樣是桌遊助手，找遊戲和桌遊助手兩邊都放；遊戲頁在暖場遊戲 /werewolf/{lang}/（8 語）
+    { key: 'werewolf', players: [6, 12], minutes: 30, phones: 'one', type: null, purpose: [], color: '#7489E6', boardgame: true, added: '2026-12-15' },
     // 企劃書第 3 階段：不用手機的遊戲＋帶領播放器
     { key: 'orchard', players: [4, 30], minutes: 5,  phones: 'none', type: 'warmup', purpose: ['sit'],  color: '#FF9419', added: '2026-10-22' },
     { key: 'stairs',  players: [4, 30], minutes: 3,  phones: 'none', type: 'warmup', purpose: ['move', 'sit'], color: '#7489E6', added: '2026-10-21' },
