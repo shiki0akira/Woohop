@@ -130,6 +130,9 @@
 
   function api(path, body) {
     var opts = body ? { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) } : {};
+    // 聚會現場網路常常不穩：8 秒沒回就當失敗，不要讓按鈕一直等（12/15 使用者回報揭曉卡住）
+    var ctrl = window.AbortController ? new AbortController() : null;
+    if (ctrl) { opts.signal = ctrl.signal; setTimeout(function () { ctrl.abort(); }, 8000); }
     return fetch(API + path, opts).then(function (res) {
       return res.json().catch(function () { return {}; }).then(function (data) {
         if (!res.ok) {
@@ -964,17 +967,51 @@
         var moved = host && host.reveal && data.reveal && (host.reveal.k !== data.reveal.k || host.reveal.stage !== data.reveal.stage);
         host = data;
         renderHost();
-        if (moved && data.reveal.stage === 'answer') setTimeout(function () { confetti(el['stage-want']); }, 60);
+        if (moved) playTurn(data.reveal.stage);
         if (data.phase === 'done' && wasPhase !== 'done') setTimeout(function () { confetti(el['done-art']); }, 300);
-        if (moved) {
-          var stage = el['view-host'].querySelector('.reveal-stage');
-          stage.classList.remove('is-turning');
-          void stage.offsetWidth; // 重新觸發切換動畫
-          stage.classList.add('is-turning');
-        }
       })
       .catch(function () {})
       .then(function () { busy = false; });
+  }
+
+  function playTurn(stageName) {
+    if (stageName === 'answer') setTimeout(function () { confetti(el['stage-want']); }, 60);
+    var stage = el['view-host'].querySelector('.reveal-stage');
+    stage.classList.remove('is-turning');
+    void stage.offsetWidth; // 重新觸發切換動畫
+    stage.classList.add('is-turning');
+  }
+
+  /* 揭曉翻頁：畫面馬上換，進度在背景存回伺服器（重新整理才接得回來）。
+   * 以前要等伺服器回才換頁，網路一慢或請求卡住，按鈕就像壞掉（12/15 使用者回報）。 */
+  var revealWant = null;
+  var revealSending = false;
+  var revealGen = 0; // 看完（finish）就換一代，舊的進度不要再送，免得把結算蓋回揭曉
+  function setReveal(k, stageName) {
+    host.reveal = { k: k, stage: stageName };
+    renderHost();
+    playTurn(stageName);
+    revealWant = { k: k, stage: stageName };
+    pushReveal();
+  }
+  function pushReveal() {
+    if (revealSending || !revealWant) return;
+    var w = revealWant;
+    var gen = revealGen;
+    revealWant = null;
+    revealSending = true;
+    var failed = false;
+    return api('/events/' + code + '/host?h=' + hostKey, { action: 'reveal', k: w.k, stage: w.stage })
+      .catch(function () {
+        failed = true;
+        if (gen !== revealGen) return;
+        if (!revealWant) revealWant = w; // 沒有更新的進度就重送這一筆
+        setTimeout(pushReveal, 3000);
+      })
+      .then(function () {
+        revealSending = false;
+        if (!failed) pushReveal();
+      });
   }
 
   var renderedQr = null;
@@ -1120,7 +1157,8 @@
     var layer = node('div', 'snow');
     layer.setAttribute('aria-hidden', 'true');
     var star = '<svg viewBox="0 0 20 20"><path fill="#fff" d="M10 0l2 6 6-2-4 6 4 6-6-2-2 6-2-6-6 2 4-6-4-6 6 2z"/></svg>';
-    for (var i = 0; i < 40; i += 1) {
+    var count = window.innerWidth < 720 ? 18 : 40; // 手機少一點，iPhone 跑得動
+    for (var i = 0; i < count; i += 1) {
       var f = document.createElement('i');
       var big = Math.random() < 0.35;
       var sz = big ? 14 + Math.random() * 12 : 5 + Math.random() * 6;
@@ -1363,17 +1401,24 @@
 
   function stageNext() {
     var r = host.reveal;
-    if (r.stage === 'zhuyin') return hostAction({ action: 'reveal', k: r.k, stage: 'answer' });
-    if (r.k < host.items.length - 1) return hostAction({ action: 'reveal', k: r.k + 1, stage: 'zhuyin' });
-    hostAction({ action: 'finish', origin: location.origin }).then(function () {
+    if (r.stage === 'zhuyin') return setReveal(r.k, 'answer');
+    if (r.k < host.items.length - 1) return setReveal(r.k + 1, 'zhuyin');
+    // 看完：先停掉還沒送的翻頁進度，等送到一半的那筆回來，才送 finish（順序不能反）
+    revealGen += 1;
+    revealWant = null;
+    (function waitIdle() {
+      return revealSending ? new Promise(function (ok) { setTimeout(ok, 150); }).then(waitIdle) : Promise.resolve();
+    })().then(function () {
+      return hostAction({ action: 'finish', origin: location.origin });
+    }).then(function () {
       track('zhuyin_results_shown', { player_count: host.items.length });
     });
   }
 
   function stagePrev() {
     var r = host.reveal;
-    if (r.stage === 'answer') return hostAction({ action: 'reveal', k: r.k, stage: 'zhuyin' });
-    if (r.k > 0) hostAction({ action: 'reveal', k: r.k - 1, stage: 'answer' });
+    if (r.stage === 'answer') return setReveal(r.k, 'zhuyin');
+    if (r.k > 0) setReveal(r.k - 1, 'answer');
   }
 
 

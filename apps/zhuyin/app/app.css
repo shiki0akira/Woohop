@@ -245,14 +245,16 @@ body.is-stage .site-footer, body.is-stage footer { display: none; }
 .host-keep .field-label { margin-top: 14px; }
 
 /* ---------- 聚會當天：天空藍背景＋飄雪（照交換禮物拍賣會主畫面） ---------- */
-body.is-stage { background: linear-gradient(180deg, #d6ecfa 0%, #eaf6fd 100%) fixed !important; }
+body.is-stage { background: linear-gradient(180deg, #d6ecfa 0%, #eaf6fd 100%) !important; background-attachment: scroll !important; min-height: 100dvh; }
 body.is-stage .game-main, body.is-stage main { position: relative; z-index: 1; }
 .snow { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
 .snow i { position: absolute; top: -30px; display: block; animation-name: snow-fall, snow-sway; animation-timing-function: linear, ease-in-out; animation-iteration-count: infinite; animation-direction: normal, alternate; }
 .snow i.dot { border-radius: 50%; background: #fff; }
 .snow i svg { display: block; width: 100%; height: 100%; }
 @keyframes snow-fall { from { transform: translateY(-30px); } to { transform: translateY(105vh); } }
-@keyframes snow-sway { from { margin-left: -14px; } to { margin-left: 14px; } }
+/* 左右飄用 translate（不動版面），iPhone 才不會一頓一頓像卡住（12/15 使用者回報） */
+@keyframes snow-sway { from { translate: -14px 0; } to { translate: 14px 0; } }
+.snow i { will-change: transform; }
 .confetti { position: fixed; inset: 0; z-index: 50; overflow: hidden; pointer-events: none; }
 .confetti i { position: absolute; display: block; border-radius: 2px; will-change: transform, opacity; }
 
