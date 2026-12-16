@@ -41,7 +41,7 @@
 .q-option:not(:disabled):active { transform: translateY(3px); box-shadow: 0 1px 0 var(--edge-n); }
 .q-num {
   display: grid; place-items: center; width: 52px; height: 52px; border-radius: 14px;
-  background: var(--yellow-face); border: 2px solid var(--yellow-edge); color: var(--yellow-text);
+  background: var(--blue-face); border: 2px solid var(--blue-edge); color: var(--blue-text);
   font-size: 30px; font-weight: 900; font-variant-numeric: tabular-nums;
 }
 .q-label { font-size: 22px; font-weight: 900; line-height: 1.25; }
@@ -49,6 +49,8 @@
 /* 判定時：多數那個變綠、其他變淡 */
 .q-option.is-majority { background: var(--mint-face); color: var(--mint-text); border-color: var(--mint-edge); box-shadow: 0 4px 0 var(--mint-edge); }
 .q-option.is-majority .q-tag { display: inline-block; background: var(--mint-edge); }
+/* 號碼框跟著卡片一起變綠，不要一張卡兩種顏色 */
+.q-option.is-majority .q-num { background: var(--mint-edge); border-color: var(--mint-edge); color: #fff; }
 .q-option.is-out { opacity: .45; }
 
 .q-actions { display: grid; gap: 10px; justify-items: center; }
