@@ -1,0 +1,105 @@
+/*
+ * 多數決自己的樣式。步驟頭、規則卡、按鈕、選項卡、stepper 都在全站共用的 woohop.css＋game.css，
+ * 這裡只排這個遊戲的版面。跟首頁 site.css 在同一頁，class 避開首頁用過的名字（.hero、.stage、.card⋯）。
+ */
+
+/* 這個遊戲的代表色：藍 */
+.majority-app { --game-edge: var(--blue-edge); }
+.majority-app .panel { padding: 20px; }
+
+/* 「開始遊戲」「下一步」黏在畫面底部（祖先不能有 overflow: hidden） */
+.btn-start { position: sticky; bottom: 16px; z-index: 2; margin-top: 4px; }
+.btn-start.btn-solid:not(:active) { box-shadow: 0 5px 0 var(--edge), 0 10px 28px #252c4b33; }
+
+/* ---------- 出題 ---------- */
+.question-panel { display: grid; gap: 12px; }
+.q-meta { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; font-weight: 800; color: var(--muted); }
+.q-card {
+  position: relative; display: grid; justify-items: center; text-align: center; padding: 18px 52px;
+  border: 2px solid var(--blue-edge); border-radius: var(--r-md); background: var(--blue-face); color: var(--blue-text);
+  box-shadow: 0 4px 0 var(--blue-edge);
+}
+.q-card strong { font-size: 30px; line-height: 1.25; font-weight: 900; color: var(--ink); text-wrap: balance; }
+/* 右上角的骰子鍵：換一題（只在還沒倒數時出現） */
+.q-skip { position: absolute; top: 10px; right: 10px; width: 36px; padding: 0; }
+.q-skip svg { width: 18px; height: 18px; }
+.q-skip[hidden] { display: none; }
+
+.q-hint { margin: 0; min-height: 1.4em; text-align: center; font-size: 16px; font-weight: 800; color: var(--blue-text); }
+.q-hint.is-void { color: var(--muted); }
+
+/* 選項：大大的號碼（大家比的手指）＋選項文字；倒數完才能點 */
+.q-options { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.q-option {
+  width: 100%; display: grid; grid-template-columns: 52px 1fr auto; align-items: center; gap: 12px;
+  padding: 10px 14px 10px 10px; border: 2px solid var(--ink); border-radius: var(--r-md);
+  background: var(--surface); color: var(--ink); box-shadow: 0 4px 0 var(--ink);
+  font: inherit; text-align: left; cursor: pointer; transition: transform .1s, opacity .15s;
+}
+.q-option:disabled { cursor: default; opacity: 1; }
+.q-option:not(:disabled):active { transform: translateY(3px); box-shadow: 0 1px 0 var(--ink); }
+.q-num {
+  display: grid; place-items: center; width: 52px; height: 52px; border-radius: 14px;
+  background: var(--yellow-face); border: 2px solid currentColor;
+  font-size: 30px; font-weight: 900; font-variant-numeric: tabular-nums;
+}
+.q-label { font-size: 22px; font-weight: 900; line-height: 1.25; }
+.q-tag { display: none; padding: 2px 10px; border-radius: 999px; background: var(--blue-edge); color: #fff; font-size: 13px; font-weight: 900; }
+/* 判定時：多數那個變綠、其他變淡 */
+.q-option.is-majority { background: var(--mint-face); border-color: var(--mint-edge); box-shadow: 0 4px 0 var(--mint-edge); }
+.q-option.is-majority .q-tag { display: inline-block; background: var(--mint-edge); }
+.q-option.is-out { opacity: .45; }
+/* 倒數完、還沒點：選項輕輕跳，提示可以點 */
+body[data-phase="judge"] .q-option { animation: q-wiggle 1.6s ease-in-out infinite; }
+@keyframes q-wiggle { 0%, 80%, 100% { transform: none; } 88% { transform: translateY(-3px); } }
+
+.q-actions { display: grid; gap: 10px; justify-items: center; }
+.q-actions > .btn { width: 100%; }
+.q-actions [hidden] { display: none; }
+.void-btn { padding: 4px 0; border: 0; background: none; cursor: pointer; font: inherit; font-size: 14px; font-weight: 800; }
+.out-field { display: grid; justify-items: center; }
+.out-field .field-label { margin-top: 0; }
+
+/* ---------- 倒數：蓋滿畫面的大數字 ---------- */
+.countdown {
+  position: fixed; inset: 0; z-index: 50; display: grid; place-items: center;
+  background: #22222ccc; color: #fff; pointer-events: none;
+}
+.countdown[hidden] { display: none; }
+.countdown span { font-size: min(42vw, 260px); font-weight: 900; line-height: 1; animation: cd-pop .8s ease-out both; }
+.countdown.is-go span { font-size: min(30vw, 180px); color: #FFC628; }
+@keyframes cd-pop { from { transform: scale(1.6); opacity: 0; } 30% { transform: scale(1); opacity: 1; } to { transform: scale(.92); opacity: 1; } }
+
+/* ---------- 結束鍵：紅色、要按住 0.8 秒（跟果園菜園動物園同一個做法） ---------- */
+.end-btn {
+  --face: #e0503c; --edge: #8f2f22; --text: #fff; --h: 68px;
+  position: relative; overflow: hidden; font-size: 20px; white-space: normal; line-height: 1.2; text-wrap: balance;
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: manipulation;
+}
+.end-btn::before { content: ""; position: absolute; inset: 0; background: #0000002e; transform: scaleX(0); transform-origin: left; pointer-events: none; }
+.end-btn.is-holding::before { transform: scaleX(1); transition: transform .8s linear; }
+
+/* ---------- 回顧 ---------- */
+.summary-panel h2 { margin: 18px 0 10px; font-size: 18px; }
+.summary-nums { display: flex; flex-wrap: wrap; gap: 10px; }
+.summary-nums span {
+  padding: 8px 14px; border: 2px solid var(--blue-edge); border-radius: var(--r-md);
+  background: var(--blue-face); color: var(--blue-text); font-size: 18px; font-weight: 900;
+}
+.summary-nums span[hidden] { display: none; }
+.review-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.review-item {
+  display: grid; grid-template-columns: 28px 1fr auto; grid-template-areas: "n q a" "n o o"; align-items: center; column-gap: 10px;
+  padding: 10px 12px; border: 2px solid var(--line); border-radius: var(--r-md); background: var(--surface);
+}
+.r-num { grid-area: n; font-weight: 900; color: var(--muted); text-align: center; }
+.r-q { grid-area: q; font-weight: 700; }
+.r-a { grid-area: a; padding: 2px 10px; border-radius: 999px; background: var(--mint-face); color: var(--mint-text); font-weight: 900; white-space: nowrap; }
+.r-out { grid-area: o; font-size: 13px; color: var(--muted); }
+.r-out:empty { display: none; }
+.review-item.is-void .r-a { background: var(--disabled-face); color: var(--muted); }
+.review-empty { color: var(--muted); }
+
+/* 頂欄的聲音開關在第 1 步藏起來：還沒有聲音 */
+.majority-app[data-screen="setup"] .game-music { display: none; }
+.q-hint:empty { display: none; }

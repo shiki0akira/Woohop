@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="{{htmlLang}}">
+  <head>
+    {{head}}
+    {{jsonLd}}
+  </head>
+
+  <body class="majority-app woohop-game" data-screen="setup" data-game-mode="browse">
+    {{header}}
+
+    <main id="main" class="majority-main game-main">
+      <!-- 第 1 步：開場＋每題幾個選項、人數（可以不設）。上方的步驟頭是全站共用的 Leader.lead -->
+      <div class="view" id="view-setup">
+        <div class="page-head">
+          <nav class="crumbs" aria-label="breadcrumb">
+            <a href="/{{lang}}/">{{crumbHome}}</a><span>›</span><a href="/{{lang}}/games/">{{crumbGames}}</a><span>›</span><span>{{navTitle}}</span>
+          </nav>
+          <h1>{{heroTitleHtml}}</h1>
+          <p>{{heroDesc}}</p>
+        </div>
+
+        <div class="lead-slot"></div>
+
+        <section class="panel setup-panel">
+          <span class="field-label">{{optionsLabel}}</span>
+          <div class="seg seg-3" role="radiogroup" aria-label="{{optionsLabel}}">
+            <label class="seg-item"><input type="radio" name="options" value="2">2</label>
+            <label class="seg-item"><input type="radio" name="options" value="3" checked>3</label>
+            <label class="seg-item"><input type="radio" name="options" value="4">4</label>
+          </div>
+          <p class="hint">{{optionsHint}}</p>
+
+          <span class="field-label field-label-gap">{{countLabel}}</span>
+          <div class="stepper">
+            <button type="button" id="count-less" aria-label="{{countLess}}">−</button>
+            <output id="count-value" aria-live="polite"></output>
+            <button type="button" id="count-more" aria-label="{{countMore}}">+</button>
+          </div>
+          <p class="hint">{{countHint}}</p>
+        </section>
+
+        <button class="btn btn-lg btn-solid btn-block btn-start" id="start" type="button">{{startButton}}</button>
+        <p class="rules-link"><a class="link" href="{{base}}/{{lang}}/rules/">{{rulesLinkText}}</a></p>
+      </div>
+
+      <!-- 第 2 步：說明規則。三張插圖卡講規則（Leader.ruleCards） -->
+      <div class="view" id="view-rules" hidden>
+        <div class="lead-slot"></div>
+        <ol class="rule-cards" id="rule-cards"></ol>
+        <button class="btn btn-lg btn-solid btn-block btn-start" id="rules-next" type="button">{{rulesNext}}</button>
+      </div>
+
+      <!--
+        第 3 步：出題。一題三個階段（body 的 data-phase）：
+          ask   題目＋選項，按「3、2、1，比！」
+          judge 倒數完，點最多人比的那個（或「這題不算」）
+          done  標出多數，記出局幾人（有設人數才有），按「下一題」
+        手機在主持人手上，主持人決定什麼時候結束（按住紅色鍵）
+      -->
+      <div class="view" id="view-play" hidden>
+        <div class="lead-slot"></div>
+        <section class="panel question-panel">
+          <div class="q-meta">
+            <span id="q-round"></span>
+            <span id="q-remain"></span>
+          </div>
+          <div class="q-card">
+            <strong id="q-text" aria-live="polite"></strong>
+            <button class="btn btn-sm btn-secondary q-skip" id="q-skip" type="button" aria-label="{{skipQuestion}}" title="{{skipQuestion}}"><svg aria-hidden="true"><use href="#i-dice"/></svg></button>
+          </div>
+          <p class="q-hint" id="q-hint" aria-live="polite"></p>
+          <ol class="q-options" id="q-options"></ol>
+
+          <div class="q-actions">
+            <button class="btn btn-lg btn-solid btn-block" id="countdown-btn" type="button">{{countdownButton}}</button>
+            <button class="link void-btn" id="void-btn" type="button">{{voidButton}}</button>
+            <div class="out-field" id="out-field" hidden>
+              <span class="field-label">{{outLabel}}</span>
+              <div class="stepper">
+                <button type="button" id="out-less" aria-label="{{outLess}}">−</button>
+                <output id="out-value" aria-live="polite">0</output>
+                <button type="button" id="out-more" aria-label="{{outMore}}">+</button>
+              </div>
+            </div>
+            <button class="btn btn-lg btn-solid btn-block" id="next-btn" type="button">{{nextButton}}</button>
+          </div>
+        </section>
+
+        <!-- 結束要按住，防手滑（跟果園菜園動物園同一個做法，app.js 的 HOLD_MS） -->
+        <button class="btn btn-lg btn-block end-btn" id="end-btn" type="button">{{endGame}}</button>
+
+        <!-- 倒數：蓋住整個畫面的大數字 -->
+        <div class="countdown" id="countdown" hidden aria-live="assertive"><span id="countdown-num"></span></div>
+      </div>
+
+      <!-- 第 4 步：結束＋回顧每一題的多數 -->
+      <div class="view" id="view-end" hidden>
+        <div class="lead-slot"></div>
+        <section class="panel summary-panel">
+          <div class="summary-nums">
+            <span id="sum-rounds"></span>
+            <span id="sum-remain"></span>
+          </div>
+          <h2>{{reviewHeading}}</h2>
+          <ol class="review-list" id="review-list"></ol>
+        </section>
+        <button class="btn btn-lg btn-solid btn-block" id="again" type="button">{{againButton}}</button>
+      </div>
+    </main>
+
+    <dialog class="modal" id="leave-modal">
+      <div class="m-body">
+        <h2>{{leaveTitle}}</h2>
+        <p>{{leaveDesc}}</p>
+      </div>
+      <div class="m-actions">
+        <button class="btn btn-secondary" id="leave-cancel" type="button">{{leaveCancel}}</button>
+        <button class="btn btn-danger" id="leave-confirm" type="button">{{leaveConfirm}}</button>
+      </div>
+    </dialog>
+
+    <dialog class="modal" id="few-modal">
+      <div class="m-body">
+        <h2 id="few-title"></h2>
+        <p>{{fewDesc}}</p>
+      </div>
+      <div class="m-actions">
+        <button class="btn btn-secondary" id="few-continue" type="button">{{fewContinue}}</button>
+        <button class="btn btn-solid" id="few-end" type="button">{{fewEnd}}</button>
+      </div>
+    </dialog>
+
+    {{footer}}
+
+    <script>
+      window.MAJORITY = {
+        lang: '{{lang}}',
+        base: '{{base}}',
+        T: {{stringsJson}},
+      };
+    </script>
+    <script src="{{base}}/header.js?v={{assetVersion}}"></script>
+    <script src="{{base}}/app.js?v={{assetVersion}}"></script>
+  </body>
+</html>
