@@ -7,7 +7,7 @@ export default {
   "ogLocale": "es_ES",
   "seoTitle": "Happy Bingo | El bingo rompehielos donde buscas personas, no números",
   "seoDesc": "Un juego rompehielos para grupos pequeños, grupos de casa y noches de bienvenida. Cada persona recibe un cartón de bingo cuyas casillas no llevan números, sino frases como «Alguien que toca un instrumento». Encuentra a esa persona, ella lo confirma en su propio móvil y la casilla es tuya. Sin descargas, sin registro, y funciona incluso con dos personas.",
-  "rulesSeoTitle": "Happy Bingo — Cómo se juega",
+  "rulesSeoTitle": "Happy Bingo: reglas | Cómo jugar al bingo rompehielos de personas en grupo",
   "rulesSeoDesc": "Abrir una sala, preparar el cartón, cómo funcionan la asignación y la confirmación, y qué conviene decir antes de empezar.",
   "navTitle": "Happy Bingo",
   "navRules": "Cómo se juega",

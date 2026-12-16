@@ -3,7 +3,7 @@ export default {
   "ogLocale": "en_US",
   "seoTitle": "Happy Bingo | Icebreaker bingo where you find the people, not the numbers",
   "seoDesc": "An icebreaker game for small groups, fellowships and welcome nights. Everyone gets a bingo card where the squares say things like \"Someone who plays a musical instrument\". Find that person, they confirm on their own phone, and the square is yours. No download, no sign-up, and it works with just two people.",
-  "rulesSeoTitle": "Happy Bingo — How to play",
+  "rulesSeoTitle": "Happy Bingo Rules | How to Play Icebreaker People Bingo with a Group",
   "rulesSeoDesc": "Opening a room, setting up the card, how matching and confirming work, and what the host should say before you start.",
   "navTitle": "Happy Bingo",
   "navRules": "How to play",

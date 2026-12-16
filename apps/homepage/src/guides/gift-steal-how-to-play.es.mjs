@@ -9,7 +9,7 @@ export default {
   "title": "Cómo se juega a El regalo robado: seis cartas de acción y el paso a paso para organizarlo",
   "desc": "Los regalos se abren en el momento y se regalan, se cambian o te los roban un segundo después. Sala, cartas de acción, robos, duelos y ronda final, paso a paso.",
   "h1": "Cómo se juega a El regalo robado: las seis cartas de acción y el paso a paso completo",
-  "seoTitle": "Cómo jugar a El regalo robado: reglas de las cartas de acción y guía para organizar el amigo invisible | Woohop",
+  "seoTitle": "Regalo robado: reglas y cómo jugar al amigo invisible con robo | Woohop",
   "seoDesc": "El regalo robado es un intercambio de regalos con cartas de acción: cómo funcionan Robar, Regalar, Cambiar, Escudo, Dos a elegir y Celestina, qué pasa si varias personas roban a la vez y cómo organizar la partida de principio a fin, con capturas.",
   "lead": [
     "En el amigo invisible de siempre, todo acaba al sacar el regalo. En El regalo robado cada persona tiene además una **carta de acción**: los regalos se abren en el momento y puedes regalarlo, cambiarlo con quien sacó antes… o ver cómo alguien te roba tu favorito un segundo después.",

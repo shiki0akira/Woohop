@@ -8,7 +8,7 @@ export default {
   "ogLocale": "de_DE",
   "seoTitle": "Happy Bingo | Eisbrecher-Bingo, bei dem du Menschen suchst statt Zahlen",
   "seoDesc": "Ein Eisbrecher-Spiel für Kleingruppen, Hauskreise und Willkommensabende. Jeder bekommt eine Bingokarte, auf der keine Zahlen stehen, sondern Sätze wie „Jemand, der ein Instrument spielt“. Finde diese Person, sie bestätigt auf ihrem eigenen Handy, und das Feld gehört dir. Ohne Download, ohne Anmeldung — und schon zu zweit spielbar.",
-  "rulesSeoTitle": "Happy Bingo — So wird gespielt",
+  "rulesSeoTitle": "Happy Bingo Regeln | So spielt ihr Kennenlern-Bingo in der Gruppe",
   "rulesSeoDesc": "Raum eröffnen, Karte einrichten, wie Zuordnen und Bestätigen funktionieren, und was die Spielleitung vorher ansagen sollte.",
   "navTitle": "Happy Bingo",
   "navRules": "Spielregeln",

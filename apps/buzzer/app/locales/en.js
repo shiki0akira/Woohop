@@ -6,7 +6,7 @@
 export default {
   "htmlLang": "en",
   "ogLocale": "en_US",
-  "seoTitle": "Live Buzzer Game | Scan and Play, No App, No Signup - Woohop",
+  "seoTitle": "Online Buzzer for Quiz Games | Free, Scan to Join, No App - Woohop",
   "seoDesc": "A free online buzzer for parties, classrooms and company events. The host creates a room and shares a QR code, everyone joins from their phone with a nickname, and buzz order is ranked in real time. No download, no account needed.",
   "navTitle": "Buzzer Game",
   "navRules": "How to play",

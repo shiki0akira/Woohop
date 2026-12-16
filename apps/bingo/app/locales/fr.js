@@ -7,7 +7,7 @@ export default {
   "ogLocale": "fr_FR",
   "seoTitle": "Happy Bingo | Le bingo brise-glace où l’on cherche des personnes, pas des numéros",
   "seoDesc": "Un jeu brise-glace pour les petits groupes, les groupes de maison et les soirées d’accueil. Chacun reçoit une carte de bingo dont les cases ne contiennent pas des numéros mais des phrases comme « Quelqu’un qui joue d’un instrument ». Trouve cette personne, elle confirme sur son propre téléphone, et la case est à toi. Sans téléchargement, sans inscription, et jouable même à deux.",
-  "rulesSeoTitle": "Happy Bingo — Comment jouer",
+  "rulesSeoTitle": "Happy Bingo : règles | Comment jouer au bingo brise-glace en groupe",
   "rulesSeoDesc": "Ouvrir une salle, régler la carte, comment fonctionnent l’association et la confirmation, et ce que l’animateur doit dire avant de commencer.",
   "navTitle": "Happy Bingo",
   "navRules": "Comment jouer",
