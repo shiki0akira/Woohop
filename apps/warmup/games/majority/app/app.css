@@ -32,26 +32,24 @@
 .q-options { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 .q-option {
   width: 100%; display: grid; grid-template-columns: 52px 1fr auto; align-items: center; gap: 12px;
-  padding: 10px 14px 10px 10px; border: 2px solid var(--ink); border-radius: var(--r-md);
-  background: var(--surface); color: var(--ink); box-shadow: 0 4px 0 var(--ink);
+  padding: 10px 14px 10px 10px; border: 2px solid var(--edge-n); border-radius: var(--r-md);
+  background: var(--surface); color: var(--ink); box-shadow: 0 4px 0 var(--edge-n);
   font: inherit; text-align: left; cursor: pointer; transition: transform .1s, opacity .15s;
 }
 .q-option:disabled { cursor: default; opacity: 1; }
-.q-option:not(:disabled):active { transform: translateY(3px); box-shadow: 0 1px 0 var(--ink); }
+.q-option:not(:disabled):hover { border-color: var(--mint-edge); }
+.q-option:not(:disabled):active { transform: translateY(3px); box-shadow: 0 1px 0 var(--edge-n); }
 .q-num {
   display: grid; place-items: center; width: 52px; height: 52px; border-radius: 14px;
-  background: var(--yellow-face); border: 2px solid currentColor;
+  background: var(--yellow-face); border: 2px solid var(--yellow-edge); color: var(--yellow-text);
   font-size: 30px; font-weight: 900; font-variant-numeric: tabular-nums;
 }
 .q-label { font-size: 22px; font-weight: 900; line-height: 1.25; }
 .q-tag { display: none; padding: 2px 10px; border-radius: 999px; background: var(--blue-edge); color: #fff; font-size: 13px; font-weight: 900; }
 /* 判定時：多數那個變綠、其他變淡 */
-.q-option.is-majority { background: var(--mint-face); border-color: var(--mint-edge); box-shadow: 0 4px 0 var(--mint-edge); }
+.q-option.is-majority { background: var(--mint-face); color: var(--mint-text); border-color: var(--mint-edge); box-shadow: 0 4px 0 var(--mint-edge); }
 .q-option.is-majority .q-tag { display: inline-block; background: var(--mint-edge); }
 .q-option.is-out { opacity: .45; }
-/* 倒數完、還沒點：選項輕輕跳，提示可以點 */
-body[data-phase="judge"] .q-option { animation: q-wiggle 1.6s ease-in-out infinite; }
-@keyframes q-wiggle { 0%, 80%, 100% { transform: none; } 88% { transform: translateY(-3px); } }
 
 .q-actions { display: grid; gap: 10px; justify-items: center; }
 .q-actions > .btn { width: 100%; }
