@@ -926,6 +926,7 @@
     });
     document.addEventListener('keydown', function (event) {
       if (currentView !== 'host' || !host || host.phase !== 'revealing') return;
+      if (el['confirm-dialog'].open) return; // 確認視窗開著：空白鍵、Enter 留給視窗的按鈕
       if (event.key === 'ArrowRight' || event.key === ' ') { event.preventDefault(); stageNext(); }
       if (event.key === 'ArrowLeft') stagePrev();
     });
@@ -1403,6 +1404,12 @@
     var r = host.reveal;
     if (r.stage === 'zhuyin') return setReveal(r.k, 'answer');
     if (r.k < host.items.length - 1) return setReveal(r.k + 1, 'zhuyin');
+    // 看完會寄結果信：先確認（12/16 有主辦想找某人的題目一路按到最後，結果信提前寄出、整場被劇透）
+    if (el['confirm-dialog'].open) return;
+    confirmDialog('finishConfirmTitle', 'finishConfirmDesc', 'finishConfirmOk').then(function (ok) { if (ok) finishReveal(); });
+  }
+
+  function finishReveal() {
     // 看完：先停掉還沒送的翻頁進度，等送到一半的那筆回來，才送 finish（順序不能反）
     revealGen += 1;
     revealWant = null;
