@@ -106,6 +106,6 @@
 #category-all[hidden] { display: none; }
 .category-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .category-choice { min-height: 0; padding: 12px 6px 10px; gap: 2px; }
-.category-choice .choice-name { font-size: 16px; }
+.category-choice .choice-name { font-size: 15px; white-space: nowrap; letter-spacing: -0.02em; }
 .category-choice .choice-sub { max-width: 100%; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .category-choice::after { width: 20px; height: 20px; top: -7px; right: -7px; background-size: 12px; }
