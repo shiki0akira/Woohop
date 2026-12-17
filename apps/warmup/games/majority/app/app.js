@@ -198,7 +198,11 @@
     outNow = 0;
     setPhase('ask');
   }
-  var optionsOf = function (index) { return T.questions[index].slice(1, 1 + settings.options); };
+  // 範圍題（時間、熟度、甜度）只取前幾個會漏掉一段，所以另外寫好 2 個、3 個選項的版本
+  var optionsOf = function (index) {
+    var q = T.questions[index];
+    return (q[5] && q[5][settings.options]) || q.slice(1, 1 + settings.options);
+  };
 
   function setPhase(next) {
     phase = next;
