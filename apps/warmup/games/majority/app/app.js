@@ -20,7 +20,7 @@
   var COUNT_MAX = 100;
   var FEW = 2; // 剩這麼多人時提醒可以結束
 
-  var settings = { options: 3, count: 0, sound: true }; // count 0 = 不設人數
+  var settings = { options: 3, count: 10, sound: true };
   var screen = 'setup';
   var phase = 'ask';
   var order = []; // 這場的出題順序（題目 index），用完重洗
@@ -80,7 +80,6 @@
   function track(name, params) {
     if (typeof gtag === 'function') gtag('event', name, params || {});
   }
-  var counted = function () { return settings.count > 0; };
 
   // ---------- 設定（存在手機上） ----------
 
@@ -89,7 +88,7 @@
       var saved = JSON.parse(localStorage.getItem(SETTINGS_KEY) || 'null');
       if (!saved || typeof saved !== 'object') return;
       if ([2, 3, 4].indexOf(saved.options) >= 0) settings.options = saved.options;
-      if (saved.count === 0 || (saved.count >= COUNT_MIN && saved.count <= COUNT_MAX)) settings.count = saved.count;
+      if (saved.count >= COUNT_MIN && saved.count <= COUNT_MAX) settings.count = saved.count;
       if (typeof saved.sound === 'boolean') settings.sound = saved.sound;
     } catch (e) {
       /* 無痕模式或存檔壞了：照樣能玩，只是記不住 */
@@ -107,15 +106,17 @@
     Array.prototype.forEach.call(document.querySelectorAll('input[name="options"]'), function (input) {
       input.checked = Number(input.value) === settings.options;
     });
-    el.countValue.textContent = counted() ? String(settings.count) : T.countOff;
-    el.countLess.disabled = !counted();
+    el.countValue.textContent = String(settings.count);
+    el.countLess.disabled = settings.count <= COUNT_MIN;
     el.countMore.disabled = settings.count >= COUNT_MAX;
   }
+  // 人少選項少、人多選項多：淘汰速度差不多，玩得久一點
+  function optionsFor(n) {
+    return n < 10 ? 2 : n < 25 ? 3 : 4;
+  }
   function stepCount(delta) {
-    var n = settings.count;
-    if (delta > 0) n = n === 0 ? 10 : Math.min(COUNT_MAX, n + 1); // 從「不設」加一下就是 10 人，常見的小組人數
-    else n = n <= COUNT_MIN ? 0 : n - 1;
-    settings.count = n;
+    settings.count = Math.max(COUNT_MIN, Math.min(COUNT_MAX, settings.count + delta));
+    settings.options = optionsFor(settings.count); // 人數一改，選項數跟著換成建議值（之後還能自己改）
     saveSettings();
     renderSetup();
   }
@@ -202,7 +203,7 @@
   function renderQuestion() {
     var q = T.questions[current];
     el.qRound.textContent = fill(T.roundLabel, { n: rounds.length + 1 });
-    el.qRemain.textContent = counted() ? fill(T.remainLabel, { n: remain }) : '';
+    el.qRemain.textContent = fill(T.remainLabel, { n: remain });
     el.qText.textContent = q[0];
     el.qSkip.hidden = phase !== 'ask';
 
@@ -232,7 +233,7 @@
 
     el.countdownBtn.hidden = phase !== 'ask';
     el.voidBtn.hidden = phase === 'ask' || pick === -2;
-    el.outField.hidden = !(phase === 'done' && pick >= 0 && counted());
+    el.outField.hidden = !(phase === 'done' && pick >= 0);
     el.outValue.textContent = String(outNow);
     el.outLess.disabled = outNow <= 0;
     el.outMore.disabled = outNow >= remain - 1;
@@ -255,16 +256,16 @@
 
   function commitRound() {
     var answer = pick >= 0 ? optionsOf(current)[pick] : null;
-    var out = pick >= 0 && counted() ? outNow : 0;
+    var out = pick >= 0 ? outNow : 0;
     rounds.push({ q: T.questions[current][0], answer: answer, out: out });
-    if (counted()) remain -= out;
+    remain -= out;
     track('majority_round_judged', { round_number: rounds.length, result: answer === null ? 'void' : 'majority', option_count: settings.options, out: out });
     // 只剩 1 人：已經分出勝負，直接結束
-    if (counted() && remain <= 1) {
+    if (remain <= 1) {
       endGame();
       return;
     }
-    if (counted() && remain <= FEW && !fewAsked) {
+    if (remain <= FEW && !fewAsked) {
       fewAsked = true;
       el.fewTitle.textContent = fill(T.fewTitle, { n: remain });
       el.fewModal.showModal();
@@ -352,8 +353,7 @@
 
   function renderEnd() {
     el.sumRounds.textContent = fill(T.summaryRounds, { n: rounds.length });
-    el.sumRemain.textContent = counted() ? fill(T.summaryRemain, { n: remain }) : '';
-    el.sumRemain.hidden = !counted();
+    el.sumRemain.textContent = fill(T.summaryRemain, { n: remain });
     el.reviewList.textContent = '';
     if (!rounds.length) {
       var empty = document.createElement('li');
@@ -472,7 +472,7 @@
     track('majority_game_ended', {
       round_number: gameNumber,
       rounds: rounds.length,
-      remain: counted() ? remain : -1,
+      remain: remain,
       duration_seconds: startedAt ? Math.round((Date.now() - startedAt) / 1000) : 0,
     });
     showScreen('end');
