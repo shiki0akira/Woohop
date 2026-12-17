@@ -54,8 +54,8 @@
         第 3 步：出題。一題三個階段（body 的 data-phase）：
           ask   題目＋選項，按「3、2、1，比！」
           judge 倒數完，點最多人比的那個（或「這題不算」）
-          done  標出多數，記出局幾人（有設人數才有），按「下一題」
-        手機在主持人手上，主持人決定什麼時候結束（按住紅色鍵）
+          done  標出多數，記出局幾人，按「下一題」
+        剩 2 人提醒、剩 1 人自動結束；要提前停就點底下的「提前結束」（會先確認）
       -->
       <div class="view" id="view-play" hidden>
         <div class="lead-slot"></div>
@@ -86,8 +86,8 @@
           </div>
         </section>
 
-        <!-- 結束要按住，防手滑（跟果園菜園動物園同一個做法，app.js 的 HOLD_MS） -->
-        <button class="btn btn-lg btn-block end-btn" id="end-btn" type="button">{{endGame}}</button>
+        <!-- 有設人數，遊戲會自己收尾（剩 2 人提醒、剩 1 人結束），所以提前結束只放一行小字，點了先確認 -->
+        <button class="btn btn-ghost end-link" id="end-btn" type="button">{{endGame}}</button>
 
         <!-- 倒數：蓋住整個畫面的大數字 -->
         <div class="countdown" id="countdown" hidden aria-live="assertive"><span id="countdown-num"></span></div>
@@ -116,6 +116,17 @@
       <div class="m-actions">
         <button class="btn btn-secondary" id="leave-cancel" type="button">{{leaveCancel}}</button>
         <button class="btn btn-danger" id="leave-confirm" type="button">{{leaveConfirm}}</button>
+      </div>
+    </dialog>
+
+    <dialog class="modal" id="end-modal">
+      <div class="m-body">
+        <h2>{{endConfirmTitle}}</h2>
+        <p>{{endConfirmDesc}}</p>
+      </div>
+      <div class="m-actions">
+        <button class="btn btn-secondary" id="end-cancel" type="button">{{endConfirmCancel}}</button>
+        <button class="btn btn-danger" id="end-confirm" type="button">{{endConfirmOk}}</button>
       </div>
     </dialog>
 

@@ -74,6 +74,9 @@
     leaveCancel: $('leave-cancel'),
     leaveConfirm: $('leave-confirm'),
     fewModal: $('few-modal'),
+    endModal: $('end-modal'),
+    endCancel: $('end-cancel'),
+    endConfirm: $('end-confirm'),
     fewTitle: $('few-title'),
     fewContinue: $('few-continue'),
     fewEnd: $('few-end'),
@@ -446,7 +449,8 @@
   }
 
   function goBack(fromPop) {
-    if (el.leaveModal.open || el.fewModal.open) {
+    if (el.leaveModal.open || el.fewModal.open || el.endModal.open) {
+      if (el.endModal.open) el.endModal.close();
       if (el.leaveModal.open) el.leaveModal.close();
       if (el.fewModal.open) el.fewModal.close();
       if (fromPop) pushGameState();
@@ -471,14 +475,11 @@
     history.back();
   }
 
-  // ---------- 結束遊戲：按住 HOLD_MS 才結束（防手滑） ----------
-
-  var HOLD_MS = 800;
-  var holdId = 0;
+  // ---------- 結束遊戲 ----------
 
   function endGame() {
-    cancelHold();
     if (el.fewModal.open) el.fewModal.close();
+    if (el.endModal.open) el.endModal.close();
     track('majority_game_ended', {
       round_number: gameNumber,
       rounds: rounds.length,
@@ -486,11 +487,6 @@
       duration_seconds: startedAt ? Math.round((Date.now() - startedAt) / 1000) : 0,
     });
     showScreen('end');
-  }
-  function cancelHold() {
-    clearTimeout(holdId);
-    holdId = 0;
-    el.endBtn.classList.remove('is-holding');
   }
 
   // ---------- 綁定 ----------
@@ -518,19 +514,9 @@
   el.outMore.addEventListener('click', function () { outNow = Math.min(maxOut(), outNow + 1); renderQuestion(); });
   el.nextBtn.addEventListener('click', commitRound);
 
-  el.endBtn.addEventListener('click', function (event) {
-    if (event.detail === 0) endGame(); // 鍵盤沒有「按住」可言
-  });
-  el.endBtn.addEventListener('pointerdown', function (event) {
-    if (event.button > 0) return;
-    cancelHold();
-    el.endBtn.classList.add('is-holding');
-    holdId = setTimeout(endGame, HOLD_MS);
-  });
-  ['pointerup', 'pointerleave', 'pointercancel'].forEach(function (type) {
-    el.endBtn.addEventListener(type, cancelHold);
-  });
-  el.endBtn.addEventListener('contextmenu', function (event) { event.preventDefault(); });
+  el.endBtn.addEventListener('click', function () { el.endModal.showModal(); });
+  el.endCancel.addEventListener('click', function () { el.endModal.close(); });
+  el.endConfirm.addEventListener('click', endGame);
 
   el.leaveCancel.addEventListener('click', function () { el.leaveModal.close(); });
   el.leaveConfirm.addEventListener('click', confirmLeave);
