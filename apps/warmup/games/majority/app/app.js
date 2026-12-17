@@ -14,6 +14,9 @@
   var LANG = window.MAJORITY.lang;
   var W = window.Woohop;
   var Leader = window.Leader;
+  // 題目：全站共用的選擇題題庫（apps/homepage/src/choice-bank.mjs），[代號, 類型名稱, [[題目, 選項…, ({2:[…],3:[…]})]…]]
+  var CATS = window.MAJORITY.choices;
+  var ALL_CATS = CATS.map(function (c) { return c[0]; });
 
   var SETTINGS_KEY = 'woohop-majority-settings';
   var COUNT_MIN = 3;
@@ -25,7 +28,9 @@
   var phase = 'ask';
   var order = []; // 這場的出題順序（題目 index），用完重洗
   var cursor = 0;
-  var current = -1; // 現在這題（T.questions 的 index）
+  var picked = ALL_CATS.slice(); // 勾選的題目類型（預設全選，不記住）
+  var pool = []; // 這場能出的題目：勾選的類型裡、選項數夠的題目（開始時算）
+  var current = -1; // 現在這題（pool 的 index）
   var pick = -1; // 主持人點的多數（選項 index），-2 = 這題不算
   var outNow = 0; // 這題出局幾人
   // 這題最多出局幾人：多數那組要比其他每一組都多，所以至少要 ceil((人數 + 選項數 - 1) / 選項數) 人
@@ -48,6 +53,10 @@
     countLess: $('count-less'),
     countMore: $('count-more'),
     countValue: $('count-value'),
+    categoryToggle: $('category-toggle'),
+    categoryPanel: $('category-panel'),
+    categoryGrid: $('category-grid'),
+    categoryAll: $('category-all'),
     ruleCards: $('rule-cards'),
     rulesNext: $('rules-next'),
     qRound: $('q-round'),
@@ -130,6 +139,47 @@
     renderSetup();
   }
 
+  // ---------- 題目類型（跟桌遊助手的二選一題目一樣：收合、預設全選、至少留一類） ----------
+
+  function renderCategories() {
+    CATS.forEach(function (c) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'choice category-choice';
+      b.dataset.id = c[0];
+      var name = document.createElement('span');
+      name.className = 'choice-name';
+      name.textContent = c[1];
+      var sub = document.createElement('span');
+      sub.className = 'choice-sub';
+      sub.textContent = c[2].slice(0, 2).map(function (q) { return q[0]; }).join(T.listSep);
+      b.appendChild(name);
+      b.appendChild(sub);
+      b.addEventListener('click', function () {
+        var i = picked.indexOf(c[0]);
+        if (i >= 0) { if (picked.length > 1) picked.splice(i, 1); }
+        else picked.push(c[0]);
+        syncCategories();
+      });
+      el.categoryGrid.appendChild(b);
+    });
+    el.categoryAll.addEventListener('click', function () { picked = ALL_CATS.slice(); syncCategories(); });
+    el.categoryToggle.addEventListener('click', function () {
+      var open = el.categoryPanel.hidden;
+      el.categoryPanel.hidden = !open;
+      el.categoryToggle.setAttribute('aria-expanded', String(open));
+    });
+    syncCategories();
+  }
+  function syncCategories() {
+    Array.prototype.forEach.call(el.categoryGrid.children, function (b) {
+      b.setAttribute('aria-pressed', String(picked.indexOf(b.dataset.id) >= 0));
+    });
+    var all = picked.length === ALL_CATS.length;
+    el.categoryToggle.textContent = T.categoryLabel + '・' + (all ? T.categoryAll : fill(T.categoryCount, { n: picked.length }));
+    el.categoryAll.hidden = all;
+  }
+
   // ---------- 聲音：倒數的嗶聲（自己一個 AudioContext，在按鈕的點擊裡建立） ----------
 
   var audio = null;
@@ -191,7 +241,7 @@
   function nextQuestion() {
     if (cursor >= order.length) {
       var last = current;
-      order = shuffled(T.questions.length);
+      order = shuffled(pool.length);
       if (order[0] === last && order.length > 1) order.push(order.shift());
       cursor = 0;
     }
@@ -202,10 +252,28 @@
     setPhase('ask');
   }
   // 範圍題（時間、熟度、甜度）只取前幾個會漏掉一段，所以另外寫好 2 個、3 個選項的版本
-  var optionsOf = function (index) {
-    var q = T.questions[index];
-    return (q[5] && q[5][settings.options]) || q.slice(1, 1 + settings.options);
-  };
+  // 題庫裡有的題目只有 2、3 個選項：選項數不夠的不出（buildPool 先濾掉）
+  function bankOptions(q, n) {
+    var last = q[q.length - 1];
+    var v = typeof last === 'object' && !Array.isArray(last) ? last : null;
+    var opts = q.slice(1, v ? q.length - 1 : q.length);
+    if (opts.length < n) return null;
+    return opts.length === n ? opts : (v && v[n]) || opts.slice(0, n);
+  }
+  var optionsOf = function (index) { return bankOptions(pool[index], settings.options); };
+  function buildPool(cats) {
+    var seen = {};
+    var list = [];
+    CATS.forEach(function (c) {
+      if (cats.indexOf(c[0]) < 0) return;
+      c[2].forEach(function (q) {
+        if (seen[q[0]] || !bankOptions(q, settings.options)) return;
+        seen[q[0]] = true;
+        list.push(q);
+      });
+    });
+    return list;
+  }
 
   function setPhase(next) {
     phase = next;
@@ -214,7 +282,7 @@
   }
 
   function renderQuestion() {
-    var q = T.questions[current];
+    var q = pool[current];
     el.qRound.textContent = fill(T.roundLabel, { n: rounds.length + 1 });
     el.qRemain.textContent = fill(T.remainLabel, { n: remain });
     el.qText.textContent = q[0];
@@ -270,7 +338,7 @@
   function commitRound() {
     var answer = pick >= 0 ? optionsOf(current)[pick] : null;
     var out = pick >= 0 ? outNow : 0;
-    rounds.push({ q: T.questions[current][0], answer: answer, out: out });
+    rounds.push({ q: pool[current][0], answer: answer, out: out });
     remain -= out;
     track('majority_round_judged', { round_number: rounds.length, result: answer === null ? 'void' : 'majority', option_count: settings.options, out: out });
     // 只剩 1 人：已經分出勝負，直接結束
@@ -326,7 +394,7 @@
     var say = T.lead[screen][1];
     if (screen === 'play' && current >= 0) {
       var opts = optionsOf(current).map(function (text, i) { return (i + 1) + ' ' + text; }).join('、');
-      say = fill(say, { q: T.questions[current][0] + ' ' + opts });
+      say = fill(say, { q: pool[current][0] + ' ' + opts });
     }
     Leader.lead(views[screen].querySelector('.lead-slot'), {
       index: STEPS.indexOf(screen),
@@ -431,11 +499,14 @@
     remain = settings.count;
     fewAsked = false;
     startedAt = Date.now();
+    pool = buildPool(picked);
+    if (!pool.length) pool = buildPool(ALL_CATS); // 勾的類型剛好沒有這麼多選項的題目：全部類型一起出
     order = [];
     cursor = 0;
+    current = -1;
     nextQuestion();
     showScreen('play');
-    track('majority_game_started', { round_number: gameNumber, option_count: settings.options, player_count: settings.count });
+    track('majority_game_started', { round_number: gameNumber, option_count: settings.options, player_count: settings.count, categories: picked.length === ALL_CATS.length ? 'all' : picked.join(',') });
   }
 
   // ---------- 返回鍵：一律回第一頁；判過題目先確認 ----------
@@ -531,6 +602,7 @@
   // ---------- 起手 ----------
 
   loadSettings();
+  renderCategories();
   Leader.ruleCards(el.ruleCards, T.ruleCards, RULE_ART);
   showScreen('setup');
 })();

@@ -37,6 +37,15 @@
             <label class="seg-item"><input type="radio" name="options" value="4">4</label>
           </div>
           <p class="hint">{{optionsHint}}</p>
+
+          <!-- 題目類型：收合、預設全選（題庫是 apps/homepage/src/choice-bank.mjs，跟桌遊助手的二選一題目同一份） -->
+          <div class="word-cats-bar category-bar">
+            <button class="link tool-toggle" id="category-toggle" type="button" aria-expanded="false" aria-controls="category-panel"></button>
+          </div>
+          <div id="category-panel" hidden>
+            <p class="hint">{{categoryHint}} <button class="link" id="category-all" type="button">{{categorySelectAll}}</button></p>
+            <div class="category-grid" id="category-grid"></div>
+          </div>
         </section>
 
         <button class="btn btn-lg btn-solid btn-block btn-start" id="start" type="button">{{startButton}}</button>
@@ -148,6 +157,7 @@
         lang: '{{lang}}',
         base: '{{base}}',
         T: {{stringsJson}},
+        choices: {{choicesJson}},
       };
     </script>
     <script src="{{base}}/header.js?v={{assetVersion}}"></script>
