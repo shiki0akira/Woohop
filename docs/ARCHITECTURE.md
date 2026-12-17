@@ -91,7 +91,7 @@ Woohop/
 │  ├─ zhuyin/     ← 注音猜禮物（活動前出題、聚會當天大螢幕揭曉，網址 /gift/zhuyin/；2026-12-07 上線 8 語：外語用拼音首字母、初聲、頭文字＋字數、字首＋空格）
 │  ├─ gift-steal/ ← 禮物爭奪戰（交換禮物＋功能牌，網址 /gift/steal/；2026-12-11 上線 8 語：Steal the Gift／Räuberwichteln／Le Cadeau volé／プレゼント争奪戦…）
 │  ├─ yearend/    ← 賓果大亂鬥（尾牙特別企劃，網址 /yearend/bingo/；2026-12-10 先上 zh-TW、12-14 補齊 8 語）
-│  └─ warmup/     ← 暖場遊戲：games/ 底下的定時炸彈、竹筍、上樓下樓、果園菜園動物園、倒放猜猜看、木頭人動作版、比手畫腳、比手畫腳接力賽、你畫我猜接力、福杯滿溢、秒數挑戰、我從來沒有、終極密碼、俄羅斯輪盤、誰是臥底、狼人殺主持人助手
+│  └─ warmup/     ← 暖場遊戲：games/ 底下的定時炸彈、竹筍、上樓下樓、果園菜園動物園、倒放猜猜看、木頭人動作版、比手畫腳、比手畫腳接力賽、你畫我猜接力、福杯滿溢、秒數挑戰、我從來沒有、終極密碼、俄羅斯輪盤、誰是臥底、多數決、狼人殺主持人助手
 │                   （同上，合在一個 assets-only Worker，2026-10-23 合併）
 ├─ packages/      ← 之後的共用程式（design tokens、房間系統、頁首頁尾、帶領播放器）
 └─ docs/          ← 本文件、改版企劃、figma-variables.json
@@ -187,6 +187,7 @@ Woohop/
 | password（終極密碼） | 已上線（2026-11-17，8 語） | Cloudflare Workers | 手機藏一個數字（1～50／1～100／1～1000 開場選），一支手機傳著輪流猜，太大太小範圍越縮越小，猜中密碼的人爆炸、拉真心話大冒險拉霸。自畫可愛數字鍵盤，沒有配樂。外語名 数字炸弹／업다운 게임／Higher or Lower／数字当てゲーム⋯。路徑 /password/，跟其他暖場遊戲同一個 Worker（woohop-warmup） |
 | roulette（俄羅斯輪盤） | 已上線（2026-11-23，8 語） | Cloudflare Workers | 派對版俄羅斯輪盤：一支手機當拉炮傳下去，拉過的格子不重轉；格數照人數分級（6／12／18⋯），會爆的最多 10 發，全部砰完才拉真心話大冒險拉霸。程式在 apps/warmup/games/roulette，路徑 /roulette/ |
 | undercover（誰是臥底） | 已上線（2026-11-23，8 語） | Cloudflare Workers | 先設人數和暱稱，一支手機傳著看詞（臥底的詞相近但不一樣，沒人知道自己是不是臥底），每人一句描述、投票點暱稱出局揭曉身分；題目 200 組 10 類、8 語在地化。程式在 apps/warmup/games/undercover，路徑 /undercover/ |
+| majority（多數決） | 已上線（2026-12-17，8 語） | Cloudflare Workers | 主持人出題，3、2、1 大家同時用手指比選項，跟多數不一樣就坐下；先設人數、照人數給選項數，題目用共用選擇題題庫 choice-bank（十二類可選、預設全選）。程式在 apps/warmup/games/majority，路徑 /majority/ |
 | werewolf（狼人殺主持人助手） | 已上線（2026-12-15，8 語） | Cloudflare Workers | 桌遊助手：一支手機傳著按住看身分，主持人照 Edge 語音旁白（8 語各自配音）帶夜晚，點選誰被刀、救、毒、查，自動記錄、結束出回顧卡；6～12 人經典板子、可加狼王。程式在 apps/warmup/games/werewolf，路徑 /werewolf/ |
 | web100_06_HappinessSimulator | 已上線 | Cloudflare Workers | 幸福小組七關互動信息，路徑 /happiness/；**只有 zh-TW**。接法同搶答（網頁與 /happiness/api 走代理、WebSocket 直連）。首頁上跟其他作品一樣是一張卡片、同樣大小，但換成幸福模擬器自己的像素風（硬邊框、硬陰影、右上角兩條線），標籤是「互動信息分享」 |
 
