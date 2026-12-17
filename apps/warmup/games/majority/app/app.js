@@ -28,6 +28,12 @@
   var current = -1; // 現在這題（T.questions 的 index）
   var pick = -1; // 主持人點的多數（選項 index），-2 = 這題不算
   var outNow = 0; // 這題出局幾人
+  // 這題最多出局幾人：多數那組要比其他每一組都多，所以至少要 ceil((人數 + 選項數 - 1) / 選項數) 人
+  // 例：剩 3 人、3 個選項 → 多數至少 2 人，最多只能出局 1 人
+  function maxOut() {
+    var keep = Math.max(2, Math.ceil((remain + settings.options - 1) / settings.options));
+    return Math.max(0, remain - keep);
+  }
   var remain = 0;
   var rounds = []; // 回顧：{ q, answer, out }（answer 是 null 表示不算）
   var gameNumber = 0;
@@ -236,7 +242,7 @@
     el.outField.hidden = !(phase === 'done' && pick >= 0);
     el.outValue.textContent = String(outNow);
     el.outLess.disabled = outNow <= 0;
-    el.outMore.disabled = outNow >= remain - 1;
+    el.outMore.disabled = outNow >= maxOut();
     el.nextBtn.hidden = phase !== 'done';
 
     if (screen === 'play') renderLead();
@@ -505,7 +511,7 @@
   el.countdownBtn.addEventListener('click', runCountdown);
   el.voidBtn.addEventListener('click', voidRound);
   el.outLess.addEventListener('click', function () { outNow = Math.max(0, outNow - 1); renderQuestion(); });
-  el.outMore.addEventListener('click', function () { outNow = Math.min(remain - 1, outNow + 1); renderQuestion(); });
+  el.outMore.addEventListener('click', function () { outNow = Math.min(maxOut(), outNow + 1); renderQuestion(); });
   el.nextBtn.addEventListener('click', commitRound);
 
   el.endBtn.addEventListener('click', function (event) {
