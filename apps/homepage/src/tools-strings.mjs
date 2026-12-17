@@ -5,7 +5,7 @@
  * prerender 會把這份併進 STRINGS[lang].tools。各語言逐句照當地說法寫，不要丟翻譯 API。
  */
 
-export const TOOL_KEYS = ['truthOrDare', 'metronome', 'names', 'recorder', 'actions', 'words', 'timer'];
+export const TOOL_KEYS = ['truthOrDare', 'metronome', 'names', 'recorder', 'actions', 'words', 'timer', 'choices'];
 // 每個小工具在哪些遊戲裡也用得到（總覽頁與工具頁底下的「也用在這些遊戲」）
 export const TOOL_GAMES = {
   truthOrDare: ['bamboo', 'stairs', 'orchard', 'bomb', 'cup'],
@@ -16,6 +16,8 @@ export const TOOL_GAMES = {
   words: ['charades', 'charades-relay', 'drawing-relay'],
   // 計時器（2026-11-13）：數字底塊跟秒數挑戰同一款
   timer: ['seconds'],
+  // 二選一題目（2026-12-17）：題庫 src/choice-bank.mjs，之後多數決、喜好二選一也改用這份
+  choices: ['match'],
 };
 
 export const TOOLS = {
@@ -149,6 +151,36 @@ export const TOOLS = {
         editHint: "點數字可以直接輸入時間",
         inputLabel: "輸入倒數時間（分分秒秒）",
         doneLabel: "時間到！",
+      },
+      choices: {
+        name: '二選一題目',
+        short: '隨機抽一題二選一，生活、如果、想法、感情十二類兩百多題，破冰聊天都好用。',
+        seoTitle: '二選一題目｜破冰問題、聊天話題產生器，兩百多題免下載',
+        seoDesc: '聚會破冰、約會聊天不知道問什麼？手機按一下抽一題二選一：飲食、生活、旅行、學生時代、工作、如果、個性、想法、感情等十二類兩百多題，也能改成三選一、四選一。可以只勾想要的類型，抽完一輪才會重複。免下載、免註冊。',
+        h1: '二選一題目產生器',
+        lead: '按一下抽一題，大家一起選，看誰跟你一樣。',
+        how: [
+          '按「抽一題」，把題目和選項念出來。',
+          '大家數 3、2、1 一起比手指，或輪流說自己選哪個、為什麼。',
+          '想換玩法可以改成三選一、四選一；打開「題目類型」挑想要的類型。感情類預設不勾，適合的場合再打開。',
+        ],
+        examplesHeading: '題目範例',
+        examplesNote: '每類先列幾題，完整兩百多題在上面按「抽一題」。',
+        faqHeading: '常見問題',
+        faq: [
+          ['二選一題目可以怎麼玩？', '最簡單是大家一起比手指選，再聊為什麼這樣選；也可以玩「多數決」：跟大多數人選得不一樣就出局。'],
+          ['感情類的題目會不會太尷尬？', '感情類預設不勾，朋友聚會、情侶約會想聊再打開；公司或教會小組建議只用生活、如果這些類型。'],
+          ['會抽到重複的題目嗎？', '不會，選的類型整副抽完才會重複。'],
+          ['需要下載或註冊嗎？', '不用，手機或電腦打開網頁就能抽。'],
+        ],
+        optionsLabel: '選項',
+        // 選項數按鈕上的字：2 → 二選一
+        optionsName: { 2: '二選一', 3: '三選一', 4: '四選一' },
+        catLabel: '題目類型',
+        catAll: '全部',
+        catCount: '{n} 類',
+        selectAll: '全選',
+        drawLabel: '抽一題',
       },
     },
   },

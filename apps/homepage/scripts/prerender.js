@@ -24,6 +24,7 @@ import { SLOT } from '../src/slot-prompts.mjs';
 import { THEMES, groupsFor } from '../src/name-pools.mjs';
 import { actionsFor, checkActions } from '../src/action-cards.mjs';
 import { wordsFor, checkWords } from '../src/word-bank.mjs';
+import { choicesFor, checkChoices, optionsOf } from '../src/choice-bank.mjs';
 
 import { ABOUT, FEEDBACK_TYPES } from '../src/about-strings.mjs';
 import { TERMS } from '../src/terms-strings.mjs';
@@ -33,6 +34,9 @@ import { ARTICLES, articleBySlug, GUIDE_UI } from '../src/guides.mjs';
 // 動作抽卡：每個動作代號都要有插圖（woohop-art.js 的 actionArt）
 checkActions(readFileSync(path.resolve('assets/woohop-art.js'), 'utf8'));
 checkWords();
+checkChoices();
+// TODO（二選一題目 8 語）：外語文案寫好前先借 zh-TW，只在本機預覽用，上線前要拿掉
+for (const lang of LANGS) if (!TOOLS[lang].items.choices) TOOLS[lang].items.choices = TOOLS['zh-TW'].items.choices;
 for (const lang of LANGS) Object.assign(STRINGS[lang], { tools: TOOLS[lang], about: { ...ABOUT[lang], terms: TERMS[lang] } });
 const isTool = (page) => TOOL_KEYS.includes(page);
 
@@ -41,7 +45,7 @@ const OUT = path.resolve('dist');
 // 不給 Google 收錄、不放進 sitemap 的頁面。帶領指南列表 2026-11-24 起開放（老闆：有兩篇文章、列表改成一排一篇，可以做 SEO 了）
 const NOINDEX = new Set([]);
 // 改了 assets/ 底下的檔案要換這個版本號，瀏覽器才會抓新的（檔名後面的 ?v=）
-const ASSET_VERSION = '2026-12-15a';
+const ASSET_VERSION = '2026-12-17a';
 // 分享縮圖改版時加一：LINE、Facebook 認圖片網址快取，檔名不變的話會一直顯示舊圖（2026-10-23 改成置中版 → 2）
 const OG_VERSION = 2;
 
@@ -730,6 +734,8 @@ const toolPage = (key) => (lang) => {
   if (key === 'actions') tool.actions = actionsFor(lang);
   // 抽題目：跟比手畫腳同一份題庫，只拿比得出來的
   if (key === 'words') tool.words = wordsFor(lang, 'act');
+  // 二選一題目：選擇題題庫（src/choice-bank.mjs），整份嵌進去，選項數在頁面上算
+  if (key === 'choices') tool.choices = choicesFor(lang);
   if (key === 'names') tool.names = { themes: THEMES, groups: Object.fromEntries(THEMES.map((th) => [th, groupsFor(th, lang)])) };
   const games = TOOL_GAMES[key].filter((k) => gameInLang(k, lang));
   return `${head(s, lang, key, it.seoTitle, it.seoDesc, jsonLd(s, lang, key, it.seoTitle, it.seoDesc), ['game.css'])}
@@ -749,7 +755,14 @@ const toolPage = (key) => (lang) => {
             <ol>${it.how.map((step) => `<li>${esc(step)}</li>`).join('')}</ol>
           </div>
         </section>
-${it.examplesHeading && tool.words ? `        <section class="tool-how tool-examples">
+${it.examplesHeading && tool.choices ? `        <section class="tool-how tool-examples">
+          <div class="panel prose">
+            <h2>${esc(it.examplesHeading)}</h2>
+            <p>${esc(it.examplesNote)}</p>
+            ${tool.choices.map(([, cat, qs]) => `<p><strong>${esc(cat)}</strong>：${qs.slice(0, 4).map((q) => esc(`${q[0]}（${optionsOf(q, 2).join('／')}）`)).join('、')}</p>`).join('')}
+          </div>
+        </section>
+` : ''}${it.examplesHeading && tool.words ? `        <section class="tool-how tool-examples">
           <div class="panel prose">
             <h2>${esc(it.examplesHeading)}</h2>
             <p>${esc(it.examplesNote)}</p>

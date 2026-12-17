@@ -150,12 +150,12 @@
       "permanent": true
     },
     {
-      "source": "/:lang(zh-TW|en|de|fr|ja|ko|es|zh-CN)/tools/:tool(truth-or-dare|metronome|names|recorder|actions|words|timer)",
+      "source": "/:lang(zh-TW|en|de|fr|ja|ko|es|zh-CN)/tools/:tool(truth-or-dare|metronome|names|recorder|actions|words|timer|this-or-that)",
       "destination": "/:lang/tools/:tool/",
       "permanent": true
     },
     {
-      "source": "/:lang(zh-TW|en|de|fr|ja|ko|es|zh-CN)/tools/:tool(truth-or-dare|metronome|names|recorder|actions|words|timer)/index.html",
+      "source": "/:lang(zh-TW|en|de|fr|ja|ko|es|zh-CN)/tools/:tool(truth-or-dare|metronome|names|recorder|actions|words|timer|this-or-that)/index.html",
       "destination": "/:lang/tools/:tool/",
       "permanent": true
     },
@@ -881,7 +881,7 @@
       "destination": "/:lang/:page/index.html"
     },
     {
-      "source": "/:lang(zh-TW|en|de|fr|ja|ko|es|zh-CN)/tools/:tool(truth-or-dare|metronome|names|recorder|actions|words|timer)/",
+      "source": "/:lang(zh-TW|en|de|fr|ja|ko|es|zh-CN)/tools/:tool(truth-or-dare|metronome|names|recorder|actions|words|timer|this-or-that)/",
       "destination": "/:lang/tools/:tool/index.html"
     },
     {

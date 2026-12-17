@@ -21,8 +21,8 @@
   // ---------- 卡片 ----------
   // 錄音機跟倒放猜猜看用同一張插圖
   // 計時器跟秒數挑戰用同一張插圖（有表情的碼錶）
-  const TOOL_ART = { truthOrDare: 'toolSlot', metronome: 'toolMetronome', names: 'toolNames', recorder: 'reverse', actions: 'toolActions', words: 'toolWords', timer: 'seconds' };
-  const TOOL_COLOR = { truthOrDare: '#FFC628', metronome: '#7489E6', names: '#4FB59A', recorder: '#F3A4FB', actions: '#EE7B6A', words: '#FF9419', timer: '#4FB59A' };
+  const TOOL_ART = { truthOrDare: 'toolSlot', metronome: 'toolMetronome', names: 'toolNames', recorder: 'reverse', actions: 'toolActions', words: 'toolWords', timer: 'seconds', choices: 'match' };
+  const TOOL_COLOR = { truthOrDare: '#FFC628', metronome: '#7489E6', names: '#4FB59A', recorder: '#F3A4FB', actions: '#EE7B6A', words: '#FF9419', timer: '#4FB59A', choices: '#F3A4FB' };
   // 橫式卡：左邊插圖，右邊標題＋說明
   const hCard = ({ href, attr, art, color, name, desc }) => `<a class="game tool-card" href="${href}" ${attr}>
       <div class="art"><svg viewBox="0 0 160 126" aria-hidden="true">${art}</svg></div>
@@ -177,6 +177,150 @@
       void face.offsetWidth;
       face.classList.add('pop');
       track('tool_word_drawn', { category: id });
+    });
+  }
+
+  // 二選一題目（2026-12-17）：選擇題題庫 src/choice-bank.mjs。上面抽題卡，下面選項數（二選一／三選一／四選一）和題目類型（收合）。
+  // 題目：[題目, 選項…, (範圍題 { 2: [...], 3: [...] })]，選項不夠 N 個的題目在 N 選一時不出現；感情類（第 4 項 true）預設不勾
+  if (tool.key === 'choices') {
+    const I = T.items.choices;
+    const cats = tool.choices;
+    const picked = new Set(cats.filter(c => !c[3]).map(c => c[0]));
+    let n = 2;
+    const optionsOf = (q, k) => {
+      const last = q[q.length - 1];
+      const v = last && typeof last === 'object' && !Array.isArray(last) ? last : null;
+      const opts = q.slice(1, v ? -1 : undefined);
+      if (opts.length < k) return null;
+      return (v && v[k]) || opts.slice(0, k);
+    };
+    const sep = lang.startsWith('zh') || lang === 'ja' ? '、' : ', ';
+
+    // 抽題卡（放最上面）
+    const card = make('div', 'action-card word-card');
+    const face = make('div', 'action-face word-face choice-face');
+    face.hidden = true;
+    const kind = make('span', 'badge word-kind');
+    const question = make('p', 'choice-q');
+    question.setAttribute('aria-live', 'polite');
+    const list = make('ol', 'choice-opts');
+    face.appendChild(kind);
+    face.appendChild(question);
+    face.appendChild(list);
+    const btn = make('button', 'btn btn-lg btn-solid btn-block action-draw');
+    btn.type = 'button';
+    btn.innerHTML = '<svg aria-hidden="true"><use href="#i-dice"/></svg><span></span>';
+    btn.querySelector('span').textContent = I.drawLabel;
+    card.appendChild(face);
+    card.appendChild(btn);
+    root.appendChild(card);
+
+    // 選項數
+    const controls = make('div', 'tool-controls');
+    const seg = make('div', 'segmented choice-n');
+    seg.setAttribute('role', 'group');
+    seg.setAttribute('aria-label', I.optionsLabel);
+    [2, 3, 4].forEach(k => {
+      const b = make('button', '', I.optionsName[k]);
+      b.type = 'button';
+      b.setAttribute('aria-pressed', String(k === n));
+      b.addEventListener('click', () => {
+        if (k === n) return;
+        n = k;
+        seg.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+        deck = [];
+        face.hidden = true; // 換了選項數，上一題的選項數對不上，收起來
+      });
+      seg.appendChild(b);
+    });
+    controls.appendChild(seg);
+    root.appendChild(controls);
+
+    // 題目類型（收合，跟抽題目一樣）
+    const bar = make('div', 'word-cats-bar');
+    const toggle = make('button', 'link tool-toggle');
+    toggle.type = 'button';
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.setAttribute('aria-controls', 'choice-cats');
+    const allBtn = make('button', 'link tool-toggle-side', I.selectAll);
+    allBtn.type = 'button';
+    allBtn.hidden = true;
+    bar.appendChild(toggle);
+    bar.appendChild(allBtn);
+    root.appendChild(bar);
+    const grid = make('div', 'theme-grid word-cats');
+    grid.id = 'choice-cats';
+    grid.hidden = true;
+    root.appendChild(grid);
+    const buttons = [];
+    let deck = [];
+    let last = '';
+    const sync = () => {
+      buttons.forEach(([id, b]) => b.setAttribute('aria-pressed', String(picked.has(id))));
+      const all = picked.size === cats.length;
+      toggle.textContent = `${I.catLabel}・${all ? I.catAll : I.catCount.replace('{n}', picked.size)}`;
+      allBtn.disabled = all;
+      deck = [];
+    };
+    toggle.addEventListener('click', () => {
+      const open = grid.hidden;
+      grid.hidden = !open;
+      allBtn.hidden = !open;
+      toggle.setAttribute('aria-expanded', String(open));
+    });
+    allBtn.addEventListener('click', () => {
+      cats.forEach(c => picked.add(c[0]));
+      sync();
+    });
+    cats.forEach(c => {
+      const b = make('button', 'choice');
+      b.type = 'button';
+      b.appendChild(make('span', 'choice-name', c[1]));
+      b.appendChild(make('span', 'choice-sub', c[2].slice(0, 2).map(q => q[0]).join(sep)));
+      b.addEventListener('click', () => {
+        if (picked.has(c[0])) {
+          if (picked.size === 1) return; // 最後一類不能取消
+          picked.delete(c[0]);
+        } else picked.add(c[0]);
+        sync();
+      });
+      buttons.push([c[0], b]);
+      grid.appendChild(b);
+    });
+    sync();
+
+    const shuffle = () => {
+      const seen = new Set();
+      deck = [];
+      cats.filter(c => picked.has(c[0])).forEach(c => c[2].forEach(q => {
+        const opts = optionsOf(q, n);
+        if (opts && !seen.has(q[0])) { seen.add(q[0]); deck.push([c[0], c[1], q[0], opts]); }
+      }));
+      for (let i = deck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [deck[i], deck[j]] = [deck[j], deck[i]];
+      }
+      if (deck.length > 1 && deck[deck.length - 1][2] === last) deck.unshift(deck.pop());
+    };
+    btn.addEventListener('click', () => {
+      if (!deck.length) shuffle();
+      if (!deck.length) return; // 選的類型裡沒有這麼多選項的題目（目前每類都有，保險）
+      const [id, name, q, opts] = deck.pop();
+      last = q;
+      kind.textContent = name;
+      question.textContent = q;
+      list.textContent = '';
+      opts.forEach((o, i) => {
+        const li = make('li');
+        li.appendChild(make('span', 'choice-num', String(i + 1)));
+        li.appendChild(make('span', 'choice-opt', o));
+        list.appendChild(li);
+      });
+      face.hidden = false;
+      face.classList.remove('pop');
+      void face.offsetWidth;
+      face.classList.add('pop');
+      track('tool_choice_drawn', { category: id, options: n });
     });
   }
 

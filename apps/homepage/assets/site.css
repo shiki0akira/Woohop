@@ -373,6 +373,14 @@
 .name-list .tool-h { margin: 0; }
 .name-list-text { margin: 0; font-weight: 700; line-height: 1.7; color: var(--text-2); }
 .word-kind[hidden] { display: none; }
+/* 二選一題目（2026-12-17）：題目＋編號選項，編號框跟多數決一樣 */
+.choice-face { gap: 12px; }
+.choice-q { margin: 0; font-size: clamp(22px, 6vw, 30px); font-weight: 900; line-height: 1.3; text-wrap: balance; }
+.choice-opts { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; width: 100%; text-align: left; }
+.choice-opts li { display: flex; align-items: center; gap: 12px; padding: 8px 12px; border: 2px solid var(--edge-n); border-radius: 14px; background: var(--surface); font-size: 18px; font-weight: 800; }
+.choice-num { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: var(--blue-face); border: 2px solid var(--blue-edge); color: var(--blue-text); font-weight: 900; }
+.choice-n { width: auto; }
+.choice-n button { min-width: 76px; padding: 0 12px; }
 .tool-panel .prose ol { margin: 0; }
 /*
  * 計時器（2026-11-13）：數字一位一個底塊（跟秒數挑戰 apps/warmup/games/seconds 的 .clock-digit 同一款，
