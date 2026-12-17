@@ -19,7 +19,9 @@
   border: 2px solid var(--blue-edge); border-radius: var(--r-md); background: var(--blue-face); color: var(--blue-text);
   box-shadow: 0 4px 0 var(--blue-edge);
 }
-.q-card strong { font-size: 30px; line-height: 1.25; font-weight: 900; color: var(--ink); text-wrap: balance; }
+/* 德文這類很長的單字（Wahrscheinlichster…）會把卡片撐出畫面：app.js 的 fitQuestion() 先把字縮小到單字放得下，縮到底還放不下才任意處換行（2026-12-17） */
+.q-card strong { min-width: 0; max-width: 100%; font-size: 30px; line-height: 1.25; font-weight: 900; color: var(--ink); text-wrap: balance; overflow-wrap: anywhere; }
+.q-card strong.is-fitting { overflow-wrap: normal; }
 /* 右上角的骰子鍵：換一題（只在還沒倒數時出現） */
 .q-skip { position: absolute; top: 10px; right: 10px; width: 36px; padding: 0; }
 .q-skip svg { width: 18px; height: 18px; }
@@ -44,7 +46,7 @@
   background: var(--blue-face); border: 2px solid var(--blue-edge); color: var(--blue-text);
   font-size: 30px; font-weight: 900; font-variant-numeric: tabular-nums;
 }
-.q-label { font-size: 22px; font-weight: 900; line-height: 1.25; }
+.q-label { min-width: 0; font-size: 22px; font-weight: 900; line-height: 1.25; hyphens: auto; overflow-wrap: anywhere; }
 .q-tag { display: none; padding: 2px 10px; border-radius: 999px; background: var(--blue-edge); color: #fff; font-size: 13px; font-weight: 900; }
 /* 判定時：多數那個變綠、其他變淡 */
 .q-option.is-majority { background: var(--mint-face); color: var(--mint-text); border-color: var(--mint-edge); box-shadow: 0 4px 0 var(--mint-edge); }

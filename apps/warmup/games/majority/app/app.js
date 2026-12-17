@@ -281,11 +281,25 @@
     renderQuestion();
   }
 
+  // 很長的單字（德文 Wahrscheinlichster…）：一行放不下就把題目字縮小，最小 18px，不在單字中間斷開
+  function fitQuestion() {
+    var t = el.qText;
+    t.style.fontSize = '';
+    t.classList.add('is-fitting');
+    var size = parseFloat(getComputedStyle(t).fontSize);
+    while (t.scrollWidth > t.clientWidth + 1 && size > 18) {
+      size -= 2;
+      t.style.fontSize = size + 'px';
+    }
+    t.classList.remove('is-fitting');
+  }
+
   function renderQuestion() {
     var q = pool[current];
     el.qRound.textContent = fill(T.roundLabel, { n: rounds.length + 1 });
     el.qRemain.textContent = fill(T.remainLabel, { n: remain });
     el.qText.textContent = q[0];
+    fitQuestion();
     el.qSkip.hidden = phase !== 'ask';
 
     el.qOptions.textContent = '';
@@ -482,7 +496,7 @@
     if (title) title.tabIndex = next === 'setup' ? 0 : -1;
 
     if (next !== 'play') cancelCountdown();
-    if (next === 'play') requestWakeLock();
+    if (next === 'play') { requestWakeLock(); fitQuestion(); }
     else releaseWakeLock();
     if (next === 'setup') renderSetup();
     if (next === 'end') renderEnd();
@@ -600,6 +614,8 @@
   window.addEventListener('popstate', function () { goBack(true); });
 
   // ---------- 起手 ----------
+
+  window.addEventListener('resize', function () { if (screen === 'play') fitQuestion(); });
 
   loadSettings();
   renderCategories();
