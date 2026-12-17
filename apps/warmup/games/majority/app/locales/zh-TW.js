@@ -1,6 +1,6 @@
 /*
  * 繁體中文，其他語言的對照基準（DEFAULT_LANG）。
- * 這裡有的 key，每個語言都要有；清單（ruleCards、rules⋯）的長度也要一致，build 會擋。questions 各語言可以不一樣多。
+ * 這裡有的 key，每個語言都要有；清單（ruleCards、rules⋯）的長度也要一致，build 會擋。題目在共用題庫 apps/homepage/src/choice-bank.mjs。
  * 共用文字（STEP n / total、照著念）在 apps/homepage/src/locales.mjs。
  * {n}、{q} 這種大括號是佔位符，翻譯時要原樣保留。
  */

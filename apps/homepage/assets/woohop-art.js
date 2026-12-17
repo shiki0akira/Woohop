@@ -318,6 +318,16 @@
       ${body('<path d="M30 114L75 31L117 73Z"/>', '#F3A4FB', '<path d="M26 78l41 41M63 42l43 43" fill="none" stroke="#e48aee" stroke-width="9"/>')}
       ${body('<ellipse cx="96" cy="52" rx="30" ry="10" transform="rotate(45 96 52)"/>', '#FFC628', '', false)}
       ${makeFace('grin', 66, 82, 1.8)}`,
+    // 多數決（2026-12-17）：兩個角色舉著同一個號碼「2」開心站著，右邊一個舉「1」的矮一截、一臉擔心（要坐下了）。
+    // 跟遊戲說明規則第三張卡同一個意思（games/majority/app/app.js 的 RULE_ART）
+    majority: () => `
+      ${ground}${burst(144, 20, '#FFC628')}${dot(16, 30, '#4FB59A', 4)}${plus(80, 14, '#EE7B6A', 4)}
+      ${body('<circle cx="36" cy="88" r="24"/>', '#7489E6')}${makeFace('grin', 36, 88, 1.1)}
+      ${body('<circle cx="84" cy="88" r="24"/>', '#FFC628')}${makeFace('grin', 84, 88, 1.1)}
+      ${body('<circle cx="132" cy="100" r="17"/>', '#EE7B6A')}${makeFace('worry', 132, 100, 0.85)}
+      <rect x="20" y="34" width="32" height="28" rx="8" fill="#fff" ${K}/><text x="36" y="49" text-anchor="middle" dominant-baseline="middle" font-size="17" font-weight="900" fill="#22222c" font-family="Fredoka, Nunito, sans-serif">2</text>
+      <rect x="68" y="34" width="32" height="28" rx="8" fill="#fff" ${K}/><text x="84" y="49" text-anchor="middle" dominant-baseline="middle" font-size="17" font-weight="900" fill="#22222c" font-family="Fredoka, Nunito, sans-serif">2</text>
+      <rect x="118" y="56" width="28" height="24" rx="7" fill="#fff" ${K}/><text x="132" y="69" text-anchor="middle" dominant-baseline="middle" font-size="15" font-weight="900" fill="#22222c" font-family="Fredoka, Nunito, sans-serif">1</text>`,
     // 誰是臥底（2026-11-23）：中間戴墨鏡和偵探帽的珊瑚色臥底，旁邊一個藍色平民在冒問號。
     // 跟遊戲裡的角色圖示同一個樣子（games/undercover/app/app.js 的 figure()）
     undercover: () => `

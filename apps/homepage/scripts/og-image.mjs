@@ -261,6 +261,16 @@ const TARGETS = {
       scripts: [], art: 'window.Woohop.art.roulette()', viewBox: '0 0 160 128', artWidth: 500,
     };
   },
+  // 多數決（apps/warmup/games/majority/app/strings.js 的 LANGS）
+  majority: async () => {
+    const { STRINGS: Mj, LANGS: MJL } = await import(pathToFileURL(path.join(ROOT, '..', 'warmup', 'games', 'majority', 'app', 'strings.js')).href);
+    return {
+      out: path.join(ROOT, '..', 'warmup', 'games', 'majority', 'public', 'og'),
+      langs: MJL,
+      title: (lang) => splitTitle(Mj[lang].heroTitle),
+      scripts: [], art: 'window.Woohop.art.majority()', viewBox: '0 0 160 128', artWidth: 500,
+    };
+  },
   // 狼人殺主持人助手（apps/warmup/games/werewolf/app/strings.js 的 LANGS）
   werewolf: async () => {
     const { STRINGS: Ww, LANGS: WWL } = await import(pathToFileURL(path.join(ROOT, '..', 'warmup', 'games', 'werewolf', 'app', 'strings.js')).href);

@@ -393,7 +393,7 @@
   function renderLead() {
     var say = T.lead[screen][1];
     if (screen === 'play' && current >= 0) {
-      var opts = optionsOf(current).map(function (text, i) { return (i + 1) + ' ' + text; }).join('、');
+      var opts = optionsOf(current).map(function (text, i) { return (i + 1) + ' ' + text; }).join(T.listSep);
       say = fill(say, { q: pool[current][0] + ' ' + opts });
     }
     Leader.lead(views[screen].querySelector('.lead-slot'), {
