@@ -259,6 +259,11 @@
     rounds.push({ q: T.questions[current][0], answer: answer, out: out });
     if (counted()) remain -= out;
     track('majority_round_judged', { round_number: rounds.length, result: answer === null ? 'void' : 'majority', option_count: settings.options, out: out });
+    // 只剩 1 人：已經分出勝負，直接結束
+    if (counted() && remain <= 1) {
+      endGame();
+      return;
+    }
     if (counted() && remain <= FEW && !fewAsked) {
       fewAsked = true;
       el.fewTitle.textContent = fill(T.fewTitle, { n: remain });
