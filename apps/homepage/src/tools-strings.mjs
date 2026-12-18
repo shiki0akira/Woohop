@@ -16,7 +16,7 @@ export const TOOL_GAMES = {
   words: ['charades', 'charades-relay', 'drawing-relay'],
   // 計時器（2026-11-13）：數字底塊跟秒數挑戰同一款
   timer: ['seconds'],
-  // 二選一題目（2026-12-17）：題庫 src/choice-bank.mjs，之後多數決、喜好二選一也改用這份
+  // 二選一・多數決題目（2026-12-17，12-18 改名）：題庫 src/choice-bank.mjs，多數決也用這份
   choices: ['match'],
 };
 
@@ -153,11 +153,11 @@ export const TOOLS = {
         doneLabel: "時間到！",
       },
       choices: {
-        name: '二選一題目',
-        short: '隨機抽一題二選一，生活、如果、想法、感情十二類三百多題，破冰聊天都好用。',
-        seoTitle: '二選一題目｜破冰問題、聊天話題產生器，三百多題免下載',
+        name: '二選一・多數決題目',
+        short: '隨機抽一題大家一起選，二選一到四選一都有，十二類三百多題，破冰、玩多數決都好用。',
+        seoTitle: '二選一・多數決題目｜破冰問題、聊天話題產生器，三百多題免下載',
         seoDesc: '聚會破冰、約會聊天不知道問什麼？手機按一下抽一題二選一：飲食、生活、旅行、學生時代、工作、如果、個性、想法、感情等十二類三百多題，也能改成三選一、四選一。可以只勾想要的類型，抽完一輪才會重複。免下載、免註冊。',
-        h1: '二選一題目產生器',
+        h1: '二選一・多數決題目產生器',
         lead: '按一下抽一題，大家一起選，看誰跟你一樣。',
         how: [
           '按「抽一題」，把題目和選項念出來。',
@@ -305,7 +305,7 @@ export const TOOLS = {
       },
       choices: {
         name: '二选一问题',
-        short: '随机抽一道二选一，生活、如果、观点、感情十二类三百多题，破冰聊天都好用。',
+        short: '随机抽一题大家一起选，二选一到四选一都有，十二类三百多题，破冰聊天都好用。',
         seoTitle: '二选一问题｜破冰问题、聊天话题生成器，三百多题免下载',
         seoDesc: '聚会破冰、约会聊天不知道问什么？手机点一下抽一道二选一：饮食、生活、旅行、学生时代、工作、如果、性格、观点、感情等十二类三百多题，也能改成三选一、四选一。可以只勾想要的类型，抽完一轮才会重复。免下载、免注册。',
         h1: '二选一问题生成器',
@@ -455,7 +455,7 @@ export const TOOLS = {
       },
       choices: {
         name: 'This or That questions',
-        short: 'Random "this or that" questions — 300+ in 12 categories, from food to big questions to love.',
+        short: 'Random "this or that" questions — 300+ in 12 categories, with 2, 3 or 4 options to pick from.',
         seoTitle: 'This or That Questions: 300+ random icebreakers, no app',
         seoDesc: 'Need an icebreaker or something to talk about? Tap once for a random this-or-that question: food, daily life, travel, school days, work, what-ifs, personality, big questions, love and more — 300+ questions in 12 categories. Switch to 3 or 4 options, pick only the categories you want, and nothing repeats until the deck runs out. No app, no sign-up.',
         h1: 'This or That question generator',
@@ -605,7 +605,7 @@ export const TOOLS = {
       },
       choices: {
         name: 'Entweder-oder-Fragen',
-        short: 'Zufällige Entweder-oder-Fragen – über 300 in 12 Kategorien, von Essen bis Liebe.',
+        short: 'Zufällige Entweder-oder-Fragen – über 300 in 12 Kategorien, mit 2, 3 oder 4 Antworten.',
         seoTitle: 'Entweder-oder-Fragen: über 300 zufällige Fragen, ohne App',
         seoDesc: 'Eisbrecher für die Party oder Gesprächsstoff fürs Date? Ein Tipp und du bekommst eine zufällige Entweder-oder-Frage: Essen, Alltag, Reisen, Schulzeit, Arbeit, Was wäre wenn, Persönlichkeit, große Fragen, Liebe und mehr – über 300 Fragen in 12 Kategorien. Auch mit 3 oder 4 Antworten, nur die Kategorien, die du willst, und keine Wiederholung, bis alle dran waren. Ohne App, ohne Anmeldung.',
         h1: 'Entweder-oder-Fragen-Generator',
@@ -755,7 +755,7 @@ export const TOOLS = {
       },
       choices: {
         name: 'Questions « Tu préfères ? »',
-        short: 'Des questions « tu préfères » au hasard – plus de 300 dans 12 catégories, de la bouffe à l\'amour.',
+        short: 'Des questions « tu préfères » au hasard – plus de 300 dans 12 catégories, avec 2, 3 ou 4 choix.',
         seoTitle: 'Questions « Tu préfères ? » : plus de 300 questions au hasard, sans appli',
         seoDesc: 'Besoin d\'un brise-glace en soirée ou d\'un sujet de conversation ? Un clic et tu tires une question « tu préfères » au hasard : nourriture, quotidien, voyage, école, travail, et si, personnalité, grandes questions, amour… plus de 300 questions dans 12 catégories. Possible aussi avec 3 ou 4 choix, uniquement les catégories que tu veux, et pas de répétition avant d\'avoir tout tiré. Sans appli, sans inscription.',
         h1: 'Générateur de questions « Tu préfères ? »',
@@ -905,7 +905,7 @@ export const TOOLS = {
       },
       choices: {
         name: '二択質問（どっち派？）',
-        short: 'どっち派？の質問をランダムに1問。食べ物、もしも、恋愛など12ジャンル300問以上。',
+        short: 'どっち派？の質問をランダムに1問。二択から四択まで、12ジャンル300問以上。',
         seoTitle: '二択質問・どっち派？質問メーカー｜300問以上、アプリ不要',
         seoDesc: '飲み会のアイスブレイクや会話のネタに。ボタンひとつで二択の質問をランダムに出題：食べ物、生活、旅行、学生時代、仕事、もしも、性格、考え方、恋愛など12ジャンル300問以上。三択・四択にもでき、好きなジャンルだけ選べて、ひと通り出るまで同じ質問は出ません。アプリ不要、登録不要。',
         h1: '二択質問メーカー（どっち派？）',
@@ -1055,7 +1055,7 @@ export const TOOLS = {
       },
       choices: {
         name: '밸런스 게임 질문',
-        short: '밸런스 게임 질문을 랜덤으로 하나. 음식, 만약에, 연애까지 12가지 300개 이상.',
+        short: '밸런스 게임 질문을 랜덤으로 하나. 2지선다부터 4지선다까지, 12가지 300개 이상.',
         seoTitle: '밸런스 게임 질문 생성기｜300개 이상, 앱 설치 없이',
         seoDesc: '모임 아이스브레이킹이나 대화 주제가 필요할 때. 버튼 한 번에 밸런스 게임 질문이 랜덤으로: 음식, 생활, 여행, 학창 시절, 일, 만약에, 성격, 생각, 연애 등 12가지 300개 이상. 3지선다, 4지선다로도 바꿀 수 있고, 원하는 종류만 고를 수 있으며 한 바퀴 다 나올 때까지 같은 질문은 안 나와요. 앱 설치, 회원가입 필요 없어요.',
         h1: '밸런스 게임 질문 생성기',
@@ -1205,7 +1205,7 @@ export const TOOLS = {
       },
       choices: {
         name: 'Preguntas «¿Qué prefieres?»',
-        short: 'Preguntas «¿qué prefieres?» al azar: más de 300 en 12 categorías, de comida a amor.',
+        short: 'Preguntas «¿qué prefieres?» al azar: más de 300 en 12 categorías, con 2, 3 o 4 opciones.',
         seoTitle: 'Preguntas «¿Qué prefieres?»: más de 300 al azar, sin app',
         seoDesc: '¿Necesitas romper el hielo o un tema de conversación? Toca una vez y sale una pregunta «¿qué prefieres?» al azar: comida, día a día, viajes, el cole, trabajo, y si…, personalidad, grandes preguntas, amor y más: más de 300 preguntas en 12 categorías. También con 3 o 4 opciones, solo las categorías que quieras y sin repetir hasta que salgan todas. Sin app, sin registro.',
         h1: 'Generador de preguntas «¿Qué prefieres?»',

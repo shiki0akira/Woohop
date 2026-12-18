@@ -456,6 +456,16 @@
       <g transform="rotate(10 100 70)">${body('<rect x="73" y="34" width="54" height="72" rx="9"/>', '#aebcf3')}</g>
       ${body('<rect x="44" y="26" width="72" height="80" rx="10"/>', '#ffc27a', '<path d="M100 18h24v96h-24z" fill="#FF9419"/>')}
       ${[-19, 0, 19].map((dx) => `<rect x="${80 + dx - 7.5}" y="58" width="15" height="15" rx="3.5" fill="#ffffff" stroke="#22222c" stroke-width="3"/>`).join('')}`,
+    // 桌遊助手「二選一・多數決題目」（2026-12-18）：一支路牌、三塊指不同方向的牌子 A／B／C，表情在 B 牌上。
+    // 原本借用喜好二選一的圈叉卡（match），但這個工具是從幾個選項挑一個，所以自己一張
+    toolChoices: () => `
+      ${ground}${burst(26, 24, '#FFC628')}${ring(142, 60, '#4FB59A')}${dot(20, 90, '#F3A4FB', 4)}${plus(140, 100, '#FF9419')}
+      ${body('<rect x="75" y="10" width="11" height="108" rx="5"/>', '#c98a4b', '', false)}
+      ${body('<path d="M56 18h60l14 12l-14 12h-60q-4 0-4-4v-16q0-4 4-4z"/>', '#FFC628', '<path d="M52 34h80v12h-80z" fill="#e3a90f"/>', false)}
+      ${body('<path d="M112 47h-70l-15 14l15 14h70q4 0 4-4v-20q0-4-4-4z"/>', '#7489E6', '<path d="M24 67h96v12h-96z" fill="#5a6fd0"/>', false)}
+      ${body('<path d="M56 80h52l14 12l-14 12h-52q-4 0-4-4v-16q0-4 4-4z"/>', '#EE7B6A', '<path d="M52 96h72v12h-72z" fill="#d4685a"/>', false)}
+      ${[['A', 88, 31], ['B', 55, 62], ['C', 84, 93]].map(([t, x, y]) => `<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="middle" font-size="18" font-weight="900" fill="#22222c" font-family="Fredoka, Nunito, sans-serif">${t}</text>`).join('')}
+      ${makeFace('happy', 86, 61, 1.3)}`,
     // 桌遊助手的小工具（2026-10-22）：拉霸機、節拍器（擺錘正中間、不放表情）、一疊名稱卡
     toolSlot: () => `
       ${ground}${burst(140, 22, '#FFC628')}${ring(22, 32, '#EE7B6A')}${dot(150, 96, '#7489E6', 4)}

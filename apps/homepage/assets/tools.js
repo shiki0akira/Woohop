@@ -21,7 +21,7 @@
   // ---------- 卡片 ----------
   // 錄音機跟倒放猜猜看用同一張插圖
   // 計時器跟秒數挑戰用同一張插圖（有表情的碼錶）
-  const TOOL_ART = { truthOrDare: 'toolSlot', metronome: 'toolMetronome', names: 'toolNames', recorder: 'reverse', actions: 'toolActions', words: 'toolWords', timer: 'seconds', choices: 'match' };
+  const TOOL_ART = { truthOrDare: 'toolSlot', metronome: 'toolMetronome', names: 'toolNames', recorder: 'reverse', actions: 'toolActions', words: 'toolWords', timer: 'seconds', choices: 'toolChoices' };
   const TOOL_COLOR = { truthOrDare: '#FFC628', metronome: '#7489E6', names: '#4FB59A', recorder: '#F3A4FB', actions: '#EE7B6A', words: '#FF9419', timer: '#4FB59A', choices: '#F3A4FB' };
   // 橫式卡：左邊插圖，右邊標題＋說明
   const hCard = ({ href, attr, art, color, name, desc }) => `<a class="game tool-card" href="${href}" ${attr}>
@@ -180,7 +180,7 @@
     });
   }
 
-  // 二選一題目（2026-12-17）：選擇題題庫 src/choice-bank.mjs。上面抽題卡，下面選項數（二選一／三選一／四選一）和題目類型（收合）。
+  // 二選一・多數決題目（2026-12-17）：選擇題題庫 src/choice-bank.mjs。上面抽題卡，下面選項數（二選一／三選一／四選一）和題目類型（收合）。
   // 題目：[題目, 選項…, (範圍題 { 2: [...], 3: [...] })]，選項不夠 N 個的題目在 N 選一時不出現；感情類（第 4 項 true）預設不勾
   if (tool.key === 'choices') {
     const I = T.items.choices;
