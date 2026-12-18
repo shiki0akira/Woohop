@@ -17,7 +17,7 @@ export const TOOL_GAMES = {
   // 計時器（2026-11-13）：數字底塊跟秒數挑戰同一款
   timer: ['seconds'],
   // 二選一・多數決題目（2026-12-17，12-18 改名）：題庫 src/choice-bank.mjs，多數決也用這份
-  choices: ['match'],
+  choices: ['majority', 'match'],
 };
 
 export const TOOLS = {
@@ -304,11 +304,11 @@ export const TOOLS = {
         doneLabel: "时间到！",
       },
       choices: {
-        name: '二选一问题',
-        short: '随机抽一题大家一起选，二选一到四选一都有，十二类三百多题，破冰聊天都好用。',
-        seoTitle: '二选一问题｜破冰问题、聊天话题生成器，三百多题免下载',
+        name: '二选一・多数决题目',
+        short: '随机抽一题大家一起选，二选一到四选一都有，十二类三百多题，破冰、玩多数决都好用。',
+        seoTitle: '二选一・多数决题目｜破冰问题、聊天话题生成器，三百多题免下载',
         seoDesc: '聚会破冰、约会聊天不知道问什么？手机点一下抽一道二选一：饮食、生活、旅行、学生时代、工作、如果、性格、观点、感情等十二类三百多题，也能改成三选一、四选一。可以只勾想要的类型，抽完一轮才会重复。免下载、免注册。',
-        h1: '二选一问题生成器',
+        h1: '二选一・多数决题目生成器',
         lead: '点一下抽一题，大家一起选，看谁跟你一样。',
         how: [
           '点「抽一题」，把题目和选项念出来。',
@@ -319,7 +319,7 @@ export const TOOLS = {
         examplesNote: '每类先列几题，完整三百多题在上面点「抽一题」。',
         faqHeading: '常见问题',
         faq: [
-          ['二选一问题可以怎么玩？', '最简单的是大家一起比手指选，再聊聊为什么这么选；也可以轮流抽题，每个人说出自己的答案。'],
+          ['二选一题目可以怎么玩？', '最简单的是大家一起比手指选，再聊聊为什么这么选；也可以玩「多数决」：跟大多数人选得不一样就出局。'],
           ['感情类的题目会不会太尴尬？', '朋友聚会、情侣约会聊感情最热闹；公司团建可以打开「题目类型」把感情类取消。'],
           ['会抽到重复的题目吗？', '不会，选的类型整副抽完才会重复。'],
           ['需要下载或注册吗？', '不用，手机或电脑打开网页就能抽。'],
@@ -463,14 +463,14 @@ export const TOOLS = {
         how: [
           'Tap "Draw a question" and read the question and options out loud.',
           'Count 3, 2, 1 and everyone holds up fingers, or go around and say what you picked and why.',
-          'Switch to 3 or 4 options for a change. Open "Categories" to keep only the ones you want — for a work event, untick Love.',
+          'Switch to 3 or 4 options for a change. Open "Categories" to keep only the ones you want — for a work event, turn off Love.',
         ],
         examplesHeading: 'Example questions',
         examplesNote: 'A few from each category. Tap "Draw a question" above for all 300+.',
         faqHeading: 'FAQ',
         faq: [
-          ['How do you play this or that?', 'The simplest way: everyone picks at the same time by holding up fingers, then chats about why. Or take turns drawing a question and answering it.'],
-          ['Are the love questions awkward?', 'They are the most fun with friends or on a date. For work events, open "Categories" and untick Love.'],
+          ['How do you play this or that?', 'The simplest way: everyone picks at the same time by holding up fingers, then chats about why. Or play Majority Rules: if you don\'t match the majority, you\'re out.'],
+          ['Are the love questions awkward?', 'They are the most fun with friends or on a date. For work events, open "Categories" and turn off Love.'],
           ['Will questions repeat?', 'No. Nothing repeats until every question in your categories has come up.'],
           ['Do I need an app or an account?', 'No. Open the page on a phone or computer and tap.'],
         ],
@@ -605,7 +605,7 @@ export const TOOLS = {
       },
       choices: {
         name: 'Entweder-oder-Fragen',
-        short: 'Zufällige Entweder-oder-Fragen – über 300 in 12 Kategorien, mit 2, 3 oder 4 Antworten.',
+        short: 'Zufällige Entweder-oder-Fragen – über 300 in 12 Kategorien, mit 2, 3 oder 4 Antworten zur Auswahl.',
         seoTitle: 'Entweder-oder-Fragen: über 300 zufällige Fragen, ohne App',
         seoDesc: 'Eisbrecher für die Party oder Gesprächsstoff fürs Date? Ein Tipp und du bekommst eine zufällige Entweder-oder-Frage: Essen, Alltag, Reisen, Schulzeit, Arbeit, Was wäre wenn, Persönlichkeit, große Fragen, Liebe und mehr – über 300 Fragen in 12 Kategorien. Auch mit 3 oder 4 Antworten, nur die Kategorien, die du willst, und keine Wiederholung, bis alle dran waren. Ohne App, ohne Anmeldung.',
         h1: 'Entweder-oder-Fragen-Generator',
@@ -613,13 +613,13 @@ export const TOOLS = {
         how: [
           'Tippe auf „Frage ziehen“ und lies Frage und Antworten vor.',
           'Auf drei zeigen alle gleichzeitig mit den Fingern, oder reihum sagt jede Person, was sie wählt und warum.',
-          'Zur Abwechslung mit 3 oder 4 Antworten spielen. Unter „Kategorien“ kannst du auswählen – bei Firmenfeiern zum Beispiel Liebe abwählen.',
+          'Zur Abwechslung geht es auch mit 3 oder 4 Antworten. Unter „Kategorien“ kannst du auswählen – bei Firmenfeiern zum Beispiel Liebe abwählen.',
         ],
         examplesHeading: 'Beispielfragen',
-        examplesNote: 'Ein paar aus jeder Kategorie. Alle über 300 gibt es oben mit „Frage ziehen“.',
+        examplesNote: 'Ein paar aus jeder Kategorie. Alle Fragen (über 300) gibt es oben mit „Frage ziehen“.',
         faqHeading: 'Häufige Fragen',
         faq: [
-          ['Wie spielt man Entweder-oder?', 'Am einfachsten: Alle wählen gleichzeitig mit den Fingern und erzählen dann, warum. Oder ihr zieht reihum eine Frage und beantwortet sie.'],
+          ['Wie spielt man Entweder-oder?', 'Am einfachsten: Alle wählen gleichzeitig mit den Fingern und erzählen dann, warum. Oder ihr spielt „Mehrheit gewinnt“: Wer anders wählt als die meisten, ist raus.'],
           ['Sind die Liebesfragen peinlich?', 'Unter Freunden oder beim Date machen sie am meisten Spaß. Bei Firmenfeiern unter „Kategorien“ Liebe abwählen.'],
           ['Wiederholen sich Fragen?', 'Nein, erst wenn alle Fragen der gewählten Kategorien dran waren.'],
           ['Brauche ich eine App oder ein Konto?', 'Nein. Seite auf Handy oder Computer öffnen und los.'],
@@ -757,7 +757,7 @@ export const TOOLS = {
         name: 'Questions « Tu préfères ? »',
         short: 'Des questions « tu préfères » au hasard – plus de 300 dans 12 catégories, avec 2, 3 ou 4 choix.',
         seoTitle: 'Questions « Tu préfères ? » : plus de 300 questions au hasard, sans appli',
-        seoDesc: 'Besoin d\'un brise-glace en soirée ou d\'un sujet de conversation ? Un clic et tu tires une question « tu préfères » au hasard : nourriture, quotidien, voyage, école, travail, et si, personnalité, grandes questions, amour… plus de 300 questions dans 12 catégories. Possible aussi avec 3 ou 4 choix, uniquement les catégories que tu veux, et pas de répétition avant d\'avoir tout tiré. Sans appli, sans inscription.',
+        seoDesc: 'Besoin d\'un brise-glace en soirée ou d\'un sujet de conversation ? Un clic et tu tires une question « tu préfères » au hasard : nourriture, quotidien, voyage, école, travail, « et si », personnalité, grandes questions, amour… plus de 300 questions dans 12 catégories. Possible aussi avec 3 ou 4 choix, uniquement les catégories que tu veux, et pas de répétition avant d\'avoir tout tiré. Sans appli, sans inscription.',
         h1: 'Générateur de questions « Tu préfères ? »',
         lead: 'Un clic, une question, tout le monde choisit – qui pense comme toi ?',
         how: [
@@ -766,10 +766,10 @@ export const TOOLS = {
           'Pour changer, passe à 3 ou 4 choix. Dans « Catégories », garde seulement celles que tu veux – pour un événement d\'entreprise, retire Amour.',
         ],
         examplesHeading: 'Exemples de questions',
-        examplesNote: 'Quelques-unes par catégorie. Les plus de 300 sont dans « Tirer une question » plus haut.',
+        examplesNote: 'Quelques-unes par catégorie. Pour les avoir toutes (plus de 300), appuie sur « Tirer une question » plus haut.',
         faqHeading: 'Questions fréquentes',
         faq: [
-          ['Comment on joue à « tu préfères » ?', 'Le plus simple : tout le monde choisit en même temps avec les doigts, puis on explique pourquoi. Ou chacun tire une question à son tour et y répond.'],
+          ['Comment on joue à « tu préfères » ?', 'Le plus simple : tout le monde choisit en même temps avec les doigts, puis on explique pourquoi. Ou jouez à « La majorité l\'emporte » : si tu ne choisis pas comme la majorité, tu es éliminé.'],
           ['Les questions sur l\'amour, c\'est gênant ?', 'Entre amis ou en couple, c\'est ce qui marche le mieux. Pour un événement d\'entreprise, retire Amour dans « Catégories ».'],
           ['Les questions se répètent ?', 'Non, pas avant que toutes les questions des catégories choisies soient sorties.'],
           ['Faut-il une appli ou un compte ?', 'Non. Ouvre la page sur un téléphone ou un ordinateur et c\'est parti.'],
@@ -877,7 +877,7 @@ export const TOOLS = {
         drawLabel: 'お題を引く',
         // 收起來時開關上寫「題目類型・全部」或「題目類型・3 類」
         catAll: 'すべて',
-        catCount: '{n} ジャンル',
+        catCount: '{n}個',
         selectAll: 'すべて選ぶ',
       },
       timer: {
@@ -919,7 +919,7 @@ export const TOOLS = {
         examplesNote: 'ジャンルごとに数問だけ載せています。300問以上は上の「1問ひく」から。',
         faqHeading: 'よくある質問',
         faq: [
-          ['どうやって遊ぶの？', 'いちばん簡単なのは「せーの」で指を出していっせいに選び、なぜそれを選んだか話すこと。順番に1問ずつ答えていくのもおすすめです。'],
+          ['どうやって遊ぶの？', 'いちばん簡単なのは「せーの」で指を出していっせいに選び、なぜそれを選んだか話すこと。少数派になったら脱落する「多数決ゲーム」の質問にも使えます。'],
           ['恋愛の質問は気まずくない？', '友だちや恋人同士なら盛り上がります。会社のイベントでは「ジャンル」を開いて恋愛を外してください。'],
           ['同じ質問は出る？', '選んだジャンルの質問がひと通り出るまで、同じ質問は出ません。'],
           ['アプリや登録は必要？', 'いりません。スマホかパソコンでページを開けばすぐ使えます。'],
@@ -928,7 +928,7 @@ export const TOOLS = {
         optionsName: { 2: '二択', 3: '三択', 4: '四択' },
         catLabel: 'ジャンル',
         catAll: 'すべて',
-        catCount: '{n} ジャンル',
+        catCount: '{n}個',
         selectAll: 'すべて選ぶ',
         drawLabel: '1問ひく',
       },
@@ -1055,22 +1055,22 @@ export const TOOLS = {
       },
       choices: {
         name: '밸런스 게임 질문',
-        short: '밸런스 게임 질문을 랜덤으로 하나. 2지선다부터 4지선다까지, 12가지 300개 이상.',
+        short: '밸런스 게임 질문을 랜덤으로 하나. 2지선다부터 4지선다까지, 12가지 주제 300개 이상.',
         seoTitle: '밸런스 게임 질문 생성기｜300개 이상, 앱 설치 없이',
-        seoDesc: '모임 아이스브레이킹이나 대화 주제가 필요할 때. 버튼 한 번에 밸런스 게임 질문이 랜덤으로: 음식, 생활, 여행, 학창 시절, 일, 만약에, 성격, 생각, 연애 등 12가지 300개 이상. 3지선다, 4지선다로도 바꿀 수 있고, 원하는 종류만 고를 수 있으며 한 바퀴 다 나올 때까지 같은 질문은 안 나와요. 앱 설치, 회원가입 필요 없어요.',
+        seoDesc: '모임 아이스브레이킹이나 대화 주제가 필요할 때. 버튼 한 번에 밸런스 게임 질문이 랜덤으로: 음식, 생활, 여행, 학창 시절, 일, 만약에, 성격, 생각, 연애 등 12가지 주제 300개 이상. 3지선다, 4지선다로도 바꿀 수 있고, 원하는 종류만 고를 수 있으며 한 바퀴 다 나올 때까지 같은 질문은 안 나와요. 앱 설치, 회원가입 필요 없어요.',
         h1: '밸런스 게임 질문 생성기',
-        lead: '버튼을 눌러 한 문제. 다 같이 골라서 나랑 같은 사람을 찾아보세요.',
+        lead: '버튼을 누르면 질문 하나. 다 같이 고르고 나랑 같은 사람을 찾아보세요.',
         how: [
-          '「질문 뽑기」를 누르고 질문과 선택지를 읽어 주세요.',
+          '‘질문 뽑기’를 누르고 질문과 선택지를 읽어 주세요.',
           '하나, 둘, 셋 하면 다 같이 손가락으로 고르거나, 돌아가며 뭘 골랐는지와 이유를 말해요.',
-          '3지선다, 4지선다로 바꿀 수도 있어요. 「질문 종류」를 열면 원하는 것만 남길 수 있어요(회사 행사라면 연애 빼기 등).',
+          '3지선다, 4지선다로 바꿀 수도 있어요. ‘질문 종류’를 열면 원하는 것만 남길 수 있어요(회사 행사라면 연애 빼기 등).',
         ],
         examplesHeading: '질문 예시',
-        examplesNote: '종류마다 몇 개만 보여 드려요. 300개 이상 전부는 위에서 「질문 뽑기」로.',
+        examplesNote: '종류마다 몇 개만 보여 드려요. 300개 이상 전부는 위에서 ‘질문 뽑기’로.',
         faqHeading: '자주 묻는 질문',
         faq: [
-          ['밸런스 게임은 어떻게 해요?', '가장 쉬운 방법은 하나, 둘, 셋에 다 같이 손가락으로 고르고 왜 그걸 골랐는지 얘기하는 거예요. 돌아가며 한 문제씩 답해도 좋아요.'],
-          ['연애 질문은 어색하지 않나요?', '친구나 연인끼리는 제일 재밌어요. 회사 행사라면 「질문 종류」를 열어 연애를 빼 주세요.'],
+          ['밸런스 게임은 어떻게 해요?', '가장 쉬운 방법은 하나, 둘, 셋에 다 같이 손가락으로 고르고 왜 그걸 골랐는지 얘기하는 거예요. 소수파가 되면 탈락하는 ‘다수결 게임’ 질문으로도 좋아요.'],
+          ['연애 질문은 어색하지 않나요?', '친구나 연인끼리는 제일 재밌어요. 회사 행사라면 ‘질문 종류’를 열어 연애를 빼 주세요.'],
           ['같은 질문이 또 나오나요?', '고른 종류의 질문이 한 바퀴 다 나올 때까지는 안 나와요.'],
           ['앱이나 회원가입이 필요한가요?', '아니요. 휴대폰이나 컴퓨터로 페이지를 열면 바로 써요.'],
         ],
@@ -1207,7 +1207,7 @@ export const TOOLS = {
         name: 'Preguntas «¿Qué prefieres?»',
         short: 'Preguntas «¿qué prefieres?» al azar: más de 300 en 12 categorías, con 2, 3 o 4 opciones.',
         seoTitle: 'Preguntas «¿Qué prefieres?»: más de 300 al azar, sin app',
-        seoDesc: '¿Necesitas romper el hielo o un tema de conversación? Toca una vez y sale una pregunta «¿qué prefieres?» al azar: comida, día a día, viajes, el cole, trabajo, y si…, personalidad, grandes preguntas, amor y más: más de 300 preguntas en 12 categorías. También con 3 o 4 opciones, solo las categorías que quieras y sin repetir hasta que salgan todas. Sin app, sin registro.',
+        seoDesc: '¿Necesitas romper el hielo o un tema de conversación? Toca una vez y sale una pregunta «¿qué prefieres?» al azar: comida, día a día, viajes, el cole, trabajo, «y si…», personalidad, grandes preguntas, amor y más: más de 300 preguntas en 12 categorías. También con 3 o 4 opciones, solo las categorías que quieras y sin repetir hasta que salgan todas. Sin app, sin registro.',
         h1: 'Generador de preguntas «¿Qué prefieres?»',
         lead: 'Toca, sale una pregunta y todos eligen: ¿quién piensa como tú?',
         how: [
@@ -1216,10 +1216,10 @@ export const TOOLS = {
           'Para variar, cambia a 3 o 4 opciones. En «Categorías» puedes dejar solo las que quieras; en un evento de empresa, quita Amor.',
         ],
         examplesHeading: 'Ejemplos de preguntas',
-        examplesNote: 'Unas pocas de cada categoría. Las más de 300 están arriba en «Sacar una pregunta».',
+        examplesNote: 'Unas pocas de cada categoría. Para verlas todas (más de 300), toca «Sacar una pregunta» arriba.',
         faqHeading: 'Preguntas frecuentes',
         faq: [
-          ['¿Cómo se juega a «¿qué prefieres?»?', 'Lo más fácil: todos eligen a la vez con los dedos y luego cuentan por qué. O por turnos, cada uno saca una pregunta y la responde.'],
+          ['¿Cómo se juega a «¿qué prefieres?»?', 'Lo más fácil: todos eligen a la vez con los dedos y luego cuentan por qué. O jugad a «La mayoría manda»: quien no elige lo mismo que la mayoría queda eliminado.'],
           ['¿Las preguntas de amor no son incómodas?', 'Entre amigos o en pareja son las que más juego dan. En un evento de empresa, quita Amor en «Categorías».'],
           ['¿Se repiten las preguntas?', 'No, hasta que hayan salido todas las de las categorías elegidas.'],
           ['¿Hace falta una app o una cuenta?', 'No. Abre la página en el móvil o el ordenador y listo.'],

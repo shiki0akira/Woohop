@@ -302,6 +302,18 @@
       }
       if (deck.length > 1 && deck[deck.length - 1][2] === last) deck.unshift(deck.pop());
     };
+    // 很長的單字（德文 Wahrscheinlichster…）一行放不下就把題目字縮小，最小 18px（跟多數決的 fitQuestion 一樣）
+    const fit = () => {
+      question.style.fontSize = '';
+      question.classList.add('is-fitting');
+      let size = parseFloat(getComputedStyle(question).fontSize);
+      while (question.scrollWidth > question.clientWidth + 1 && size > 18) {
+        size -= 2;
+        question.style.fontSize = `${size}px`;
+      }
+      question.classList.remove('is-fitting');
+    };
+    window.addEventListener('resize', () => { if (!face.hidden) fit(); });
     btn.addEventListener('click', () => {
       if (!deck.length) shuffle();
       if (!deck.length) return; // 選的類型裡沒有這麼多選項的題目（目前每類都有，保險）
@@ -317,6 +329,7 @@
         list.appendChild(li);
       });
       face.hidden = false;
+      fit();
       face.classList.remove('pop');
       void face.offsetWidth;
       face.classList.add('pop');

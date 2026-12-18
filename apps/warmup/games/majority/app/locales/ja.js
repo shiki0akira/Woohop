@@ -39,7 +39,7 @@ export default {
   optionsHint: '人数に合わせて自動で選びます：10 人未満は 2 個、10〜24 人は 3 個、25 人以上は 4 個。自分で変えることもできます。',
   categoryLabel: 'ジャンル',
   categoryAll: 'すべて',
-  categoryCount: '{n} ジャンル',
+  categoryCount: '{n}個',
   categoryHint: 'タップで外したり戻したりできます。1 つは残してください。',
   categorySelectAll: 'すべて選ぶ',
   listSep: '、',
