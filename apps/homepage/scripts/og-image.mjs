@@ -355,6 +355,10 @@ if (!browser) throw new Error('找不到 Chrome／Edge，無法截圖');
 const asset = (f) => pathToFileURL(path.join(ROOT, 'assets', f)).href;
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
+// 樣式表的中文字型是繁中的，簡中和日文缺的字會退回細字，所以這三種語言各自指定字型
+const CJK_FONT = { 'zh-CN': '"Microsoft YaHei"', ja: '"Yu Gothic"', ko: '"Malgun Gothic"' };
+const cjkFont = (lang) => (CJK_FONT[lang] ? `h1, h1 * { font-family: "Nunito", ${CJK_FONT[lang]}, sans-serif !important; }` : '');
+
 const page = (lang, [t1, t2]) => `<!doctype html>
 <html lang="${lang}">
 <head>
@@ -369,6 +373,7 @@ const page = (lang, [t1, t2]) => `<!doctype html>
   .copy { position: absolute; left: 76px; top: 70px; bottom: 70px; width: 580px; display: flex; flex-direction: column; }
   .brand { display: flex; align-items: center; gap: 14px; font-family: "Fredoka", sans-serif; font-weight: 700; font-size: 64px; line-height: 1; color: var(--indigo-edge); letter-spacing: -0.01em; }
   .brand svg { width: 78px; height: 63.5px; }
+  ${cjkFont(lang)}
   h1 { margin: auto 0; word-break: keep-all; font-size: 80px; line-height: 1.18; font-weight: 900; color: #22222c; letter-spacing: -0.01em; }
   h1 span { display: block; color: #3D54B6; }
   h1, h1 span { text-wrap: balance; }

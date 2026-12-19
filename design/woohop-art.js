@@ -878,6 +878,26 @@
         W.burst(160, 22, '#FFC628') + W.plus(292, 18, '#4FB59A') + W.ring(30, 30, '#F3A4FB') + W.dot(420, 40, '#FFC628', 4);
     },
     // 尾牙遊戲推薦：中間大螢幕上一張賓果卡（連成一條線），左邊開球的搖獎機、右邊一座獎盃，前面兩個人舉手歡呼（2026-12-14）
+    // 尾牙賓果怎麼帶：左邊主持人拿麥克風喊號碼，中間一張快連線的賓果卡，右邊照大小排好的三個獎品
+    'yearend-bingo-how-to-host': function () {
+      var cells = '';
+      for (var r = 0; r < 4; r++) for (var c = 0; c < 4; c++) {
+        var x = 190 + c * 17, y = 34 + r * 18, on = r === c || (r === 2 && c < 2) || (r === 0 && c === 2);
+        cells += '<rect x="' + x + '" y="' + y + '" width="13" height="14" rx="3" fill="' + (on ? '#EE7B6A' : '#ffeec8') + '"/>';
+      }
+      var card = body('<rect x="180" y="10" width="84" height="102" rx="10"/>', '#fff', '<path d="M180 10h84v17h-84z" fill="#EE7B6A"/>', false) + cells;
+      var mic = line('M103 92l10 -14', ' stroke-width="7"') + body('<circle cx="116" cy="73" r="7"/>', '#7489E6', '', false);
+      var call = body('<circle cx="146" cy="36" r="17"/>', '#FFC628', '', false) +
+        '<text x="146" y="42" text-anchor="middle" font-size="17" font-weight="900" fill="#22222c" font-family="sans-serif">7</text>' + line('M124 62l6 -6');
+      var gift = function (x, w, h, color, ribbon) {
+        var top = 118 - h;
+        return body('<rect x="' + x + '" y="' + top + '" width="' + w + '" height="' + h + '" rx="4"/>', color, '<rect x="' + (x + w / 2 - 4) + '" y="' + top + '" width="8" height="' + h + '" fill="' + ribbon + '"/>', false) +
+          line('M' + (x + w / 2) + ' ' + top + 'q-14 -14 -14 -3q2 5 14 3q14 -14 14 -3q-2 5 -14 3');
+      };
+      return line('M14 118h412') + card + person(78, 72, 19, '#4FB59A', 'grin', '') + mic + call +
+        gift(286, 48, 62, '#FFC628', '#EE7B6A') + gift(342, 38, 42, '#7489E6', '#FFC628') + gift(388, 28, 28, '#F3A4FB', '#fff') +
+        W.burst(310, 22, '#FFC628') + W.plus(36, 30, '#EE7B6A') + W.ring(400, 46, '#4FB59A') + W.dot(354, 34, '#EE7B6A', 4);
+    },
     'yearend-party-games': function () {
       var cells = '';
       for (var r = 0; r < 3; r++) for (var c = 0; c < 4; c++) {
