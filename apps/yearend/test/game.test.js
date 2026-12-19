@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { makeCard, hasLine, isNear, bestPick, canStamp, winnersFor, prizeSlots, cleanPrizes, cleanSettings, needDuel, lineCount, rankMini, mathQuestion, LINES, columnOf, rescueTargets, nearBombCell, reshuffleCard } from '../src/game.js';
+import { makeCard, hasLine, isNear, bestPick, canStamp, winnersFor, prizeSlots, cleanPrizes, cleanSettings, needDuel, lineCount, rankMini, mathQuestion, LINES, columnOf, rescueTargets, nearBombCell, reshuffleCard, miniFits } from '../src/game.js';
 
 test('賓果卡：25 個不重複號碼、每一欄在自己的範圍、由上到下變大', () => {
   for (let k = 0; k < 50; k += 1) {
@@ -148,4 +148,12 @@ test('洗牌球：蓋章的格子（小遊戲送的）不洗、同一欄不重�
     const col = [0, 1, 2, 3, 4].map((r) => card.nums[r * 5 + c]).filter((n) => n);
     assert.equal(new Set(col).size, col.length);
   }
+});
+
+test('人太少玩不起來的小遊戲：少數決至少 3 人、拔河至少 6 人', () => {
+  assert.equal(miniFits('minority', 2), false);
+  assert.equal(miniFits('minority', 3), true);
+  assert.equal(miniFits('tug', 5), false);
+  assert.equal(miniFits('tug', 6), true);
+  assert.equal(miniFits('tap', 1), true);
 });

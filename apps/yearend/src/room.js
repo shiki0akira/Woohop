@@ -16,7 +16,7 @@
  */
 
 import {
-  NUMBERS, MIN_PLAYERS, MINI_EVERY, nextSpecialGap, MINIS, DUEL_MINIS, SPECIALS,
+  NUMBERS, MIN_PLAYERS, MINI_EVERY, nextSpecialGap, MINIS, miniFits, DUEL_MINIS, SPECIALS,
   shuffle, reshuffleCard, cleanMaxPlayers, cleanText, makeCard, hasLine, isNear, markedCount, lineCount, bestPick, canStamp,
   winnersFor, cleanSettings, rescueTargets, nearBombCell, prizeSlots, needDuel, mathQuestion, rankMini,
 } from './game.js';
@@ -25,7 +25,6 @@ const IDLE_MS = 3 * 60 * 60 * 1000; // 3 小時沒有人動作就清空房間
 const MAX_NICKNAME_LENGTH = 16;
 const SPIN_MS = 5000; // 輪盤轉出是哪個小遊戲／特殊球
 const DEAL_MS = 3500; // 搖獎機發卡
-const TUG_MIN = 6; // 拔河至少 6 人（每隊 3 人）
 const DRAW_MS = 1500; // 搖獎機滾一下、掉出一顆號碼球
 const READY_MS = 15000; // 小遊戲說明（老闆 12/10：7 秒太短，至少 15 秒）
 const GRACE_MS = 1500; // 時間到之後多等一下，讓手機把成績送上來
@@ -380,8 +379,8 @@ export class YearendRoom {
       }
       const ids = this.activeIds(room);
       let type = nextFrom(g, 'miniBag', MINIS);
-      // 拔河要分兩隊，人太少（每隊不到 3 人）就跳過，換下一個小遊戲（老闆 12/09）
-      if (type === 'tug' && ids.length < TUG_MIN) type = nextFrom(g, 'miniBag', MINIS);
+      // 人太少玩不起來的跳過，換下一個（拔河老闆 12/09、少數決 12/19）
+      while (!miniFits(type, ids.length)) type = nextFrom(g, 'miniBag', MINIS);
       return this.startMini(room, type, ids, false);
     }
     if (!g.bag.length) return this.finish(room);

@@ -935,3 +935,47 @@ body.ye-hostmode .ye-board .ye-slot.is-drawing { font-size: clamp(9px, 1.5vh, 14
 .ye-pevent.is-phone .ev-show-row { gap: 12px; }
 .ye-pevent.is-phone .ev-show-name { min-width: 0; text-align: left; }
 .ye-pevent.is-phone .ev-show-count { flex: none; white-space: nowrap; }
+/* 名單分兩欄時，聽牌、名次的標籤會把名字擠掉（三個字的名字、外語的「One away」最明顯），
+   改成名字在上、標籤在下；超過 24 人一列太矮，聽牌只留底色（2026-12-19 拍外語截圖時發現） */
+.ps-side .sp-list.is-many:not(.is-crowd) .sp-item:is(.is-near, .is-claimed, .is-won) { display: grid; grid-template-columns: auto minmax(0, 1fr); align-content: center; gap: 0 8px; line-height: 1.2; }
+.ps-side .sp-list.is-many:not(.is-crowd) .sp-item:is(.is-near, .is-claimed, .is-won) svg.avatar { grid-row: span 2; }
+.ps-side .sp-list.is-many:not(.is-crowd) .sp-tag { justify-self: start; font-size: 11px; line-height: 1.2; }
+.ps-side .sp-list.is-crowd .sp-tag:is(.is-near, .is-claim) { display: none; }
+/* 歐洲語言的字比較長：大廳的緞帶、設定標籤不要跑出去 */
+:root:is(:lang(en), :lang(de), :lang(fr), :lang(es)) .sl-ribbon { letter-spacing: .01em; }
+:root:is(:lang(en), :lang(de), :lang(fr), :lang(es)) .sl-tagpart { white-space: normal; text-wrap: balance; }
+/* 手機上「剛開出」的小遊戲球：外語放不下 */
+:root:is(:lang(en), :lang(de), :lang(fr), :lang(es)) .ye-mini-ball.is-special { font-size: 12px; line-height: 1.1; text-align: center; letter-spacing: 0; }
+
+/* ===== 手機的深色模式（老闆 12/19：有些地方的顏色怪怪的）=====
+   大螢幕固定淺色，上面很多顏色寫死成白底黑字；手機沿用同一批元件，深色時在這裡換回來 */
+:root[data-theme="dark"] .ye-app { --ye-red-text: #ff8475; }
+/* 特殊球、賓果了、發卡的卡片：跟小遊戲的卡片一樣深色，不要突然一張全白 */
+:root[data-theme="dark"] .ye-pevent.is-phone { background: var(--surface); color: var(--ink); border-color: var(--edge-n); box-shadow: 0 6px 0 var(--edge-n); }
+:root[data-theme="dark"] .ye-pevent.is-phone :is(.ev-result, .ev-big-line, .ye-who b) { color: var(--ink); }
+:root[data-theme="dark"] .ye-pevent.is-phone :is(.ev-desc, .ev-sub, .ev-sptext span) { color: var(--text-2); }
+:root[data-theme="dark"] .ye-pevent.is-phone :is(.ev-result, .ev-big-line) .ye-who b, :root[data-theme="dark"] .ye-pevent.is-phone .ev-bingo-title { color: var(--ye-red-text); }
+:root[data-theme="dark"] .ye-pevent.is-phone .ev-sprule { background: none; }
+:root[data-theme="dark"] .ye-pevent.is-phone .ev-show-row { background: var(--sunken); border-color: var(--edge-strong); box-shadow: 0 4px 0 var(--edge-strong); color: var(--ink); }
+/* 黃底的地方字要是深色 */
+:root[data-theme="dark"] .ye-pevent.is-phone .ev-show-row.is-top, :root[data-theme="dark"] .ev-mvote.is-win, :root[data-theme="dark"] .ye-big.is-chicken.is-holding { color: #22222c; }
+:root[data-theme="dark"] .ye-pevent.is-phone .ev-show-row.is-top { background: #ffc628; border-color: #22222c; box-shadow: 0 4px 0 #22222c; }
+:root[data-theme="dark"] .ev-mvote.is-win { background: #ffc628; }
+/* 小遊戲的按鈕：描邊是深色的，深色底上看不出是按鈕 */
+:root[data-theme="dark"] .ye-big { border-color: var(--edge-strong); box-shadow: 0 4px 0 var(--edge-strong); }
+:root[data-theme="dark"] .ye-big:is(.is-opt, .is-chicken:not(.is-holding)) { background: var(--sunken-hi); }
+:root[data-theme="dark"] .ye-big.is-seconds, :root[data-theme="dark"] .ye-big.is-draw { background: #ffc628; border-color: #22222c; box-shadow: 0 4px 0 #a8801a; color: #22222c; }
+:root[data-theme="dark"] .ye-clock-dot { color: var(--ink); }
+:root[data-theme="dark"] .ev-tug .team0 { color: var(--ye-red-text); } :root[data-theme="dark"] .ev-tug .team1 { color: #8ab0ff; }
+/* 炸彈球是黑的，給它淺一點的邊 */
+:root[data-theme="dark"] .ye-mini-ball.is-dark, :root[data-theme="dark"] .ye-pevent.is-phone .ye-ball.is-dark, :root[data-theme="dark"] .rules-ball.sp-nearbomb { border-color: #8d8d99; }
+:root[data-theme="dark"] .ye-card.is-near + .ye-card-status { color: var(--ye-gold); }
+/* 結算後的名次 */
+:root[data-theme="dark"] .ye-st-row { background: var(--sunken); border-color: var(--edge-strong); }
+:root[data-theme="dark"] .ye-st-row.is-me { background: #ffe9a6; border-color: #22222c; color: #22222c; }
+:root[data-theme="dark"] .ye-standings .rs-rest-row { background: var(--sunken); border-color: var(--edge-strong); box-shadow: 0 3px 0 var(--edge-strong); color: var(--ink); }
+:root[data-theme="dark"] .ye-standings .rs-rest-row.is-me { background: #ffe9a6; border-color: #22222c; color: #22222c; }
+:root[data-theme="dark"] .ye-standings .rs-rest-row:not(.is-me) :is(.rs-rest-place, .rs-rest-n) { color: var(--text-2); }
+:root[data-theme="dark"] .ye-pevent.is-phone .ev-prize { color: #22222c; border-color: #22222c; }
+/* 日文「ミニゲーム」五個字要一行 */
+:root:lang(ja) .ye-mini-ball.is-special { font-size: 10px; letter-spacing: -.04em; white-space: nowrap; }

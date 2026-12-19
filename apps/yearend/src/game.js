@@ -21,6 +21,9 @@ export function nextSpecialGap(rand = Math.random) {
 export const WIN_RATIO = 1 / 8; // 小遊戲贏家：人數的 1/8（模擬過：30 人局約 8 分鐘出第一個連線）
 
 export const MINIS = ['tap', 'react', 'seconds', 'minority', 'draw', 'chicken', 'math', 'tug'];
+// 人太少玩不起來的小遊戲：拔河要分兩隊、每隊 3 人；少數決只剩 2 人一定是 1 比 1 或沒有少數（老闆 12/19）
+export const MINI_MIN = { tug: 6, minority: 3 };
+export const miniFits = (type, count) => count >= (MINI_MIN[type] || 0);
 // 同時連線的對決：要排得出完整名次、兩個人也能玩（少數決、拔河不行）
 export const DUEL_MINIS = ['tap', 'react', 'seconds', 'draw', 'chicken', 'math'];
 // 加碼球 12/09 拿掉（老闆：不要設加碼）；救援球、聽牌炸彈 12/09 加入
