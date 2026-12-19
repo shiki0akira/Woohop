@@ -156,7 +156,7 @@
    */
   :root:is(:lang(en), :lang(de), :lang(fr), :lang(es)) body { font-family: "Nunito", system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
   /* 簡中用簡體字型：上面那串是繁中字型在前，缺的簡體字（奖、宾、凯）會逐字換成別的字型，一句話裡粗細不一（2026-12-20） */
-  :root:lang(zh-CN) body { font-family: "Nunito", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif; }
+  :root:is(:lang(zh-CN), :lang(zh-Hans)) body { font-family: "Nunito", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif; }
   .wrap { width: min(1080px, calc(100% - 32px)); margin: 0 auto; padding: 48px 0 96px; }
   h1 { font-size: clamp(28px, 5vw, 44px); margin: 0 0 8px; letter-spacing: -0.01em; }
   h2 { font-size: 24px; margin: 72px 0 6px; }
