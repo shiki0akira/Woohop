@@ -71,7 +71,11 @@ function dateText(ms, lang) {
 
 // 信頭 logo 用 PNG（Gmail 會拿掉 SVG）：apps/homepage/img/email/woohop-logo.png，是網站頂欄字標截的透明底 3 倍圖
 function layout(meta, title, body) {
-  return `<!doctype html><html lang="${esc(meta.lang)}"><body style="margin:0;background:#f4f4f6;font-family:-apple-system,'Segoe UI','Noto Sans TC','Noto Sans SC','Noto Sans JP','Noto Sans KR','PingFang TC',sans-serif;color:#22222c">
+  // 簡中把簡體字型排前面，不然缺的字會逐字換字型、粗細不一
+  const cjk = meta.lang === 'zh-CN'
+    ? "'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif"
+    : "'Noto Sans TC','Noto Sans SC','Noto Sans JP','Noto Sans KR','PingFang TC',sans-serif";
+  return `<!doctype html><html lang="${esc(meta.lang)}"><body style="margin:0;background:#f4f4f6;font-family:-apple-system,'Segoe UI',${cjk};color:#22222c">
 <div style="max-width:520px;margin:0 auto;padding:28px 20px">
 <p style="margin:0 0 18px"><a href="${SITE}/"><img src="${SITE}/img/email/woohop-logo.png" width="138" height="32" alt="Woohop" style="display:block;border:0"></a></p>
 <div style="background:#fff;border:2px solid #22222c;border-bottom-width:4px;border-radius:16px;padding:24px">
