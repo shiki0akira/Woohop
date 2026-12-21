@@ -95,7 +95,7 @@ export default {
   rulesTitle: 'So geht „Zwei Dumme, ein Gedanke“',
   rulesIntro: 'Stellt euch paarweise hintereinander auf. Die Spielleitung fragt, beide antworten gleichzeitig. Bei gleicher Antwort kommt das nächste Paar; das Paar, bei dem die Bombe hochgeht, verliert. Oder ihr spielt auf Zeit und sammelt Punkte.',
   rulesFacts: [
-    ['Personen', '5–20'],
+    ['Personen', '2–20'],
     ['Dauer', 'Etwa 5 Minuten pro Runde'],
     ['Material', 'Nichts, nur das Handy der Spielleitung'],
   ],
@@ -117,6 +117,7 @@ export default {
     'Bei großen Gruppen passt „Bombe weitergeben“, da ist jeder schnell wieder dran. Bis 5 Paare ist „Auf Zeit“ ideal, da wartet niemand lange.',
     'Ungerade Zahl? Eine Gruppe spielt zu dritt. Zwei gleiche Antworten reichen.',
     'In der zweiten Runde die Paare neu mischen, so lernt ihr noch jemanden kennen.',
+    'Nur zu zweit? Setzt euch nebeneinander, legt das Handy in die Mitte, lest die Fragen selbst vor, zählt zusammen 3, 2, 1 und spielt „Auf Zeit“: Wie viele Treffer schafft ihr?',
   ],
   rulesBack: '← Zurück zum Spiel',
 };

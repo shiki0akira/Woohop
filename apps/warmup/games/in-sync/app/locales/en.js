@@ -95,7 +95,7 @@ export default {
   rulesTitle: 'How to play In Sync',
   rulesIntro: 'Line up in pairs. The host asks, both partners answer at the same time. Match and the next pair is up; whichever pair the bomb goes off on loses. Or switch to Time Attack and play for the highest score.',
   rulesFacts: [
-    ['Players', '5–20'],
+    ['Players', '2–20'],
     ['Time', 'About 5 minutes a round'],
     ['You need', 'No props, just the host’s phone'],
   ],
@@ -117,6 +117,7 @@ export default {
     'With a big group, play Pass the Bomb so turns come round fast. With up to 5 pairs, Time Attack works well and nobody waits long.',
     'Odd number of people? Make one group of three. Two matching answers are enough.',
     'For round two, have everyone switch partners and get to know someone new.',
+    'Just the two of you? Sit side by side with the phone in the middle, read the questions yourselves, count 3, 2, 1 together and play Time Attack to see how many you match.',
   ],
   rulesBack: '← Back to the game',
 };

@@ -95,7 +95,7 @@ export default {
   rulesTitle: 'Comment jouer à Télépathie en duo',
   rulesIntro: 'Mettez-vous en file, deux par deux. L’animateur pose la question, les deux répondent en même temps. Même réponse, au duo suivant ; le duo sur lequel la bombe explose a perdu. Ou jouez contre la montre pour faire le meilleur score.',
   rulesFacts: [
-    ['Joueurs', '5 à 20'],
+    ['Joueurs', '2 à 20'],
     ['Durée', 'Environ 5 minutes la manche'],
     ['Matériel', 'Rien, juste le téléphone de l’animateur'],
   ],
@@ -117,6 +117,7 @@ export default {
     'À beaucoup, prenez « La bombe » : chaque duo repasse vite. Jusqu’à 5 duos, « Contre la montre » est parfait, personne n’attend longtemps.',
     'Nombre impair ? Faites un groupe de trois. Deux réponses identiques suffisent.',
     'Pour la deuxième manche, changez de binôme et découvrez quelqu’un d’autre.',
+    'Seulement à deux ? Asseyez-vous côte à côte, le téléphone au milieu, lisez les questions vous-mêmes, comptez 3, 2, 1 ensemble et jouez à « Contre la montre » pour voir votre score.',
   ],
   rulesBack: '← Retour au jeu',
 };

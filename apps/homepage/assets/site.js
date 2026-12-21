@@ -79,7 +79,7 @@
     { key: 'roulette', players: [2, 20], minutes: 10, phones: 'one', type: 'warmup', purpose: ['sit'], color: '#F3A4FB', added: '2026-11-23' },
     { key: 'undercover', players: [4, 20], minutes: 15, phones: 'one', type: 'know', purpose: ['sit'], color: '#7489E6', added: '2026-11-23' },
     { key: 'majority', players: [5, 50], minutes: 10, phones: 'one', type: 'warmup', purpose: ['move'], color: '#7489E6', added: '2026-12-17' },
-    { key: 'in-sync', players: [5, 20], minutes: 10, phones: 'one', type: 'know', purpose: ['team', 'move'], color: '#EE7B6A', added: '2026-12-21' },
+    { key: 'in-sync', players: [2, 20], minutes: 10, phones: 'one', type: 'know', purpose: ['team', 'move'], color: '#EE7B6A', added: '2026-12-21' },
     // 房間型：每人一支手機，一間 3～8 人
     { key: 'sneaky-artist', players: [2, 8], minutes: 10, phones: 'each', type: 'warmup', purpose: ['sit'], color: '#7489E6', added: '2026-11-04' },
     // 兩真一假：房間型、每人一支手機（玩法頁也寫了不用手機也能玩，但篩選照網站實際玩法標 each，老闆 11/12）

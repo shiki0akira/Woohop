@@ -95,7 +95,7 @@ export default {
   rulesTitle: 'Cómo se juega a Telepatía en parejas',
   rulesIntro: 'Poneos en fila de dos en dos. El anfitrión pregunta y los dos responden a la vez. Si coinciden, pasa la siguiente pareja; pierde aquella a la que le explota la bomba. O jugad a contrarreloj para lograr la mejor puntuación.',
   rulesFacts: [
-    ['Jugadores', 'De 5 a 20'],
+    ['Jugadores', 'De 2 a 20'],
     ['Tiempo', 'Unos 5 minutos por ronda'],
     ['Material', 'Nada, solo el móvil del anfitrión'],
   ],
@@ -117,6 +117,7 @@ export default {
     'Con mucha gente, jugad a «La bomba», que el turno vuelve rápido. Hasta 5 parejas, «Contrarreloj» va muy bien y nadie espera mucho.',
     '¿Sois impares? Haced un grupo de tres. Basta con que coincidan dos.',
     'En la segunda ronda, cambiad de pareja y conoced a alguien más.',
+    '¿Sois solo dos? Sentaos uno al lado del otro con el móvil en medio, leed vosotros las preguntas, contad juntos 3, 2, 1 y jugad a «Contrarreloj» para ver cuántas acertáis.',
   ],
   rulesBack: '← Volver al juego',
 };
