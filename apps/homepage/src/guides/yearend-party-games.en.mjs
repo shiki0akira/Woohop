@@ -17,7 +17,7 @@ export default {
       "table": {
         "head": ["Game", "Players", "Time", "Best for", "You need"],
         "rows": [
-          ["yearend-bingo", "2–50", "20–30 min", "Prize draw", "A laptop on the projector + a phone each"],
+          ["yearend-bingo", "2–40", "20–30 min", "Prize draw", "A laptop on the projector + a phone each"],
           ["buzzer", "2–50", "About 1 min per question", "Stage", "A phone each, host screen on the projector"],
           ["charades-relay", "3–10 per team", "3–15 min per team", "Team battle", "One phone for the host"],
           ["password", "3–20", "2–5 min a round", "Tables", "One phone per table"]
@@ -34,7 +34,7 @@ export default {
     },
     {
       "game": "yearend-bingo",
-      "need": "2–50 players · 20–30 min · a laptop on the projector for the host + a phone each",
+      "need": "2–40 players · 20–30 min · a laptop on the projector for the host + a phone each",
       "p": [
         "The host’s laptop is the big screen: it draws the balls and shows who is one square away. Each phone is a 5×5 bingo card, and you tap your numbers yourself when they come up. Besides the number balls there are **special balls** (a Lucky ball gives everyone a free square, a Bomb ball knocks one out, a Swap ball makes two players trade cards…) and **a mini-game every 5 balls**. Winners stamp any square they like, so whoever is behind can still catch up."
       ],
@@ -104,8 +104,8 @@ export default {
     {
       "faq": [
         [
-          "Can more than 50 people play Bingo Brawl?",
-          "A room holds up to 50 players (not counting the host). For a bigger crowd, give each table one card and let the whole table watch the numbers together, or run two rounds with a room each. If you have a 50+ event and want everyone in one game, write to woohop@vibeweb100.com and tell us the headcount and venue."
+          "Can more than 40 people play Bingo Brawl?",
+          "A room holds up to 40 players (not counting the host). For a bigger crowd, give each table one card and let the whole table watch the numbers together, or run two rounds with a room each. If you have a 40+ event and want everyone in one game, write to woohop@vibeweb100.com and tell us the headcount and venue."
         ],
         [
           "Do people need to download an app?",

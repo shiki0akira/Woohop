@@ -17,7 +17,7 @@ export default {
       "table": {
         "head": ["Spiel", "Personen", "Dauer", "Passt zu", "Du brauchst"],
         "rows": [
-          ["yearend-bingo", "2–50", "20–30 Min.", "Verlosung", "Laptop am Beamer + ein Handy pro Person"],
+          ["yearend-bingo", "2–40", "20–30 Min.", "Verlosung", "Laptop am Beamer + ein Handy pro Person"],
           ["buzzer", "2–50", "ca. 1 Min. pro Frage", "Bühne", "Ein Handy pro Person, Moderationsbild am Beamer"],
           ["charades-relay", "3–10 pro Team", "3–15 Min. pro Team", "Team-Duell", "Ein Handy für die Moderation"],
           ["password", "3–20", "2–5 Min. pro Runde", "Tische", "Ein Handy pro Tisch"]
@@ -34,7 +34,7 @@ export default {
     },
     {
       "game": "yearend-bingo",
-      "need": "2–50 Personen · 20–30 Min. · Laptop am Beamer für die Moderation + ein Handy pro Person",
+      "need": "2–40 Personen · 20–30 Min. · Laptop am Beamer für die Moderation + ein Handy pro Person",
       "p": [
         "Der Laptop der Moderation ist der große Bildschirm: Er zieht die Kugeln und zeigt, wem nur noch ein Feld fehlt. Jedes Handy ist eine 5×5-Bingokarte, und gezogene Zahlen stempelst du selbst. Neben den Zahlenkugeln gibt es **Spezialkugeln** (die Glückskugel schenkt allen ein Feld, die Bombenkugel sprengt eins weg, die Tauschkugel lässt zwei Leute ihre ganzen Karten tauschen …) und **alle 5 Kugeln ein Minispiel**. Wer gewinnt, stempelt ein beliebiges Feld – auch wer hinten liegt, kann noch aufholen."
       ],
@@ -104,8 +104,8 @@ export default {
     {
       "faq": [
         [
-          "Können mehr als 50 Leute Bingo-Chaos spielen?",
-          "Ein Raum fasst bis zu 50 Personen (die Moderation nicht mitgezählt). Bei mehr Leuten bekommt jeder Tisch eine Karte und der ganze Tisch passt gemeinsam auf, oder ihr spielt zwei Runden mit je einem Raum. Wenn ihr mit 50+ Leuten in einem Spiel sein wollt, schreib an woohop@vibeweb100.com, wie viele ihr seid und wo ihr feiert."
+          "Können mehr als 40 Leute Bingo-Chaos spielen?",
+          "Ein Raum fasst bis zu 40 Personen (die Moderation nicht mitgezählt). Bei mehr Leuten bekommt jeder Tisch eine Karte und der ganze Tisch passt gemeinsam auf, oder ihr spielt zwei Runden mit je einem Raum. Wenn ihr mit 40+ Leuten in einem Spiel sein wollt, schreib an woohop@vibeweb100.com, wie viele ihr seid und wo ihr feiert."
         ],
         [
           "Braucht man eine App?",

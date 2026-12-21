@@ -90,7 +90,7 @@
     // 禮物爭奪戰：每人一張功能牌，抽到的禮物能交換、搶走；只用手機能玩，也能多一台主畫面（特別企劃・聖誕）
     { key: 'gift-steal', players: [3, 40], minutes: 30, phones: 'each', type: 'party', purpose: ['sit'], color: '#F3A4FB', added: '2026-12-11' },
     // 賓果大亂鬥：尾牙、春酒的賓果抽獎，主持人一台電腦投影、每人一支手機（特別企劃・尾牙，先只有 zh-TW）
-    { key: 'yearend-bingo', players: [2, 50], minutes: 30, phones: 'each', type: 'party', purpose: ['sit'], color: '#7489E6', added: '2026-12-10' },
+    { key: 'yearend-bingo', players: [2, 40], minutes: 30, phones: 'each', type: 'party', purpose: ['sit'], color: '#7489E6', added: '2026-12-10' },
   ].map(g => ({
     ...g, rank: RANK.includes(g.key) ? RANK.indexOf(g.key) : RANK.length,
     name: t.games[g.key][0], desc: t.games[g.key][1], url: gameUrl(g.key),

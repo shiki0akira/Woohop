@@ -21,7 +21,7 @@
   var CODE_RE = /^[A-Z0-9]{4}$/;
   var RECONNECT_MIN_MS = 500;
   var RECONNECT_MAX_MS = 8000;
-  var MAX_PLAYERS = 50;
+  var MAX_PLAYERS = 40;
   var AUTO_BINGO_MS = 10000;
   var AUTO_DRAW_MS = 5000; // 自動開球的間隔，跟 src/room.js 的 AUTO_MS 一致（倒數圈的比例用）
   var autoBingoAt = 0;
@@ -39,6 +39,7 @@
   var lastState = null;
   var you = null;
   var maxPlayers = 30;
+  var overMaxSeen = false;
   var pendingNickname = '';
   var currentView = null;
   var currentAvatar = 'initial';
@@ -95,7 +96,7 @@
   function cacheElements() {
     [
       'view-home', 'view-join', 'view-room', 'view-error',
-      'max-stepper', 'max-players-out', 'create-room', 'create-error', 'join-code', 'join-room', 'join-error',
+      'max-stepper', 'max-players-out', 'over-max', 'over-max-link', 'create-room', 'create-error', 'join-code', 'join-room', 'join-error',
       'join-title', 'avatar-picker', 'nickname', 'enter-room', 'nickname-error',
       'player-list', 'card-lines', 'bar-back', 'qr-box', 'host-room-code', 'copy-link', 'start-game', 'start-need',
       'ball-view', 'machine', 'big-ball', 'big-ball-n', 'ball-no', 'upcoming', 'board', 'event', 'claims', 'result',
@@ -350,7 +351,7 @@
       });
     });
 
-    // 人數上限：5 人一跳（2、5、10…50）
+    // 人數上限：5 人一跳（2、5、10…40）
     el['max-stepper'].addEventListener('click', function (event) {
       var button = event.target.closest('button[data-step]');
       if (!button) return;
@@ -358,6 +359,14 @@
       maxPlayers = up ? (maxPlayers < 5 ? 5 : Math.min(MAX_PLAYERS, maxPlayers + 5)) : (maxPlayers <= 5 ? 2 : maxPlayers - 5);
       el['max-players-out'].textContent = String(maxPlayers);
       syncStepper();
+      // 碰到上限的人數（每次開頁只記一次）
+      if (maxPlayers >= MAX_PLAYERS && !overMaxSeen) {
+        overMaxSeen = true;
+        track('yearend_bingo_max_reached', { max_players: MAX_PLAYERS });
+      }
+    });
+    el['over-max-link'].addEventListener('click', function () {
+      track('yearend_bingo_over_max_click', { max_players: MAX_PLAYERS });
     });
     syncStepper();
 
@@ -418,6 +427,7 @@
     var buttons = el['max-stepper'].querySelectorAll('button[data-step]');
     buttons[0].disabled = maxPlayers <= 2;
     buttons[1].disabled = maxPlayers >= MAX_PLAYERS;
+    el['over-max'].hidden = maxPlayers < MAX_PLAYERS;
   }
 
   function copyText(text) {

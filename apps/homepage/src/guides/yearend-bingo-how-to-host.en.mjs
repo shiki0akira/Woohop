@@ -7,7 +7,7 @@ export default {
   "desc": "How many prizes to set, how many lines to play, when to start and what to say on stage. Everything you need to turn the prize draw into bingo.",
   "h1": "How to host bingo at an office party: prizes, timing and a ready-made script",
   "seoTitle": "How to Host Office Party Bingo: Prizes, Timing & MC Script | Woohop",
-  "seoDesc": "Running prize bingo at the office holiday party? How many prizes to set, how long 1, 2 or 3 lines take, when to play, what to say as the MC, what to test first, and what to do about latecomers, dead phones and crowds over 50.",
+  "seoDesc": "Running prize bingo at the office holiday party? How many prizes to set, how long 1, 2 or 3 lines take, when to play, what to say as the MC, what to test first, and what to do about latecomers, dead phones and crowds over 40.",
   "lead": [
     "The risky part of any office party is the prize draw: one name after another gets called, and everyone else just claps. Make it bingo instead and the whole room is watching their own card from the first ball. Until the last prize is gone, anyone can still win.",
     "This guide is for whoever ends up holding the microphone. Using Woohop’s [Bingo Brawl](game:yearend-bingo) as the example, it covers how to set the prizes, when to play, what to say at each stage, and what to do when something goes wrong."
@@ -60,7 +60,7 @@ export default {
         "**Screen**: connect to the projector or TV, then walk to the back table. If you can’t read the numbers from there, neither can they.",
         "**Sound**: plug the laptop into the venue speakers. The music switch is at the top right of the screen.",
         "**Internet**: the laptop and all the phones need a connection, but they don’t have to be on the same Wi-Fi. If the venue’s signal is weak, try running the laptop from your phone’s hotspot.",
-        "**Player limit**: it’s set to 30 by default. You can raise it to 50 when you open the room.",
+        "**Player limit**: it’s set to 30 by default. You can raise it to 40 when you open the room.",
         "**A helper on the floor**: ask someone to help people who get stuck with the QR code, so you can keep talking."
       ]
     },
@@ -96,7 +96,7 @@ export default {
     { "h2": "FAQ" },
     {
       "faq": [
-        ["What if there are more than 50 of us?", "A room holds up to 50 players, not counting the host. For a bigger party, give each table one card, have the whole table watch the numbers, and let them share the prize. If you have a 50+ event and want everyone in one game, write to woohop@vibeweb100.com with your headcount and venue."],
+        ["What if there are more than 40 of us?", "A room holds up to 40 players, not counting the host. For a bigger party, give each table one card, have the whole table watch the numbers, and let them share the prize. If you have a 40+ event and want everyone in one game, write to woohop@vibeweb100.com with your headcount and venue."],
         ["Can latecomers still join?", "Yes, but the QR code isn’t shown once the game has started. Before you begin, press “Copy link” in the lobby and post it in your company chat. Anyone who opens the link gets a card, and can still stamp numbers that were drawn earlier."],
         ["What if a phone dies or someone closes the page?", "If they reopen it in the same browser on the same phone, their card and stamps are still there. On a different phone they’ll need to join again and will get a new card."],
         ["Can we play without a projector?", "You need one screen everyone can see, but a large TV works just as well. With a small group, a laptop in the middle of the table is enough."],

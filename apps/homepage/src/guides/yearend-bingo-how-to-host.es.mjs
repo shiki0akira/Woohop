@@ -7,7 +7,7 @@ export default {
   "desc": "Cuántos premios poner, a cuántas líneas jugar, cuándo empezar y qué decir al micrófono para convertir el sorteo en un bingo.",
   "h1": "Cómo llevar un bingo en la cena de empresa: premios, horario y guion para presentar",
   "seoTitle": "Bingo en la cena de empresa: premios, horario y guion | Woohop",
-  "seoDesc": "¿Te toca presentar el bingo de la cena de empresa? Cuántos premios poner, cuánto dura a 1, 2 o 3 líneas, en qué momento jugar, qué decir al micrófono y qué probar antes. Y qué hacer con quien llega tarde, con un móvil sin batería o si sois más de 50.",
+  "seoDesc": "¿Te toca presentar el bingo de la cena de empresa? Cuántos premios poner, cuánto dura a 1, 2 o 3 líneas, en qué momento jugar, qué decir al micrófono y qué probar antes. Y qué hacer con quien llega tarde, con un móvil sin batería o si sois más de 40.",
   "lead": [
     "En muchas cenas de empresa, el sorteo es el momento en que decae el ambiente: se lee un nombre, luego otro, y el resto aplaude. Con un bingo, todo el mundo está pendiente de su cartón desde la primera bola y, mientras queden premios, cualquiera puede ganar.",
     "Esta guía es para quien va a tener el micrófono. Con [Bingo a lo loco](game:yearend-bingo), de Woohop, como ejemplo, verás cómo organizar los premios, cuándo jugar, qué decir en cada momento y qué hacer si surge algún problema."
@@ -60,7 +60,7 @@ export default {
         "**La imagen**: conecta el proyector o la tele y ve hasta la última mesa. Si desde allí se leen los números, perfecto.",
         "**El sonido**: conecta el portátil a los altavoces del local. La música se activa y se quita arriba a la derecha.",
         "**Internet**: el portátil y los móviles necesitan conexión, pero no tiene que ser el mismo wifi. Si la señal del local es mala, prueba antes el portátil compartiendo los datos de tu móvil.",
-        "**El máximo de personas**: viene puesto en 30 y puedes subirlo a 50 al abrir la sala.",
+        "**El máximo de personas**: viene puesto en 30 y puedes subirlo a 40 al abrir la sala.",
         "**Alguien que ayude entre las mesas**: así echa una mano a quien no consiga escanear el código y tú te centras en presentar."
       ]
     },
@@ -96,7 +96,7 @@ export default {
     { "h2": "Preguntas frecuentes" },
     {
       "faq": [
-        ["¿Y si somos más de 50?", "Una sala admite hasta 50 personas, sin contar a quien presenta. Si sois más, dad un cartón por mesa: toda la mesa sigue los números y comparte el premio. Si queréis jugar más de 50 personas en la misma partida, escríbenos a woohop@vibeweb100.com con el número de personas y el lugar."],
+        ["¿Y si somos más de 40?", "Una sala admite hasta 40 personas, sin contar a quien presenta. Si sois más, dad un cartón por mesa: toda la mesa sigue los números y comparte el premio. Si queréis jugar más de 40 personas en la misma partida, escríbenos a woohop@vibeweb100.com con el número de personas y el lugar."],
         ["¿Puede entrar quien llega tarde?", "Sí, pero el código QR deja de mostrarse cuando empieza la partida. Antes de empezar, pulsa «Copiar enlace» en la sala de espera y mándalo al chat de la empresa. Quien lo abra recibirá un cartón y aún podrá marcar los números que ya hayan salido."],
         ["¿Y si alguien se queda sin batería o cierra la página?", "Con el mismo móvil y el mismo navegador, basta con volver a abrirla: el cartón y las casillas marcadas siguen ahí. Con otro móvil hay que entrar de nuevo y se recibe un cartón nuevo."],
         ["¿Se puede jugar sin proyector?", "Hace falta una pantalla que vea todo el mundo, pero también sirve una tele grande. Si sois pocos, basta con el portátil en el centro de la mesa."],

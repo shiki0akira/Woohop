@@ -17,7 +17,7 @@ export default {
       "table": {
         "head": ["Juego", "Personas", "Duración", "Momento", "Necesitas"],
         "rows": [
-          ["yearend-bingo", "2–50", "20–30 min", "Sorteo", "Un portátil con proyector + un móvil por persona"],
+          ["yearend-bingo", "2–40", "20–30 min", "Sorteo", "Un portátil con proyector + un móvil por persona"],
           ["buzzer", "2–50", "Aprox. 1 min por pregunta", "Escenario", "Un móvil por persona, pantalla de quien presenta proyectada"],
           ["charades-relay", "3–10 por equipo", "3–15 min por equipo", "Duelo de equipos", "Un móvil para quien presenta"],
           ["password", "3–20", "2–5 min la partida", "Mesas", "Un móvil por mesa"]
@@ -34,7 +34,7 @@ export default {
     },
     {
       "game": "yearend-bingo",
-      "need": "2–50 personas · 20–30 min · un portátil con proyector para quien presenta + un móvil por persona",
+      "need": "2–40 personas · 20–30 min · un portátil con proyector para quien presenta + un móvil por persona",
       "p": [
         "El portátil de quien presenta es la pantalla grande: saca las bolas y muestra a quién le falta solo una casilla. Cada móvil es un cartón de 5×5, y cada uno marca sus números cuando salen. Además de las bolas con número hay **bolas especiales** (la bola de la suerte regala una casilla a todos, la bola bomba hace explotar una, la bola de intercambio hace que dos personas se cambien el cartón entero…) y **un minijuego cada 5 bolas**. Quien gana marca la casilla que quiera, así que quien va por detrás aún puede remontar."
       ],
@@ -104,8 +104,8 @@ export default {
     {
       "faq": [
         [
-          "¿Pueden jugar más de 50 personas a Bingo a lo loco?",
-          "Una sala admite hasta 50 personas (sin contar a quien presenta). Si sois más, dad un cartón por mesa y que toda la mesa siga los números, o jugad dos partidas con una sala cada una. Si tienes un evento de más de 50 personas y queréis jugar todos juntos, escríbenos a woohop@vibeweb100.com con el número de personas y el lugar."
+          "¿Pueden jugar más de 40 personas a Bingo a lo loco?",
+          "Una sala admite hasta 40 personas (sin contar a quien presenta). Si sois más, dad un cartón por mesa y que toda la mesa siga los números, o jugad dos partidas con una sala cada una. Si tienes un evento de más de 40 personas y queréis jugar todos juntos, escríbenos a woohop@vibeweb100.com con el número de personas y el lugar."
         ],
         [
           "¿Hay que descargar una app?",

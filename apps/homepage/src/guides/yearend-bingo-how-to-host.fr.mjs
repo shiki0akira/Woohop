@@ -7,7 +7,7 @@ export default {
   "desc": "Combien de lots, combien de lignes, à quel moment jouer et quoi dire au micro : tout pour transformer la tombola en bingo.",
   "h1": "Animer un bingo en soirée d’entreprise : lots, déroulé et textes prêts à dire",
   "seoTitle": "Animer un bingo en soirée d’entreprise : lots, déroulé, textes | Woohop",
-  "seoDesc": "Vous animez le bingo de la soirée d’entreprise ? Combien de lots prévoir, combien de temps durent 1, 2 ou 3 lignes, quand jouer, quoi dire au micro et quoi tester avant. Sans oublier les retardataires, les téléphones à plat et les groupes de plus de 50.",
+  "seoDesc": "Vous animez le bingo de la soirée d’entreprise ? Combien de lots prévoir, combien de temps durent 1, 2 ou 3 lignes, quand jouer, quoi dire au micro et quoi tester avant. Sans oublier les retardataires, les téléphones à plat et les groupes de plus de 40.",
   "lead": [
     "En soirée d’entreprise, la tombola est souvent le moment où l’ambiance retombe : on appelle un nom, puis un autre, et le reste de la salle applaudit. Avec un bingo, chacun a les yeux sur son carton dès la première boule, et tant qu’il reste des lots, tout le monde a sa chance.",
     "Ce guide s’adresse à la personne qui tiendra le micro. Avec [Bingo en folie](game:yearend-bingo) de Woohop comme exemple, vous verrez comment prévoir les lots, à quel moment jouer, quoi dire à chaque étape et comment réagir en cas d’imprévu."
@@ -60,7 +60,7 @@ export default {
         "**L’image** : branchez le vidéoprojecteur ou la télé, puis allez jusqu’à la table du fond. Si vous lisez les numéros de là, c’est bon.",
         "**Le son** : reliez l’ordinateur à la sono. La musique s’active et se coupe en haut à droite.",
         "**La connexion** : l’ordinateur et les téléphones doivent être en ligne, mais pas forcément sur le même Wi-Fi. Si le réseau est faible, testez d’abord l’ordinateur avec le partage de connexion de votre téléphone.",
-        "**Le nombre de joueurs** : il est réglé sur 30 par défaut. Vous pouvez monter jusqu’à 50 à l’ouverture.",
+        "**Le nombre de joueurs** : il est réglé sur 30 par défaut. Vous pouvez monter jusqu’à 40 à l’ouverture.",
         "**Une personne dans la salle** : demandez à quelqu’un d’aider ceux qui n’arrivent pas à scanner, pour rester concentré sur l’animation."
       ]
     },
@@ -96,7 +96,7 @@ export default {
     { "h2": "Questions fréquentes" },
     {
       "faq": [
-        ["Et si nous sommes plus de 50 ?", "Une salle accueille jusqu’à 50 joueurs, sans compter l’animateur. Au-delà, donnez un carton par table : toute la table surveille les numéros et partage le lot. Pour réunir plus de 50 personnes dans la même partie, écrivez à woohop@vibeweb100.com en précisant le nombre de personnes et le lieu."],
+        ["Et si nous sommes plus de 40 ?", "Une salle accueille jusqu’à 40 joueurs, sans compter l’animateur. Au-delà, donnez un carton par table : toute la table surveille les numéros et partage le lot. Pour réunir plus de 40 personnes dans la même partie, écrivez à woohop@vibeweb100.com en précisant le nombre de personnes et le lieu."],
         ["Les retardataires peuvent-ils rejoindre la partie ?", "Oui, mais le QR code ne s’affiche plus une fois la partie lancée. Avant de commencer, appuyez sur « Copier le lien » à l’accueil et envoyez-le dans la messagerie de l’entreprise. Ceux qui l’ouvrent reçoivent un carton et peuvent encore cocher les numéros déjà sortis."],
         ["Un téléphone s’éteint ou quelqu’un ferme la page, que faire ?", "Il suffit de rouvrir la page dans le même navigateur, sur le même téléphone : le carton et les cases cochées sont toujours là. Sur un autre téléphone, il faut rejoindre de nouveau la partie, avec un nouveau carton."],
         ["Peut-on jouer sans vidéoprojecteur ?", "Il faut un écran visible par tous, mais une grande télé convient aussi. En petit groupe, un ordinateur au milieu de la table suffit."],

@@ -10,7 +10,7 @@
 export const NUMBERS = 75;
 export const SIZE = 5;
 export const MIN_PLAYERS = 2;
-export const MAX_PLAYERS = 50; // 免費版上限，跟幸福賓果、快問快答一樣（老闆 12/08）
+export const MAX_PLAYERS = 40; // 房間人數上限（老闆 12/21 從 50 改成 40）
 export const DEFAULT_MAX_PLAYERS = 30;
 export const MINI_EVERY = 5; // 每 5 顆號碼球一場小遊戲
 // 特殊球：隔 6～8 顆號碼球隨機掉一顆，不預告（老闆 12/09：不要讓大家知道幾球會有）

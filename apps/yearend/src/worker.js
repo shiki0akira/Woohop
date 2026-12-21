@@ -74,7 +74,7 @@ async function createRoom(request, env) {
   const hostId = typeof body.hostId === 'string' ? body.hostId.slice(0, 64) : '';
   if (!hostId) return json({ error: 'bad_request' }, 400);
   const lang = LANGS.includes(body.lang) ? body.lang : DEFAULT_LANG;
-  const maxPlayers = cleanMaxPlayers(body.maxPlayers); // 人數上限（2～50，老闆 12/08：免費版跟幸福賓果一樣最多 50 人）
+  const maxPlayers = cleanMaxPlayers(body.maxPlayers); // 人數上限（2～40，老闆 12/21）
 
   for (let attempt = 0; attempt < MAX_CREATE_ATTEMPTS; attempt += 1) {
     const code = randomCode();

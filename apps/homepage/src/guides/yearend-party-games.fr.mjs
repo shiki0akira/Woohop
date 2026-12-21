@@ -17,7 +17,7 @@ export default {
       "table": {
         "head": ["Jeu", "Joueurs", "Durée", "Moment idéal", "Il vous faut"],
         "rows": [
-          ["yearend-bingo", "2 à 50", "20 à 30 min", "Tombola", "Un ordinateur au vidéoprojecteur + un téléphone chacun"],
+          ["yearend-bingo", "2 à 40", "20 à 30 min", "Tombola", "Un ordinateur au vidéoprojecteur + un téléphone chacun"],
           ["buzzer", "2 à 50", "Environ 1 min par question", "Scène", "Un téléphone chacun, écran d’animation projeté"],
           ["charades-relay", "3 à 10 par équipe", "3 à 15 min par équipe", "Duel d’équipes", "Un téléphone pour l’animateur"],
           ["password", "3 à 20", "2 à 5 min la partie", "Tables", "Un téléphone par table"]
@@ -34,7 +34,7 @@ export default {
     },
     {
       "game": "yearend-bingo",
-      "need": "2 à 50 joueurs · 20 à 30 min · un ordinateur au vidéoprojecteur pour l’animateur + un téléphone chacun",
+      "need": "2 à 40 joueurs · 20 à 30 min · un ordinateur au vidéoprojecteur pour l’animateur + un téléphone chacun",
       "p": [
         "L’ordinateur de l’animateur sert de grand écran : il tire les boules et montre à qui il ne manque plus qu’une case. Chaque téléphone est un carton de 5×5, et chacun coche ses numéros lui-même. En plus des boules à numéro, il y a des **boules spéciales** (la boule chance offre une case à tout le monde, la boule bombe en fait sauter une, la boule échange fait échanger leur carton à deux joueurs…) et **un mini-jeu toutes les 5 boules**. Les gagnants cochent la case de leur choix : ceux qui sont à la traîne peuvent encore revenir."
       ],
@@ -104,8 +104,8 @@ export default {
     {
       "faq": [
         [
-          "Peut-on jouer à Bingo en folie à plus de 50 ?",
-          "Une salle accueille jusqu’à 50 joueurs (sans compter l’animateur). Au-delà, donnez un carton par table et laissez toute la table surveiller les numéros, ou faites deux parties avec une salle chacune. Si vous préparez un événement de plus de 50 personnes et voulez tout le monde dans la même partie, écrivez à woohop@vibeweb100.com en indiquant le nombre de personnes et le lieu."
+          "Peut-on jouer à Bingo en folie à plus de 40 ?",
+          "Une salle accueille jusqu’à 40 joueurs (sans compter l’animateur). Au-delà, donnez un carton par table et laissez toute la table surveiller les numéros, ou faites deux parties avec une salle chacune. Si vous préparez un événement de plus de 40 personnes et voulez tout le monde dans la même partie, écrivez à woohop@vibeweb100.com en indiquant le nombre de personnes et le lieu."
         ],
         [
           "Faut-il télécharger une appli ?",

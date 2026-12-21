@@ -7,7 +7,7 @@ export default {
   "desc": "Wie viele Preise, wie viele Reihen, wann anfangen und was sagen? So machst du aus der Verlosung auf der Firmenfeier ein Bingo für alle.",
   "h1": "Bingo auf der Weihnachtsfeier: Preise, Ablauf und fertige Moderationstexte",
   "seoTitle": "Bingo auf der Weihnachtsfeier: Preise, Ablauf & Moderation | Woohop",
-  "seoDesc": "Bingo mit Preisen auf der Firmenfeier leiten: wie viele Preise sinnvoll sind, wie lange 1, 2 oder 3 Reihen dauern, wann du am besten anfängst, was du auf der Bühne sagst und was du vorher testest. Plus: Nachzügler, leerer Akku und mehr als 50 Gäste.",
+  "seoDesc": "Bingo mit Preisen auf der Firmenfeier leiten: wie viele Preise sinnvoll sind, wie lange 1, 2 oder 3 Reihen dauern, wann du am besten anfängst, was du auf der Bühne sagst und was du vorher testest. Plus: Nachzügler, leerer Akku und mehr als 40 Gäste.",
   "lead": [
     "Bei der Tombola wird es auf vielen Firmenfeiern zäh: Vorne wird ein Name nach dem anderen gezogen, und alle anderen klatschen. Mit Bingo schauen alle ab der ersten Kugel auf ihre eigene Karte. Und solange noch Preise übrig sind, ist für jeden etwas drin.",
     "Diese Anleitung ist für alle, die am Ende das Mikrofon in der Hand haben. Am Beispiel von [Bingo-Chaos](game:yearend-bingo) von Woohop zeigen wir, wie du die Preise planst, wann du anfängst, was du zwischendurch sagen kannst und was hilft, wenn etwas schiefgeht."
@@ -60,7 +60,7 @@ export default {
         "**Bild**: Beamer oder Fernseher anschließen und zum hintersten Tisch gehen. Nur wenn du die Zahlen von dort lesen kannst, passt es.",
         "**Ton**: Laptop an die Anlage anschließen. Die Musik schaltest du oben rechts ein und aus.",
         "**Internet**: Laptop und Handys brauchen eine Verbindung, aber nicht dasselbe WLAN. Ist der Empfang schlecht, probier den Laptop vorher über den Hotspot deines Handys aus.",
-        "**Personenzahl**: Voreingestellt sind 30. Beim Öffnen kannst du auf 50 erhöhen.",
+        "**Personenzahl**: Voreingestellt sind 30. Beim Öffnen kannst du auf 40 erhöhen.",
         "**Hilfe im Saal**: Bitte jemanden, denen zu helfen, bei denen der QR-Code nicht klappt. Dann kannst du dich aufs Moderieren konzentrieren."
       ]
     },
@@ -96,7 +96,7 @@ export default {
     { "h2": "Häufige Fragen" },
     {
       "faq": [
-        ["Was, wenn wir mehr als 50 sind?", "Ein Raum fasst bis zu 50 Personen, die Moderation nicht mitgezählt. Bei größeren Feiern bekommt jeder Tisch eine Karte, alle am Tisch passen gemeinsam auf und teilen sich den Gewinn. Wollt ihr mit mehr als 50 Leuten in einem Spiel sein, schreib an woohop@vibeweb100.com, wie viele ihr seid und wo ihr feiert."],
+        ["Was, wenn wir mehr als 40 sind?", "Ein Raum fasst bis zu 40 Personen, die Moderation nicht mitgezählt. Bei größeren Feiern bekommt jeder Tisch eine Karte, alle am Tisch passen gemeinsam auf und teilen sich den Gewinn. Wollt ihr mit mehr als 40 Leuten in einem Spiel sein, schreib an woohop@vibeweb100.com, wie viele ihr seid und wo ihr feiert."],
         ["Können Nachzügler noch einsteigen?", "Ja, aber nach dem Start wird der QR-Code nicht mehr angezeigt. Drück deshalb vorher in der Lobby auf „Link kopieren“ und schick den Link in den Firmenchat. Wer ihn öffnet, bekommt eine Karte und kann auch schon gezogene Zahlen noch abstempeln."],
         ["Was, wenn ein Akku leer ist oder jemand die Seite schließt?", "Auf demselben Handy und im selben Browser einfach wieder öffnen: Karte und Stempel sind noch da. Auf einem anderen Handy muss man neu beitreten und bekommt eine neue Karte."],
         ["Geht es auch ohne Beamer?", "Ihr braucht einen Bildschirm, den alle sehen. Ein großer Fernseher reicht auch. In kleiner Runde genügt sogar der Laptop in der Tischmitte."],
