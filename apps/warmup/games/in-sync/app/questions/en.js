@@ -1,0 +1,26 @@
+export default {
+  same: [
+    'Name a pizza topping!', 'Name an ice cream flavor!', 'Name a fast food chain!', 'Name a soda!', 'What do you eat at the movies?',
+    'What goes on a burger?', 'Name a breakfast food!', 'Name a yellow fruit!', 'Name a red fruit!', 'What do you put on fries?',
+    'What’s always on the table at Thanksgiving?', 'Christmas: first thing that comes to mind?', 'Halloween: first thing that comes to mind?', 'What does every birthday party need?', 'Name a month with great weather!',
+    'New York: first thing you think of?', 'Paris: first thing you think of?', 'Japan: first thing you think of?', 'Italy: first thing you think of?', 'Name a country you want to visit!',
+    'The beach: first thing that comes to mind?', 'Camping: first thing you pack?', 'Name a zoo animal!', 'Name a farm animal!', 'Name a pet!',
+    'Name an animal that can fly!', 'Name a scary animal!', 'Name a color!', 'Pick a number from 1 to 5!', 'What’s the best day of the week?',
+    'What’s the best season?', 'Name a sport with a ball!', 'Name an Olympic sport!', 'Name a musical instrument!', 'Name a superhero!',
+    'Name a Disney character!', 'Name a Pokémon!', 'Name a cartoon!', 'Name a famous singer!', 'Name a social media app!',
+    'What do you never leave home without?', 'School: first subject you think of?', 'What does every mom say?', 'What do you do on a rainy day?', 'What do you do when you can’t sleep?',
+    'Name something in a kitchen!', 'Name something in a bathroom!', 'Name something round!', 'Name something that stinks!', 'Name something expensive!',
+    'You win the lottery: what do you buy first?', 'You can take one thing to a desert island: what is it?', 'Name a fairy tale!', 'What color are aliens?', 'Name a way to get to work!',
+  ],
+  mate: [
+    '{p} What time did they go to bed last night?', '{p} What time did they get up today?', '{p} What do they usually have for breakfast?', '{p} Coffee, tea or neither?', '{p} What food can’t they stand?',
+    '{p} What’s their favorite fruit?', '{p} How spicy can they handle, 1 to 5?', '{p} What’s their go-to midnight snack?', '{p} Pineapple on pizza, yes or no?', '{p} Which animal scares them most?',
+    '{p} What pet would they love to have?', '{p} What’s their favorite color?', '{p} What’s their lucky number?', '{p} What month is their birthday?', '{p} What’s their star sign?',
+    '{p} How many siblings do they have?', '{p} Where did they grow up?', '{p} What subject did they hate at school?', '{p} What subject were they best at?', '{p} What did they want to be as a kid?',
+    '{p} Which country do they most want to visit?', '{p} Mountains or beach?', '{p} Summer or winter?', '{p} Early bird or night owl?', '{p} What do they do on a day off?',
+    '{p} Which app do they use most?', '{p} How many hours a day are they on their phone?', '{p} How much battery is left on their phone?', '{p} How many times do they hit snooze?', '{p} Always early or always late?',
+    '{p} What’s their favorite sport?', '{p} What’s the best dish they cook?', '{p} Whose song would they sing at karaoke?', '{p} What show are they watching right now?', '{p} Which chore do they hate most?',
+    '{p} Tidy room or messy room?', '{p} What do they say all the time?', '{p} What do they do when they’re nervous?', '{p} What’s their best quality?', '{p} Which animal are they most like?',
+    '{p} Which superpower would they pick?', '{p} What do they always forget at home?', '{p} Introvert or extrovert?', '{p} Horror movie or comedy?', '{p} What do they feel like eating right now?',
+  ],
+};

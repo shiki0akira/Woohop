@@ -1,0 +1,26 @@
+export default {
+  same: [
+    '¡Un ingrediente de pizza!', '¡Un sabor de helado!', '¡Una tapa!', '¡Una cadena de comida rápida!', '¿Qué lleva una paella?',
+    '¿Qué se come en el cine?', '¿Qué se desayuna?', '¡Un refresco!', '¡Una fruta amarilla!', '¡Una fruta roja!',
+    '¡Un supermercado!', '¡Un postre!', 'Navidad: ¿qué es lo primero que piensas?', 'Nochevieja: ¿qué es lo primero que piensas?', 'Halloween: ¿qué es lo primero que piensas?',
+    '¿Qué no puede faltar en un cumpleaños?', 'Madrid: ¿qué es lo primero que piensas?', 'Barcelona: ¿qué es lo primero que piensas?', 'México: ¿qué es lo primero que piensas?', 'Japón: ¿qué es lo primero que piensas?',
+    'Italia: ¿qué es lo primero que piensas?', '¡Un país para ir de vacaciones!', 'La playa: ¿qué es lo primero que piensas?', 'Acampada: ¿qué no puede faltar?', '¡Un animal del zoo!',
+    '¡Un animal de la granja!', '¡Una mascota!', '¡Un animal que vuela!', '¡Un animal que da miedo!', '¡Un color!',
+    '¡Un número del 1 al 5!', '¿El mejor día de la semana?', '¿La mejor estación del año?', '¡Un deporte con pelota!', '¡Un deporte olímpico!',
+    '¡Un equipo de fútbol!', '¡Un instrumento musical!', '¡Un superhéroe!', '¡Un personaje de Disney!', '¡Un cantante famoso!',
+    '¡Una app que tiene todo el mundo!', '¿Qué llevas siempre al salir de casa?', 'El cole: ¿la primera asignatura?', '¿Qué dicen todas las madres?', '¿Qué haces cuando llueve?',
+    '¡Algo de la cocina!', '¡Algo del baño!', '¡Algo redondo!', '¡Algo que huele mal!', '¡Algo muy caro!',
+    'Te toca la lotería: ¿qué compras primero?', 'Una sola cosa para una isla desierta: ¿cuál?', '¡Un cuento infantil!', '¿De qué color son los extraterrestres?', '¡Un medio de transporte!',
+  ],
+  mate: [
+    '{p} ¿A qué hora se acostó anoche?', '{p} ¿A qué hora se ha levantado hoy?', '{p} ¿Qué suele desayunar?', '{p} ¿Café, té o ninguno?', '{p} ¿Qué comida no soporta?',
+    '{p} ¿Cuál es su fruta favorita?', '{p} ¿Le gusta el picante?', '{p} ¿Qué picotea por la noche?', '{p} ¿Piña en la pizza, sí o no?', '{p} ¿Qué animal le da más miedo?',
+    '{p} ¿Qué mascota le gustaría tener?', '{p} ¿Cuál es su color favorito?', '{p} ¿Cuál es su número de la suerte?', '{p} ¿En qué mes cumple años?', '{p} ¿Qué signo del zodiaco es?',
+    '{p} ¿Cuántos hermanos tiene?', '{p} ¿En qué ciudad creció?', '{p} ¿Qué asignatura odiaba?', '{p} ¿Qué asignatura se le daba mejor?', '{p} ¿Qué quería ser de mayor?',
+    '{p} ¿Qué país quiere visitar?', '{p} ¿Playa o montaña?', '{p} ¿Verano o invierno?', '{p} ¿Madruga o trasnocha?', '{p} ¿Qué hace en un día libre?',
+    '{p} ¿Qué app usa más?', '{p} ¿Cuántas horas al día mira el móvil?', '{p} ¿Cuánta batería le queda en el móvil?', '{p} ¿Cuántas veces pospone la alarma?', '{p} ¿Llega siempre pronto o tarde?',
+    '{p} ¿Cuál es su deporte favorito?', '{p} ¿Qué plato le sale mejor?', '{p} ¿De quién canta en el karaoke?', '{p} ¿Qué serie está viendo?', '{p} ¿Qué tarea de casa odia más?',
+    '{p} ¿Habitación ordenada o desordenada?', '{p} ¿Qué frase repite siempre?', '{p} ¿Qué hace cuando se pone de los nervios?', '{p} ¿Cuál es su mejor cualidad?', '{p} ¿A qué animal se parece?',
+    '{p} ¿Qué superpoder elegiría?', '{p} ¿Qué se olvida siempre en casa?', '{p} ¿Introversión o extroversión?', '{p} ¿Película de miedo o comedia?', '{p} ¿Qué le apetece comer ahora mismo?',
+  ],
+};

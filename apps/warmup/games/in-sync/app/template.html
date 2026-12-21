@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="{{htmlLang}}">
+  <head>
+    {{head}}
+    {{jsonLd}}
+  </head>
+
+  <body class="sync-app woohop-game" data-screen="setup" data-game-mode="browse">
+    {{header}}
+
+    <main id="main" class="sync-main game-main">
+      <!-- 第 1 步：找夥伴＋題目種類、炸彈時間 -->
+      <div class="view" id="view-setup">
+        <div class="page-head">
+          <nav class="crumbs" aria-label="breadcrumb">
+            <a href="/{{lang}}/">{{crumbHome}}</a><span>›</span><a href="/{{lang}}/games/">{{crumbGames}}</a><span>›</span><span>{{navTitle}}</span>
+          </nav>
+          <h1>{{heroTitleHtml}}</h1>
+          <p>{{heroDesc}}</p>
+        </div>
+
+        <div class="lead-slot"></div>
+
+        <section class="panel setup-panel">
+          <!-- 兩種玩法選一種，下面的時間設定跟著換 -->
+          <span class="field-label">{{modeHeading}}</span>
+          <div class="mode-grid" role="group" aria-label="{{modeHeading}}">
+            <button type="button" class="choice mode-choice c-yellow" data-mode="bomb" aria-pressed="true"><span class="choice-name">{{modeBomb}}</span><span class="choice-sub">{{modeBombSub}}</span></button>
+            <button type="button" class="choice mode-choice c-mint" data-mode="timed" aria-pressed="false"><span class="choice-name">{{modeTimed}}</span><span class="choice-sub">{{modeTimedSub}}</span></button>
+          </div>
+
+          <div id="bomb-options">
+            <span class="field-label field-label-gap">{{timerHeading}}</span>
+            <div class="seg seg-3" id="timer-seg" role="radiogroup" aria-label="{{timerHeading}}"></div>
+            <p class="hint">{{timerHint}}</p>
+          </div>
+          <!-- 不用先設組數：玩幾組算幾組，玩完按「看排名」（老闆 12/21） -->
+          <div id="timed-options" hidden>
+            <span class="field-label field-label-gap">{{secondsHeading}}</span>
+            <div class="seg seg-3" id="seconds-seg" role="radiogroup" aria-label="{{secondsHeading}}"></div>
+            <p class="hint">{{timedHint}}</p>
+          </div>
+        </section>
+
+        <!-- 題目自己一張卡，跟定時炸彈同一款。兩顆都可以選，至少留一顆（app.js 的 toggleKind） -->
+        <section class="panel">
+          <div class="panel-head">
+            <h2>{{kindHeading}}</h2>
+            <span class="counter" id="deck-count"></span>
+          </div>
+          <div class="pick-buttons" role="group" aria-label="{{kindHeading}}">
+            <button type="button" class="choice c-blue" data-kind="same" aria-pressed="true">
+              <span class="choice-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7zm2.85 11.1l-.85.6V16h-4v-2.3l-.85-.6C7.8 12.16 7 10.63 7 9c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.63-.8 3.16-2.15 4.1z"/></svg></span>
+              <span class="choice-name">{{kindSame}}</span>
+              <span class="choice-sub" id="count-same"></span>
+            </button>
+            <button type="button" class="choice c-coral" data-kind="mate" aria-pressed="true">
+              <span class="choice-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 13.75c-2.34 0-7 1.17-7 3.5V19h14v-1.75c0-2.33-4.66-3.5-7-3.5zM4.34 17c.84-.58 2.87-1.25 4.66-1.25s3.82.67 4.66 1.25H4.34zM9 12c1.93 0 3.5-1.57 3.5-3.5S10.93 5 9 5 5.5 6.57 5.5 8.5 7.07 12 9 12zm0-5c.83 0 1.5.67 1.5 1.5S9.83 10 9 10s-1.5-.67-1.5-1.5S8.17 7 9 7zm7.04 6.81c1.16.84 1.96 1.96 1.96 3.44V19h4v-1.75c0-2.02-3.5-3.17-5.96-3.44zM15 12c1.93 0 3.5-1.57 3.5-3.5S16.93 5 15 5c-.54 0-1.04.13-1.5.35.63.89 1 1.98 1 3.15s-.37 2.26-1 3.15c.46.22.96.35 1.5.35z"/></svg></span>
+              <span class="choice-name">{{kindMate}}</span>
+              <span class="choice-sub" id="count-mate"></span>
+            </button>
+          </div>
+          <p class="hint">{{kindHint}}</p>
+        </section>
+
+        <button class="btn btn-lg btn-solid btn-block btn-start" id="start" type="button">{{startButton}}</button>
+        <p class="rules-link"><a class="link" href="{{base}}/{{lang}}/rules/">{{rulesLinkText}}</a></p>
+      </div>
+
+      <!-- 第 2 步：說明規則 -->
+      <div class="view" id="view-rules" hidden>
+        <div class="lead-slot"></div>
+        <ol class="rule-cards" id="rule-cards"></ol>
+        <button class="btn btn-lg btn-solid btn-block btn-start" id="rules-next" type="button"></button>
+      </div>
+
+      <!--
+        第 3 步：出題。主持人念題目、自己喊 3、2、1。
+          傳炸彈：按「答完了，下一題」，炸彈在倒數但不顯示剩多久
+          限時挑戰：按「一樣！／不一樣」算分，顯示倒數；右上角都可以換一題
+      -->
+      <div class="view" id="view-play" hidden>
+        <!-- 限時挑戰：每一組開始前先停在這張卡（也顯示上一組的成績） -->
+        <section class="panel turn-card" id="turn-card" hidden>
+          <p class="turn-result" id="turn-result"></p>
+          <h1 id="turn-title"></h1>
+          <p id="turn-desc"></p>
+          <button class="btn btn-lg btn-solid btn-block" id="turn-start" type="button">{{turnStart}}</button>
+          <button class="btn btn-lg btn-secondary btn-block" id="turn-finish" type="button" hidden>{{turnFinish}}</button>
+        </section>
+
+        <section class="panel play-panel" id="play-panel">
+          <!-- 限時挑戰：左邊分數、中間倒數；傳炸彈只有右邊的「換一題」 -->
+          <div class="play-meta">
+            <span class="turn-score" id="turn-score"></span>
+            <strong class="turn-clock" id="turn-clock"></strong>
+            <button class="btn btn-sm btn-secondary" id="skip-btn" type="button">{{skipButton}}</button>
+          </div>
+          <!-- 兩個人中間一顆炸彈；問隊友的題目會標出是哪一位 -->
+          <svg class="pair-art" id="pair-art" viewBox="0 0 280 118" aria-hidden="true"></svg>
+          <!-- 題目類型放插圖下面、題目上面，跟定時炸彈一樣 -->
+          <span class="task-tag" id="task-tag"></span>
+          <p class="task-text" id="task-text" aria-live="polite"></p>
+          <p class="hint task-hint" id="task-hint"></p>
+
+          <!-- 傳炸彈不用判定，現場看就知道（老闆 12/21）；限時挑戰要算分才判 -->
+          <button class="btn btn-lg btn-solid btn-block next-btn" id="next-btn" type="button">{{nextButton}}</button>
+          <div class="judge-row" id="judge-row">
+            <button class="btn btn-lg btn-secondary" id="diff-btn" type="button">{{diffButton}}</button>
+            <button class="btn btn-lg btn-solid" id="same-btn" type="button">{{sameButton}}</button>
+          </div>
+        </section>
+      </div>
+
+      <!-- 第 4 步：爆炸，輸的那一組拉真心話大冒險 -->
+      <div class="view" id="view-boom" hidden>
+        <div class="lead-slot"></div>
+        <div class="panel boom-card">
+          <svg class="boom-mark" viewBox="0 0 64 64" aria-hidden="true"><path d="m32 2 6.6 12.2L51 8.6l-3.4 13.2 13.6-.9-9.4 9.9 12.2 6.2-12.2 6.2 9.4 9.9-13.6-.9L51 55.4l-12.4-5.6L32 62l-6.6-12.2L13 55.4l3.4-13.2-13.6.9 9.4-9.9L0 27l12.2-6.2-9.4-9.9 13.6.9L13 8.6l12.4 5.6L32 2Z" /></svg>
+          <h1>{{boomTitle}}</h1>
+          <p class="boom-stats" id="boom-stats"></p>
+          <div id="slot-root"></div>
+        </div>
+        <button class="btn btn-lg btn-solid btn-block" id="again" type="button">{{againButton}}</button>
+      </div>
+
+      <!-- 第 4 步（限時挑戰）：排行榜 -->
+      <div class="view" id="view-rank" hidden>
+        <div class="lead-slot"></div>
+        <section class="panel">
+          <ol class="sync-rank-list" id="sync-rank-list"></ol>
+        </section>
+        <button class="btn btn-lg btn-solid btn-block" id="rank-again" type="button">{{againButton}}</button>
+      </div>
+    </main>
+
+    <dialog class="modal" id="leave-modal">
+      <div class="m-body">
+        <h2>{{leaveTitle}}</h2>
+        <p>{{leaveDesc}}</p>
+      </div>
+      <div class="m-actions">
+        <button class="btn btn-secondary" id="leave-cancel" type="button">{{leaveCancel}}</button>
+        <button class="btn btn-danger" id="leave-confirm" type="button">{{leaveConfirm}}</button>
+      </div>
+    </dialog>
+
+    {{footer}}
+
+    <script>
+      window.INSYNC = {
+        lang: '{{lang}}',
+        base: '{{base}}',
+        T: {{stringsJson}},
+        questions: {{questionsJson}},
+        slot: {{slotJson}},
+      };
+    </script>
+    <script src="{{base}}/header.js?v={{assetVersion}}"></script>
+    <script src="{{base}}/app.js?v={{assetVersion}}"></script>
+  </body>
+</html>

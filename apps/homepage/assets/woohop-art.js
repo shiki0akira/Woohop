@@ -328,6 +328,17 @@
       <rect x="20" y="34" width="32" height="28" rx="8" fill="#fff" ${K}/><text x="36" y="49" text-anchor="middle" dominant-baseline="middle" font-size="17" font-weight="900" fill="#22222c" font-family="Fredoka, Nunito, sans-serif">2</text>
       <rect x="68" y="34" width="32" height="28" rx="8" fill="#fff" ${K}/><text x="84" y="49" text-anchor="middle" dominant-baseline="middle" font-size="17" font-weight="900" fill="#22222c" font-family="Fredoka, Nunito, sans-serif">2</text>
       <rect x="118" y="56" width="28" height="24" rx="7" fill="#fff" ${K}/><text x="132" y="69" text-anchor="middle" dominant-baseline="middle" font-size="15" font-weight="900" fill="#22222c" font-family="Fredoka, Nunito, sans-serif">1</text>`,
+    // 默契大考驗（2026-12-21）：藍、珊瑚兩個角色同時開口，頭上的對話框冒出一模一樣的黃星星。
+    // 跟多數決（三個人舉號碼牌）分得開：只有兩個人、對話框裡是同一顆星。左藍右珊瑚跟遊戲裡「左邊這位／右邊這位」同色
+    'in-sync': () => {
+      const say = (x, tail) => `<path d="M${x - 24} 14h48a8 8 0 0 1 8 8v26a8 8 0 0 1-8 8h-${tail < 0 ? 16 : 24}l-8 10-2-10h-${tail < 0 ? 22 : 14}a8 8 0 0 1-8-8v-26a8 8 0 0 1 8-8z" fill="#fff" ${K}/>
+        <path d="M${x} 21l4.4 8.8 9.6 1.4-7 6.8 1.7 9.6-8.7-4.6-8.7 4.6 1.7-9.6-7-6.8 9.6-1.4z" fill="#FFC628" ${K}/>`;
+      return `
+      ${ground}${dot(80, 70, '#4FB59A', 4)}${plus(12, 66, '#F3A4FB', 4)}${ring(150, 68, '#FF9419', 4)}
+      ${body('<circle cx="42" cy="93" r="25"/>', '#7489E6', '<path d="M54 64h20v60H50q16-30 4-60z" fill="#5c70cf"/>')}${makeFace('grin', 42, 93, 1.3)}
+      ${body('<circle cx="118" cy="93" r="25"/>', '#EE7B6A', '<path d="M130 64h20v60h-24q16-30 4-60z" fill="#d4685a"/>')}${makeFace('grin', 118, 93, 1.3)}
+      ${say(42, -1)}${say(118, 1)}`;
+    },
     // 誰是臥底（2026-11-23）：中間戴墨鏡和偵探帽的珊瑚色臥底，旁邊一個藍色平民在冒問號。
     // 跟遊戲裡的角色圖示同一個樣子（games/undercover/app/app.js 的 figure()）
     undercover: () => `

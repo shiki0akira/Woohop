@@ -1,0 +1,89 @@
+/*
+ * 默契大考驗自己的樣式。步驟頭、規則卡、按鈕、選項卡、拉霸都在全站共用的 woohop.css＋game.css，
+ * 這裡只排這個遊戲的版面。class 避開首頁用過的名字（.hero、.stage、.card⋯）。
+ */
+
+/* 這個遊戲的代表色：珊瑚 */
+.sync-app { --game-edge: var(--coral-edge); }
+.sync-app .panel { padding: 20px; }
+
+/* 玩法的選項卡：跟你畫我猜接力（games/drawing-relay）同一款 */
+.sync-app .setup-panel > .field-label:first-child { margin-top: 0; }
+.mode-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.mode-choice { min-height: 0; padding: 14px 6px 12px; gap: 2px; }
+.mode-choice .choice-name { font-size: 17px; }
+.mode-choice .choice-sub { font-size: 13px; }
+.mode-choice::after { width: 20px; height: 20px; top: -7px; right: -7px; background-size: 12px; }
+
+/* 題目的兩張大選項卡：跟定時炸彈（games/bomb）同一款 */
+.pick-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 12px 0 0; }
+.pick-buttons .choice-icon svg { fill: currentColor; }
+@media (min-width: 760px) { .pick-buttons .choice { min-height: 156px; } }
+
+/* 主按鈕黏在畫面底部（祖先不能有 overflow: hidden） */
+.btn-start { position: sticky; bottom: 16px; z-index: 2; margin-top: 4px; }
+.btn-start.btn-solid:not(:active) { box-shadow: 0 5px 0 var(--edge), 0 10px 28px #252c4b33; }
+
+/* ---------- 出題 ---------- */
+.play-panel { display: grid; gap: 12px; justify-items: center; text-align: center; }
+.play-meta { width: 100%; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; }
+.play-meta #skip-btn { grid-column: 3; justify-self: end; }
+.turn-score { text-align: left; font-size: 20px; font-weight: 900; }
+.turn-clock { font-size: 40px; font-weight: 900; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.turn-clock.is-last { color: var(--coral-text); }
+.task-tag { padding: 2px 12px; border: 2px solid; border-radius: var(--r-pill); font-size: 13px; font-weight: 800; }
+.tag-same { background: var(--blue-face); border-color: var(--blue-edge); color: var(--blue-text); }
+.tag-mate { background: var(--coral-face); border-color: var(--coral-edge); color: var(--coral-text); }
+.tag-easy { background: var(--mint-face); border-color: var(--mint-edge); color: var(--mint-text); }
+
+.pair-art { display: block; width: min(100%, 320px); height: auto; overflow: visible; }
+/* 炸彈一直微微抖：時間在走，但不告訴你還剩多少 */
+.pair-bomb { animation: sync-shake 1.2s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 90%; }
+@keyframes sync-shake { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+.pair-art .is-dim { opacity: .28; }
+
+.task-text { margin: 0; min-height: 2.8em; display: grid; align-content: center; max-width: 20em; font-size: clamp(25px, 6.8vw, 36px); font-weight: 900; line-height: 1.4; text-wrap: balance; }
+/* 「左邊這位」自己一行：先看到問誰，後面的題目也不會斷在詞中間 */
+.task-text .who { display: block; width: fit-content; margin: 0 auto 4px; padding: 0 .3em; border-radius: 8px; }
+/* 日文、韓文的助詞（は、の、은）要接在後面，不能自己一行 */
+:lang(ja) .task-text { word-break: auto-phrase; }
+:lang(ja) .task-text .who, :lang(ko) .task-text .who { display: inline-block; margin: 0; }
+.task-text .who-left { background: var(--blue-face); color: var(--blue-text); }
+.task-text .who-right { background: var(--coral-face); color: var(--coral-text); }
+/* 二選一：題目小一點，兩個選項大 */
+.task-text .easy-q { display: block; font-size: .72em; }
+.task-text .easy-or { margin: 0 .35em; font-size: .7em; color: var(--muted); }
+.task-hint { margin: 0; min-height: 1.5em; }
+
+.judge-row { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 4px; }
+.judge-row .btn { --h: 76px; padding-inline: 10px; font-size: 20px; border-radius: var(--r-lg); white-space: normal; line-height: 1.3; }
+
+.next-btn { --h: 76px; margin-top: 4px; font-size: 20px; border-radius: var(--r-lg); }
+.play-panel [hidden] { display: none; }
+
+/* ---------- 限時挑戰 ---------- */
+.turn-card { display: grid; gap: 10px; justify-items: center; text-align: center; }
+.turn-card[hidden], .play-panel[hidden] { display: none; }
+.turn-card h1 { margin: 8px 0 0; font-size: clamp(28px, 7.4vw, 38px); font-weight: 900; text-wrap: balance; }
+.turn-card p { margin: 0; }
+.turn-card .btn { margin-top: 12px; }
+.turn-result { padding: 8px 18px; border: 2px solid var(--mint-edge); border-radius: var(--r-md); background: var(--mint-face); color: var(--mint-text); font-size: 18px; font-weight: 900; }
+.turn-result[hidden] { display: none; }
+.sync-rank-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.sync-rank-item { display: grid; grid-template-columns: 40px 1fr auto; align-items: center; gap: 12px; padding: 12px 16px; border: 2px solid var(--line); border-radius: var(--r-md); font-size: 18px; font-weight: 800; }
+.sync-rank-place { text-align: center; font-size: 22px; font-weight: 900; color: var(--muted); }
+.sync-rank-item.is-first { border-color: var(--yellow-edge); background: var(--yellow-face); color: var(--yellow-text); font-size: 22px; box-shadow: 0 4px 0 var(--yellow-edge); }
+.sync-rank-item.is-first .sync-rank-place { color: inherit; font-size: 28px; }
+
+/* ---------- 爆炸 ---------- */
+.boom-card { text-align: center; }
+.boom-card h1 { margin: 4px 0 6px; font-size: clamp(30px, 7vw, 40px); font-weight: 900; }
+.boom-mark { display: block; width: 96px; height: 96px; margin: 8px auto 0; fill: var(--coral); stroke: var(--outline); stroke-width: 2; stroke-linejoin: round; overflow: visible; }
+.boom-stats { margin: 0; color: var(--muted); font-weight: 700; font-variant-numeric: tabular-nums; }
+.boom-card .leader-slot { margin-top: 20px; }
+
+/* 開場還沒有聲音，不放聲音開關 */
+.sync-app[data-screen="setup"] .game-music { display: none; }
+
+@media (prefers-reduced-motion: reduce) { .pair-bomb { animation: none; } }
+@media (min-width: 760px) { .sync-app .play-panel { padding: 28px 36px 32px; gap: 16px; } }

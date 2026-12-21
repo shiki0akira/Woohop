@@ -1,0 +1,26 @@
+export default {
+  same: [
+    'Un ingrédient de pizza !', 'Un parfum de glace !', 'Un fromage !', 'Une chaîne de fast-food !', 'Une viennoiserie !',
+    'Que mange-t-on au cinéma ?', 'Que met-on dans une crêpe ?', 'Que met-on dans une raclette ?', 'Un fruit jaune !', 'Un fruit rouge !',
+    'Un supermarché !', 'Un dessert !', 'Noël : la première chose qui vous vient ?', 'Pâques : la première chose qui vous vient ?', 'Le 14 juillet : la première chose qui vous vient ?',
+    'Que faut-il pour un anniversaire ?', 'Paris : le premier monument ?', 'Marseille : la première chose qui vous vient ?', 'La Bretagne : la première chose qui vous vient ?', 'Le Japon : la première chose qui vous vient ?',
+    'L’Italie : la première chose qui vous vient ?', 'Un pays où partir en vacances !', 'La plage : la première chose qui vous vient ?', 'Le camping : que faut-il emporter ?', 'Un animal du zoo !',
+    'Un animal de la ferme !', 'Un animal de compagnie !', 'Un animal qui vole !', 'Un animal qui fait peur !', 'Une couleur !',
+    'Un chiffre de 1 à 5 !', 'Le meilleur jour de la semaine ?', 'La meilleure saison ?', 'Un sport de ballon !', 'Un sport olympique !',
+    'Un instrument de musique !', 'Un super-héros !', 'Un personnage Disney !', 'Une bande dessinée !', 'Une chanteuse ou un chanteur français !',
+    'Une appli que tout le monde a !', 'Que prend-on toujours avant de sortir ?', 'L’école : la première matière ?', 'Que disent toutes les mamans ?', 'Que fait-on quand il pleut ?',
+    'Un objet dans la cuisine !', 'Un objet dans la salle de bains !', 'Quelque chose de rond !', 'Quelque chose qui sent mauvais !', 'Quelque chose de cher !',
+    'Vous gagnez au loto : premier achat ?', 'Un seul objet sur une île déserte ?', 'Un conte de fées !', 'De quelle couleur sont les extraterrestres ?', 'Un moyen de transport !',
+  ],
+  mate: [
+    '{p} À quelle heure, le coucher hier soir ?', '{p} À quelle heure, le réveil ce matin ?', '{p} Quel petit-déjeuner, d’habitude ?', '{p} Café, thé ou aucun des deux ?', '{p} Quel aliment ne passe pas du tout ?',
+    '{p} Quel fruit préféré ?', '{p} Plutôt épicé ou pas du tout ?', '{p} Quel grignotage le soir ?', '{p} Ananas sur la pizza, oui ou non ?', '{p} Quel animal fait le plus peur ?',
+    '{p} Quel animal de compagnie de rêve ?', '{p} Quelle couleur préférée ?', '{p} Quel chiffre porte-bonheur ?', '{p} Quel mois d’anniversaire ?', '{p} Quel signe astrologique ?',
+    '{p} Combien de frères et sœurs ?', '{p} Enfance dans quelle ville ?', '{p} Quelle matière détestée à l’école ?', '{p} Quelle matière la plus réussie à l’école ?', '{p} Quel métier de rêve dans l’enfance ?',
+    '{p} Quel pays à visiter en premier ?', '{p} Mer ou montagne ?', '{p} Été ou hiver ?', '{p} Lève-tôt ou couche-tard ?', '{p} Que faire un jour de repos ?',
+    '{p} Quelle appli la plus utilisée ?', '{p} Combien d’heures par jour sur le téléphone ?', '{p} Combien de batterie sur le téléphone, là ?', '{p} Combien de fois sur « répéter » le matin ?', '{p} Toujours en avance ou en retard ?',
+    '{p} Quel sport préféré ?', '{p} Quel plat le mieux réussi ?', '{p} La chanson de qui au karaoké ?', '{p} Quelle série en ce moment ?', '{p} Quelle tâche ménagère détestée ?',
+    '{p} Chambre rangée ou en bazar ?', '{p} Quelle phrase dite tout le temps ?', '{p} Que se passe-t-il en cas de stress ?', '{p} Quelle plus grande qualité ?', '{p} Quel animal lui ressemble ?',
+    '{p} Quel super-pouvoir ?', '{p} Quel objet toujours oublié à la maison ?', '{p} Introverti ou extraverti ?', '{p} Film d’horreur ou comédie ?', '{p} Envie de manger quoi, là, maintenant ?',
+  ],
+};

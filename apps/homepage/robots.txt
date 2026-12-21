@@ -22,6 +22,7 @@ Sitemap: https://www.vibeweb100.com/password-sitemap.xml
 Sitemap: https://www.vibeweb100.com/roulette-sitemap.xml
 Sitemap: https://www.vibeweb100.com/undercover-sitemap.xml
 Sitemap: https://www.vibeweb100.com/majority-sitemap.xml
+Sitemap: https://www.vibeweb100.com/in-sync-sitemap.xml
 Sitemap: https://www.vibeweb100.com/werewolf-sitemap.xml
 Sitemap: https://www.vibeweb100.com/sneaky-artist-sitemap.xml
 Sitemap: https://www.vibeweb100.com/truths-sitemap.xml

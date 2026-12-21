@@ -271,6 +271,16 @@ const TARGETS = {
       scripts: [], art: 'window.Woohop.art.majority()', viewBox: '0 0 160 128', artWidth: 500,
     };
   },
+  // 默契大考驗（apps/warmup/games/in-sync/app/strings.js 的 LANGS）
+  'in-sync': async () => {
+    const { STRINGS: Is, LANGS: ISL } = await import(pathToFileURL(path.join(ROOT, '..', 'warmup', 'games', 'in-sync', 'app', 'strings.js')).href);
+    return {
+      out: path.join(ROOT, '..', 'warmup', 'games', 'in-sync', 'public', 'og'),
+      langs: ISL,
+      title: (lang) => splitTitle(Is[lang].heroTitle),
+      scripts: [], art: 'window.Woohop.art[\'in-sync\']()', viewBox: '0 0 160 128', artWidth: 500,
+    };
+  },
   // 狼人殺主持人助手（apps/warmup/games/werewolf/app/strings.js 的 LANGS）
   werewolf: async () => {
     const { STRINGS: Ww, LANGS: WWL } = await import(pathToFileURL(path.join(ROOT, '..', 'warmup', 'games', 'werewolf', 'app', 'strings.js')).href);

@@ -1,0 +1,26 @@
+export default {
+  same: [
+    'Was gehört auf eine Pizza?', 'Nenne eine Eissorte!', 'Nenne eine Fast-Food-Kette!', 'Was gehört auf einen Döner?', 'Was isst man im Kino?',
+    'Was gibt es zum Frühstück?', 'Was kommt auf die Pommes?', 'Nenne eine Brotsorte!', 'Nenne ein gelbes Obst!', 'Nenne ein rotes Obst!',
+    'Nenne einen Supermarkt!', 'Nenne einen Kuchen!', 'Weihnachten: Was fällt dir zuerst ein?', 'Ostern: Was fällt dir zuerst ein?', 'Karneval: Was fällt dir zuerst ein?',
+    'Was braucht jede Geburtstagsfeier?', 'Was gibt es auf dem Weihnachtsmarkt?', 'Berlin: Was fällt dir zuerst ein?', 'München: Was fällt dir zuerst ein?', 'Italien: Was fällt dir zuerst ein?',
+    'Nenne ein beliebtes Urlaubsland!', 'Strand: Was fällt dir zuerst ein?', 'Camping: Was muss mit?', 'Nenne ein Tier im Zoo!', 'Nenne ein Tier auf dem Bauernhof!',
+    'Nenne ein Haustier!', 'Nenne ein Tier, das fliegen kann!', 'Nenne ein gruseliges Tier!', 'Nenne eine Farbe!', 'Wähle eine Zahl von 1 bis 5!',
+    'Welcher Wochentag ist der beste?', 'Welche Jahreszeit ist die beste?', 'Nenne eine Ballsportart!', 'Nenne eine olympische Sportart!', 'Nenne einen Fußballverein!',
+    'Nenne ein Musikinstrument!', 'Nenne einen Superhelden!', 'Nenne eine Disney-Figur!', 'Nenne eine Automarke!', 'Was läuft sonntagabends im Fernsehen?',
+    'Welche App ist auf jedem Handy?', 'Was nimmst du immer mit aus dem Haus?', 'Schule: Welches Fach fällt dir zuerst ein?', 'Was sagt jede Mutter?', 'Was macht man bei Regen?',
+    'Nenne etwas aus der Küche!', 'Nenne etwas aus dem Bad!', 'Nenne etwas Rundes!', 'Nenne etwas, das stinkt!', 'Nenne etwas Teures!',
+    'Im Lotto gewonnen: Was kaufst du zuerst?', 'Eine Sache für die einsame Insel?', 'Nenne ein Märchen!', 'Welche Farbe haben Aliens?', 'Nenne ein Verkehrsmittel!',
+  ],
+  mate: [
+    '{p} Wann ging es gestern ins Bett?', '{p} Wann ging heute der Wecker?', '{p} Was gibt es meistens zum Frühstück?', '{p} Kaffee, Tee oder keins von beiden?', '{p} Welches Essen geht gar nicht?',
+    '{p} Welches Obst ist das liebste?', '{p} Wie scharf darf es sein, 1 bis 5?', '{p} Welcher Snack muss abends sein?', '{p} Ananas auf Pizza, ja oder nein?', '{p} Vor welchem Tier ist die Angst am größten?',
+    '{p} Welches Haustier wäre der Traum?', '{p} Was ist die Lieblingsfarbe?', '{p} Was ist die Glückszahl?', '{p} In welchem Monat ist Geburtstag?', '{p} Welches Sternzeichen?',
+    '{p} Wie viele Geschwister?', '{p} Aufgewachsen in welchem Ort?', '{p} Welches Schulfach war das schlimmste?', '{p} Welches Schulfach lief am besten?', '{p} Was war der Berufswunsch als Kind?',
+    '{p} Welches Land steht ganz oben auf der Reiseliste?', '{p} Berge oder Meer?', '{p} Sommer oder Winter?', '{p} Frühaufsteher oder Nachteule?', '{p} Was steht an einem freien Tag an?',
+    '{p} Welche App läuft am meisten?', '{p} Wie viele Stunden am Tag am Handy?', '{p} Wie viel Prozent hat der Handyakku gerade?', '{p} Wie oft wird auf Snooze gedrückt?', '{p} Immer zu früh oder immer zu spät?',
+    '{p} Was ist der Lieblingssport?', '{p} Welches Gericht gelingt am besten?', '{p} Wessen Song wird beim Karaoke gesungen?', '{p} Welche Serie läuft gerade?', '{p} Welche Hausarbeit ist die schlimmste?',
+    '{p} Zimmer ordentlich oder chaotisch?', '{p} Welcher Spruch kommt ständig?', '{p} Was passiert bei Nervosität?', '{p} Was ist die größte Stärke?', '{p} Welches Tier passt am besten?',
+    '{p} Welche Superkraft wäre es?', '{p} Was bleibt immer zu Hause liegen?', '{p} Introvertiert oder extrovertiert?', '{p} Horrorfilm oder Komödie?', '{p} Worauf ist gerade der größte Appetit?',
+  ],
+};
