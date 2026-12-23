@@ -211,6 +211,16 @@ const TARGETS = {
       scripts: [], art: "window.Woohop.art['yearend-bingo']()", viewBox: '0 0 160 128', artWidth: 500,
     };
   },
+  // 摸彩券作戰（apps/raffle/app/strings.js 的 LANGS；網址 /yearend/raffle/，縮圖輸出到 public/og）
+  'yearend-raffle': async () => {
+    const { STRINGS: Rf, LANGS: RFL } = await import(pathToFileURL(path.join(ROOT, '..', 'raffle', 'app', 'strings.js')).href);
+    return {
+      out: path.join(ROOT, '..', 'raffle', 'public', 'og'),
+      langs: RFL,
+      title: (lang) => splitTitle(Rf[lang].heroTitle),
+      scripts: [], art: "window.Woohop.art['yearend-raffle']()", viewBox: '0 0 160 128', artWidth: 500,
+    };
+  },
   // 福杯滿溢（apps/warmup/games/cup/app/strings.js 的 LANGS）
   cup: async () => {
     const { STRINGS: Cu, LANGS: CUL } = await import(pathToFileURL(path.join(ROOT, '..', 'warmup', 'games', 'cup', 'app', 'strings.js')).href);

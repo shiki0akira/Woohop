@@ -91,6 +91,8 @@ Woohop/
 │  ├─ zhuyin/     ← 注音猜禮物（活動前出題、聚會當天大螢幕揭曉，網址 /gift/zhuyin/；2026-12-07 上線 8 語：外語用拼音首字母、初聲、頭文字＋字數、字首＋空格）
 │  ├─ gift-steal/ ← 禮物爭奪戰（交換禮物＋功能牌，網址 /gift/steal/；2026-12-11 上線 8 語：Steal the Gift／Räuberwichteln／Le Cadeau volé／プレゼント争奪戦…）
 │  ├─ yearend/    ← 賓果大亂鬥（尾牙特別企劃，網址 /yearend/bingo/；2026-12-10 先上 zh-TW、12-14 補齊 8 語）
+│  ├─ raffle/     ← 摸彩券作戰（尾牙特別企劃，網址 /yearend/raffle/；2026-12-23 上線 8 語）
+│  ├─ minis/      ← 大螢幕＋手機的共用小遊戲（12 個，邏輯／畫面／說明步驟／貼紙／8 語文案），不是 Worker；raffle、yearend 建置時複製進去，新小遊戲都加在這裡
 │  └─ warmup/     ← 暖場遊戲：games/ 底下的定時炸彈、竹筍、上樓下樓、果園菜園動物園、倒放猜猜看、木頭人動作版、比手畫腳、比手畫腳接力賽、你畫我猜接力、福杯滿溢、秒數挑戰、我從來沒有、終極密碼、俄羅斯輪盤、誰是臥底、多數決、狼人殺主持人助手
 │                   （同上，合在一個 assets-only Worker，2026-10-23 合併）
 ├─ packages/      ← 之後的共用程式（design tokens、房間系統、頁首頁尾、帶領播放器）
@@ -171,6 +173,7 @@ Woohop/
 | zhuyin（注音猜禮物） | 已上線（2026-12-07，8 語） | Cloudflare Workers | 聖誕特別企劃：活動前大家用手機出「想要的禮物」轉成注音、主辦抽題，每人照抽到的注音買禮物；聚會當天電腦投影一題一題揭曉。全部 HTTP（沒有 WebSocket），活動保留 30 天；寄信走 Gmail＋Apps Script。其他語言要另外設計玩法（拼音首字母、初聲⋯），首頁先標即將推出。路徑 /gift/zhuyin/，Worker woohop-zhuyin |
 | gift-steal（禮物爭奪戰） | 已上線（2026-12-11，8 語） | Cloudflare Workers | 聖誕特別企劃第三款（原名進階抽籤）：每人一張功能牌（搶、指定、交換、護盾、二選一、亂點鴛鴦），輪流上台抽禮物當場拆、10 秒內可以搶，同搶用小遊戲對決，不會拿到自己帶的。只用手機能玩完，也能多一台主畫面（共用 party-screen）。WebSocket＋Durable Object，3～40 人。路徑 /gift/steal/，Worker woohop-gift-steal。 |
 | yearend（賓果大亂鬥） | 已上線（2026-12-10 zh-TW、2026-12-14 8 語；外語名 Bingo Brawl／ビンゴ大会／빙고 대난투…） | Cloudflare Workers | 尾牙特別企劃：主持人電腦投影開球，每人手機一張 5×5 賓果卡自己蓋章；每 5 球一場小遊戲（8 種）、特殊球（幸運、交換、炸彈、洗牌…），前 1/8 自選一格；沒事每 5 秒自動開球；結算用頒獎台一級一級揭曉。WebSocket＋Durable Object，2～40 人，大螢幕共用 party-screen。路徑 /yearend/bingo/，Worker woohop-yearend |
+| raffle（摸彩券作戰） | 已上線（2026-12-23，8 語；外語名 Raffle Rumble／Tombola-Battle／Tombola en folie／抽選会バトル／경품 추첨 대작전／Rifa a lo loco） | Cloudflare Workers | 尾牙特別企劃第二款：全場手機玩小遊戲搶分（預設 3 個，0～12 個可調，隨機抽或主持人挑，程式在 `apps/minis`）→ 排名 → 分數換摸彩券（保底一張）丟進箱子 → 大螢幕抽獎；也可以選直接照名次頒獎。WebSocket＋Durable Object，2～40 人，大螢幕共用 party-screen。路徑 /yearend/raffle/，Worker woohop-raffle |
 | web100_04_HappyBingo | 已上線 | Cloudflare Workers | 找人配對的破冰賓果，路徑 /bingo/；接法同搶答。上線時只有 zh-TW／en，2026-08-26 補齊 8 種語言 |
 | web100_05_TimeBomb | 已上線 | Cloudflare Workers | 一台手機傳著玩的定時炸彈，路徑 /bomb/；8 種語言。2026-10-23 起跟其他暖場遊戲合在 `apps/warmup` 的同一個 Worker（`woohop-warmup`）。**純前端卻走 Workers**，是第 4 節那條規則的例外，理由見下方 |
 | bamboo（竹筍竹筍蹦蹦出） | 已上線（2026-10-20） | Cloudflare Workers | 第一個不用手機的遊戲（手機只在主持人手上帶領），路徑 /bamboo/；8 種語言（zh-TW 先上，同一天補齊；遊戲名用各地類似遊戲的名稱）。接法同定時炸彈（assets-only Worker） |

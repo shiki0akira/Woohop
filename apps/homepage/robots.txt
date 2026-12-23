@@ -32,3 +32,4 @@ Sitemap: https://www.vibeweb100.com/gift-auction-sitemap.xml
 Sitemap: https://www.vibeweb100.com/gift-zhuyin-sitemap.xml
 Sitemap: https://www.vibeweb100.com/gift-steal-sitemap.xml
 Sitemap: https://www.vibeweb100.com/yearend-bingo-sitemap.xml
+Sitemap: https://www.vibeweb100.com/yearend-raffle-sitemap.xml

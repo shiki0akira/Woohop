@@ -212,7 +212,7 @@ const RELATED_HEADING = {
   'zh-TW': '你可能也會喜歡', en: 'You might also like', de: 'Das könnte dir auch gefallen', fr: 'Vous aimerez aussi',
   ja: 'こちらもおすすめ', ko: '이런 게임도 있어요', es: 'También te puede gustar', 'zh-CN': '你可能也会喜欢',
 };
-const relatedUrl = (lang, key) => (key === 'avalon' ? `/avalon/${lang}` : key === 'gift-auction' ? `/gift/auction/${lang}/` : key === 'gift-zhuyin' ? `/gift/zhuyin/${lang}/` : key === 'gift-steal' ? `/gift/steal/${lang}/` : key === 'yearend-bingo' ? `/yearend/bingo/${lang}/` : `/${key}/${lang}/`);
+const relatedUrl = (lang, key) => (key === 'avalon' ? `/avalon/${lang}` : key === 'gift-auction' ? `/gift/auction/${lang}/` : key === 'gift-zhuyin' ? `/gift/zhuyin/${lang}/` : key === 'gift-steal' ? `/gift/steal/${lang}/` : key === 'yearend-bingo' ? `/yearend/bingo/${lang}/` : key === 'yearend-raffle' ? `/yearend/raffle/${lang}/` : `/${key}/${lang}/`);
 export function relatedGames(s, lang, id) {
   const keys = relatedKeys(id, lang).filter((k) => s.games[k]);
   if (!keys.length) return '';

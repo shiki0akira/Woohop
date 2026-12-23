@@ -29,7 +29,7 @@
   const pageUrl = (p, l = lang) => `/${l}/${PATHS[p]}`;
   const gameLangs = window.WOOHOP.gameLangs || {};
   // 交換禮物拍賣會在 /gift/auction/（/gift/ 留給之後的交換禮物遊戲總頁）
-  const gameUrl = key => (key === 'avalon' ? `/avalon/${lang}` : key === 'happy' ? '/happiness/zh-TW/' : key === 'gift-auction' ? `/gift/auction/${lang}/` : key === 'gift-zhuyin' ? `/gift/zhuyin/${lang}/` : key === 'gift-steal' ? `/gift/steal/${lang}/` : key === 'yearend-bingo' ? `/yearend/bingo/${lang}/` : `/${key}/${lang}/`);
+  const gameUrl = key => (key === 'avalon' ? `/avalon/${lang}` : key === 'happy' ? '/happiness/zh-TW/' : key === 'gift-auction' ? `/gift/auction/${lang}/` : key === 'gift-zhuyin' ? `/gift/zhuyin/${lang}/` : key === 'gift-steal' ? `/gift/steal/${lang}/` : key === 'yearend-bingo' ? `/yearend/bingo/${lang}/` : key === 'yearend-raffle' ? `/yearend/raffle/${lang}/` : `/${key}/${lang}/`);
 
   /* ================= GA4 ================= */
   const track = (name, params) => { if (typeof gtag === 'function') gtag('event', name, params); };
@@ -50,7 +50,7 @@
    * 熱門 70%：近 28 天按下開始的主持人數 ÷ 上線天數（7～28）再開根號；新上線 30%：上線當天 1、14 天後歸零
    */
   // RANK:BEGIN
-  const RANK = ['reverse', 'gift-auction', 'gift-zhuyin', 'gift-steal', 'yearend-bingo', 'avalon', 'seconds', 'buzzer', 'charades', 'roulette', 'undercover', 'drawing-relay', 'bomb', 'password', 'cup', 'orchard', 'charades-relay', 'bamboo', 'never', 'statue', 'stairs', 'match', 'sneaky-artist', 'lineup', 'bingo', 'truths'];
+  const RANK = ['reverse', 'gift-auction', 'gift-zhuyin', 'gift-steal', 'yearend-bingo', 'yearend-raffle', 'avalon', 'seconds', 'buzzer', 'charades', 'roulette', 'undercover', 'drawing-relay', 'bomb', 'password', 'cup', 'orchard', 'charades-relay', 'bamboo', 'never', 'statue', 'stairs', 'match', 'sneaky-artist', 'lineup', 'bingo', 'truths'];
   // RANK:END
   const GAMES = [
     { key: 'match',   players: [5, 30], minutes: 8,  phones: 'each', type: 'know', purpose: [],           color: '#F3A4FB' },
@@ -92,6 +92,8 @@
     { key: 'gift-steal', players: [3, 40], minutes: 30, phones: 'each', type: 'party', purpose: ['sit'], color: '#F3A4FB', added: '2026-12-11' },
     // 賓果大亂鬥：尾牙、春酒的賓果抽獎，主持人一台電腦投影、每人一支手機（特別企劃・尾牙，先只有 zh-TW）
     { key: 'yearend-bingo', players: [2, 40], minutes: 30, phones: 'each', type: 'party', purpose: ['sit'], color: '#7489E6', added: '2026-12-10' },
+    // 摸彩券作戰：小遊戲搶分換摸彩券，最後大螢幕開獎（特別企劃・尾牙）
+    { key: 'yearend-raffle', players: [2, 40], minutes: 20, phones: 'each', type: 'party', purpose: ['sit', 'team'], color: '#EE7B6A', added: '2026-12-23' },
   ].map(g => ({
     ...g, rank: RANK.includes(g.key) ? RANK.indexOf(g.key) : RANK.length,
     name: t.games[g.key][0], desc: t.games[g.key][1], url: gameUrl(g.key),

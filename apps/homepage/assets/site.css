@@ -700,7 +700,7 @@
   @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .feature.xmas-blue.is-xmas { background: linear-gradient(180deg, #1c2440 0%, var(--blue-face) 100%); } }
   .feature.xmas-blue.is-xmas .feature-foot .btn { --face: #4a5fc4; --edge: var(--blue-edge); --text: #fff; }
   .xd-lights { height: 34px; }
-  .feature.xmas-blue .badge.b-new { color: var(--blue-text); border-color: var(--blue-edge); }
+  .feature.blue .badge.b-new { background: var(--surface); color: var(--blue-text); border-color: var(--blue-edge); }
   a.feature-link.blue:hover { box-shadow: 0 7px 0 var(--blue-edge); }
   a.feature-link.mint:hover { box-shadow: 0 7px 0 var(--mint-edge); }
 

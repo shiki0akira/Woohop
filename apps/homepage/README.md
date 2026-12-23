@@ -33,6 +33,7 @@ Woohop 系列小遊戲/小工具的入口首頁，純 HTML/CSS/JS，不用框架
 | 注音猜禮物 | [www.vibeweb100.com/gift/zhuyin](https://www.vibeweb100.com/gift/zhuyin/zh-TW/) | `apps/zhuyin` | 已上線（2026-12-07，8 語，房間型） |
 | 禮物爭奪戰 | [www.vibeweb100.com/gift/steal](https://www.vibeweb100.com/gift/steal/zh-TW/) | `apps/gift-steal` | 已上線（2026-12-11，8 語，房間型） |
 | 賓果大亂鬥 | [www.vibeweb100.com/yearend/bingo](https://www.vibeweb100.com/yearend/bingo/zh-TW/) | `apps/yearend` | 已上線（2026-12-10 zh-TW、12-14 補齊 8 語，房間型） |
+| 摸彩券作戰 | [www.vibeweb100.com/yearend/raffle](https://www.vibeweb100.com/yearend/raffle/zh-TW/) | `apps/raffle` | 已上線（2026-12-23，8 語，房間型；小遊戲在 `apps/minis`） |
 | 福杯滿溢 | [www.vibeweb100.com/cup](https://www.vibeweb100.com/cup/zh-TW/) | `apps/warmup/games/cup` | 已上線（2026-11-10，8 語） |
 | 秒數挑戰 | [www.vibeweb100.com/seconds](https://www.vibeweb100.com/seconds/zh-TW/) | `apps/warmup/games/seconds` | 已上線（2026-11-12，8 語） |
 | 我從來沒有 | [www.vibeweb100.com/never](https://www.vibeweb100.com/never/zh-TW/) | `apps/warmup/games/never` | 已上線（2026-11-17，8 語） |

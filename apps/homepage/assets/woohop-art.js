@@ -397,6 +397,19 @@
         <path d="M96 18h32v15q8 6 7 20-1 7-6 6-5-2-5-11 0 17-6 17-6 0-5-15-1 15-7 14-6 0-5-16-2 10-7 8-5-2-3-15 1-14 5-23z" fill="#ffd9b8" ${K}/>
       </g>
       <path d="M140 60l9 4M134 74l6 8M84 34l-6-7" fill="none" stroke="#EE7B6A" stroke-linecap="round" vector-effect="non-scaling-stroke" style="stroke-width:var(--ill-sw, 4px)"/>`,
+    // 摸彩券作戰（2026-12-23，尾牙）：紅色摸彩箱張嘴笑，黃、藍、粉三張券正要掉進箱口。跟賓果（藍卡＋號碼球）分得開：主角是箱子
+    'yearend-raffle': () => {
+      const ticket = (x, y, r, fill, shade) => `<g transform="translate(${x} ${y}) rotate(${r})">${body('<path d="M-23-12h46v7a5 5 0 0 0 0 10v7h-46v-7a5 5 0 0 0 0-10z"/>', fill, `<path d="M10-14h16v30H10z" fill="${shade}"/>`, false)}<path d="M-10-3l2.4 4.6 5 .6-3.7 3.4 1 5-4.7-2.5-4.7 2.5 1-5-3.7-3.4 5-.6z" transform="translate(4 -3) scale(.9)" fill="#fff"/><path d="M9-6v12" fill="none" stroke="#22222c" stroke-width="2.4" stroke-dasharray="2.5 3.5" stroke-linecap="round"/></g>`;
+      return `
+      ${ground}${burst(20, 34, '#FFC628')}${ring(148, 92, '#4FB59A')}${dot(12, 88, '#F3A4FB', 4)}${plus(146, 30, '#7489E6')}
+      ${ticket(47, 30, -22, '#aebcf3', '#8799E9')}${ticket(112, 28, 18, '#F3A4FB', '#e48aee')}
+      ${body('<rect x="30" y="58" width="100" height="58" rx="9"/>', '#EE7B6A', '<path d="M112 50h26v74h-26z" fill="#d4685a"/>')}
+      ${body('<rect x="24" y="46" width="112" height="20" rx="8"/>', '#EE7B6A', '<path d="M116 40h28v30h-28z" fill="#d4685a"/>')}
+      <rect x="54" y="51" width="52" height="8" rx="4" fill="#22222c"/>
+      <clipPath id="wrf${clipSeq += 1}"><path d="M40-20h80v75H40z"/></clipPath>
+      <g clip-path="url(#wrf${clipSeq})">${ticket(80, 36, 86, '#FFC628', '#f0b010')}</g>
+      ${makeFace('happy', 80, 88, 2.1)}`;
+    },
     // 賓果大亂鬥（2026-12-10，尾牙）：前面一顆紅色號碼球（白圈寫 75、有表情）滾出來，後面一張藍色 5×5 賓果卡、蓋了一排章，
     // 右上一顆紫色特殊球冒星星。跟幸福賓果（黃色九宮格卡＋頂端笑臉）分得開：主角是號碼球、卡是藍的
     'yearend-bingo': () => {
