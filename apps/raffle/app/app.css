@@ -359,7 +359,7 @@ body.rf-hostmode .rf-event .ev-count-text { font-size: clamp(20px, 3vh, 30px); }
 .rf-plus { margin: 0; font-size: 52px; line-height: 1.15; font-weight: 900; color: #c5372b; overflow-wrap: anywhere; }
 :root[data-theme="dark"] .rf-plus { color: #ff8475; }
 :root[data-theme="dark"] .rf-pevent.is-phone .is-good { color: #6fd39a !important; }
-:root[data-theme="dark"] .rf-pevent .rs-tier { color: #22222c; }
+:root[data-theme="dark"] .rf-pevent .rs-tier { color: inherit; }
 .rf-pevent .rs-tiers { gap: 8px; }
 .rf-pevent .rs-tier { padding: 8px 14px; gap: 12px; }
 .rf-pevent .rs-tier .rs-name { font-size: 17px; }
