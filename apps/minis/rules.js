@@ -30,6 +30,7 @@ export const STEP_MS = {
   tug: [3000, 3200, 3600],
   relay: [2600, 2800, 3600],
   sync: [4300, 3000, 3800],
+  draw: [2800, 3000, 3000],
 };
 const readyMs = (ev) => (ev.showSteps && STEP_MS[ev.type] ? STEP_MS[ev.type].reduce((a, b) => a + b, 0) : READY_MS);
 export const TEAMS_MS = 9000; // 分組名單：說明之前先看隊員是誰（showTeams 才有，老闆 12/23）
@@ -73,7 +74,8 @@ const int = (rand, min, max) => min + Math.floor(rand() * (max - min + 1));
 const JOKER = [
   { cards: 4, swaps: 6, step: 700 },
   { cards: 5, swaps: 9, step: 520 },
-  { cards: 5, swaps: 13, step: 380 },
+  { cards: 6, swaps: 13, step: 380 }, // 老闆 12/23：4 → 5 → 6 張
+  { cards: 6, swaps: 9, step: 520 }, // 只玩一回合的（賓果）：6 張，換牌照第二回合的速度
 ];
 export function jokerRound(index, rand = Math.random) {
   const { cards, swaps, step } = JOKER[index];
@@ -201,6 +203,10 @@ const QUIZ = {
   math: (i, rand) => mathQuestion(rand, i),
 };
 export const isQuiz = (type) => type in QUIZ;
+// 只玩一回合的（賓果）出中間那級的題目：第一級太簡單，大家都對就只是比手速。心算照舊出第一級
+const levelOf = (ev) => (ev.rounds > 1 || ev.type === 'math' ? ev.round : ev.type === 'joker' ? 3 : 1);
+// 只玩一回合也要先公布答案的（心算在結果頁上寫答案、其他的看成績就懂）
+const REVEAL_ONE = ['joker', 'count', 'spot', 'sync'];
 const answerMs = (ev) => (ev.type === 'math' ? MATH_MS[ev.round] : ANSWER_MS[ev.type]);
 
 /* ---------- 全隊同拍：看前四拍抓速度，第 8 拍全隊一起按 ---------- */
@@ -312,7 +318,7 @@ export function advanceMini(ev, now = Date.now(), rand = Math.random) {
       const got = roundPoints(ev);
       ev.extra.got = got;
       for (const id of ev.players) ev.points[id] = (ev.points[id] || 0) + (got[id] || 0);
-      return ev.rounds > 1 ? go('reveal', REVEAL_MS) : go('result');
+      return ev.rounds > 1 || REVEAL_ONE.includes(ev.type) ? go('reveal', REVEAL_MS) : go('result');
     }
     case 'reveal':
       if (ev.round + 1 >= ev.rounds) return go('result');
@@ -336,7 +342,7 @@ function startRound(ev, go, now, rand) {
     // 同一局的三回合不要抽到同一個場景
     const seen = ev.scenes || [];
     for (let i = 0; i < 40; i += 1) {
-      ev.extra = QUIZ[ev.type](ev.round, rand);
+      ev.extra = QUIZ[ev.type](levelOf(ev), rand);
       if (!ev.extra.show || !seen.includes(ev.extra.show.scene)) break;
     }
     if (ev.extra.show && ev.extra.show.scene) ev.scenes = [...seen, ev.extra.show.scene];
@@ -357,7 +363,7 @@ function startRound(ev, go, now, rand) {
       if (ev.round) ev.extra.q += 1; // 三題接著出，不會重複
       return go('play', PLAY_MS.minority);
     case 'sync':
-      ev.extra.p = SYNC[ev.round];
+      ev.extra.p = SYNC[levelOf(ev)];
       return go('beat', SYNC_LEAD + SYNC_HIT * ev.extra.p + SYNC_TOL);
     case 'seconds':
       if (ev.rounds > 1 && !ev.targets) {
@@ -433,11 +439,14 @@ const ONE_SHOT = ['react', 'seconds', 'minority', 'draw', 'chicken', 'color', 's
 const OPEN = ['play', 'answer', 'wait', 'go', 'hold', 'fuse', 'shoot', 'beat', 'collect'];
 
 /*
- * 手機送來的東西，回傳 '' 不收、'saved' 收了、'live' 收了但很頻繁（拔河、傳燈：room.js 自己決定多久廣播一次）。
+ * 手機送來的東西，回傳 '' 不收、'saved' 收了、'taps' 狂點途中（room.js 只轉給大螢幕，不存）、'live' 收了但很頻繁（拔河、傳燈：room.js 自己決定多久廣播一次）。
  *   狂點 v 點幾下（時間到交一次）、拔河 n 這段時間多點幾下（一直送）、搶快按 v 幾毫秒（-1 太早按）、讀秒 v 毫秒、
  *   少數決 v 0/1、抽數字按一下、膽小鬼 v 放開的毫秒（-1 沒按住）、選答案的 { pick, ms }、拍顏色 { hex, palette }、
  *   同拍 v 開始後幾毫秒按的、傳燈按一下
  */
+// 狂點途中送來的「又點了幾下」
+export const tapsOf = (msg) => Math.max(0, Math.min(Number(msg.n) | 0, 12));
+
 export function submitMini(ev, id, msg, now = Date.now(), rand = Math.random) {
   if (!ev.players.includes(id) || !OPEN.includes(ev.stage)) return '';
   if (msg.round != null && msg.round !== ev.round) return ''; // 上一回合晚到的
@@ -462,6 +471,7 @@ export function submitMini(ev, id, msg, now = Date.now(), rand = Math.random) {
     return 'live';
   }
   if (ev.type === 'tap') {
+    if (msg.v == null) return ev.stage === 'play' && tapsOf(msg) ? 'taps' : ''; // 點的當下：只給大螢幕跳 +1，不算成績
     if (!(v >= 0) || !Number.isFinite(v)) return '';
     s[id] = Math.max(s[id] || 0, Math.min(v, 300));
     return 'saved';
@@ -604,16 +614,34 @@ export function rankMini(type, players, scores, extra = {}, rand = Math.random) 
       ranking = sortBy(ids.filter((id) => team[id] === win), (id) => -(scores[id] || 0));
       break;
     }
+    case 'relay': // 先傳完的隊贏（時間到都沒傳完就看誰傳得多），隊裡照自己平均多快按，都沒按過的不算
+    case 'sync': { // 平均最準的隊贏，隊裡照自己多準
+      const { teams, lights, own } = extra; // own：每個人的成績，越小越好；沒按的沒有
+      const part = {};
+      for (const id of ids) (part[teams[id]] ||= []).push(id);
+      const key = (t) => (lights ? (lights[t].done ?? 1e9 - lights[t].n) : part[t].reduce((n, id) => n + Math.min(own[id] ?? SYNC_TOL, SYNC_TOL), 0) / part[t].length);
+      const win = sortBy(shuffle(Object.keys(part), rand).filter((t) => part[t].some((id) => own[id] != null)), key)[0];
+      if (win != null) ranking = sortBy(part[win].filter((id) => own[id] != null), (id) => own[id]);
+      break;
+    }
     default:
-      if (type === 'math' && !extra.points) ranking = sortBy(ids.filter((id) => has(id) && scores[id].pick === extra.answer), (id) => scores[id].ms); // 一題：答對的照快慢
+      if (isQuiz(type) && !extra.points) ranking = sortBy(ids.filter((id) => has(id) && scores[id].pick === extra.answer), (id) => scores[id].ms); // 只出一題：答對的照快慢
       else ranking = sortBy(ids.filter((id) => extra.points && extra.points[id] > 0), (id) => -extra.points[id]);
   }
   return { ranking, out: ids.filter((id) => !ranking.includes(id)) };
 }
 
+// 傳燈、同拍的個人成績：平均幾毫秒按、差幾毫秒。沒按過的不放
+function ownScores(ev) {
+  if (ev.type === 'relay') return Object.fromEntries(Object.entries(relayReact(ev)).filter(([id]) => ev.extra.pressed?.[id]));
+  if (ev.type === 'sync') return Object.fromEntries(Object.keys(ev.scores).map((id) => [id, Math.abs(syncOffset(ev, id))]));
+  return null;
+}
+
 export function rankOf(ev, players, rand = Math.random) {
   return rankMini(ev.type, players, ev.scores, {
-    fuse: ev.extra.fuse, answer: ev.extra.answer, teams: ev.extra.teams, points: ev.rounds > 1 || !['math'].includes(ev.type) ? ev.points : null,
+    fuse: ev.extra.fuse, answer: ev.extra.answer, teams: ev.extra.teams, points: ev.rounds > 1 || !isQuiz(ev.type) ? ev.points : null,
+    lights: ev.extra.lights, own: ownScores(ev),
   }, rand);
 }
 
@@ -666,6 +694,7 @@ export function miniPublic(ev, now = Date.now()) {
     e.p = extra.p;
     if (stage === 'reveal' || over) e.hits = Object.fromEntries(Object.keys(ev.scores).map((id) => [id, syncOffset(ev, id)]));
   }
+  if (type === 'draw' && over) e.nums = ev.scores; // 每個人抽到幾號
   if (type === 'color') {
     e.color = extra.color;
     if (over) e.shots = ev.scores;

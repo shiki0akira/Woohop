@@ -109,9 +109,13 @@
               <h2>{{screenPlayersTitle}}</h2>
               <ul class="sp-list" id="player-list"></ul>
             </aside>
+            <!-- 玩家名單平常收起來，要看再打開（老闆 12/23，跟摸彩券作戰同一套） -->
+            <button class="ye-sidebtn" id="side-toggle" type="button"><svg aria-hidden="true"><use href="#i-back"/></svg></button>
           </div>
 
           <section class="ye-stage" id="stage">
+            <!-- 標題固定在最上面一列，內容在下面自己排 -->
+            <h2 class="ye-head" id="stage-head"></h2>
             <!-- 開球：搖獎機＋剛開出的球，下面是開過的球（照開的順序，沒開的是虛線圓） -->
             <div class="ye-play" id="ball-view" data-show="play">
               <div class="ye-drawrow">
@@ -127,6 +131,9 @@
             <!-- 事件（獎項展示、規則、發卡、特殊球、小遊戲、誰賓果了）蓋掉開球區 -->
             <div class="ye-event" id="event" hidden></div>
             <div class="ye-claims" id="claims" hidden></div>
+            <!-- 有人剛聽牌：跳出來幾秒就收掉。不能放進開球區：轉特殊球、小遊戲結果頁時開球區是藏起來的 -->
+            <div class="ye-near-dim" id="near-dim" aria-hidden="true"></div>
+            <div class="ye-near" id="near-row" aria-live="polite"></div>
             <!-- 結算：從最小的獎一級一級揭曉 -->
             <div class="ye-result" id="result" data-show="done"></div>
           </section>
@@ -255,6 +262,8 @@
     </script>
     <script src="{{base}}/header.js?v={{assetVersion}}"></script>
     <script src="{{base}}/woohop/party-screen.js?v={{assetVersion}}"></script>
+    <script src="{{base}}/woohop/stickers.js?v={{assetVersion}}"></script>
+    <script src="{{base}}/woohop/steps.js?v={{assetVersion}}"></script>
     <script src="{{base}}/woohop/minis.js?v={{assetVersion}}"></script>
     <script src="{{base}}/app.js?v={{assetVersion}}"></script>
   </body>

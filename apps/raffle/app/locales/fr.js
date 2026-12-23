@@ -128,6 +128,7 @@ export default {
   gameHow_seconds: '3 manches, avec un temps à viser de plus en plus long. Comptez dans votre tête et appuyez sur stop : plus c’est juste, plus vous marquez. Le chrono n’est visible que les 3 premières secondes.',
   gameHow_chicken: '3 manches : cierge magique, pétards, TNT. Gardez le bouton enfoncé, ça peut exploser à tout moment. Plus vous tenez, plus vous marquez. Si ça explose, c’est 0.',
   gameHow_minority: 'Deux choix, et seul le moins populaire rapporte. Devinez ce que les autres vont prendre, puis prenez l’inverse ! 3 questions.',
+  gameHow_draw: 'Prenez une carte parmi cinq et découvrez un nombre de 1 à 999. Plus il est grand, plus vous marquez. Que de la chance !',
   gameHow_tug: 'La salle se divise en rouges et bleus. Tapotez à fond pour tirer la corde. L’équipe gagnante a un bonus, et plus vous tapotez, plus vous marquez.',
   gameHow_relay: 'Chaque équipe a une lumière qui saute d’un téléphone à l’autre. Quand elle arrive chez vous, appuyez tout de suite. L’équipe la plus rapide marque le plus, et vos réflexes rapportent aussi.',
   relayDoneIn: 'Fini en {s} s',

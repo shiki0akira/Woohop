@@ -16,7 +16,7 @@ export const POINTS_PER_TICKET = 100;
 
 // 照「看大螢幕／玩手機／靠隊友」排
 // 拍顏色（color）老闆 12/23 說太難先拿掉；程式還在 apps/minis，要放回來加進這裡就好
-export const GAMES = ['joker', 'count', 'spot', 'math', 'tap', 'react', 'seconds', 'chicken', 'minority', 'tug', 'relay', 'sync'];
+export const GAMES = ['joker', 'count', 'spot', 'math', 'tap', 'react', 'seconds', 'chicken', 'minority', 'draw', 'tug', 'relay', 'sync'];
 export const DEFAULT_COUNT = Math.min(3, GAMES.length); // 預設玩幾個小遊戲；0 個就是單純抽獎
 
 // 這一場玩哪幾個：隨機抽，人太少玩不起來的（拔河、傳燈）跳過

@@ -82,7 +82,7 @@ async function createRoom(request, env) {
     const created = await stub.fetch('https://room/create', {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ code, hostId, lang, maxPlayers, prizes: body.prizes, mode: body.mode, lines: body.lines }), // 獎品、玩法、連線條數開房前就能設（老闆 12/09）
+      body: JSON.stringify({ code, hostId, lang, maxPlayers, prizes: body.prizes, mode: body.mode, lines: body.lines, run: body.run }), // 獎品、玩法、連線條數開房前就能設（老闆 12/09）
     });
 
     if (created.ok) return json({ code });

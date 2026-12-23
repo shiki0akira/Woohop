@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { makeCard, hasLine, isNear, bestPick, canStamp, winnersFor, prizeSlots, cleanPrizes, cleanSettings, needDuel, lineCount, rankMini, mathQuestion, LINES, columnOf, rescueTargets, nearBombCell, reshuffleCard, miniFits } from '../src/game.js';
+import { swapCount, passCards, makeCard, hasLine, isNear, bestPick, canStamp, winnersFor, prizeSlots, cleanPrizes, cleanSettings, needDuel, lineCount, rankMini, mathQuestion, LINES, columnOf, rescueTargets, nearBombCell, reshuffleCard, miniFits, awardPlan, awardShown, awardShowMs } from '../src/game.js';
 
 test('賓果卡：25 個不重複號碼、每一欄在自己的範圍、由上到下變大', () => {
   for (let k = 0; k < 50; k += 1) {
@@ -156,4 +156,23 @@ test('人太少玩不起來的小遊戲：少數決至少 3 人、拔河至少 6
   assert.equal(miniFits('tug', 5), false);
   assert.equal(miniFits('tug', 6), true);
   assert.equal(miniFits('tap', 1), true);
+});
+
+test('頒獎：前三位一人一步、第四位以後一個獎一步，從最小的獎往上', () => {
+  const tiers = [0, 1, 1, 1, 2, 2, 3];
+  const winners = tiers.map((tier, i) => ({ id: `p${i}`, place: i + 1, tier }));
+  const plan = awardPlan(winners);
+  assert.deepEqual(plan, { top: [0, 1, 1], lines: [1, 2, 3], steps: 6 });
+  const shown = (open) => winners.filter((w) => awardShown(plan, w, open)).map((w) => w.place);
+  assert.deepEqual([0, 1, 2, 3, 4, 5, 6].map(shown), [[], [7], [5, 6, 7], [4, 5, 6, 7], [3, 4, 5, 6, 7], [2, 3, 4, 5, 6, 7], [1, 2, 3, 4, 5, 6, 7]]);
+  assert.ok(awardShowMs(plan, winners, 2) > awardShowMs(plan, winners, 1));
+  assert.deepEqual(awardPlan(winners.slice(0, 2)), { top: [0, 1], lines: [], steps: 2 });
+  assert.equal(awardPlan([]).steps, 0);
+});
+
+test('交換球：抽 1/4 的人（2～10），卡傳一圈、沒有人拿回自己的', () => {
+  assert.deepEqual([1, 2, 5, 9, 12, 20, 30, 40].map(swapCount), [0, 2, 2, 2, 3, 5, 8, 10]);
+  const cards = { a: 1, b: 2, c: 3, d: 4 };
+  passCards(cards, ['a', 'b', 'c']);
+  assert.deepEqual(cards, { a: 3, b: 1, c: 2, d: 4 });
 });

@@ -566,6 +566,9 @@
         you = msg.you;
         onState(msg.state);
         return;
+      case 'taps': // 狂點：有人點，大螢幕跳 +1
+        minis.taps(msg.n);
+        return;
       case 'mini': // 傳燈傳到誰：只送變的那一小塊
         if (!lastState || !lastState.event) return;
         Object.assign(lastState.event, msg.patch);
@@ -1403,6 +1406,7 @@
       li.style.animation = 'none';
       li.append(node('span', 'ev-place', place), who(r.id, n > 24 ? 22 : n > 12 ? 28 : 36));
       if (r.shot) li.append(minis.swatch(r.shot.hex));
+      if (ev.nums) li.append(node('span', 'rf-react', place ? '🎲 ' + (ev.nums[r.id] || '–') : ''));
       li.append(node('span', 'ev-score', !place ? '' : ev.color && !r.shot ? T.noAnswer : t('pointsPlus', { n: r.points })));
       return li;
     };
@@ -1957,6 +1961,7 @@
       }
       box.append(node('p', 'ev-big-line' + (ev.teams ? '' : ' rf-myplace'), t(ev.teams ? 'youTeamPlace' : 'youPlace', { n: placeOf(rivals, score, me.id) })), node('p', 'rf-plus', t('pointsPlus', { n: ev.points[me.id] || 0 })));
       if (ev.react && ev.react[me.id]) box.append(node('p', 'ev-line', t('relayYou', { s: (ev.react[me.id] / 1000).toFixed(2) })));
+      if (ev.nums && ev.nums[me.id]) box.append(node('p', 'ev-line', t('drawYours', { n: ev.nums[me.id] }))); // 最後一個抽的人一抽完就公布，來不及看
       if (ev.color && ev.shots[me.id]) box.append(minis.comparePair(ev.color.hex, ev.shots[me.id].hex, ev.shots[me.id].palette));
       box.append(node('p', 'rf-total', t('podiumTotal', { n: mine.points }))); // 名次等「目前排名」或頒獎才說
       return;

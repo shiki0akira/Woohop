@@ -7,8 +7,8 @@
   "scripts": {
     "build": "node scripts/build.js",
     "test": "node --test test/*.test.js",
-    "dev": "npm run build && wrangler dev",
-    "dev:lan": "npm run build && wrangler dev --ip 0.0.0.0",
+    "dev": "node scripts/build.js --dev && wrangler dev --var TRY:1",
+    "dev:lan": "node scripts/build.js --dev && wrangler dev --var TRY:1 --ip 0.0.0.0",
     "deploy": "npm run build && wrangler deploy"
   },
   "devDependencies": {

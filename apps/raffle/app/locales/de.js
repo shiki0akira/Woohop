@@ -128,6 +128,7 @@ export default {
   gameHow_seconds: '3 Runden mit immer längerer Zielzeit. Zähl im Kopf und drück Stopp – je genauer, desto mehr Punkte. Die Uhr siehst du nur in den ersten 3 Sekunden.',
   gameHow_chicken: '3 Runden: Wunderkerze, Knaller, TNT. Halte den Knopf gedrückt – es kann jederzeit knallen. Je länger du durchhältst, desto mehr Punkte. Erwischt es dich, gibt es 0.',
   gameHow_minority: 'Zwei Möglichkeiten, nur die seltenere bringt Punkte. Überleg, was die anderen nehmen, und wähl das Gegenteil! 3 Fragen.',
+  gameHow_draw: 'Wähl eine von fünf Karten und zieh eine Zahl von 1 bis 999. Je größer die Zahl, desto mehr Punkte. Reine Glückssache!',
   gameHow_tug: 'Alle teilen sich in Rot und Blau und ziehen das Seil durch wildes Tippen zu sich. Das Siegerteam bekommt Extrapunkte, und mehr Tipper bringen dir mehr.',
   gameHow_relay: 'Jedes Team hat ein Licht, das von Handy zu Handy springt. Leuchtet es bei dir, tipp sofort. Das schnellste Team bekommt am meisten, und schnelles Tippen bringt dir Extrapunkte.',
   relayDoneIn: 'Fertig in {s} s',

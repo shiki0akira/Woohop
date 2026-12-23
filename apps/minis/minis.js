@@ -5,7 +5,8 @@
  * var minis = window.WoohopMinis({ T, node, who, countdown, state, send, render, sound })
  *   T 文案、node(tag, class, text)、who(id, size) 頭像＋暱稱、countdown() 倒數圈
  *   state() → { ev, you, meId, host, deadline }，you 是 rules.js 的 miniYou（大螢幕是 miniHost）
- *   showTitle: false 不要在上面寫小遊戲名稱（自己已經有標題的，像賓果）
+ *   showTitle: false 不要在上面寫小遊戲名稱（自己已經有標題的）
+ *   points: false 沒有分數的玩法（賓果：贏的人選格子），說明動畫裡的「+30」換成名次、打勾
  *   send(訊息)、render() 重畫、sound { sfx, tone, noise, kick }（沒開配樂時 sfx 不出聲）
  */
 (function () {
@@ -98,6 +99,21 @@
       post({ v: v });
       d.render();
     }
+    // 狂點途中告訴大螢幕又點了幾下（跳 +1 用，不算成績）：第一下馬上送，之後最多每 0.3 秒一次
+    var tapTimer = null;
+    function tellTaps() {
+      m.fresh = (m.fresh || 0) + 1;
+      if (tapTimer) return;
+      sendTaps();
+    }
+    function sendTaps() {
+      tapTimer = null;
+      var ev = d.state().ev;
+      if (!m.fresh || m.sent || !ev || ev.type !== 'tap' || ev.stage !== 'play') return;
+      post({ n: m.fresh });
+      m.fresh = 0;
+      tapTimer = setTimeout(sendTaps, 300);
+    }
     function flush(ev) {
       if (ev.type === 'tap' && !m.sent) {
         m.sent = true;
@@ -166,6 +182,29 @@
       if (ev.type === 'relay') paintLanes(box, ev);
     }
 
+    // 大螢幕：有人點就在手指旁邊跳 +1（老闆 12/23）。人多到排不下時，同一支手機的合成一個 +n
+    function taps(n) {
+      var layer = document.querySelector('.mg-pluses');
+      if (!layer) return;
+      var room = 45 - layer.childElementCount;
+      if (room <= 0) return;
+      var each = room > 20 ? 1 : n;
+      for (var i = 0; i < n / each; i += 1) layer.append(plus(each, i * 300 / n));
+    }
+    function plus(n, wait) {
+      var p = node('b', 'mg-hit c' + Math.floor(Math.random() * 5), '+' + n);
+      var x, y;
+      do { x = 8 + Math.random() * 84; y = 20 + Math.random() * 62; } // 閃開中間的手指、右下的按鈕
+      while ((x > 36 && x < 64 && y > 30 && y < 72) || (x > 78 && y > 72));
+      p.style.left = x + '%';
+      p.style.top = y + '%';
+      p.style.animationDelay = wait + 'ms';
+      setTimeout(function () { p.remove(); }, wait + 900);
+      return p;
+    }
+
+    // 這回合加幾分；沒有分數的玩法（賓果）不寫
+    function gotLine(n) { return d.points === false ? null : node('p', 'mg-line', t('miniGot', { n: n })); }
     function rightText(ev) {
       return ev.correct.length ? t('quizRight', { n: ev.correct.length }) : T.quizNobody;
     }
@@ -272,7 +311,7 @@
         counter(box);
       },
       tap: function (box) {
-        box.append(node('div', 'mg-icon', '👆'));
+        add(box, node('div', 'mg-pluses'), node('div', 'mg-icon', '👆'));
         counter(box, true);
       },
       react: function (box, ev) {
@@ -283,7 +322,7 @@
       },
       seconds: function (box, ev) {
         if (ev.stage === 'reveal') return secondsReveal(box, ev);
-        if (ev.rounds > 1) box.append(ask(t('secondsTarget', { n: ev.target })));
+        box.append(ask(t('secondsTarget', { n: ev.target })));
         box.append(clockNode(ev.stage === 'collect'));
         counter(box);
         box.querySelector('.mg-count').lastChild.remove(); // 倒數圈會讀秒，看著它就知道停在幾秒
@@ -291,19 +330,13 @@
       minority: function (box, ev) {
         var q = T.minorityQs[ev.q % T.minorityQs.length];
         if (ev.stage === 'reveal') return minorityReveal(box, ev, q);
-        if (ev.rounds > 1) { // 三題版（摸彩券作戰）整個畫面都給題目；賓果的小遊戲框比較小，維持原樣
-          var duo = node('div', 'mg-duo');
-          [1, 2].forEach(function (k) {
-            var card = node('div');
-            card.append(node('b', '', 'AB'[k - 1]), node('span', '', q[k]));
-            duo.append(card);
-          });
-          add(box, node('p', 'mg-q is-big', q[0]), duo);
-          return counter(box);
-        }
-        var opts = node('div', 'mg-ab');
-        opts.append(node('span', '', 'A　' + q[1]), node('span', '', 'B　' + q[2]));
-        add(box, node('p', 'mg-q', q[0]), opts);
+        var duo = node('div', 'mg-duo');
+        [1, 2].forEach(function (k) {
+          var card = node('div');
+          card.append(node('b', '', 'AB'[k - 1]), node('span', '', q[k]));
+          duo.append(card);
+        });
+        add(box, node('p', 'mg-q is-big', q[0]), duo);
         counter(box);
       },
       draw: function (box) {
@@ -322,8 +355,7 @@
       chicken: function (box, ev) {
         if (ev.stage === 'reveal') return chickenReveal(box, ev);
         if (ev.stage === 'collect') return box.append(boom(ev));
-        if (ev.rounds > 1) box.append(ask(ev.stage === 'hold' ? t('chickenTake', { item: T['chickenItem' + ev.round] }) : T.chickenHold), fireNode(ev));
-        else add(box, node('div', 'mg-bomb' + (ev.stage === 'fuse' ? ' is-lit' : ''), '💣'), node('p', 'mg-sub', ev.stage === 'hold' ? T.chickenGetReady : T.chickenHold));
+        box.append(ask(ev.stage === 'hold' ? t('chickenTake', { item: T['chickenItem' + fireOf(ev)] }) : T.chickenHold), fireNode(ev));
         if (ev.stage === 'hold') counter(box, true);
       },
       tug: function (box) {
@@ -583,14 +615,16 @@
     ];
     var FIST = '<path d="M72 206h56l8 38H64z" fill="#5b8def"/><rect x="60" y="150" width="80" height="62" rx="24" fill="#ffd9b8"/>' +
       '<path d="M80 152v26M100 152v26M120 152v26"/><path d="M62 184c10 10 34 12 46 2" fill="none"/>';
+    // 這回合拿什麼：仙女棒 → 鞭炮 → TNT。只玩一回合的（賓果）直接拿 TNT
+    function fireOf(ev) { return ev.rounds > 1 ? ev.round : 2; }
     function fireNode(ev) {
-      var n = node('div', 'mg-fire is-r' + ev.round + (ev.stage === 'fuse' ? ' is-lit' : ''));
-      n.innerHTML = '<svg viewBox="0 0 200 244" fill="none" stroke="#22222c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">' + FIRE[ev.round] + FIST + '</svg>';
+      var n = node('div', 'mg-fire is-r' + fireOf(ev) + (ev.stage === 'fuse' ? ' is-lit' : ''));
+      n.innerHTML = '<svg viewBox="0 0 200 244" fill="none" stroke="#22222c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">' + FIRE[fireOf(ev)] + FIST + '</svg>';
       return n;
     }
     // 爆炸：一回合比一回合大。只玩一回合的（賓果）用最大的
     function boom(ev) {
-      var size = ev.rounds > 1 ? ev.round : 2;
+      var size = fireOf(ev);
       var n = node('div', 'mg-boom is-r' + size);
       var star = function (r, dent, fill) {
         for (var i = 0, p = []; i < 28; i += 1) {
@@ -600,7 +634,7 @@
         return '<polygon points="' + p.join(' ') + '" fill="' + fill + '"/>';
       };
       n.innerHTML = '<svg viewBox="-110 -110 220 220" stroke="#22222c" stroke-width="4" stroke-linejoin="round" aria-hidden="true">' + star(104, 0.7, '#e2483d') + star(80, 0.7, '#ff9a2e') + star(58, 0.72, '#ffd84d') + '</svg>';
-      n.append(node('b', '', (ev.rounds > 1 && T['chickenBoom' + size]) || 'BOOM!'));
+      n.append(node('b', '', T['chickenBoom' + size]));
       for (var i = 0; i < 12; i += 1) {
         var bit = node('i', 'c' + i % 3);
         bit.style.setProperty('--a', i * 30 + 'deg');
@@ -763,7 +797,7 @@
         return box.append(boom(ev));
       }
       box.append(node('p', 'mg-strong', burnt ? T.chickenYouBurnt || 'BOOM!' : v == null || v < 0 ? T.chickenNotHeld : t('chickenReleased', { s: (v / 1000).toFixed(2) })));
-      if (shown) box.append(node('p', 'mg-line', t('miniGot', { n: you.got || 0 })));
+      if (shown) box.append(gotLine(you.got || 0));
     }
 
     function phoneUpdate(box, ev) {
@@ -875,7 +909,7 @@
       if (ev.stage === 'reveal') {
         var right = ev.correct.indexOf(d.state().meId) >= 0;
         return add(box, right ? node('p', 'mg-strong is-good', T.quizYes) : sayOption('mg-strong', ev.type === 'joker' ? 'jokerNo' : 'quizNo', ev, ev.options[ev.answer]),
-          node('p', 'mg-line', t('miniGot', { n: you.got || 0 })));
+          gotLine(you.got || 0));
       }
       var mine = m.sent ? m.value : you.score ? you.score.pick : null;
       if (mine != null) return add(box, sayOption('mg-strong', 'quizPicked', ev, ev.options[mine]), node('p', 'mg-line', T.miniSent));
@@ -899,13 +933,14 @@
 
     // 說明頁：一次演一步，每步一個貼紙逐格動畫配一句話，每步停多久照 rules.js 的 STEP_MS（老闆 12/23）
     function steps(ev) {
-      var list = T['steps_' + ev.type];
+      var list = ev.list || T['steps_' + ev.type]; // list、note：各遊戲自己的句子（賓果的開場要寫連幾條線）
       var wrap = node('div', 'mg-steps');
       var art = node('div', 'mg-stepart');
       var line = node('p', 'mg-stepline');
       var dots = node('div', 'mg-stepdots');
       list.forEach(function () { dots.append(node('i')); });
-      if (T['stepsNote_' + ev.type]) wrap.append(node('p', 'mg-stepnote', T['stepsNote_' + ev.type]));
+      var note = ev.note || T['stepsNote_' + ev.type];
+      if (note) wrap.append(node('p', 'mg-stepnote', note));
       wrap.append(art, line, dots);
       var began = Date.now() - (ev.ms - ev.left);
       var at = -1;
@@ -915,7 +950,7 @@
         for (var past = Date.now() - began - each[0]; past >= 0 && k < list.length - 1; past -= each[k]) k += 1;
         if (k === at) return;
         at = k;
-        art.innerHTML = window.WoohopSteps ? window.WoohopSteps.draw(ev.type, k) : '';
+        art.innerHTML = window.WoohopSteps ? window.WoohopSteps.draw(ev.type, k, d.points === false) : '';
         line.textContent = list[k];
         line.classList.remove('is-in');
         void line.offsetWidth;
@@ -940,6 +975,7 @@
         dome(box, '', function () {
           if (Date.now() > d.state().deadline) return false;
           m.taps += 1;
+          tellTaps();
           count.textContent = t('tapCount', { n: m.taps });
           var ten = m.taps % 10 === 0;
           if (count.animate) count.animate([{ transform: 'scale(' + (ten ? 1.5 : 1.15) + ')' }, { transform: 'none' }], { duration: ten ? 300 : 120, easing: 'ease-out' });
@@ -965,11 +1001,11 @@
       seconds: function (box, ev, you, score) {
         if (ev.stage === 'reveal') {
           var mine = ev.times[d.state().meId];
-          if (mine == null) return add(box, node('p', 'mg-strong', T.syncMissed), node('p', 'mg-line', t('miniGot', { n: 0 })));
-          return add(box, node('p', 'mg-taps', t('secondsResult', { s: (mine / 1000).toFixed(2) })), node('p', 'mg-strong', offText(mine - ev.target * 1000)), node('p', 'mg-line', t('miniGot', { n: you.got || 0 })));
+          if (mine == null) return add(box, node('p', 'mg-strong', T.syncMissed), gotLine(0));
+          return add(box, node('p', 'mg-taps', t('secondsResult', { s: (mine / 1000).toFixed(2) })), node('p', 'mg-strong', offText(mine - ev.target * 1000)), gotLine(you.got || 0));
         }
         if (score != null || m.sent) return box.append(node('p', 'mg-strong', t('secondsResult', { s: ((score || m.value || 0) / 1000).toFixed(2) })));
-        if (ev.rounds > 1) box.append(node('p', 'mg-strong', t('secondsTarget', { n: ev.target })));
+        box.append(node('p', 'mg-strong', t('secondsTarget', { n: ev.target })));
         box.append(clockNode());
         press(big(box, T.secondsStop, 'is-stop'), function () {
           if (elapsed() < 250) return; // 一開始就手滑按到
@@ -980,10 +1016,10 @@
         var q = T.minorityQs[ev.q % T.minorityQs.length];
         box.append(node('p', 'mg-q', q[0]));
         if (ev.stage === 'reveal') {
-          if (score == null) return add(box, node('p', 'mg-strong', T.minorityMissed), node('p', 'mg-line', t('miniGot', { n: 0 })));
+          if (score == null) return add(box, node('p', 'mg-strong', T.minorityMissed), gotLine(0));
           var few = ev.votes[score] < ev.votes[1 - score];
           var even = ev.votes[0] === ev.votes[1];
-          return add(box, node('p', 'mg-strong', ev.votes[1 - score] === 0 ? T.minorityNone : even ? T.minorityEven : few ? T.minorityIn : T.minorityOut), node('p', 'mg-line', t('miniGot', { n: you.got || 0 })));
+          return add(box, node('p', 'mg-strong', ev.votes[1 - score] === 0 ? T.minorityNone : even ? T.minorityEven : few ? T.minorityIn : T.minorityOut), gotLine(you.got || 0));
         }
         if (score != null) return add(box, node('p', 'mg-strong', q[score + 1]), node('p', 'mg-line', T.minorityPicked));
         timer(box);
@@ -1008,10 +1044,9 @@
       chicken: function (box, ev, you, score) {
         if (score == null && m.sent) score = m.value;
         if (score != null) return box.append(node('p', 'mg-strong', score === -1 ? T.chickenNotHeld : t('chickenReleased', { s: (score / 1000).toFixed(2) })));
-        var three = ev.rounds > 1;
-        if (three) box.append(node('p', 'mg-strong', T['chickenItem' + ev.round]), fireNode(ev));
-        var b = three ? domeButton(box, 'is-chicken' + (m.holding ? ' is-holding' : ''), '') : big(box, '', 'is-chicken' + (m.holding ? ' is-holding' : ''));
-        var label = three ? b.querySelector('.mg-cap') : b;
+        box.append(node('p', 'mg-strong', T['chickenItem' + fireOf(ev)]), fireNode(ev));
+        var b = domeButton(box, 'is-chicken' + (m.holding ? ' is-holding' : ''), '');
+        var label = b.querySelector('.mg-cap');
         label.textContent = m.holding ? T.chickenHolding : T.chickenHold;
         press(b, function (e) {
           try { b.setPointerCapture(e.pointerId); } catch (err) { /* 舊瀏覽器 */ }
@@ -1050,7 +1085,7 @@
           var off = ev.hits[d.state().meId];
           var s = (Math.abs(off || 0) / 1000).toFixed(2);
           return add(box, node('p', 'mg-strong' + (Math.abs(off) <= 100 ? ' is-good' : ''), off == null ? T.syncMissed : Math.abs(off) <= 40 ? T.syncPerfect : t(off < 0 ? 'syncEarly' : 'syncLate', { s: s })),
-            node('p', 'mg-line', t('miniGot', { n: you.got || 0 })));
+            gotLine(you.got || 0));
         }
         if (score != null || m.sent) return box.append(node('p', 'mg-line', T.miniSent));
         press(domeButton(box, 'is-long team' + you.team, T.syncButton), function () {
@@ -1301,7 +1336,7 @@
       }
       new MutationObserver(function (list) {
         // 倒數每秒換字，不用重算
-        if (list.some(function (r) { return !(r.target.closest && r.target.closest('.mg-count, .ev-count')); })) fit();
+        if (list.some(function (r) { return !(r.target.closest && r.target.closest('.mg-count, .ev-count, .mg-pluses')); })) fit();
       }).observe(box, { childList: true, subtree: true });
       addEventListener('resize', fit);
     }
@@ -1319,6 +1354,7 @@
       hostKey: hostKey,
       host: host,
       hostUpdate: hostUpdate,
+      taps: taps,
       phoneKey: phoneKey,
       phone: phone,
       phoneUpdate: phoneUpdate,

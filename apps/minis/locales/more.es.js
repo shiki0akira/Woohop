@@ -15,6 +15,7 @@ export default {
   steps_seconds: ['Mira en qué segundo hay que parar', 'El reloj desaparece: cuenta mentalmente', 'Pulsa parar: cuanto más cerca, mejor'],
   steps_chicken: ['Mantén pulsado el botón', 'Cuanto más aguantes, más puntos', 'Suelta antes de que explote o te llevas 0'],
   steps_minority: ['Dos opciones: elige una', 'Adivina qué van a elegir los demás', 'Solo puntúa el lado con menos gente'],
+  steps_draw: ['Cinco cartas: elige una', 'Dale la vuelta: ese es tu número', 'Cuanto más alto, más puntos'],
   steps_tug: ['La sala se divide en rojos y azules', 'Pulsa sin parar para tirar de la cuerda', 'El equipo ganador puntúa, y cada toque cuenta'],
   steps_relay: ['Cada equipo tiene una luz', '¿Se enciende la tuya? ¡Pulsa!', 'El equipo más rápido se lleva más puntos'],
   steps_sync: ['Escucha los cuatro primeros tiempos', 'El resto lo cuentas tú', 'En el tiempo 8, pulsáis todos a la vez'],

@@ -1,0 +1,26 @@
+// 只玩一回合、沒有分數的玩法（賓果大亂鬥：贏的人選格子）說明頁的句子，蓋掉 more 裡三回合計分的那一份。
+// 停多久在 rules.js 的 STEP_MS，句子跟 more 的長度差不多才對得上
+export default {
+  mini_seconds: '停在 10 秒',
+  steps_joker: ['記住鬼牌在哪裡', '牌蓋起來，換位置', '用手機選出鬼牌，最快的贏'],
+  steps_count: ['看清楚要數哪一種', '數數看有幾個', '用手機選答案，最快的贏'],
+  steps_spot: ['記住畫面上有什麼', '幾秒後，全部蓋起來', '最快選出剛剛有的就贏'],
+  steps_relay: ['每隊有一盞燈', '燈亮到你，馬上按', '先傳完的隊，手最快的得獎'],
+  steps_sync: ['聽前四拍，抓速度', '後面的拍子，自己數', '第 8 拍一起按，最齊的隊贏'],
+  steps_math: ['大螢幕出一題算式', '用手機選答案', '答對的人裡，最快的贏'],
+  steps_tap: ['10 秒內，狂點按鈕！', '點最多下的贏'],
+  steps_react: ['燈還沒綠，先不要按', '變綠燈，馬上按！', '最快的贏，偷跑就出局'],
+  steps_seconds: ['要剛好停在 10 秒', '數字會消失，心裡默數', '時間到按停，最準的贏'],
+  steps_chicken: ['按住按鈕，不要放', '最後放開的贏', '爆炸前要放開，被炸到就出局'],
+  steps_minority: ['二選一，選一邊', '猜猜大家會選什麼', '人少的那邊贏'],
+  steps_tug: ['全場分成紅、藍兩隊', '狂點手機，把繩子拉過來', '贏的隊裡，點最多下的得獎'],
+  steps_draw: ['五張牌，選一張', '翻開就是你的數字', '數字最大的贏'],
+  stepsNote_joker: '',
+  stepsNote_count: '',
+  stepsNote_spot: '',
+  stepsNote_sync: '',
+  stepsNote_math: '',
+  stepsNote_seconds: '',
+  stepsNote_chicken: '',
+  stepsNote_minority: '',
+};

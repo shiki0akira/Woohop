@@ -46,7 +46,7 @@ test('公布之前，公開狀態看不到答案、題目內容和別人的成�
     playThrough(type, 5, {}, (ev) => {
       if (['reveal', 'result'].includes(ev.stage)) return;
       const e = miniPublic(ev);
-      for (const k of ['answer', 'correct', 'show', 'shots', 'hits', 'fuse', 'scores', 'points']) assert.ok(!(k in e), `${type} ${ev.stage} 漏了 ${k}`);
+      for (const k of ['answer', 'correct', 'show', 'shots', 'hits', 'fuse', 'scores', 'points', 'nums']) assert.ok(!(k in e), `${type} ${ev.stage} 漏了 ${k}`);
       if (ev.stage === 'show') assert.ok(!('options' in e) && miniHost(ev));
     });
   }
@@ -176,13 +176,15 @@ test('心裡讀秒：三回合 5～12 秒、不重複、由低到高；一回合
 
 test('說明：每一步的秒數跟句子數一樣多，總秒數就是說明的時間', async () => {
   const { readFile } = await import('node:fs/promises');
-  const text = await readFile(new URL('../locales/more.zh-TW.js', import.meta.url), 'utf8');
+  // more 是三回合計分的，one 是只玩一回合的（賓果），兩份的步數都要對得上
+  const files = await Promise.all(['more', 'one'].map((f) => readFile(new URL(`../locales/${f}.zh-TW.js`, import.meta.url), 'utf8')));
   for (const [type, list] of Object.entries(STEP_MS)) {
-    const line = text.match(new RegExp(`steps_${type}: \\[(.*?)\\],`))[1];
-    assert.equal(line.split("', '").length, list.length, type);
+    const lines = files.map((text) => text.match(new RegExp(`steps_${type}: \\[(.*?)\\],`))).filter(Boolean);
+    assert.ok(lines.length, type);
+    for (const line of lines) assert.equal(line[1].split("', '").length, list.length, type);
     const long = newMini(type, ids(8), {});
     advanceMini(long);
-    assert.equal(long.ms, 15000); // 賓果的說明還是一整段字
+    assert.equal(long.ms, 15000); // 沒開 showSteps 就是一整段字的 15 秒
     const ev = newMini(type, ids(8), { showSteps: true });
     advanceMini(ev);
     assert.equal(ev.stage, 'ready');
@@ -235,4 +237,70 @@ test('少數決三題：題目不重複；人少的那邊滿分，一樣多各�
   });
   assert.equal(new Set(asked).size, 3);
   assert.equal(ev.stage, 'result');
+});
+
+test('賓果只玩一回合：新的五個都有贏家，答案先公布再出結果，出中間那級的題目', () => {
+  const ids = Array.from({ length: 9 }, (_, i) => 'p' + i);
+  for (const type of ['joker', 'count', 'spot', 'relay', 'sync']) {
+    const ev = newMini(type, ids, { rounds: 1, showSteps: true, showTeams: true });
+    let now = Date.now();
+    const seen = [];
+    for (let k = 0; k < 400 && ev.stage !== 'result'; k += 1) {
+      if (seen.at(-1) !== ev.stage) seen.push(ev.stage);
+      if (ev.stage === 'answer') {
+        ids.forEach((id, i) => submitMini(ev, id, { pick: i < 7 ? ev.extra.answer : (ev.extra.answer + 1) % 4, ms: 3000 - i * 100 }, now));
+      }
+      if (ev.stage === 'beat') ids.slice(1).forEach((id, i) => submitMini(ev, id, { v: SYNC_LEAD + 7 * ev.extra.p + i * 20 }, now));
+      if (type === 'relay' && ev.stage === 'play') {
+        now += 200;
+        ev.extra.lights.forEach((l) => l.holder && ev.stage === 'play' && submitMini(ev, l.holder, { v: 200 }, now));
+        continue;
+      }
+      now = ev.at;
+      advanceMini(ev, now);
+    }
+    assert.equal(ev.stage, 'result', type);
+    assert.equal(seen.includes('reveal'), type !== 'relay', type);
+    const { ranking, out } = rankOf(ev, ids);
+    assert.equal(ranking.length + out.length, 9);
+    if (type === 'relay' || type === 'sync') {
+      assert.equal(new Set(ranking.map((id) => ev.extra.teams[id])).size, 1, '只有贏的那隊');
+      if (type === 'sync') assert.ok(!ranking.includes('p0'), '沒按的不會贏');
+    } else assert.deepEqual(ranking, ['p6', 'p5', 'p4', 'p3', 'p2', 'p1', 'p0'], '答對的照快慢');
+    if (type === 'joker') assert.equal(ev.extra.options.length, 6);
+    if (type === 'sync') assert.equal(ev.extra.p, 600);
+  }
+});
+
+test('傳燈：時間到都沒人按，就沒有人贏', () => {
+  const ids = ['a', 'b', 'c', 'd'];
+  const ev = newMini('relay', ids, { rounds: 1 });
+  for (let k = 0; k < 6 && ev.stage !== 'result'; k += 1) advanceMini(ev, Date.now());
+  assert.deepEqual(rankOf(ev, ids).ranking, []);
+});
+
+test('說明動畫：每個小遊戲每一步都畫得出來（有分數、沒分數兩種）', async () => {
+  globalThis.window = { WOOHOP_TEXT: {} };
+  await import('../stickers.js');
+  await import('../steps.js');
+  for (const type of Object.keys(STEP_MS)) for (let i = 0; i < STEP_MS[type].length; i += 1) for (const noPoints of [false, true]) {
+    const svg = window.WoohopSteps.draw(type, i, noPoints);
+    assert.ok(svg.includes('<') && !/undefined|NaN/.test(svg), `${type} 第 ${i + 1} 步`);
+    if (noPoints) assert.ok(!/>\+(?!1<)\d+</.test(svg), `${type} 第 ${i + 1} 步還有分數`);
+  }
+});
+
+test('狂點：途中送的下數只給大螢幕跳 +1，不算成績；最後交的才算', () => {
+  const ev = newMini('tap', ids(3), { now: 1000, seq: 1, rounds: 1 });
+  while (ev.stage !== 'play') {
+    assert.equal(submitMini(ev, 'p0', { n: 2 }), ''); // 還沒開始不收
+    advanceMini(ev, ev.at);
+  }
+  assert.equal(submitMini(ev, 'p0', { n: 3 }), 'taps');
+  assert.equal(submitMini(ev, 'p0', { n: 0 }), '');
+  assert.equal(submitMini(ev, 'p9', { n: 3 }), '');
+  assert.deepEqual(ev.scores, {});
+  assert.equal(miniAllIn(ev, ids(3)), false);
+  assert.equal(submitMini(ev, 'p0', { v: 42 }), 'saved');
+  assert.equal(ev.scores.p0, 42);
 });

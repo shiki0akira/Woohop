@@ -15,6 +15,7 @@ export default {
   steps_seconds: ['See when to stop this round', 'The clock hides — count in your head', 'Press stop. Closer is better'],
   steps_chicken: ['Hold the button, don’t let go', 'The longer you hold, the more points', 'Let go before it blows, or you get 0'],
   steps_minority: ['Two options — pick one', 'Guess what everyone else will pick', 'Only the smaller side scores'],
+  steps_draw: ['Five cards — pick one', 'Flip it to see your number', 'Bigger number, more points'],
   steps_tug: ['The room splits into red and blue', 'Tap like crazy to pull the rope', 'Winning team scores, and more taps mean more points'],
   steps_relay: ['Each team has one light', 'When it reaches you, tap!', 'The fastest team scores the most'],
   steps_sync: ['Listen to the first four beats', 'Count the rest yourself', 'On beat 8, everyone taps together'],

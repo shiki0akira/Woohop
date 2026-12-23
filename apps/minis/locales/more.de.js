@@ -15,6 +15,7 @@ export default {
   steps_seconds: ['Schau, bei wie vielen Sekunden du stoppst', 'Die Uhr verschwindet – zähl im Kopf', 'Stopp drücken: je genauer, desto besser'],
   steps_chicken: ['Knopf gedrückt halten', 'Je länger, desto mehr Punkte', 'Vor dem Knall loslassen, sonst 0 Punkte'],
   steps_minority: ['Zwei Möglichkeiten – wähl eine', 'Was nehmen wohl die anderen?', 'Nur die kleinere Seite bekommt Punkte'],
+  steps_draw: ['Fünf Karten – wähl eine', 'Umdrehen: Das ist deine Zahl', 'Größere Zahl, mehr Punkte'],
   steps_tug: ['Alle teilen sich in Rot und Blau', 'Wie wild tippen und das Seil ziehen', 'Das Siegerteam punktet, und jeder Tipper zählt'],
   steps_relay: ['Jedes Team hat ein Licht', 'Leuchtet es bei dir, sofort tippen!', 'Das schnellste Team bekommt am meisten'],
   steps_sync: ['Hör auf die ersten vier Schläge', 'Den Rest zählst du selbst', 'Beim 8. Schlag tippen alle zusammen'],

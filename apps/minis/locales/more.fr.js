@@ -19,6 +19,7 @@ export default {
   steps_seconds: ['Regardez à combien de secondes s’arrêter', 'Le chrono disparaît : comptez dans votre tête', 'Appuyez sur stop, le plus juste possible'],
   steps_chicken: ['Gardez le bouton enfoncé', 'Plus vous tenez, plus vous marquez', 'Lâchez avant l’explosion, sinon 0 point'],
   steps_minority: ['Deux choix : prenez-en un', 'Devinez ce que les autres vont choisir', 'Seul le camp le moins nombreux marque'],
+  steps_draw: ['Cinq cartes : prenez-en une', 'Retournez-la : c’est votre nombre', 'Plus il est grand, plus vous marquez'],
   steps_tug: ['La salle se divise : rouges et bleus', 'Tapotez à fond pour tirer la corde', 'L’équipe gagnante marque, et chaque tape compte'],
   steps_relay: ['Chaque équipe a une lumière', 'Elle arrive chez vous ? Appuyez !', 'L’équipe la plus rapide marque le plus'],
   steps_sync: ['Écoutez les quatre premiers temps', 'Comptez la suite vous-même', 'Au 8e temps, tout le monde appuie ensemble'],

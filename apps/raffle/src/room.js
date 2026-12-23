@@ -13,7 +13,7 @@
  * 小遊戲的題目內容只送給大螢幕，抽中的人到 show 才送出去，手機不會先知道。
  */
 
-import { newMini, advanceMini, submitMini, tickMini, miniTickAt, miniAllIn, miniPublic, miniHost, miniYou, relayPublic } from '../../minis/rules.js';
+import { newMini, advanceMini, submitMini, tickMini, miniTickAt, miniAllIn, miniPublic, miniHost, miniYou, relayPublic, tapsOf } from '../../minis/rules.js';
 import { MIN_PLAYERS, cleanText, cleanMaxPlayers, cleanSettings, pickGames, ticketsFor, prizeSlots, podiumPlan, drawTicket } from './game.js';
 
 const IDLE_MS = 3 * 60 * 60 * 1000; // 3 小時沒有人動作就清空房間
@@ -303,6 +303,7 @@ export class RaffleRoom {
     const stage = ev.stage;
     const got = submitMini(ev, id, msg);
     if (!got) return;
+    if (got === 'taps') return this.sendAll({ t: 'taps', n: tapsOf(msg) }, room.hostId);
     // 斷線的不等，免得一個人關掉手機就讓全場等到時間到
     const online = this.onlineIds();
     if (miniAllIn(ev, Object.keys(room.players).filter((p) => online.has(p)))) {
@@ -510,10 +511,12 @@ export class RaffleRoom {
     }
   }
 
-  sendAll(message) {
+  // only：只送給這一位（大螢幕）
+  sendAll(message, only) {
     const raw = JSON.stringify(message);
     for (const socket of this.ctx.getWebSockets()) {
-      if (!socket.deserializeAttachment()) continue;
+      const who = socket.deserializeAttachment();
+      if (!who || (only && who.clientId !== only)) continue;
       try {
         socket.send(raw);
       } catch {

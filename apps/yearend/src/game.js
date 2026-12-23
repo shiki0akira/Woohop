@@ -25,9 +25,9 @@ export function nextSpecialGap(rand = Math.random) {
 }
 export const WIN_RATIO = 1 / 8; // 小遊戲贏家：人數的 1/8（模擬過：30 人局約 8 分鐘出第一個連線）
 
-export const MINIS = ['tap', 'react', 'seconds', 'minority', 'draw', 'chicken', 'math', 'tug'];
+export const MINIS = ['tap', 'react', 'seconds', 'minority', 'draw', 'chicken', 'math', 'tug', 'joker', 'count', 'spot', 'relay', 'sync'];
 // 同時連線的對決：要排得出完整名次、兩個人也能玩（少數決、拔河不行）
-export const DUEL_MINIS = ['tap', 'react', 'seconds', 'draw', 'chicken', 'math'];
+export const DUEL_MINIS = ['tap', 'react', 'seconds', 'draw', 'chicken', 'math', 'joker', 'count', 'spot'];
 // 加碼球 12/09 拿掉（老闆：不要設加碼）；救援球、聽牌炸彈 12/09 加入
 // 隨機炸一個人的 bomb 12/09 拿掉，只留聽牌的人才會被炸的那顆（改叫「炸彈球」）
 // 紅色那顆 12/09 改成洗牌球 shuffle：還沒開出的號碼重抽
@@ -124,6 +124,13 @@ export function isNear(marks, need = 1) {
 
 // 救援球：蓋最少格的人（最多 3 人、大約每 3 人救 1 個），一樣少的隨機挑
 // 救援球：蓋最少格的人全部都救，同樣最少的不限人數（老闆 12/09）
+// 交換球：抽全場的 1/4（2～10 人）圍成一圈，每個人的卡傳給下一位，一定不會拿回自己的（老闆 12/23）
+export const swapCount = (people) => (people < 2 ? 0 : Math.min(10, Math.max(2, Math.round(people / 4))));
+export function passCards(cards, ids) {
+  const old = ids.map((id) => cards[id]);
+  ids.forEach((id, i) => { cards[id] = old[(i + ids.length - 1) % ids.length]; });
+}
+
 export function rescueTargets(cards, ids) {
   if (!ids.length) return [];
   const min = Math.min(...ids.map((id) => markedCount(cards[id].marks)));
@@ -221,3 +228,33 @@ export function needDuel(slots, k, m) {
   for (let i = k; i < k + m; i += 1) tiers.add(i < slots.length ? slots[i] : -1);
   return tiers.size > 1;
 }
+
+/* ---------- 頒獎（老闆 12/23，跟摸彩券作戰同一套）：前三位一人一格站上頒獎台，第四位以後一個獎一排；從最小的獎自動往上揭曉 ---------- */
+
+export function awardPlan(winners) {
+  const byPlace = [...winners].sort((a, b) => a.place - b.place);
+  const lines = [...new Set(byPlace.slice(3).map((w) => w.tier))];
+  return { top: byPlace.slice(0, 3).map((w) => w.tier), lines, steps: lines.length + Math.min(3, winners.length) };
+}
+
+// 揭曉了 open 步，這位得獎人公布了沒
+export function awardShown(plan, w, open) {
+  return open >= (w.place > 3 ? plan.lines.length - plan.lines.indexOf(w.tier) : plan.steps - (w.place - 1));
+}
+
+// 布幕 3.8 秒＋先看一下；有人沒得獎就先公布他們的排名（老闆 12/23），布幕拉開停 1 秒就慢慢往上滾（6 秒）到第一個要揭曉的獎
+export const awardOpenMs = (rest) => (rest ? 11200 : 6000);
+// 同一排好幾個人：一個一個跳出來，最多 3 秒內跳完
+export const awardGap = (count) => Math.min(350, 3000 / Math.max(1, count));
+// 第 open 步在大螢幕上演多久；演完手機才跟著公布
+export function awardShowMs(plan, winners, open) {
+  const tier = plan.lines[plan.lines.length - open];
+  const count = tier == null ? 1 : winners.filter((w) => w.place > 3 && w.tier === tier).length;
+  return 1100 + (count - 1) * awardGap(count);
+}
+// 演完再停多久才揭曉下一個（大螢幕趁這時候慢慢往上滾到下一個）：頭獎前、從一排一排的獎滾回頒獎台時停久一點。
+// 獎只有一兩排的一個畫面就放得下、不用滾，停短一點
+export const awardHoldMs = (plan, open) => {
+  if (plan.lines.length > 2 && open <= plan.lines.length) return open === plan.lines.length ? 4300 : 3000;
+  return open === plan.steps - 1 ? 2800 : 1900;
+};

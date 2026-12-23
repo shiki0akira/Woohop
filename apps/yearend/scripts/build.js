@@ -37,7 +37,7 @@ const outBase = join(dist, BASE_PATH.replace(/^\//, ''));
 const siteAssets = join(root, '..', 'homepage', 'assets');
 // 共用小遊戲的畫面（摸彩券作戰也用同一份），一起放進 woohop/。圖示直接從那份拿，不用抄第二次
 const minisDir = join(root, '..', 'minis');
-const MINI_FILES = ['minis.css', 'minis.js'];
+const MINI_FILES = ['minis.css', 'stickers.js', 'steps.js', 'minis.js'];
 const MINI_ICON = miniIcons(await readFile(join(minisDir, 'minis.js'), 'utf8'));
 const SITE_ASSET_FILES = ['woohop.css', 'site.css', 'game.css', 'party-screen.css', 'woohop-art.js', 'site.js', 'game.js', 'party-screen.js'];
 
@@ -125,6 +125,19 @@ async function main() {
   await cp(join(root, 'public'), outBase, { recursive: true });
   await writeFile(join(outBase, 'sitemap.xml'), sitemap(), 'utf8');
 
+  // 試玩頁（npm run dev / dev:lan 才有，不會部署）：/yearend/bingo/try/
+  if (process.argv.includes('--dev')) {
+    const strings = STRINGS[DEFAULT_LANG];
+    const runs = {
+      games: MINIS.map((k) => ({ run: `mini:${k}`, name: `${MINI_ICON[k]} ${strings['mini_' + k]}` })),
+      specials: SPECIALS.map((k) => ({ run: `special:${k}`, name: strings['sp_' + k] })),
+    };
+    await mkdir(join(outBase, 'try'), { recursive: true });
+    const page = (await readFile(join(root, 'test', 'try.html'), 'utf8')).replace('/*RUNS*/{}', toScriptJson(runs));
+    await writeFile(join(outBase, 'try', 'index.html'), page, 'utf8');
+    await cp(join(root, 'test', 'bots.mjs'), join(outBase, 'try', 'bots.js'));
+  }
+
   console.log(`\nbuild ok → dist${BASE_PATH}/`);
 }
 
@@ -166,7 +179,11 @@ function checkStrings() {
     const missing = reference.filter((key) => !keys.includes(key));
     const extra = keys.filter((key) => !reference.includes(key));
 
-    if (missing.length) throw new Error(`${lang} 少了這些 key：${missing.join(', ')}`);
+    // 新文案先做繁中給老闆試玩（12/23）：本機版缺的先用繁中墊著；正式 build 照樣擋下來
+    if (missing.length && process.argv.includes('--dev')) {
+      console.warn(`  (${lang} 還有 ${missing.length} 個 key 沒翻，本機先用繁中)`);
+      for (const key of missing) STRINGS[lang][key] = STRINGS[DEFAULT_LANG][key];
+    } else if (missing.length) throw new Error(`${lang} 少了這些 key：${missing.join(', ')}`);
     if (extra.length) throw new Error(`${lang} 多了 ${DEFAULT_LANG} 沒有的 key：${extra.join(', ')}`);
   }
 }

@@ -128,6 +128,7 @@ export default {
   gameHow_seconds: '3 rounds, each with a longer time to hit. Count in your head and press stop. The closer you are, the more points. You only see the clock for the first 3 seconds.',
   gameHow_chicken: '3 rounds: sparkler, firecrackers, TNT. Hold the button — it can blow at any moment. The longer you last, the more points. Get blown up and you score 0.',
   gameHow_minority: 'Two options, and only the less popular one scores. Guess what everyone will pick, then pick the other! 3 questions.',
+  gameHow_draw: 'Pick one of five cards to get a number from 1 to 999. The bigger the number, the more points. Pure luck!',
   gameHow_tug: 'The room splits into red and blue. Tap like crazy to pull the rope your way. The winning team gets a bonus, and more taps mean more points for you.',
   gameHow_relay: 'Each team has one light that hops between teammates’ phones. When it reaches you, tap right away. The fastest team scores the most, and quick taps earn you extra.',
   relayDoneIn: 'Done in {s} s',

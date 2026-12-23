@@ -128,6 +128,7 @@ export default {
   gameHow_seconds: '3 rondas, cada una con un tiempo más largo. Cuenta mentalmente y pulsa parar: cuanto más cerca, más puntos. El reloj solo se ve los 3 primeros segundos.',
   gameHow_chicken: '3 rondas: bengala, petardos, TNT. Mantén pulsado el botón, puede explotar en cualquier momento. Cuanto más aguantes, más puntos. Si te explota, 0.',
   gameHow_minority: 'Dos opciones y solo puntúa la menos elegida. Piensa qué van a elegir los demás y elige lo contrario. 3 preguntas.',
+  gameHow_draw: 'Elige una de cinco cartas y descubre un número del 1 al 999. Cuanto más alto, más puntos. ¡Pura suerte!',
   gameHow_tug: 'La sala se divide en rojos y azules. Pulsa sin parar para tirar de la cuerda. El equipo ganador tiene puntos extra y, cuanto más pulses, más sumas.',
   gameHow_relay: 'Cada equipo tiene una luz que salta de móvil en móvil. Cuando se encienda el tuyo, pulsa enseguida. El equipo más rápido se lleva más puntos y tu rapidez también suma.',
   relayDoneIn: 'Terminado en {s} s',

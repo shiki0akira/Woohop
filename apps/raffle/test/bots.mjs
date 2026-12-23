@@ -36,9 +36,18 @@ async function playMini(ev, you, id, i, send, now) {
     if (!oops) go({ v: Math.round(ms) });
   }
   if (ev.stage !== 'play') return;
+  if (ev.type === 'draw') {
+    await wait(1500, 6000);
+    go({ v: 1 });
+  }
   if (ev.type === 'tap') {
-    await wait(9500, 10000);
-    go({ v: 30 + Math.floor(Math.random() * 60) });
+    let v = 0;
+    for (const end = Date.now() + 9400; Date.now() < end; await wait(300, 420)) {
+      const n = 1 + Math.floor(Math.random() * 3);
+      v += n;
+      go({ n }); // 途中：大螢幕跳 +1
+    }
+    go({ v });
   }
   if (ev.type === 'minority') {
     await wait(1500, 6000);

@@ -73,6 +73,10 @@
 .mg-target { width: min(60%, 620px); height: 36vh; border: 5px solid var(--mg-line); border-radius: 32px; box-shadow: 0 10px 0 var(--mg-line); animation: mg-pop .5s cubic-bezier(.2, 1.6, .4, 1); }
 .mg-icon, .mg-bomb { font-size: clamp(90px, 18vh, 170px); line-height: 1.2; }
 .g-tap .mg-icon { animation: mg-tap .3s ease-in-out infinite alternate; }
+.mg-pluses { position: fixed; inset: 0; pointer-events: none; }
+.mg-hit { position: absolute; margin: -.6em 0 0 -.8em; font: 700 clamp(30px, 7.5vh, 76px)/1.2 Fredoka, system-ui, sans-serif; color: var(--plus); -webkit-text-stroke: .16em #22222c; paint-order: stroke fill; animation: mg-hit .9s cubic-bezier(.2, 1.5, .4, 1) both; }
+.mg-hit.c0 { --plus: #ffd23f; } .mg-hit.c1 { --plus: #ff8a7a; } .mg-hit.c2 { --plus: #8fc1ff; } .mg-hit.c3 { --plus: #8fe0a8; } .mg-hit.c4 { --plus: #fff; }
+@keyframes mg-hit { 0% { opacity: 0; transform: scale(.3) rotate(-8deg); } 25% { opacity: 1; transform: scale(1.1) rotate(4deg); } 60% { opacity: 1; transform: translateY(-2vh); } 100% { opacity: 0; transform: translateY(-7vh); } }
 .mg-bomb.is-lit { animation: mg-shake .25s linear infinite; }
 /* 搶快按：賽車起跑燈。大螢幕是燈架，手機是同一個燈架做成的按鈕 */
 .mg-race { --lamp: min(15vh, 9vw); box-sizing: border-box; padding: calc(var(--lamp) * .2); border: 4px solid #22222c; border-radius: 28px; background: #34343f; box-shadow: 0 8px 0 #22222c; }
@@ -152,7 +156,7 @@
 .is-joker .mg-pick { min-height: 124px; padding-top: 18px; font-size: 48px; color: var(--mg-red); background: linear-gradient(var(--mg-red) 0 16px, #22222c 16px 18px, #fff8f0 18px); }
 .mg-picks.is-joker.is-two { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px 10px; }
 .is-joker.is-two .mg-pick { grid-column: span 2; }
-.is-joker.is-two .mg-pick:nth-child(4) { grid-column: 2 / span 2; }
+.is-joker.is-two .mg-pick:nth-child(4):nth-last-child(2) { grid-column: 2 / span 2; }
 .is-spot .mg-pick { background: #fff; min-height: 116px; display: grid; place-items: center; }
 .is-spot .mg-pick .mg-stk { width: 92px; height: 92px; }
 .mg-big { width: 100%; min-height: 72px; background: var(--yellow-face); color: #22222c; font-size: 26px; font-weight: 900; font-family: inherit; }
@@ -311,6 +315,8 @@
 .st .mg-stk { filter: none; }
 .st-t { font-family: Fredoka, 'Noto Sans TC', system-ui, sans-serif; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
 .st [class^='st-'] { transform-box: fill-box; transform-origin: center; animation-timing-function: steps(1); animation-iteration-count: infinite; animation-duration: 2.4s; }
+.st .st-rollin { animation: st-rollin .7s steps(1) both; }
+@keyframes st-rollin { 0% { transform: translateX(-170px) rotate(-200deg); } 20% { transform: translateX(-110px) rotate(-130deg); } 40% { transform: translateX(-55px) rotate(-60deg); } 60% { transform: translateX(8px) rotate(12deg); } 80% { transform: translateX(-3px) rotate(-5deg); } 100% { transform: none; } }
 .st .st-in { animation: st-in .45s steps(1) both; }
 @keyframes st-in { 0% { opacity: 0; transform: scale(.2) rotate(-14deg); } 25% { opacity: 1; transform: scale(.7) rotate(8deg); } 50% { transform: scale(1.18) rotate(-5deg); } 75% { transform: scale(.94) rotate(2deg); } 100% { opacity: 1; transform: none; } }
 .st .st-wob { animation-name: st-wob; animation-duration: .72s; }
