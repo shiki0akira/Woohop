@@ -7,6 +7,11 @@
  * 格子狀態：0 沒蓋、1 蓋了、-1 被炸彈炸掉（不能再用號碼蓋，只能靠送的格子補回來）
  */
 
+// 小遊戲的規則在共用的 apps/minis（摸彩券作戰也用同一份），這裡只決定賓果用哪幾個
+import { shuffle } from '../../minis/rules.js';
+
+export { shuffle, mathQuestion, rankMini, miniFits } from '../../minis/rules.js';
+
 export const NUMBERS = 75;
 export const SIZE = 5;
 export const MIN_PLAYERS = 2;
@@ -21,9 +26,6 @@ export function nextSpecialGap(rand = Math.random) {
 export const WIN_RATIO = 1 / 8; // 小遊戲贏家：人數的 1/8（模擬過：30 人局約 8 分鐘出第一個連線）
 
 export const MINIS = ['tap', 'react', 'seconds', 'minority', 'draw', 'chicken', 'math', 'tug'];
-// 人太少玩不起來的小遊戲：拔河要分兩隊、每隊 3 人；少數決只剩 2 人一定是 1 比 1 或沒有少數（老闆 12/19）
-export const MINI_MIN = { tug: 6, minority: 3 };
-export const miniFits = (type, count) => count >= (MINI_MIN[type] || 0);
 // 同時連線的對決：要排得出完整名次、兩個人也能玩（少數決、拔河不行）
 export const DUEL_MINIS = ['tap', 'react', 'seconds', 'draw', 'chicken', 'math'];
 // 加碼球 12/09 拿掉（老闆：不要設加碼）；救援球、聽牌炸彈 12/09 加入
@@ -51,15 +53,6 @@ export const LINES = (() => {
   lines.push([0, 6, 12, 18, 24], [4, 8, 12, 16, 20]);
   return lines;
 })();
-
-export function shuffle(list, rand = Math.random) {
-  const a = list.slice();
-  for (let i = a.length - 1; i > 0; i -= 1) {
-    const j = Math.floor(rand() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
-}
 
 export function cleanMaxPlayers(value) {
   const n = Number(value);
@@ -227,71 +220,4 @@ export function needDuel(slots, k, m) {
   const tiers = new Set();
   for (let i = k; i < k + m; i += 1) tiers.add(i < slots.length ? slots[i] : -1);
   return tiers.size > 1;
-}
-
-/* ---------- 小遊戲：算名次 ---------- */
-
-// 數學題：加法或九九乘法，四個選項（答案＋三個接近的錯答案）
-export function mathQuestion(rand = Math.random) {
-  const mul = rand() < 0.5;
-  const a = mul ? 2 + Math.floor(rand() * 8) : 6 + Math.floor(rand() * 44);
-  const b = mul ? 2 + Math.floor(rand() * 8) : 6 + Math.floor(rand() * 44);
-  const answer = mul ? a * b : a + b;
-  const wrong = new Set();
-  const deltas = shuffle(mul ? [-a, a, -b, b, -1, 1, 2, -2, 10, -10] : [-10, 10, -1, 1, -2, 2, 9, -9, 11, -11], rand);
-  for (const d of deltas) {
-    if (wrong.size === 3) break;
-    if (answer + d > 0 && answer + d !== answer) wrong.add(answer + d);
-  }
-  const options = shuffle([answer, ...wrong], rand);
-  return { a, b, op: mul ? '×' : '+', options, answer: options.indexOf(answer) };
-}
-
-/*
- * 每個小遊戲交上來的成績（scores[id]）怎麼排名次，回傳 { ranking: [id…], out: [id…] }。
- * 沒成績、出局的人排在 out（不會贏）。同分隨機（rand 先洗一次再穩定排序）
- */
-export function rankMini(game, players, scores, extra = {}, rand = Math.random) {
-  const ids = shuffle(players, rand);
-  const has = (id) => scores[id] !== undefined && scores[id] !== null;
-  const sortBy = (list, key) => list.slice().sort((x, y) => key(x) - key(y));
-  let ranking = [];
-  switch (game) {
-    case 'tap': // 點最多下
-      ranking = sortBy(ids.filter((id) => has(id) && scores[id] > 0), (id) => -scores[id]);
-      break;
-    case 'react': // 最快（ms），太早按是 -1 出局
-      ranking = sortBy(ids.filter((id) => has(id) && scores[id] >= 0), (id) => scores[id]);
-      break;
-    case 'seconds': // 最接近 10 秒
-      ranking = sortBy(ids.filter((id) => has(id) && scores[id] > 0), (id) => Math.abs(scores[id] - 10000));
-      break;
-    case 'draw': // 抽到的數字最大（沒按的人結束時系統幫抽，所以人人都有）
-      ranking = sortBy(ids.filter(has), (id) => -scores[id]);
-      break;
-    case 'chicken': // 爆炸前最後放開的；沒放開（被炸）或一開始沒按住是出局
-      ranking = sortBy(ids.filter((id) => has(id) && scores[id] >= 0 && scores[id] < extra.fuse), (id) => -scores[id]);
-      break;
-    case 'math': // 答對的照快慢；scores[id] = { pick, ms }
-      ranking = sortBy(ids.filter((id) => has(id) && scores[id].pick === extra.answer), (id) => scores[id].ms);
-      break;
-    case 'minority': { // 選少數那邊的人（一樣多就兩邊都算），順序隨機
-      const a = ids.filter((id) => scores[id] === 0);
-      const b = ids.filter((id) => scores[id] === 1);
-      // 一樣多就隨機挑一邊（老闆 12/09）；有一邊沒人選就沒有人贏（老闆 12/10）
-      const side = !a.length || !b.length ? [] : a.length < b.length ? a : b.length < a.length ? b : rand() < 0.5 ? a : b;
-      ranking = shuffle(side, rand);
-      break;
-    }
-    case 'tug': { // 贏的那隊，隊上照自己點的次數排
-      const team = extra.teams || {};
-      const sum = (t) => ids.filter((id) => team[id] === t).reduce((s, id) => s + (scores[id] || 0), 0);
-      const win = sum(0) === sum(1) ? (rand() < 0.5 ? 0 : 1) : sum(0) > sum(1) ? 0 : 1;
-      ranking = sortBy(ids.filter((id) => team[id] === win), (id) => -(scores[id] || 0));
-      break;
-    }
-    default:
-      ranking = [];
-  }
-  return { ranking, out: ids.filter((id) => !ranking.includes(id)) };
 }

@@ -13,6 +13,15 @@ import ja from './locales/ja.js';
 import ko from './locales/ko.js';
 import es from './locales/es.js';
 import zhCN from './locales/zh-CN.js';
+// 共用小遊戲（apps/minis，摸彩券作戰也用同一份）的文案
+import miniZhTW from '../../minis/locales/zh-TW.js';
+import miniEn from '../../minis/locales/en.js';
+import miniDe from '../../minis/locales/de.js';
+import miniFr from '../../minis/locales/fr.js';
+import miniJa from '../../minis/locales/ja.js';
+import miniKo from '../../minis/locales/ko.js';
+import miniEs from '../../minis/locales/es.js';
+import miniZhCN from '../../minis/locales/zh-CN.js';
 
 export const LANGS = ['zh-TW', 'en', 'de', 'fr', 'ja', 'ko', 'es', 'zh-CN'];
 export const DEFAULT_LANG = 'zh-TW';
@@ -36,4 +45,13 @@ export const WORKER_ORIGIN = 'https://woohop-yearend.shiki0akira.workers.dev';
 export const BASE_PATH = '/yearend/bingo';
 export const PROJECT_ID = 'yearend-bingo';
 
-export const STRINGS = { 'zh-TW': zhTW, en, de, fr, ja, ko, es, 'zh-CN': zhCN };
+export const STRINGS = {
+  'zh-TW': { ...miniZhTW, ...zhTW },
+  en: { ...miniEn, ...en },
+  de: { ...miniDe, ...de },
+  fr: { ...miniFr, ...fr },
+  ja: { ...miniJa, ...ja },
+  ko: { ...miniKo, ...ko },
+  es: { ...miniEs, ...es },
+  'zh-CN': { ...miniZhCN, ...zhCN },
+};

@@ -35,7 +35,10 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
 const outBase = join(dist, BASE_PATH.replace(/^\//, ''));
 const siteAssets = join(root, '..', 'homepage', 'assets');
-const MINI_ICON = { tap: '👆', react: '⚡', seconds: '⏱️', minority: '🙋', draw: '🎲', chicken: '💣', math: '🧮', tug: '🪢' }; // 跟 app.js 的 MINI_ICON 一樣
+// 共用小遊戲的畫面（摸彩券作戰也用同一份），一起放進 woohop/。圖示直接從那份拿，不用抄第二次
+const minisDir = join(root, '..', 'minis');
+const MINI_FILES = ['minis.css', 'minis.js'];
+const MINI_ICON = miniIcons(await readFile(join(minisDir, 'minis.js'), 'utf8'));
 const SITE_ASSET_FILES = ['woohop.css', 'site.css', 'game.css', 'party-screen.css', 'woohop-art.js', 'site.js', 'game.js', 'party-screen.js'];
 
 // 這幾個 token 是直接塞 HTML / JSON，不做跳脫；其餘一律當純文字處理
@@ -54,6 +57,7 @@ const RAW_TOKENS = new Set([
   'rulesPrizeList',
   'hreflang',
   'stringsJson',
+  'minisJson',
   'avatarsJson',
   'langOptions',
 ]);
@@ -78,6 +82,7 @@ async function main() {
     .update(await readFile(join(root, 'app', 'app.css')))
     .update(await readFile(join(root, 'app', 'header.js')))
     .update((await Promise.all(SITE_ASSET_FILES.map((f) => readFile(join(siteAssets, f))))).join(''))
+    .update((await Promise.all(MINI_FILES.map((f) => readFile(join(minisDir, f))))).join(''))
     .digest('hex')
     .slice(0, 8);
 
@@ -108,6 +113,7 @@ async function main() {
   await cp(join(root, 'app', 'app.css'), join(outBase, 'app.css'));
   await mkdir(join(outBase, 'woohop'), { recursive: true });
   for (const f of SITE_ASSET_FILES) await cp(join(siteAssets, f), join(outBase, 'woohop', f));
+  for (const f of MINI_FILES) await cp(join(minisDir, f), join(outBase, 'woohop', f));
 
   // QR 產生器整包放進來，不走 CDN：多一個網路請求、多一個第三方故障點都不值得
   await mkdir(join(outBase, 'vendor'), { recursive: true });
@@ -132,6 +138,12 @@ async function cleanDist() {
     if (error.code !== 'EBUSY' && error.code !== 'EPERM') throw error;
     console.warn('  (dist 正在被使用，改成直接覆寫，沒有清掉舊檔)');
   }
+}
+
+function miniIcons(source) {
+  const window = {};
+  new Function('window', source)(window);
+  return window.WoohopMinis.ICON;
 }
 
 function readPartial(name) {
@@ -215,6 +227,7 @@ function tokensFor(lang, page, assetVersion) {
     canonical: ORIGIN + pagePath(lang, page),
     hreflang: hreflangTags(page),
     stringsJson: toScriptJson(strings),
+    minisJson: toScriptJson(MINIS),
     // 頭像跟語言無關，各語言的頁面內嵌同一份。整包約 6KB，
     // 比讓 10 個圖示各發一次請求划算，而且名單與排名榜會重複用上幾十次
     avatarsJson: toScriptJson(AVATARS),

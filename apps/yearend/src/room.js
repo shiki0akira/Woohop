@@ -18,27 +18,20 @@
 import {
   NUMBERS, MIN_PLAYERS, MINI_EVERY, nextSpecialGap, MINIS, miniFits, DUEL_MINIS, SPECIALS,
   shuffle, reshuffleCard, cleanMaxPlayers, cleanText, makeCard, hasLine, isNear, markedCount, lineCount, bestPick, canStamp,
-  winnersFor, cleanSettings, rescueTargets, nearBombCell, prizeSlots, needDuel, mathQuestion, rankMini,
+  winnersFor, cleanSettings, rescueTargets, nearBombCell, prizeSlots, needDuel,
 } from './game.js';
+// 小遊戲怎麼玩、怎麼收成績（各階段幾秒也在那裡）
+import { newMini, advanceMini, submitMini, miniAllIn, rankOf, miniPublic, miniYou } from '../../minis/rules.js';
 
 const IDLE_MS = 3 * 60 * 60 * 1000; // 3 小時沒有人動作就清空房間
 const MAX_NICKNAME_LENGTH = 16;
-const SPIN_MS = 5000; // 輪盤轉出是哪個小遊戲／特殊球
 const DEAL_MS = 3500; // 搖獎機發卡
 const DRAW_MS = 1500; // 搖獎機滾一下、掉出一顆號碼球
-const READY_MS = 15000; // 小遊戲說明（老闆 12/10：7 秒太短，至少 15 秒）
-const GRACE_MS = 1500; // 時間到之後多等一下，讓手機把成績送上來
 const PICK_MS = 20000; // 幸運球自選一格（老闆 12/10：15 改 20 秒，沒選系統挑最接近連線的）
-const PLAY_MS = { tap: 10000, seconds: 20000, minority: 15000, draw: 15000, math: 10000, tug: 10000 };
-const REACT_WAIT = [2000, 5000]; // 搶快按：等多久變綠燈（隨機）
-const REACT_MS = 5000; // 變綠燈之後幾秒內要按（老闆 12/10：2.5 改 5 秒）
-const HOLD_MS = 3000; // 膽小鬼：說明完給 3 秒按住，才點引信（老闆 12/10）
-const FUSE = [5000, 12000]; // 引信多長（隨機，不公開）
 const TUG_BROADCAST_MS = 350;
 const MAX_UNDO = 40;
 const MINI_HOLD_MS = 30000; // 小遊戲結算畫面停 30 秒才自動開下一球（老闆 12/10），主持人可以先按
 const AUTO_MS = 5000; // 沒事的時候每 5 秒自動開下一球（老闆 12/10：10 改 8；12/12：8 改 5），號碼板上下一格畫倒數圈；app.js 的 AUTO_DRAW_MS 要一致
-const MAX_TAPS_PER_MSG = 40;
 
 export class YearendRoom {
   constructor(ctx, env) {
@@ -141,8 +134,6 @@ export class YearendRoom {
           return this.handlePick(room, who, msg);
         case 'mini':
           return this.handleMini(room, who, msg);
-        case 'tap':
-          return this.handleTugTap(room, who, msg);
         default:
           return this.sendError(ws, 'player_only');
       }
@@ -608,62 +599,21 @@ export class YearendRoom {
       room.game.last = { kind: 'mini', type, seq: room.seq };
       (room.game.log || (room.game.log = [])).push({ kind: 'mini', type });
     }
-    room.event = {
-      kind: 'mini', type, duel, stage: 'spin', seq: room.seq, at: Date.now() + SPIN_MS,
-      players, n: duel ? players.length : winnersFor(players.length),
-      scores: {}, extra: {}, ranking: [], out: [], winners: [],
-    };
+    room.event = newMini(type, players, {
+      rounds: 1, kind: 'mini', duel, seq: room.seq, n: duel ? players.length : winnersFor(players.length), ranking: [], out: [], winners: [],
+    });
     await this.saveRoom({ touch: true });
     this.broadcast(room);
   }
 
-  // alarm 推進小遊戲：spin → ready → play（react：wait → go；chicken：hold → fuse）→ collect → result
+  // alarm 推進小遊戲（各階段在 apps/minis/rules.js），出結果就排名次、讓贏家選格子
   async advanceMini(room) {
     const ev = room.event;
     const now = Date.now();
-    if (ev.stage === 'spin') {
-      ev.stage = 'ready';
-      ev.at = now + READY_MS;
-      if (ev.type === 'math') ev.extra.q = mathQuestion();
-      if (ev.type === 'minority') ev.extra.q = Math.floor(Math.random() * 1000);
-      if (ev.type === 'tug') ev.extra.teams = Object.fromEntries(shuffle(ev.players).map((id, i) => [id, i % 2]));
-      if (ev.type === 'draw') ev.extra.pool = shuffle(Array.from({ length: 999 }, (_, i) => i + 1));
-    } else if (ev.stage === 'ready') {
-      ev.startedAt = now;
-      if (ev.type === 'react') {
-        ev.stage = 'wait';
-        ev.at = now + REACT_WAIT[0] + Math.floor(Math.random() * (REACT_WAIT[1] - REACT_WAIT[0]));
-      } else if (ev.type === 'chicken') {
-        ev.stage = 'hold';
-        ev.at = now + HOLD_MS;
-      } else {
-        ev.stage = 'play';
-        ev.at = now + PLAY_MS[ev.type];
-      }
-    } else if (ev.stage === 'wait') {
-      ev.stage = 'go';
-      ev.at = now + REACT_MS;
-    } else if (ev.stage === 'hold') {
-      ev.stage = 'fuse';
-      ev.extra.fuse = FUSE[0] + Math.floor(Math.random() * (FUSE[1] - FUSE[0]));
-      ev.at = now + ev.extra.fuse;
-    } else if (ev.stage === 'play' || ev.stage === 'go' || ev.stage === 'fuse') {
-      if (ev.type === 'draw') {
-        ev.extra.auto = [];
-        for (const id of ev.players) if (!(id in ev.scores)) { ev.scores[id] = ev.extra.pool.pop(); ev.extra.auto.push(id); }
-      }
-      ev.stage = 'collect';
-      ev.at = now + GRACE_MS;
-    } else if (ev.stage === 'collect') {
-      const players = ev.players.filter((id) => room.players[id]);
-      const { ranking, out } = rankMini(ev.type, players, ev.scores, {
-        fuse: ev.extra.fuse, answer: ev.extra.q && ev.extra.q.answer, teams: ev.extra.teams,
-      });
-      ev.ranking = ranking;
-      ev.out = out;
-      ev.winners = ev.duel ? [] : ranking.slice(0, ev.n);
-      ev.stage = 'result';
-      ev.at = null;
+    advanceMini(ev, now);
+    if (ev.stage === 'result') {
+      Object.assign(ev, rankOf(ev, ev.players.filter((id) => room.players[id])));
+      ev.winners = ev.duel ? [] : ev.ranking.slice(0, ev.n);
       if (!ev.duel && !ev.winners.length) ev.at = now + MINI_HOLD_MS; // 沒人贏：結算停 30 秒
       // 有贏家就直接在結果這頁選格子，不用主持人再按一次（老闆 12/09）
       if (ev.winners.length) return this.startPick(room, ev, ev.winners);
@@ -672,46 +622,14 @@ export class YearendRoom {
     this.broadcast(room);
   }
 
-  // 手機交成績：tap 點幾下、react 幾毫秒（-1 太早按）、seconds 幾毫秒、minority 選 0/1、draw 按一下抽、chicken 放開的毫秒（-1 沒按住）、math { pick, ms }
   async handleMini(room, who, msg) {
     const ev = room.event;
-    if (!ev || ev.kind !== 'mini' || !ev.players.includes(who.clientId)) return;
-    const id = who.clientId;
-    const live = ['play', 'wait', 'go', 'hold', 'fuse', 'collect'].includes(ev.stage);
-    if (!live || (id in ev.scores && ev.type !== 'tap')) return;
-    const v = Number(msg.v);
-    switch (ev.type) {
-      case 'tap':
-        if (Number.isFinite(v) && v >= 0) ev.scores[id] = Math.max(ev.scores[id] || 0, Math.min(v, 300));
-        break;
-      case 'react':
-        if (ev.stage === 'wait' || v < 0) ev.scores[id] = -1; // 還沒變綠燈就按：出局
-        else if (Number.isFinite(v)) ev.scores[id] = Math.max(0, Math.min(v, 9999));
-        break;
-      case 'seconds':
-        if (Number.isFinite(v) && v > 0) ev.scores[id] = Math.min(v, 60000);
-        break;
-      case 'minority':
-        if (v === 0 || v === 1) ev.scores[id] = v;
-        break;
-      case 'draw':
-        if (ev.stage === 'play') ev.scores[id] = ev.extra.pool.pop();
-        break;
-      case 'chicken':
-        // 按住之前就放開（或沒按）是 -1；引信開始之後放開，送引信開始後幾毫秒
-        ev.scores[id] = ev.stage === 'hold' || !Number.isFinite(v) || v < 0 ? -1 : Math.min(v, 60000);
-        break;
-      case 'math': {
-        const pick = Number(msg.pick);
-        if (Number.isInteger(pick) && pick >= 0 && pick < 4) ev.scores[id] = { pick, ms: Math.max(0, Math.min(Number(msg.ms) || 9999, 60000)) };
-        break;
-      }
-      default:
-        return;
-    }
+    if (!ev || ev.kind !== 'mini') return;
+    const got = submitMini(ev, who.clientId, msg);
+    if (!got) return;
+    if (got === 'live') return this.saveSoon();
     // 交了就不能改的遊戲：大家都交了就直接看結果，不用等倒數（老闆 12/09）
-    const ONE_SHOT = ['react', 'seconds', 'minority', 'draw', 'math', 'chicken'];
-    if (ONE_SHOT.includes(ev.type) && ev.stage !== 'collect' && ev.players.filter((p) => room.players[p]).every((p) => p in ev.scores)) {
+    if (miniAllIn(ev, Object.keys(room.players))) {
       ev.stage = 'collect';
       return this.advanceMini(room);
     }
@@ -720,11 +638,7 @@ export class YearendRoom {
   }
 
   // 拔河：一直有人點，不能每下都廣播，存著、每 350ms 廣播一次
-  async handleTugTap(room, who, msg) {
-    const ev = room.event;
-    if (!ev || ev.type !== 'tug' || ev.stage !== 'play' || !ev.players.includes(who.clientId)) return;
-    const n = Math.max(0, Math.min(Number(msg.n) | 0, MAX_TAPS_PER_MSG));
-    ev.scores[who.clientId] = (ev.scores[who.clientId] || 0) + n;
+  saveSoon() {
     if (this.tugTimer) return;
     this.tugTimer = setTimeout(async () => {
       this.tugTimer = null;
@@ -959,23 +873,12 @@ function publicState(room, online) {
     e.picked = Object.keys(ev.picked);
   }
   if (ev.kind === 'mini') {
-    e.players = ev.players;
-    e.n = ev.n;
-    e.submitted = Object.keys(ev.scores).length;
-    if (ev.type === 'minority') e.q = ev.extra.q;
-    if (ev.type === 'math' && ev.extra.q) e.q = { a: ev.extra.q.a, b: ev.extra.q.b, op: ev.extra.q.op, options: ev.extra.q.options };
-    if (ev.type === 'tug') {
-      e.teams = ev.extra.teams;
-      e.tug = [0, 1].map((t) => ev.players.filter((id) => ev.extra.teams && ev.extra.teams[id] === t).reduce((s, id) => s + (ev.scores[id] || 0), 0));
-    }
+    Object.assign(e, miniPublic(ev, now), { n: ev.n });
     // 結果（含直接選格子那段）：贏家在最上面，其他人的成績也列出來（老闆 12/09）
     if (ev.stage === 'result' || ev.stage === 'pick' || ev.stage === 'done') {
       e.ranking = ev.ranking.map((id) => ({ id, score: ev.scores[id] }));
       e.out = ev.out.map((id) => ({ id, score: ev.scores[id] ?? null }));
       e.winners = ev.winners;
-      if (ev.type === 'math') e.q.answer = ev.extra.q.answer;
-      if (ev.type === 'chicken') e.fuse = ev.extra.fuse;
-      if (ev.type === 'minority') e.votes = [0, 1].map((v) => Object.values(ev.scores).filter((x) => x === v).length);
     }
   }
   state.event = e;
@@ -997,9 +900,7 @@ function privateState(room, id) {
     lines: lineCount(card.marks),
     claimed: g.claims.includes(id),
   };
-  if (ev && ev.kind === 'mini' && ev.players.includes(id)) {
-    you.mini = { in: true, score: ev.scores[id] ?? null, team: ev.extra.teams ? ev.extra.teams[id] : null, auto: !!(ev.extra.auto && ev.extra.auto.includes(id)) };
-  }
+  if (ev && ev.kind === 'mini') you.mini = miniYou(ev, id);
   if (ev && ev.stage === 'pick') you.pick = ev.pickers.includes(id) ? (id in ev.picked ? 'done' : 'todo') : null;
   return you;
 }

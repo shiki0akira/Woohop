@@ -22,12 +22,14 @@
           <h2>{{createHeading}}</h2>
           <p class="hint create-desc">{{createDesc}}</p>
           <span class="field-label" id="max-players-label">{{maxPlayersLabel}}</span>
+          <div class="max-row">
           <div class="stepper" id="max-stepper" role="group" aria-labelledby="max-players-label">
             <button type="button" data-step="-5" aria-label="−">−</button><output id="max-players-out" aria-live="polite">30</output><button type="button" data-step="5" aria-label="+">+</button>
           </div>
-          <p class="hint">{{maxPlayersHint}}</p>
           <!-- 調到上限才出現：看有沒有人因為人數來問（尾牙付費驗證，老闆 12/14）；開新分頁，設到一半的獎品不會不見 -->
           <p class="hint" id="over-max" hidden>{{overMaxText}} <a class="link" id="over-max-link" href="/{{lang}}/about/?type=other&amp;from=/yearend/bingo/over-max#contact" target="_blank" rel="noopener">{{overMaxLink}}</a></p>
+          </div>
+          <p class="hint">{{maxPlayersHint}}</p>
           <!-- 玩法、連線條數、獎品：開房前就設（老闆 12/09：電腦開房會直接變大螢幕，進去才設會不知道可以改；大螢幕上的齒輪還能再改） -->
           <span class="field-label">{{modeLabel}}</span>
           <div class="seg seg-2" id="create-mode" role="radiogroup" aria-label="{{modeLabel}}">
@@ -248,10 +250,12 @@
         page: '',
         siteOrigin: '{{siteOrigin}}',
         workerOrigin: '{{workerOrigin}}',
+        minis: {{minisJson}},
       };
     </script>
     <script src="{{base}}/header.js?v={{assetVersion}}"></script>
     <script src="{{base}}/woohop/party-screen.js?v={{assetVersion}}"></script>
+    <script src="{{base}}/woohop/minis.js?v={{assetVersion}}"></script>
     <script src="{{base}}/app.js?v={{assetVersion}}"></script>
   </body>
 </html>

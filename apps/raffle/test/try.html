@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+  <!-- 小遊戲試玩頁：只有本機 npm run dev / dev:lan 會產生，不會部署。左邊點一個，右邊大螢幕和手機並排，電腦玩家自動加入 -->
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>摸彩券作戰：小遊戲試玩</title>
+    <link rel="stylesheet" href="../woohop/woohop.css" />
+    <style>
+      body { margin: 0; height: 100vh; overflow: hidden; display: grid; grid-template-columns: 210px 1fr auto; gap: 16px; padding: 16px; box-sizing: border-box; background: var(--bg); color: var(--ink); }
+      nav { display: grid; align-content: start; gap: 7px; overflow: auto; padding: 0 4px 8px 0; }
+      h1 { margin: 0 0 4px; font-size: 20px; }
+      h2 { margin: 6px 0 0; font-size: 14px; color: var(--muted); }
+      nav button { padding: 5px 10px; font-size: 15px; text-align: left; font-family: inherit; font-weight: 800; color: var(--ink); background: var(--surface); border: 2px solid var(--edge-n); border-radius: 12px; box-shadow: 0 4px 0 var(--edge-n); cursor: pointer; }
+      nav button.on { background: #ffc628; color: #22222c; border-color: #22222c; box-shadow: 0 4px 0 #22222c; }
+      select { font: inherit; padding: 8px; border-radius: 10px; }
+      p { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.6; }
+      .frame { position: relative; overflow: hidden; border: 3px solid #22222c; border-radius: 18px; background: #fde2d2; align-self: start; }
+      iframe { position: absolute; left: 0; top: 0; border: 0; transform-origin: 0 0; }
+      #tip { align-self: center; justify-self: center; font-size: 18px; }
+      @media (max-width: 800px) { body { display: block; height: auto; overflow: auto; } .frame { margin-top: 16px; } }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <h1>小遊戲試玩</h1>
+      <h2>小遊戲</h2>
+      <div id="games" style="display: contents"></div>
+      <h2>流程</h2>
+      <button data-run='{"count":0}'>🎟️ 單純抽獎</button>
+      <button data-run='{"count":1,"pick":["react"],"ending":"podium"}'>🏆 直接看照名次頒獎</button>
+      <button data-run='{"count":3}'>▶️ 整場玩一遍（3 個小遊戲）</button>
+      <button data-run='{"count":3,"ending":"podium"}'>🏆 整場＋照名次頒獎</button>
+      <button data-run='{"count":99}'>⏩ 12 個全部玩完</button>
+      <h2>電腦玩家</h2>
+      <select id="bots"><option value="3">3 人</option><option value="9" selected>9 人</option><option value="20">20 人</option><option value="39">39 人</option></select>
+      <p>點一個就開新房間，再按大螢幕右下角「開始遊戲」。真手機也可以掃大螢幕的 QR code 一起玩。</p>
+    </nav>
+    <p id="tip">← 選一個小遊戲開始</p>
+    <div class="frame" id="screen" hidden></div>
+    <div class="frame" id="phone" hidden></div>
+    <script type="module">
+      import { startBots } from './bots.js';
+      const GAMES = /*GAMES*/[];
+      const BASE = '/yearend/raffle';
+      const $ = (id) => document.getElementById(id);
+      let stop = null;
+
+      for (const g of GAMES) {
+        const b = document.createElement('button');
+        b.textContent = `${g.icon} ${g.name}`;
+        b.dataset.run = JSON.stringify({ count: 1, pick: [g.id] });
+        $('games').append(b);
+      }
+
+      document.querySelector('nav').addEventListener('click', async (e) => {
+        const b = e.target.closest('button');
+        if (!b) return;
+        document.querySelectorAll('nav button').forEach((x) => x.classList.toggle('on', x === b));
+        if (stop) stop();
+        // 跟 app.js 同一個身分，大螢幕那格才會被認成主持人
+        let id = localStorage.getItem('woohop-raffle-client');
+        if (!id) localStorage.setItem('woohop-raffle-client', (id = `try-${Date.now()}-${Math.random().toString(36).slice(2)}`));
+        const res = await fetch(`${BASE}/api/rooms`, {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ hostId: `${id}-screen`, lang: 'zh-TW', maxPlayers: 40, ...JSON.parse(b.dataset.run) }),
+        });
+        const { code } = await res.json();
+        localStorage.setItem(`woohop-raffle-room-${code}`, '我');
+        $('tip').hidden = true;
+        show('screen', `${BASE}/zh-TW/?room=${code}&screen=1`);
+        show('phone', `${BASE}/zh-TW/?room=${code}`);
+        stop = startBots(location.origin, code, Number($('bots').value));
+        fit();
+      });
+
+      function show(where, src) {
+        const f = document.createElement('iframe');
+        f.allow = 'camera; autoplay; screen-wake-lock';
+        f.src = src;
+        $(where).hidden = false;
+        $(where).replaceChildren(f);
+      }
+
+      // 兩格都用真實尺寸畫（大螢幕 1280×720、手機 390×760）再縮放，看到的比例才跟實際一樣
+      function fit() {
+        const narrow = innerWidth <= 800;
+        const ph = Math.min(1, (innerHeight - 40) / 760);
+        size('phone', 390, 760, narrow ? Math.min(1, (innerWidth - 40) / 390) : ph);
+        const room = narrow ? innerWidth - 40 : innerWidth - 210 - 390 * ph - 80;
+        size('screen', 1280, 720, Math.min(room / 1280, (innerHeight - 40) / 720));
+      }
+      function size(where, w, h, k) {
+        const box = $(where);
+        box.style.width = `${w * k}px`;
+        box.style.height = `${h * k}px`;
+        const f = box.firstChild;
+        if (f) Object.assign(f.style, { width: `${w}px`, height: `${h}px`, transform: `scale(${k})` });
+      }
+      addEventListener('resize', fit);
+    </script>
+  </body>
+</html>

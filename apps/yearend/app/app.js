@@ -28,7 +28,7 @@
   var SPECIAL_TYPES = ['lucky', 'shuffle', 'swap', 'boss', 'rescue', 'nearbomb'];
   // 特殊球用顏色分（老闆 12/09：一般號碼球都是白的，特殊球不用 emoji），球上寫短名稱
   var BALL_COLOR = { lucky: '#ffc628', shuffle: '#e2483d', bomb: '#e2483d', swap: '#5b8def', boss: '#8b6cf0', rescue: '#2fb36b', nearbomb: '#22222c', mini: '#ee7b6a' };
-  var MINI_ICON = { tap: '👆', react: '⚡', seconds: '⏱️', minority: '🙋', draw: '🎲', chicken: '💣', math: '🧮', tug: '🪢' };
+  var MINIS = window.YEAREND.minis; // 賓果用的小遊戲；畫面和圖示在共用的 woohop/minis.js（apps/minis）
 
   var socket = null;
   var reconnectTimer = null;
@@ -51,7 +51,6 @@
   var prizeTyping = false;
   var prizeKey = ''; // 獎項編輯器畫過的樣子（有人在打字就不重畫）
   var lastBallSeq = 0;
-  var mini = freshMini(); // 這支手機在這場小遊戲的狀態
   var spinTimer = null;
   var PRIZES_KEY = 'woohop-yearend-prizes'; // 開房前設的獎品，下次開房沿用
   var createPrizes = null;
@@ -60,10 +59,6 @@
   var slSeen = {}; // 大廳看過的人（新加入的才跳出來）
 
   var el = {};
-
-  function freshMini() {
-    return { key: '', taps: 0, sent: false, startedAt: 0, goAt: 0, holding: false, fuseAt: 0, released: false, tugBuf: 0, result: null };
-  }
 
   function init() {
     cacheElements();
@@ -677,35 +672,21 @@
     var ev = state.event;
     if (me && me.host) ballSound(prev, ev);
     if (!ev) return;
-    // 新的一場（或退回重來）：手機狀態歸零，不然上一場「已送出」會讓按鈕按了沒反應
-    var mk = ev.seq + '|' + ev.type;
-    if (ev.kind === 'mini' && (mini.key !== mk || ev.stage === 'spin' || ev.stage === 'ready' && prev && prev.event && prev.event.stage !== 'ready')) {
-      mini = freshMini();
-      mini.key = mk;
-    }
-    if (me && me.host) chickenSound(prev, ev);
-    // 炸彈爆了還按著：被炸到，最輸（老闆 12/10）——送一個超過引信的時間，伺服器判成被炸出局
-    if (me && !me.host && ev.kind === 'mini' && ev.type === 'chicken' && ev.stage !== 'fuse' && mini.holding && prev && prev.event && prev.event.stage === 'fuse') {
-      mini.holding = false;
-      mini.result = 60000;
-      sendMini(60000);
-    }
-    if (me && !me.host) {
-      if (ev.kind === 'mini' && (ev.stage === 'play' || ev.stage === 'go' || ev.stage === 'hold') && navigator.vibrate) navigator.vibrate(60);
-      if (ev.stage === 'pick' && you && you.pick === 'todo' && navigator.vibrate) navigator.vibrate([60, 40, 60]);
-    }
-    if (ev.kind === 'mini') {
-      if (ev.stage === 'go') mini.goAt = performance.now();
-      if (ev.stage === 'play') mini.startedAt = performance.now();
-      if (ev.stage === 'fuse') {
-        mini.fuseAt = performance.now();
-        // 引信開始時沒按住：出局
-        if (me && !me.host && you && you.mini && !mini.holding && !mini.sent) sendMini(-1);
-      }
-      // 時間到了還沒交（狂點、拔河剩下的）：補交
-      if (ev.stage === 'collect') flushMini();
-    }
+    if (ev.kind === 'mini') minis.onStage(prev && prev.event && prev.event.kind === 'mini' ? prev.event : null, ev);
+    if (me && !me.host && ev.stage === 'pick' && you && you.pick === 'todo' && navigator.vibrate) navigator.vibrate([60, 40, 60]);
   }
+
+  // 小遊戲進行中的畫面（大螢幕＋手機）：共用的那一份，摸彩券作戰也用。輪盤、說明、結果、選格子留在這裡
+  var minis = window.WoohopMinis({
+    T: T, node: node, who: who, countdown: countdownNode, send: send, render: render, showTitle: false,
+    sound: { sfx: sfx, tone: tone, noise: noise, kick: kick },
+    state: function () {
+      var ev = lastState && lastState.event;
+      return { ev: ev && ev.kind === 'mini' ? ev : null, you: you && you.mini, meId: me && me.id, host: !!(me && me.host), deadline: deadline };
+    },
+  });
+  // 拉霸要量高度，不縮
+  minis.autoFit(document.getElementById('event'), function () { return !!document.querySelector('#event .slot'); });
 
   /* ---------- 房間畫面 ---------- */
 
@@ -1133,8 +1114,12 @@
       box.removeAttribute('data-key');
       return;
     }
-    var key = ev.seq + '|' + ev.stage + '|' + (ev.submitted || 0) + '|' + (ev.picked ? ev.picked.length : 0) + '|' + (ev.tug ? ev.tug.join(',') : '') + '|' + mvKey(ev);
-    if (box.getAttribute('data-key') === key) return;
+    var playing = ev.kind === 'mini' && minis.isPlaying(ev);
+    var key = playing ? minis.hostKey(ev) : ev.seq + '|' + ev.stage + '|' + (ev.picked ? ev.picked.length : 0) + '|' + mvKey(ev);
+    if (box.getAttribute('data-key') === key) {
+      if (playing) minis.hostUpdate(box, ev);
+      return;
+    }
     box.setAttribute('data-key', key);
     box.replaceChildren();
     box.className = 'ye-event ev-' + ev.kind + ' st-' + ev.stage + (ev.type ? ' t-' + ev.type : '');
@@ -1188,9 +1173,9 @@
     // 第 1 頁只介紹小遊戲（連幾條線在發卡那頁講，特殊球在第 2 頁講，老闆 12/09）
     box.append(node('p', 'ev-chip', T.rulesMiniChip), specialBall('mini', 'is-sm'), node('h2', 'ev-title', T.rulesTitle), node('p', 'ev-desc', T.rulesMini));
     var games = node('ul', 'ev-minis');
-    Object.keys(MINI_ICON).forEach(function (type, i) {
+    MINIS.forEach(function (type, i) {
       var li = node('li', 'ev-mini-chip');
-      li.append(node('span', 'ev-mini-icon', MINI_ICON[type]), node('b', '', t('mini_' + type)), node('span', 'ev-mini-how', t('miniShort_' + type)));
+      li.append(node('span', 'ev-mini-icon', minis.icon[type]), node('b', '', t('mini_' + type)), node('span', 'ev-mini-how', t('miniShort_' + type)));
       li.style.animationDelay = 0.2 + i * 0.12 + 's';
       games.append(li);
     });
@@ -1303,15 +1288,18 @@
     var key = g.reveal + '|' + g.winners.length;
     if (box.getAttribute('data-key') === key) return;
     box.setAttribute('data-key', key);
+    cancelAnimationFrame(resultScroll);
+    clearTimeout(resultScrollWait);
+    var keepTop = box.scrollTop;
     box.replaceChildren();
-    box.scrollTop = 0;
     var n = prizes.length;
     var all = g.reveal >= n;
     var isOpen = function (tier) { return tier >= n - g.reveal; };
     var newTier = g.reveal > 0 ? n - g.reveal : -1;
     var isNew = function (tier) { return tier === newTier; };
     var restList = all ? restRanking(s) : [];
-    box.classList.toggle('has-rest', restList.length > 0);
+    // 頒獎台下面還有東西（第四個獎以後、或沒得獎的人）就可以往下捲
+    box.classList.toggle('has-below', restList.length > 0 || n > 3);
     // 頭像照實際大小畫（不用 CSS 縮放），線條才會一樣粗（老闆 12/10）
     var people = function (tier, size) {
       var wrap = node('div', 'rs-people');
@@ -1322,12 +1310,18 @@
       var got = g.winners.filter(function (w) { return w.tier === tier; });
       if (!got.length) wrap.append(node('span', 'rs-empty', T.resultEmpty));
       var c = got.length;
-      var px = Math.round(size * (c <= 1 ? 1 : c <= 3 ? 0.7 : c <= 6 ? 0.5 : 0.36));
+      // 同一個獎很多人：頭像縮小；超過 6 人改成頭像和名字排同一行，才放得下
+      var row = tier >= 3;
+      var px = row ? (c > 12 ? 30 : c > 6 ? 36 : size) : c > 12 ? 24 : c > 6 ? 34 : c > 3 ? 72 : size;
       wrap.classList.toggle('is-many', c > 3);
+      wrap.classList.toggle('is-chips', c > 6);
+      wrap.classList.toggle('is-crowd', c > 12);
+      var gap = Math.min(0.2, 2 / c);
       got.forEach(function (w, i) {
         var cell = node('span', 'rs-who');
-        cell.style.animationDelay = (isNew(tier) ? 0.3 : 0) + i * 0.2 + 's';
+        cell.style.animationDelay = (isNew(tier) ? 0.3 : 0) + i * gap + 's';
         var av = avatarSvg(w.avatar, px, w.nickname);
+        av.style.setProperty('--av', px + 'px');
         av.style.width = av.style.height = px + 'px';
         cell.append(av, node('b', '', w.nickname));
         wrap.append(cell);
@@ -1335,17 +1329,7 @@
       return wrap;
     };
     box.append(node('h2', 'ev-title', all ? T.resultDone : T.resultTitle));
-    if (n > 3) {
-      var others = node('ul', 'rs-others');
-      for (var tier = n - 1; tier >= 3; tier -= 1) {
-        var li = node('li', 'rs-other' + (isOpen(tier) ? ' is-open' : '') + (isNew(tier) ? ' is-new' : ''));
-        li.append(node('span', 'rs-name', prizes[tier].name), people(tier, 30));
-        others.append(li);
-      }
-      box.append(others);
-    }
     var podium = node('div', 'rs-podium');
-    var vh = window.innerHeight / 100;
     [1, 0, 2].forEach(function (tier) {
       if (tier >= n) return;
       var col = node('div', 'rs-col rs-p' + (tier + 1) + (isOpen(tier) ? ' is-open' : '') + (isNew(tier) ? ' is-new' : ''));
@@ -1355,10 +1339,22 @@
       block.classList.toggle('is-long', pn.length > 5);
       block.classList.toggle('is-xlong', pn.length > 10);
       block.append(node('span', 'rs-rank', String(tier + 1)), node('span', 'rs-name', pn));
-      col.append(people(tier, Math.round(Math.min(tier === 0 ? 170 : 120, (tier === 0 ? 19 : 13) * vh))), block);
+      col.append(people(tier, 100), block);
       podium.append(col);
     });
     box.append(podium);
+    // 第四個獎以後放在頒獎台下面，一個獎一排（老闆 12/23）
+    var newRow = null;
+    if (n > 3) {
+      var tiers = node('ul', 'rs-lines');
+      for (var tier = 3; tier < n; tier += 1) {
+        var li = node('li', 'rs-line' + (isOpen(tier) ? ' is-open' : '') + (isNew(tier) ? ' is-new' : ''));
+        li.append(node('span', 'rs-name', prizes[tier].name), people(tier, 44));
+        if (isNew(tier)) newRow = li;
+        tiers.append(li);
+      }
+      box.append(tiers);
+    }
     var bk = s.code + '|' + g.reveal;
     if (newTier >= 0 && resultBurstKey !== bk) {
       resultBurstKey = bk;
@@ -1373,8 +1369,12 @@
         ol.append(row);
       });
       box.append(node('p', 'rs-rest-title', T.resultRestTitle), ol);
-      autoScrollResult(box);
     }
+    // 正在揭曉台下的獎就捲到那一排，輪到前三名再回到頒獎台
+    box.scrollTop = keepTop;
+    var goTo = newRow ? Math.max(0, box.scrollTop + newRow.parentNode.getBoundingClientRect().top - box.getBoundingClientRect().top + newRow.offsetTop - (box.clientHeight - newRow.offsetHeight) / 2) : 0;
+    box.scrollTo({ top: goTo, behavior: keepTop === goTo ? 'auto' : 'smooth' });
+    if (all) autoScrollResult(box);
   }
 
   var resultScroll = 0;
@@ -1382,8 +1382,7 @@
   function autoScrollResult(box) {
     cancelAnimationFrame(resultScroll);
     clearTimeout(resultScrollWait);
-    box.scrollTop = 0;
-    // 先看 4 秒頒獎台，再慢慢往下捲到台下排名
+    // 先看 4 秒頒獎台，再慢慢往下捲過台下的獎和其他人的排名
     resultScrollWait = setTimeout(function () {
       var step = function () {
         if (!box.isConnected || box.hidden) return;
@@ -1487,7 +1486,6 @@
   }
 
   function hostMini(box, ev, s) {
-    var name = MINI_ICON[ev.type] + ' ' + t('mini_' + ev.type);
     if (ev.stage === 'spin') {
       box.append(node('p', 'ev-chip', ev.duel ? T.duelSpin : T.miniSpin));
       if (ev.duel) {
@@ -1499,7 +1497,7 @@
       return;
     }
     stopSpin();
-    box.append(node('h2', 'ev-title', name));
+    box.append(node('h2', 'ev-title', minis.title(ev.type)));
     if (ev.stage === 'ready') {
       box.append(node('p', 'ev-desc', t('miniHow_' + ev.type)), node('p', 'ev-sub', ev.duel ? T.duelRule : t('miniWinners', { n: ev.n })));
       var big = node('p', 'ev-big');
@@ -1508,56 +1506,7 @@
       return;
     }
     if (ev.stage === 'result' || ev.stage === 'pick' || ev.stage === 'done') return hostMiniResult(box, ev);
-    // 進行中
-    if (ev.type === 'math' && ev.q) box.append(node('p', 'ev-math', ev.q.a + ' ' + ev.q.op + ' ' + ev.q.b + ' = ?'));
-    if (ev.type === 'minority') {
-      var q = T.minorityQs[ev.q % T.minorityQs.length];
-      box.append(node('p', 'ev-q', q[0]));
-      var opts = node('div', 'ev-opts');
-      opts.append(node('span', 'ev-opt', 'A　' + q[1]), node('span', 'ev-opt', 'B　' + q[2]));
-      box.append(opts);
-    }
-    if (ev.type === 'react') box.append(node('div', 'ev-light ' + (ev.stage === 'go' ? 'is-go' : 'is-wait'), ev.stage === 'go' ? T.reactGo : T.reactWait));
-    if (ev.type === 'chicken') box.append(node('div', 'ev-bomb' + (ev.stage === 'fuse' ? ' is-lit' : ''), '💣'), node('p', 'ev-desc', ev.stage === 'hold' ? T.chickenGetReady : T.chickenHold));
-    if (ev.type === 'tug' && ev.tug) box.append(tugRope(ev.tug));
-    if (ev.type === 'tap') box.append(node('div', 'ev-icon', '👆'));
-    if (ev.type === 'seconds') {
-      var hc = clockNode();
-      hc.setAttribute('data-clock', 'host');
-      box.append(hc);
-      paintClock(hc, deadlineTotal - (deadline - Date.now()));
-    }
-    // 抽數字：一疊蓋著的數字卡攤開（老闆 12/10：放卡片的圖，不要骰子）
-    if (ev.type === 'draw') {
-      var fan = node('div', 'ev-deck ev-numfan');
-      [-24, -12, 0, 12, 24].forEach(function (r, i) {
-        var c = node('div', 'ev-dcard');
-        c.style.setProperty('--x', (r * 3.2) + '%');
-        c.style.setProperty('--y', Math.abs(r) * 0.4 + '%');
-        c.style.setProperty('--r', r + 'deg');
-        c.style.animationDelay = (i * 0.08) + 's';
-        c.append(node('div', 'ev-dcard-head'), node('div', 'ev-numfan-q', '?'));
-        fan.append(c);
-      });
-      box.append(fan);
-    }
-    var p = node('p', 'ev-count');
-    // 狂點、拔河是時間內一直點、膽小鬼是按住比誰撐久，沒有「交了沒」；只有要作答的小遊戲才顯示幾人交了
-    if (['tap', 'tug', 'chicken'].indexOf(ev.type) < 0) p.append(node('span', '', t('miniSubmitted', { n: ev.submitted, total: ev.players.length }) + '　'));
-    if (ev.stage !== 'collect' && (ev.type !== 'chicken' || ev.stage === 'hold') && ev.stage !== 'wait') p.append(countdownNode());
-    box.append(p);
-  }
-
-  function tugRope(sums) {
-    var total = sums[0] + sums[1];
-    var shift = total ? (sums[1] - sums[0]) / total : 0; // -1 紅隊贏 ～ 1 藍隊贏
-    var wrap = node('div', 'ev-tug');
-    var rope = node('div', 'ev-rope');
-    var knot = node('span', 'ev-knot');
-    knot.style.left = 50 + shift * 45 + '%';
-    rope.append(knot);
-    wrap.append(node('b', 'team0', T.tugTeam0 + ' ' + sums[0]), rope, node('b', 'team1', sums[1] + ' ' + T.tugTeam1));
-    return wrap;
+    minis.host(box, ev);
   }
 
   function scoreText(type, score) {
@@ -1620,7 +1569,7 @@
 
   var rankShownSeq = -1;
   function hostMiniResult(box, ev) {
-    if (ev.type === 'math' && ev.q) box.append(node('p', 'ev-sub', ev.q.a + ' ' + ev.q.op + ' ' + ev.q.b + ' = ' + ev.q.options[ev.q.answer]));
+    if (ev.type === 'math') box.append(node('p', 'ev-sub', ev.text + ' = ' + ev.options[ev.answer]));
     if (ev.type === 'chicken' && ev.fuse) box.append(node('p', 'ev-sub', T.chickenBoom + '　' + t('chickenFuse', { s: (ev.fuse / 1000).toFixed(2) })));
     if (ev.type === 'minority' && ev.votes && minorityReveal(box, ev)) return;
     // 大家的成績都列出來：贏家在最上面（標黃），接著其他有成績的，最後是出局／沒作答的（老闆 12/09）
@@ -1659,21 +1608,22 @@
 
   // 選小遊戲用設計系統的拉霸（.slot，同真心話大冒險那台；老闆 12/09）：轉幾圈後停在這次的小遊戲
   var MINI_SLOT_MS = 3600;
+  // 停在倒數第二圈：最後一圈留著墊在下面，不然抽到清單最後一個時下面是空的（老闆 12/23）
   function miniSlot(type) {
-    var keys = Object.keys(MINI_ICON);
+    var keys = MINIS;
     var loops = Math.max(3, Math.ceil(40 / keys.length) + 2);
     var box = node('div', 'slot ye-slotm is-spinning');
     var win = node('div', 'slot-window');
     var reel = node('ul', 'slot-reel');
     for (var l = 0; l < loops; l += 1) keys.forEach(function (k) {
       var li = node('li');
-      li.append(node('span', 'slot-text', MINI_ICON[k] + ' ' + t('mini_' + k)));
+      li.append(node('span', 'slot-text', minis.title(k)));
       reel.append(li);
     });
     win.append(reel);
     box.append(win);
     var start = Math.floor(Math.random() * keys.length) + keys.length;
-    var target = (loops - 1) * keys.length + Math.max(0, keys.indexOf(type));
+    var target = (loops - 2) * keys.length + Math.max(0, keys.indexOf(type));
     var place = function (row, ms) {
       var h = reel.children[0].getBoundingClientRect().height || 1; // 要小數：offsetHeight 取整數，滾 40 格會偏十幾 px（老闆 12/10：字沒置中）
       reel.style.transition = ms ? 'transform ' + ms + 'ms cubic-bezier(.12,.75,.2,1)' : 'none';
@@ -1811,9 +1761,13 @@
       box.removeAttribute('data-key');
       return;
     }
-    var key = ev.seq + '|' + ev.stage + '|' + JSON.stringify(you && you.mini) + '|' + (you && you.pick) + '|' + mini.sent + '|' + mvKey(ev);
+    var playing = ev.kind === 'mini' && minis.isPlaying(ev) && !!(you && you.mini);
+    var key = playing ? minis.phoneKey(ev) : ev.seq + '|' + ev.stage + '|' + JSON.stringify(you && you.mini) + '|' + (you && you.pick) + '|' + mvKey(ev);
     box.hidden = false;
-    if (box.getAttribute('data-key') === key) return;
+    if (box.getAttribute('data-key') === key) {
+      if (playing) minis.phoneUpdate(box, ev);
+      return;
+    }
     box.setAttribute('data-key', key);
     box.replaceChildren();
     box.className = 'panel ye-pevent ev-' + ev.kind + ' st-' + ev.stage + (ev.type ? ' t-' + ev.type : '');
@@ -1852,14 +1806,13 @@
 
   var phoneRevealSeq = -1, phoneRevealAt = 0;
   function playerMini(box, ev) {
-    var name = MINI_ICON[ev.type] + ' ' + t('mini_' + ev.type);
     var inIt = !!(you && you.mini);
     if (ev.stage === 'spin') {
       box.append(node('p', 'ev-chip', ev.duel ? T.duelSpin : T.miniSpin));
       if (!inIt) box.append(node('p', 'hint', ev.duel ? T.miniWatch : T.miniNotIn));
       return;
     }
-    box.append(node('p', 'ev-chip', name));
+    box.append(node('p', 'ev-chip', minis.title(ev.type)));
     if (!inIt) {
       box.append(node('p', 'hint', ev.duel ? T.miniWatch : T.miniNotIn));
       if (ev.stage === 'pick') playerPick(box);
@@ -1901,211 +1854,9 @@
       if (ev.stage === 'pick') playerPick(box);
       return;
     }
-    if (ev.stage === 'collect') {
-      box.append(node('p', 'ev-line', ev.type === 'draw' && you.mini.score != null ? t(you.mini.auto ? 'drawAuto' : 'drawYours', { n: you.mini.score }) : T.miniReady));
-      return;
-    }
-    var ui = node('div', 'ev-ui');
-    box.append(ui);
-    miniUi(ui, ev);
+    minis.phone(box, ev);
   }
 
-  // 各小遊戲在手機上的玩法
-  function miniUi(ui, ev) {
-    var score = you.mini.score;
-    var big = function (label, cls) {
-      var b = node('button', 'ye-big ' + (cls || ''), label);
-      b.type = 'button';
-      ui.append(b);
-      return b;
-    };
-    var timer = function () {
-      var p = node('p', 'ev-timer-line');
-      p.append(countdownNode());
-      ui.append(p);
-    };
-    switch (ev.type) {
-      case 'tap': {
-        timer();
-        var b = big(T.tapButton, 'is-tap');
-        var count = node('p', 'ev-big-line', t('tapCount', { n: mini.taps }));
-        ui.append(count);
-        b.addEventListener('pointerdown', function (e) {
-          e.preventDefault();
-          if (Date.now() > deadline) return;
-          mini.taps += 1;
-          count.textContent = t('tapCount', { n: mini.taps });
-        });
-        return;
-      }
-      case 'tug': {
-        var team = you.mini.team;
-        ui.append(node('p', 'ev-line', t('tugYourTeam', { team: team === 0 ? T.tugTeam0 : T.tugTeam1 })));
-        if (lastState.event.tug) ui.append(tugRope(lastState.event.tug));
-        timer();
-        var tb = big(T.tapButton, 'is-team' + team);
-        tb.addEventListener('pointerdown', function (e) {
-          e.preventDefault();
-          mini.tugBuf += 1;
-          mini.taps += 1;
-        });
-        return;
-      }
-      case 'react': {
-        if (score != null) {
-          ui.append(node('p', 'ev-big-line', score < 0 ? T.reactEarly : t('reactMs', { ms: score })));
-          return;
-        }
-        var go = ev.stage === 'go';
-        var rb = big(go ? T.reactGo : T.reactWait, go ? 'is-go' : 'is-wait');
-        rb.addEventListener('pointerdown', function (e) {
-          e.preventDefault();
-          if (mini.sent) return;
-          if (lastState.event.stage !== 'go') sendMini(-1);
-          else sendMini(Math.round(performance.now() - mini.goAt));
-        });
-        return;
-      }
-      case 'seconds': {
-        if (score != null || mini.sent) {
-          ui.append(node('p', 'ev-big-line', t('secondsResult', { s: ((score || mini.result || 0) / 1000).toFixed(2) })));
-          return;
-        }
-        // 大家一起開始（倒數完就開始計時），自己心裡數 10 秒按停；前 3 秒看得到數字（老闆 12/09：碼錶 UI 同秒數挑戰）
-        if (!mini.startedAt2) mini.startedAt2 = performance.now();
-        var clock = clockNode();
-        clock.setAttribute('data-clock', 'phone');
-        ui.append(clock);
-        paintClock(clock, performance.now() - mini.startedAt2);
-        var sb = big(T.secondsStop, 'is-seconds');
-        sb.addEventListener('pointerdown', function (e) {
-          e.preventDefault();
-          if (performance.now() - mini.startedAt2 < 250) return; // 一開始就手滑按到
-          mini.result = Math.round(performance.now() - mini.startedAt2);
-          sendMini(mini.result);
-        });
-        return;
-      }
-      case 'minority': {
-        var q = T.minorityQs[ev.q % T.minorityQs.length];
-        ui.append(node('p', 'ev-line ev-q', q[0]));
-        if (score != null) {
-          ui.append(node('p', 'ev-big-line', (score === 0 ? q[1] : q[2])), node('p', 'hint', T.minorityPicked));
-          return;
-        }
-        timer();
-        [1, 2].forEach(function (k) {
-          var ob = big((k === 1 ? 'A　' : 'B　') + q[k], 'is-opt');
-          ob.addEventListener('click', function () { sendMini(k - 1); });
-        });
-        return;
-      }
-      case 'draw': {
-        // 五張蓋著的牌選一張，翻開就是你的數字（老闆 12/10）
-        var hand = node('div', 'ye-hand' + (score != null ? ' is-done' : ''));
-        for (var k = 0; k < 5; k += 1) (function (k) {
-          var c = node('button', 'ye-hcard' + (mini.card === k ? ' is-pick' : ''));
-          c.type = 'button';
-          c.append(node('span', 'ye-hcard-head'), node('span', 'ye-hcard-n', score != null && mini.card === k ? String(score) : '?'));
-          c.disabled = score != null || mini.sent;
-          c.addEventListener('click', function () { mini.card = k; sendMini(1); });
-          hand.append(c);
-        })(k);
-        if (score == null) timer();
-        ui.append(node('p', 'ev-line', score != null ? t('drawYours', { n: score }) : T.drawPickCard), hand);
-        return;
-      }
-      case 'chicken':
-        ui.append(chickenButton(ev));
-        return;
-      case 'math': {
-        var mq = lastState.event.q;
-        if (!mq) return;
-        ui.append(node('p', 'ev-big-line', mq.a + ' ' + mq.op + ' ' + mq.b + ' = ?'));
-        if (score != null) {
-          ui.append(node('p', 'ev-line', mq.options[score.pick] + '　✔'));
-          return;
-        }
-        timer();
-        var opts = node('div', 'ev-math-opts');
-        mq.options.forEach(function (v, k) {
-          var ob2 = node('button', 'ye-big is-opt', String(v));
-          ob2.type = 'button';
-          ob2.addEventListener('click', function () {
-            if (mini.sent) return;
-            mini.sent = true;
-            send({ t: 'mini', pick: k, ms: Math.round(performance.now() - mini.startedAt) });
-          });
-          opts.append(ob2);
-        });
-        ui.append(opts);
-        return;
-      }
-      default:
-    }
-  }
-
-  // 膽小鬼按鈕：準備時就要按住；引信開始後放開，送引信開始後幾毫秒
-  function chickenButton(ev) {
-    var wrap = node('div', 'ev-ui');
-    var score = you.mini.score;
-    if (score != null || mini.sent) {
-      wrap.append(node('p', 'ev-big-line', score === -1 || mini.result === -1 ? T.chickenNotHeld : t('chickenReleased', { s: (((score != null ? score : mini.result) || 0) / 1000).toFixed(2) })));
-      return wrap;
-    }
-    var b = node('button', 'ye-big is-chicken' + (mini.holding ? ' is-holding' : ''), mini.holding ? T.chickenHolding : T.chickenHold);
-    b.type = 'button';
-    b.addEventListener('pointerdown', function (e) {
-      e.preventDefault();
-      try { b.setPointerCapture(e.pointerId); } catch (err) { /* 舊瀏覽器 */ }
-      if (lastState.event.stage === 'fuse') return; // 引信開始後才按：不算
-      mini.holding = true;
-      b.classList.add('is-holding');
-      b.textContent = T.chickenHolding;
-    });
-    var release = function () {
-      if (!mini.holding) return;
-      mini.holding = false;
-      var st = lastState.event && lastState.event.stage;
-      if (st === 'fuse') {
-        mini.result = Math.round(performance.now() - mini.fuseAt);
-        sendMini(mini.result);
-      } else if (st === 'hold' || st === 'ready') {
-        b.classList.remove('is-holding');
-        b.textContent = T.chickenHold;
-      }
-    };
-    b.addEventListener('pointerup', release);
-    b.addEventListener('pointercancel', release);
-    b.addEventListener('contextmenu', function (e) { e.preventDefault(); });
-    wrap.append(b);
-    return wrap;
-  }
-
-  function sendMini(v) {
-    if (mini.sent) return;
-    mini.sent = true;
-    if (v === -1) mini.result = -1;
-    send({ t: 'mini', v: v });
-    if (lastState) render();
-  }
-
-  // 時間到：狂點交點了幾下，拔河把剩下的送出去
-  function flushMini() {
-    if (!lastState || !lastState.event || !you || !you.mini) return;
-    var ev = lastState.event;
-    if (ev.type === 'tap' && !mini.sent) {
-      mini.sent = true;
-      send({ t: 'mini', v: mini.taps });
-    }
-    if (ev.type === 'tug' && mini.tugBuf) {
-      send({ t: 'tap', n: mini.tugBuf });
-      mini.tugBuf = 0;
-    }
-  }
-
-  // 每 200ms：倒數數字、秒數挑戰前 3 秒看得到、拔河每 0.4 秒送一次、狂點時間到交卷
-  var tugTick = 0;
   function updateBingoButton() {
     if (!autoBingoAt) return;
     var left = Math.max(0, Math.ceil((autoBingoAt - Date.now()) / 1000));
@@ -2117,40 +1868,12 @@
     }
   }
 
-  // 碼錶：每一位一個底塊（照秒數挑戰），前 3 秒看得到，之後換成問號
-  function clockNode() {
-    var c = node('div', 'ye-clock');
-    '00.00'.split('').forEach(function (ch) { c.append(node('span', ch === '.' ? 'ye-clock-dot' : 'ye-clock-digit', ch)); });
-    return c;
-  }
-  function paintClock(c, ms) {
-    var text = ms < 3000 ? (Math.max(0, ms) / 1000).toFixed(2).padStart(5, '0') : '??.??';
-    c.classList.toggle('is-hidden', ms >= 3000);
-    for (var i = 0; i < 5; i += 1) if (c.children[i].textContent !== text[i]) c.children[i].textContent = text[i];
-  }
-
+  // 每 200ms：倒數、自動喊賓果、小遊戲（碼錶、拔河分批送、狂點時間到交卷）
   function tick() {
-    var hcl = document.querySelector('[data-clock="host"]');
-    if (hcl) paintClock(hcl, deadlineTotal - (deadline - Date.now()));
     document.querySelectorAll('[data-countdown]').forEach(paintRing);
     if (autoBingoAt) updateBingoButton();
-    if (!lastState || !lastState.event || !me || me.host) return;
-    var ev = lastState.event;
-    if (ev.kind !== 'mini' || !you || !you.mini) return;
-    if (ev.type === 'tug' && ev.stage === 'play') {
-      tugTick += 1;
-      if (tugTick % 2 === 0 && mini.tugBuf) {
-        send({ t: 'tap', n: Math.min(mini.tugBuf, 40) });
-        mini.tugBuf = Math.max(0, mini.tugBuf - 40);
-      }
-    }
-    if (ev.type === 'tap' && ev.stage === 'play' && Date.now() >= deadline) flushMini();
-    if (ev.type === 'seconds' && mini.startedAt2 && !mini.sent) {
-      var pc = document.querySelector('[data-clock="phone"]');
-      if (pc) paintClock(pc, performance.now() - mini.startedAt2);
-    }
+    if (me) minis.tick();
   }
-
 
   function requestWakeLock() {
     if (!navigator.wakeLock || wakeLock) return;
@@ -2326,8 +2049,6 @@
     osc.start(t);
     osc.stop(t + 0.3);
   }
-  // 膽小鬼：引信燒的時候滴答＋嘶嘶聲，爆炸一聲轟（大螢幕，音樂開著才有聲音；老闆 12/10）
-  var fuseTimer = 0;
   var sfxOut = null; // 音效另外一條音量（比配樂大聲），沒設就跟配樂同一條
   function sfx(fn) {
     if (!audio.ctx || !music.master) return;
@@ -2337,30 +2058,6 @@
     sfxOut = g;
     try { fn(audio.ctx.currentTime); } finally { sfxOut = null; }
     setTimeout(function () { try { g.disconnect(); } catch (e) { /* 已經斷了 */ } }, 3000);
-  }
-  // 膽小鬼：滴答聲越來越快、越來越急，爆炸轟一聲（大聲；老闆 12/10）
-  function chickenSound(prev, ev) {
-    var was = prev && prev.event && prev.event.kind === 'mini' && prev.event.type === 'chicken' && prev.event.stage === 'fuse';
-    var now = ev && ev.kind === 'mini' && ev.type === 'chicken' && ev.stage === 'fuse';
-    if (now && !fuseTimer) {
-      var start = Date.now();
-      var n = 0;
-      var tick = function () {
-        var sec = (Date.now() - start) / 1000;
-        sfx(function (t) {
-          tone('square', n % 2 ? 1500 : 2000, t, 0.5, 0.06, 5000);
-          noise(t, 0.12, 0.2, 5000);
-        });
-        n += 1;
-        fuseTimer = setTimeout(tick, Math.max(110, 520 - sec * 45)); // 0.5 秒一下，越來越快
-      };
-      tick();
-    }
-    if (!now && fuseTimer) {
-      clearTimeout(fuseTimer);
-      fuseTimer = 0;
-      if (was) boom();
-    }
   }
   // 開球、洗球音效（大螢幕，配樂開著才有聲音；老闆 12/10）：搖獎機裡的球喀啦喀啦滾，掉出來「咚」一聲
   var rattleTimer = 0;
@@ -2410,14 +2107,6 @@
         });
       }, 450);
     }
-  }
-  function boom() {
-    sfx(function (t) {
-      kick(t, 1);
-      kick(t + 0.05, 1);
-      kick(t + 0.12, 0.8);
-      for (var i = 0; i < 8; i += 1) noise(t + i * 0.06, 1 - i * 0.1, 0.32, 60 + i * 30);
-    });
   }
   var noiseBuffer = null;
   function noise(t, peak, decay, hp) {
@@ -2639,7 +2328,7 @@
     prevPhase = '';
     prizeKey = '';
     lastBallSeq = 0;
-    mini = freshMini();
+    minis.reset();
     renderedQrUrl = null;
     joinReported = false;
     document.body.classList.remove('ye-hostmode', 'ps-screen');

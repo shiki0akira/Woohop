@@ -1,0 +1,659 @@
+/*
+ * 摸彩券作戰自己的樣式。色票、按鈕、彈窗、輸入框、頭像、房號來自 Woohop 全站的 woohop.css＋site.css＋game.css，
+ * 大廳、玩家欄、右下角控制列來自共用的 party-screen.css（唯一來源在 apps/homepage/assets，build 時複製進來）。
+ * 前半段的版面照賓果大亂鬥，最後面是這個遊戲自己的：找鬼牌、拍顏色、摸彩箱。
+ */
+
+.rf-app {
+  --game-edge: var(--coral-edge);
+  --rf-red: #e2483d;
+  --rf-gold: #f5b82e;
+  --rf-paper: #fffdf7;
+  --rf-ink: var(--outline);
+}
+:root[data-theme="dark"] .rf-app { --rf-paper: #2a2a33; --rf-ink: #6c6c80; }
+#view-join, #view-room, #view-error { padding-top: 20px; }
+.rf-app [hidden] { display: none !important; }
+#view-room:not(.is-host) [data-host] { display: none !important; }
+#view-room.is-host [data-player] { display: none !important; }
+.rf-app .center { text-align: center; display: grid; justify-items: center; gap: 12px; }
+.rf-app .center h1 { margin: 0; font-size: 26px; }
+.rf-app .center p { margin: 0; color: var(--muted); }
+.rf-app .hint { margin: 8px 0 0; text-align: center; }
+/* ---------- 首頁、加入（照數字默契排排站） ---------- */
+.rf-app .input { max-width: none; }
+.rf-app .panel > .btn-block { margin-top: 16px; }
+.rf-app .code-input { gap: 8px; }
+.rf-app .code-input input { flex: 1 1 0; min-width: 0; max-width: 72px; }
+.create-panel h2 { margin-bottom: 6px; }
+.create-panel .create-desc { text-align: left; margin: 0 0 14px; }
+.create-panel .stepper { margin-bottom: 4px; }
+.create-panel .stepper button:disabled { opacity: .4; cursor: default; }
+.create-panel .hint { text-align: left; }
+.join-title { margin: 0 0 4px; font-size: 24px; font-weight: 900; }
+.rf-app .avatar-picker { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.rf-app .avatar-option { min-width: 0; }
+.rf-app .avatar-option svg.avatar { width: 100%; height: 100%; }
+.rf-app svg.avatar { flex: none; border-radius: 50%; border: 2px solid var(--outline); box-sizing: border-box; display: block; }
+.play-status { text-align: center; }
+.play-status h1 { margin: 0; font-size: clamp(24px, 6vw, 30px); font-weight: 900; }
+.play-status > p { margin: 6px 0 0; color: var(--muted); }
+.qr-box svg { display: block; width: 100%; height: 100%; }
+/* ================= 大螢幕 ================= */
+body.rf-hostmode .game-main { max-width: none !important; width: 100% !important; padding: 12px 20px 12px !important; box-sizing: border-box; }
+body.rf-hostmode .site-footer, body.rf-hostmode footer { display: none; }
+body.rf-hostmode #view-room { padding-top: 0; }
+.rf-screen {
+  display: grid; grid-template-columns: minmax(220px, 280px) 1fr minmax(220px, 280px); gap: 16px;
+  height: calc(100vh - 96px); min-height: 560px;
+}
+.rf-stage {
+  background: var(--surface); border: 2px solid var(--edge-n); box-shadow: var(--raise-n); border-radius: var(--r-lg);
+  min-height: 0; overflow: hidden; display: flex; flex-direction: column;
+}
+.tag { flex: none; font-size: 12px; font-weight: 800; padding: 2px 8px; border-radius: 99px; background: var(--track); color: var(--text-2); white-space: nowrap; }
+/* 中：舞台 */
+.rf-stage { position: relative; padding: 18px; align-items: center; justify-content: center; }
+.rf-who { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+.rf-who b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rf-event { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.6vh; text-align: center; overflow: hidden; }
+.ev-chip { margin: 0; font-size: clamp(22px, 3.6vh, 34px); font-weight: 900; color: var(--rf-red); }
+.ev-title { margin: 0; font-size: clamp(40px, 8vh, 76px); font-weight: 900; }
+.ev-desc { margin: 0; font-size: clamp(20px, 3.2vh, 30px); font-weight: 700; color: var(--text-2); max-width: 900px; }
+.ev-sub { margin: 0; font-size: clamp(18px, 2.6vh, 24px); font-weight: 800; color: var(--muted); }
+.ev-count { margin: 0; font-size: clamp(20px, 3vh, 28px); font-weight: 800; }
+.ev-rank { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; width: min(100%, 640px); }
+.ev-rank.is-many { grid-template-columns: 1fr 1fr; width: min(100%, 980px); gap: 6px 16px; }
+.ev-rank-row { display: flex; align-items: center; gap: 12px; padding: 6px 14px; border-radius: 14px; background: var(--rf-paper); border: 2px solid var(--outline); font-size: clamp(18px, 2.8vh, 24px); animation: rf-in .4s both; }
+.ev-rank-row .rf-who { flex: 1; }
+.ev-rank.is-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); width: min(100%, 1080px); gap: 6px 10px; }
+.ev-rank.is-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px 8px; }
+.ev-rank.is-3 .ev-rank-row { gap: 8px; padding: 3px 12px; font-size: clamp(16px, 2.7vh, 24px); min-width: 0; }
+.ev-rank.is-4 .ev-rank-row { gap: 5px; padding: 1px 10px; font-size: clamp(14px, 2.35vh, 21px); }
+.ev-rank.is-3 .rf-who { min-width: 0; }
+.ev-rank.is-3 svg.avatar { width: 4.8vh; height: 4.8vh; }
+.ev-rank.is-4 svg.avatar { width: 4vh; height: 4vh; }
+/* 人多時整張表往下撐滿到按鈕上緣，列高平分（老闆 12/23） */
+#event.rf-event:has(> .ev-rank.is-3) { padding-bottom: 56px; }
+.ev-rank.is-3 { flex: 1 1 auto; grid-auto-rows: minmax(min-content, 1fr); max-height: calc(var(--rows) * 9.4vh); }
+.ev-rank.is-3 .rf-who b { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ev-rank.is-3 .ev-score { flex: none; white-space: nowrap; }
+.ev-rank.is-3 .mg-swatch { width: 26px; height: 22px; border-radius: 6px; }
+.ev-place { font-family: Fredoka, system-ui, sans-serif; font-weight: 700; width: 1.6em; color: var(--rf-red); }
+.ev-score { font-weight: 800; color: var(--text-2); }
+.rf-prize-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.rf-prize-row { display: grid; grid-template-columns: 1fr 64px 32px; gap: 6px; align-items: center; }
+.rf-prize-row .input { --h: 38px; padding: 0 10px; min-width: 0; }
+.rf-prize-row .btn { --h: 32px; width: 32px; padding: 0; }
+body.rf-hostmode { background: linear-gradient(180deg, #fde2d2 0%, #fff4e8 100%) fixed !important; overflow: hidden; }
+body.rf-hostmode .navbar, body.rf-hostmode .game-bar { display: none !important; }
+body.rf-hostmode .page { max-width: none !important; width: auto !important; margin: 0 !important; }
+body.rf-hostmode .game-main { position: relative; z-index: 1; height: 100vh; padding: 76px 32px 34px !important; display: flex; flex-direction: column; }
+body.rf-hostmode #view-room { flex: 1; min-height: 0; }
+.confetti { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.confetti i { position: absolute; top: -30px; display: block; animation-name: cf-fall, cf-sway; animation-timing-function: linear, ease-in-out; animation-iteration-count: infinite; animation-direction: normal, alternate; }
+.confetti i.dot { border-radius: 50%; }
+.confetti i.sq { border-radius: 3px; }
+.confetti i.dia { transform: rotate(45deg); border-radius: 2px; }
+/* 左上離開、右上配樂 */
+.screen-btn {
+  position: fixed; top: 18px; z-index: 5; height: 44px; padding: 0 16px; display: inline-flex; align-items: center; gap: 6px;
+  background: #fff; color: #22222c; border: 3px solid #22222c; border-radius: 14px; box-shadow: 0 4px 0 #22222c;
+  font: inherit; font-size: 16px; font-weight: 900; cursor: pointer;
+}
+.screen-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #22222c; }
+.screen-music { right: 24px; }
+.music-hint { position: fixed; top: 76px; right: 28px; z-index: 6; margin: 0; padding: 6px 14px; border-radius: 999px; background: #22222c; color: #fff; font-size: 15px; font-weight: 800; }
+.music-hint::before { content: ""; position: absolute; top: -6px; right: 40px; border: 6px solid transparent; border-top: 0; border-bottom-color: #22222c; }
+.rf-app { --ps-ribbon: var(--rf-red); --ps-title: #5a2a1c; --ps-hint: #8a4b00; --ps-soft: #fff0d6; --ps-soft-text: #8a4b00; --ps-soft-edge: #e8b35a; --ps-item: #f6f2ee; }
+.rf-app .host-bar .btn-solid { --face: var(--rf-red); --edge: #a8322a; --text: #fff; }
+body.rf-hostmode .rf-screen { height: 100%; min-height: 0; gap: 24px; }
+body.rf-hostmode .rf-stage { background: #fff; border: 4px solid #22222c; border-radius: 28px; box-shadow: 0 10px 0 #22222c; }
+@media (max-width: 600px) {
+  body.rf-hostmode { overflow: auto; }
+  body.rf-hostmode .game-main { height: auto; }
+  .screen-lobby { grid-template-columns: 1fr; height: auto; }
+  .sl-grid { min-height: 200px; }
+  .rf-screen { grid-template-columns: 1fr; height: auto !important; }
+  .rf-stage { min-height: 70vh; }
+}
+/* ================= 手機 ================= */
+.rf-phone { display: grid; gap: 12px; }
+/* 手機上的事件卡 */
+.rf-pevent { text-align: center; display: grid; gap: 8px; padding: 16px; }
+.rf-pevent .ev-chip { font-size: 22px; }
+.rf-pevent .ev-line { margin: 0; font-weight: 700; }
+.rf-pevent .ev-big-line { margin: 0; font-size: 28px; font-weight: 900; }
+/* 獎品編輯（首頁開房、設定彈窗）：發獎順序兩個選項並排、加獎項置中 */
+.rf-app .seg-2 { display: grid; grid-template-columns: 1fr 1fr; width: 100%; box-sizing: border-box; }
+.rf-prize-add { justify-self: center; display: block; margin: 8px auto 4px; }
+.create-panel .rf-prize-rows { margin-bottom: 4px; }
+.rf-settings .m-body { display: grid; gap: 8px; }
+.rf-settings .m-body h2 { margin: 0; }
+body.rf-hostmode .rf-screen { display: grid; grid-template-columns: clamp(260px, 22%, 380px) 1fr; gap: 28px; height: 100%; min-height: 0; }
+.ps-side .sp-tag { padding: 0; background: none; border: 0; font-size: 12px; color: #6b7280; }
+.ps-side .sp-item { border: 2px solid transparent; }
+.ps-side .sp-list.is-crowd .sp-tag:not(.is-place):not(.is-near):not(.is-claim) { display: none; }
+body.rf-hostmode .rf-stage { position: relative; background: none; border: 0; box-shadow: none; border-radius: 0; padding: 0 0 84px; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 0; overflow: hidden; }
+/* 舞台上的事件：直接放在背景上 */
+body.rf-hostmode .rf-event { gap: 2vh; }
+.rs-tiers { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; width: min(100%, 980px); }
+.rs-tier { display: flex; align-items: center; gap: 20px; padding: 14px 24px; background: #fff; border: 3px solid #22222c; border-radius: 20px; box-shadow: 0 5px 0 #22222c; }
+.rs-tier.is-top { background: #fff7dc; }
+.rs-tier.is-open.is-top { background: #ffc628; }
+.rs-tier.is-new { animation: rf-drop .6s cubic-bezier(.2, 1.5, .4, 1) both; }
+.rs-name { flex: none; min-width: 4.5em; font-size: clamp(24px, 4vh, 38px); font-weight: 900; }
+.rs-people { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; }
+.rs-people .rf-who b { font-size: clamp(18px, 2.8vh, 26px); }
+.rs-q { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 3px dashed #22222c; font: 700 22px/1 Fredoka, sans-serif; color: #6b7280; }
+.rf-app .seg-3 { display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; box-sizing: border-box; }
+@media (min-width: 601px) {
+  html:has(body.rf-hostmode) { overflow: hidden; }
+}
+@media (max-width: 600px) {
+  body.rf-hostmode .rf-screen { grid-template-columns: 1fr; }
+  body.rf-hostmode .rf-stage { padding-bottom: 100px; }
+}
+.rf-side .sp-list { padding: 6px; margin: -6px; }
+.rs-podium { display: flex; align-items: flex-end; justify-content: center; gap: 0; width: min(100%, 980px); }
+.rs-col { flex: 1 1 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; min-width: 0; }
+.rs-block {
+  width: 100%; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 4px; padding-top: 1.6vh;
+  border: 4px solid #22222c; border-bottom: 0; border-radius: 18px 18px 0 0; background: #fff; box-shadow: inset 0 -10px 0 rgba(0,0,0,.06);
+}
+.rs-p1 .rs-block { height: 30vh; background: #ffc628; }
+.rs-p2 .rs-block { height: 21vh; background: #dfe4ee; margin-right: -4px; }
+.rs-p3 .rs-block { height: 15vh; background: #f2b48a; margin-left: -4px; }
+.rs-rank { font: 700 clamp(48px, 9vh, 96px)/1 Fredoka, system-ui, sans-serif; color: #22222c; }
+.rs-block .rs-name { font-size: clamp(20px, 3.2vh, 32px); font-weight: 900; }
+.rs-col .rs-people { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: 8px 14px; padding: 0 8px 1.4vh; min-height: 8vh; }
+.rs-who { display: grid; justify-items: center; gap: 4px; animation: rs-up .6s cubic-bezier(.2, 1.5, .4, 1) both; }
+.rs-who b { font-size: clamp(16px, 2.4vh, 24px); font-weight: 900; max-width: 9em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rs-p1 .rs-who b { font-size: clamp(20px, 3vh, 30px); }
+.rs-col.is-new .rs-block { animation: rs-glow 1.2s ease-in-out 2; }
+.rf-left { display: flex; flex-direction: column; min-height: 0; }
+body.rf-hostmode .rf-left { padding: 18px 0 12px; }
+.rf-left .rf-side { flex: 1; position: relative; min-height: 0; }
+.rs-block .rs-name { min-width: 0; text-align: center; }
+.rs-p1 .rs-block { height: 36vh; }
+.rs-p2 .rs-block { height: 26vh; }
+.rs-p3 .rs-block { height: 19vh; }
+.rules-def { list-style: none; padding: 0; display: grid; gap: 12px; }
+.rules-def li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+.rules-def li b { font-weight: 900; }
+@media (min-width: 601px) {
+  body.rf-hostmode .game-main { padding-top: 20px !important; padding-bottom: 20px !important; }
+}
+dialog.rf-settings[open] { display: flex; flex-direction: column; max-height: calc(100dvh - 32px); overflow: hidden; }
+.rf-settings .m-body { min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #d9d3cb transparent; scrollbar-gutter: stable; margin-right: -10px; padding-right: 10px; }
+.rf-settings .m-body::-webkit-scrollbar { width: 6px; }
+.rf-settings .m-body::-webkit-scrollbar-thumb { background: #d9d3cb; border-radius: 99px; }
+.rf-settings .m-body::-webkit-scrollbar-track { background: transparent; }
+.rf-settings .m-actions { flex: none; }
+.rf-pevent.is-phone { justify-items: center; color: #22222c; height: auto; gap: 12px; padding: 20px 16px; overflow: visible; background: #fff; border: 3px solid #22222c; border-radius: 22px; box-shadow: 0 6px 0 #22222c; }
+.rf-pevent.is-phone .ev-chip { font-size: 18px; }
+.rf-pevent.is-phone .ev-title { font-size: 30px; line-height: 1.2; }
+.rf-pevent.is-phone .ev-desc { font-size: 16px; }
+.rf-pevent.is-phone .ev-sub { font-size: 15px; }
+.rf-pevent.is-phone .ev-big-line { font-size: 22px; }
+.rf-pevent.is-phone .ev-desc, .rf-pevent.is-phone .ev-sub { color: var(--text-2); }
+.rf-pevent.is-phone .rf-who b { color: var(--ink); }
+body.rf-hostmode .rf-stage { justify-content: safe center; }
+/* 小遊戲結果：贏家標黃、排最上面 */
+/* 前三名只換底色，框跟其他人一樣（老闆 12/23）；顏色跟目前排名的柱子同一組 */
+.ev-rank-row.n1 { background: #ffc628; } .ev-rank-row.n2 { background: #a9c4fb; } .ev-rank-row.n3 { background: #f9b1a8; }
+.ev-rank-row.is-win .ev-place { color: #22222c; }
+.rf-event, .rf-pevent { position: relative; }
+.rf-ring { position: absolute; top: 10px; right: 10px; width: 60px; height: 60px; z-index: 2; }
+.rf-ring .num { font-size: 22px; color: var(--ink); }
+body.rf-hostmode .rf-ring { position: relative; top: auto; right: auto; display: inline-block; vertical-align: middle; width: clamp(72px, 11vh, 110px); height: clamp(72px, 11vh, 110px); }
+/* 大螢幕：倒數排在文字旁邊，不放角落 */
+body.rf-hostmode .rf-ring .num { font-size: clamp(26px, 4vh, 38px); }
+/* 標題不要紅字，紅色留給結果 */
+.ev-chip { color: var(--ink); }
+/* 文案裡的頭像＋暱稱 */
+.ev-title .rf-who { vertical-align: middle; margin: 0 4px; }
+.ev-title .rf-who b { font-size: inherit; color: var(--ink); }
+body.rf-hostmode #view-room[data-phase="done"] .rf-left { display: none; }
+.rs-col .rs-who b { font-size: clamp(20px, 3vh, 30px); }
+.rs-p1 .rs-who b { font-size: clamp(26px, 4vh, 40px); }
+.rs-podium { width: min(100%, 1200px); }
+/* 結算：只剩一欄、置中 */
+body.rf-hostmode #view-room[data-phase="done"] .rf-screen { grid-template-columns: 1fr; }
+/* 頒獎台頭像：大小由 --av 決定（看這一級幾個人），線條跟著大小變粗（同大廳的大頭像） */
+.rs-col .rs-who svg.avatar {
+  width: var(--av, 100px) !important; height: var(--av, 100px) !important; border-radius: 50%;
+  border: max(3px, calc(var(--av, 100px) / 36)) solid #22222c !important; box-shadow: 0 max(3px, calc(var(--av, 100px) / 26)) 0 #22222c;
+}
+.rs-col .rs-who svg.avatar [stroke="#22222c"] { stroke-width: max(2px, calc(var(--av, 100px) / 30)); }
+.rs-col .rs-people { justify-content: center; gap: 10px 18px; padding: 0 8px 10px; }
+.rs-col .rs-people.is-many .rs-who b { font-size: clamp(14px, 2vh, 18px); }
+/* 手機倒數圈：跟標題同一列，和下面的按鈕拉開距離 */
+.rf-pevent:has(> .rf-ring) { gap: 14px; }
+.rf-pevent .rf-ring { width: 52px; height: 52px; top: 12px; right: 12px; }
+.rf-pevent .rf-ring .num { font-size: 20px; }
+.rf-pevent:has(.rf-ring) > .ev-chip:first-child, .rf-pevent:has(.rf-ring) > :first-child { min-height: 52px; display: flex; align-items: center; justify-content: center; padding: 0 60px; }
+/* 選小遊戲的拉霸：大螢幕放大 */
+.rf-slotm { --row: clamp(72px, 11vh, 120px); max-width: 640px; }
+.rf-slotm .slot-reel li { font-size: clamp(24px, 4vh, 40px); }
+.rf-slotm .slot-reel li.on { font-size: clamp(30px, 5vh, 50px); }
+.rf-pevent.is-phone .rf-slotm { --row: 64px; }
+.rf-pevent.is-phone .rf-slotm .slot-reel li { font-size: 20px; }
+.rf-pevent.is-phone .rf-slotm .slot-reel li.on { font-size: 24px; }
+.rules-def li.rules-mini { display: grid; grid-template-columns: 44px 1fr; align-items: start; gap: 12px; }
+.rules-mini .rules-icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: #fff1d6; border: 2px solid #22222c; font-size: 24px; }
+.rules-mini b { margin-right: 10px; }
+/* 玩法頁的小遊戲：emoji 一欄，名稱和說明一欄 */
+.rules-def li.rules-mini { display: grid; grid-template-columns: 44px 1fr; align-items: start; gap: 12px; }
+.rules-mini .rules-icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: #fff1d6; border: 2px solid #22222c; font-size: 24px; }
+.rules-mini b { margin-right: 10px; }
+/* 倒數圈：數字和圈疊在同一格置中（大螢幕排在文字旁邊時，數字跑到圈上面去了） */
+.rf-ring { display: inline-grid !important; place-items: center; vertical-align: middle; }
+.rf-ring > svg, .rf-ring > .num { grid-area: 1 / 1; }
+.rf-ring > svg { width: 100%; height: 100%; }
+.rf-ring > .num { position: static; display: block; line-height: 1; font-family: Fredoka, system-ui, sans-serif; font-weight: 700; font-variant-numeric: tabular-nums; }
+.rf-pevent.is-phone .ev-big-line { color: var(--ink); }
+.rf-pevent .ev-big-line .rf-who b { color: var(--rf-red); }
+.rf-event .ev-count { display: flex; flex-direction: column; align-items: center; gap: 14px; margin-top: 10px; }
+.rf-event .ev-count > span:empty { display: none; }
+#event.rf-event { justify-content: safe center; overflow-y: auto; overflow-x: hidden; --side: clamp(20px, 2.8vw, 48px); padding: 2vh var(--side) 110px; box-sizing: border-box; scrollbar-width: none; }
+#event.rf-event::-webkit-scrollbar { display: none; }
+#event.rf-event > * { flex-shrink: 0; }
+.rs-burst { position: fixed; inset: 0; pointer-events: none; z-index: 50; overflow: hidden; }
+.rs-burst i { position: absolute; top: -20px; width: 10px; height: 16px; border-radius: 2px; animation: rs-fall 2.4s cubic-bezier(.3, .6, .5, 1) both; }
+/* 頒獎結束 */
+.ps-screen .host-bar.is-over, .host-bar.is-over { display: none !important; }
+.rf-home { position: fixed; top: 20px; left: 24px; z-index: 30; }
+.rf-home[hidden] { display: none; }
+.rs-col .rs-who svg { width: auto; height: auto; }
+/* 參獎的字不要超出台子 */
+.rs-p1 .rs-block { height: 38vh !important; }
+.rs-p2 .rs-block { height: 28vh !important; }
+.rs-p3 .rs-block { height: 21vh !important; }
+.rs-block { flex-direction: row !important; align-items: baseline !important; justify-content: center !important; gap: 14px !important; padding-top: 2.4vh !important; }
+.rs-block .rs-rank { font-size: clamp(40px, 7vh, 80px) !important; }
+.rs-block .rs-name { font-size: clamp(22px, 3.6vh, 36px) !important; }
+.rs-p1 .rs-block { height: 32vh !important; }
+.rs-p2 .rs-block { height: 22vh !important; }
+.rs-p3 .rs-block { height: 15vh !important; }
+/* 獎項名稱長（主持人自己打，最多 16 字）：字縮小、名稱自己換行，不擠出台子 */
+.rs-block { padding-left: 16px !important; padding-right: 16px !important; }
+.rs-block .rs-name { min-width: 0 !important; max-width: 100%; overflow-wrap: anywhere; text-wrap: balance; text-align: left !important; line-height: 1.2; }
+.rs-block { align-items: flex-start !important; }
+.rs-block .rs-rank { line-height: 1; flex: none; }
+.rs-block .rs-name { padding-top: .5em; }
+.ps-side .sp-list.is-many:not(.is-crowd) .sp-tag { justify-self: start; font-size: 11px; line-height: 1.2; }
+/* 歐洲語言的字比較長：大廳的緞帶、設定標籤不要跑出去 */
+:root:is(:lang(en), :lang(de), :lang(fr), :lang(es)) .sl-ribbon { letter-spacing: .01em; }
+:root:is(:lang(en), :lang(de), :lang(fr), :lang(es)) .sl-tagpart { white-space: normal; text-wrap: balance; }
+/* ===== 手機的深色模式（有些地方的顏色怪怪的）=====
+   大螢幕固定淺色，上面很多顏色寫死成白底黑字；手機沿用同一批元件，深色時在這裡換回來 */
+:root[data-theme="dark"] .rf-app { --rf-red-text: #ff8475; }
+:root[data-theme="dark"] .rf-pevent.is-phone { background: var(--surface); color: var(--ink); border-color: var(--edge-n); box-shadow: 0 6px 0 var(--edge-n); }
+@keyframes rf-in { from { opacity: 0; transform: translateY(12px); } }
+@keyframes cf-fall { from { top: -30px; } to { top: 105vh; } }
+@keyframes cf-sway { from { margin-left: -16px; } to { margin-left: 16px; } }
+@keyframes rf-drop { from { opacity: 0; transform: translateY(-24px) scale(.9); } }
+@keyframes rs-up { from { opacity: 0; transform: translateY(30px) scale(.8); } }
+@keyframes rs-glow { 50% { filter: brightness(1.15); } }
+@keyframes rs-fall { 0% { transform: translate(0, 0) rotate(0); opacity: 1; } 100% { transform: translate(var(--dx), 105vh) rotate(var(--rot)); opacity: .9; } }
+
+/* ================= 找鬼牌、拍顏色、摸彩箱 ================= */
+.rf-ask { position: relative; z-index: 3; margin: 0; font-size: clamp(30px, 6vh, 58px); font-weight: 900; color: var(--ink); text-wrap: balance; }
+/* 說明和倒數排同一列，矮螢幕也放得下 */
+.rf-under .ev-count { flex-direction: row !important; justify-content: center; margin: 0 !important; }
+.rf-under { min-height: 12vh; display: grid; place-items: center; width: 100%; }
+.rf-crowd { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 20px; max-width: 1000px; font-size: clamp(16px, 2.4vh, 22px); font-weight: 800; }
+.rf-who { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+.rf-who b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rf-event .ev-chip { margin: 0; }
+body.rf-hostmode .rf-event .ev-count-text { font-size: clamp(20px, 3vh, 30px); }
+
+.rf-aim { display: flex; align-items: center; gap: 12px; margin: 0; font-size: clamp(18px, 2.6vh, 24px); font-weight: 900; }
+.ev-rank-row .mg-swatch { width: 40px; height: 32px; border-radius: 9px; }
+
+/* 摸彩券：兩邊缺口、左邊一條撕線 */
+.rf-ticket { position: relative; width: 200px; height: 104px; display: grid; place-items: center; }
+.rf-ticket-bg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 4px 0 #22222c); }
+.rf-ticket-text { position: relative; max-width: 66%; margin-left: 20%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #22222c; font-size: 24px; font-weight: 900; }
+.rf-ticket.is-sm { flex: none; width: 74px; height: 40px; }
+.rf-ticket.is-sm .rf-ticket-text { font: 700 20px/1 Fredoka, system-ui, sans-serif; }
+/* 小張的券：線條是固定粗細、不會跟著縮小，要另外改細（老闆 12/23） */
+.rf-ticket.is-sm .rf-ticket-bg { filter: drop-shadow(0 2px 0 #22222c); }
+.rf-ticket.is-sm .rf-ticket-bg * { stroke-width: 2px; }
+.rf-ticket.is-sm .rf-ticket-bg path + path { stroke-dasharray: 3 3; }
+
+/* 摸彩箱：蓋子在後、券在中間、正面在前，券掉下去就被正面擋住 */
+.rf-event.is-tub { justify-content: space-between; padding-top: 1vh; }
+#event.rf-event.is-tub { --side: 0px; overflow: visible; } /* 券從螢幕下緣飛上來，不要在中間被切掉 */
+.rf-tub { --w: min(42vh, 90%); position: relative; flex: none; width: var(--w); aspect-ratio: 320 / 252; margin-top: 23vh; }
+.rf-tub svg { display: block; width: 100%; }
+.rf-box-back { position: absolute; inset: 0 0 auto; }
+.rf-box-front { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; }
+.rf-fly, .rf-over { position: absolute; left: 50%; top: 12%; width: 0; height: 0; z-index: 1; }
+.rf-over { z-index: 3; }
+.rf-ticket.is-fly { position: absolute; left: -70px; top: -36px; width: 140px; height: 73px; }
+.rf-ticket.is-fly .rf-ticket-text { font-size: 18px; }
+.rf-tub.is-shaking { animation: rf-tub-shake .32s linear infinite; }
+@keyframes rf-tub-shake { 0%, 100% { transform: rotate(0) translateY(0); } 25% { transform: rotate(-7deg) translate(-8px, -14px); } 75% { transform: rotate(7deg) translate(8px, -14px); } }
+.rf-win { position: absolute; left: -22vh; top: -14vh; width: 44vh; height: 23vh; perspective: 1200px; animation: rf-rise 1.7s cubic-bezier(.3, .7, .3, 1) both; }
+.rf-win-in { position: absolute; inset: 0; transform-style: preserve-3d; animation: rf-flip .6s 1.05s ease-in-out both; }
+.rf-win .rf-ticket { position: absolute; inset: 0; width: auto; height: auto; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.rf-win-back { --tk: #f9b4a8; }
+.rf-win-front { transform: rotateY(180deg); }
+.rf-win .rf-ticket-text { font-size: 3.6vh; }
+.rf-win-front .rf-ticket-text { display: grid; justify-items: center; gap: 1.3vh; }
+.rf-win-front svg.avatar { width: 8.6vh; height: 8.6vh; border: 3px solid #22222c; }
+.rf-win-front b { max-width: 100%; overflow: hidden; text-overflow: ellipsis; font-size: 3.4vh; line-height: 1.2; }
+@keyframes rf-rise { 0% { transform: translateY(9vh) scale(.55); } 45%, 68% { transform: translateY(-13vh) scale(.8); } 100% { transform: translateY(-10vh) scale(1.12); } }
+@keyframes rf-flip { from { transform: none; } to { transform: rotateY(180deg); } }
+.rf-won-item { display: inline-flex; align-items: center; gap: 8px; padding: 4px 14px; background: #fff; border: 3px solid #22222c; border-radius: 999px; }
+
+
+/* 手機：自己的券、往上丟 */
+.rf-pad { position: relative; width: 100%; height: 330px; display: grid; place-items: end center; padding-bottom: 16px; box-sizing: border-box; overflow: hidden; border: 3px dashed var(--edge-strong); border-radius: 18px; touch-action: none; }
+.rf-ticket.is-mine { width: 220px; height: 114px; }
+.rf-ticket.is-mine .rf-ticket-text { font-size: 28px; }
+.rf-pad .rf-ticket { grid-area: 1 / 1; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; transition: translate .35s cubic-bezier(.3, 0, .8, .6), opacity .35s; animation: rf-in .25s both; }
+.rf-pad .rf-ticket.is-gone { translate: 0 -320px !important; opacity: .2; }
+.rf-plus { margin: 0; font-size: 52px; line-height: 1.15; font-weight: 900; color: #c5372b; overflow-wrap: anywhere; }
+:root[data-theme="dark"] .rf-plus { color: #ff8475; }
+:root[data-theme="dark"] .rf-pevent.is-phone .is-good { color: #6fd39a !important; }
+:root[data-theme="dark"] .rf-pevent .rs-tier { color: #22222c; }
+.rf-pevent .rs-tiers { gap: 8px; }
+.rf-pevent .rs-tier { padding: 8px 14px; gap: 12px; }
+.rf-pevent .rs-tier .rs-name { font-size: 17px; }
+.rf-pevent .rs-tier .rf-who b { font-size: 15px; }
+@keyframes rf-pop { 0% { transform: scale(.3); opacity: 0; } 100% { transform: none; } }
+.ps-screen .host-bar #redraw:not([hidden]) { width: auto; padding: 6px 18px; font-size: 17px; font-weight: 900; }
+
+/* 摸彩前先秀獎項（老闆 12/23）：中間大卡是這次的獎，下面是全部的獎 */
+.rf-prize-card { display: grid; justify-items: center; gap: 2vh; min-width: min(100%, 460px); max-width: 100%; margin: 2vh 0 3vh; padding: 5vh 48px; background: #ffc628; border: 4px solid #22222c; border-radius: 28px; box-shadow: 0 8px 0 #22222c; animation: rf-drop .6s cubic-bezier(.2, 1.5, .4, 1) both; box-sizing: border-box; }
+.rf-prize-card b { font-size: clamp(44px, 11vh, 110px); font-weight: 900; line-height: 1.15; text-align: center; overflow-wrap: anywhere; text-wrap: balance; }
+.rf-prize-card span { padding: 6px 28px; background: #fff; border: 3px solid #22222c; border-radius: 999px; font-size: clamp(24px, 4.6vh, 46px); font-weight: 900; }
+.rf-prize-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 14px; max-width: 900px; }
+.rf-prize-list li { display: flex; align-items: center; gap: 10px; padding: 6px 18px; background: #fff; border: 3px solid #22222c; border-radius: 999px; font-size: clamp(16px, 2.6vh, 24px); font-weight: 800; }
+.rf-prize-list li span { color: #b0341f; }
+.rf-prize-list .is-now { background: #ffc628; }
+.rf-prize-list .is-done { opacity: .5; }
+/* 句子中間的頭像＋名字要跟前後的字對齊 */
+.rf-pevent :is(.ev-big-line, .ev-line) .rf-who { vertical-align: middle; margin: 0 6px; gap: 6px; line-height: 1; position: relative; top: -.08em; }
+
+/* 照名次頒獎：台上名次和獎項同一行、分數在下面；第四名以後一個獎一排（照賓果大亂鬥定案的版面） */
+.rf-rank { display: flex; align-items: center; justify-content: center; gap: 14px; max-width: 100%; padding: 0 12px; box-sizing: border-box; }
+.rf-rank .rs-rank { font-size: clamp(36px, 7vh, 76px); }
+.rf-rank .rs-name { overflow-wrap: anywhere; text-wrap: balance; line-height: 1.15; }
+.rf-rank-points { font-size: clamp(16px, 2.6vh, 26px); font-weight: 800; }
+.rf-event.has-lines { justify-content: flex-start; overflow-y: auto; scrollbar-width: none; }
+.has-lines > * { flex-shrink: 0; }
+.has-lines .rs-p1 .rs-block { height: 19vh; } .has-lines .rs-p2 .rs-block { height: 15vh; } .has-lines .rs-p3 .rs-block { height: 12vh; }
+.has-lines .rf-rank .rs-rank { font-size: clamp(28px, 5vh, 54px); }
+.has-lines .rs-block { padding-top: 1vh; }
+.has-lines .rf-rank .rs-name { font-size: clamp(17px, 2.8vh, 28px); }
+.has-lines .rs-col .rs-who b { font-size: clamp(18px, 2.8vh, 28px); }
+.rs-lines { list-style: none; margin: 1vh 0 10vh; padding: 0; display: grid; gap: 12px; width: min(100%, 1080px); }
+.rs-line { display: grid; grid-template-columns: minmax(130px, 24%) minmax(0, 1fr); background: #fff1cf; border: 3px solid #22222c; border-radius: 18px; box-shadow: 0 5px 0 #22222c; overflow: hidden; }
+.rs-line.is-new { animation: rf-drop .6s cubic-bezier(.2, 1.5, .4, 1) both; }
+.rs-line .rs-name { display: grid; place-items: center; min-width: 0; padding: 10px 14px; background: #e2483d; color: #fff; border-right: 3px solid #22222c; font-size: clamp(18px, 2.9vh, 28px); font-weight: 900; line-height: 1.2; text-align: center; overflow-wrap: anywhere; }
+.rs-line .rs-people { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; padding: 9px 20px; min-height: 40px; }
+.rs-line .rf-who b { font-size: clamp(17px, 2.6vh, 24px); }
+.rs-line .rf-who i { font: 700 18px/1 Fredoka, system-ui, sans-serif; color: #b0341f; }
+.rs-line .is-chips .rf-who b, .rs-line .is-crowd .rf-who b { font-size: 17px; }
+.rs-line .is-crowd { gap: 6px 14px; }
+
+/* 大螢幕的倒數一律固定在舞台左上角（老闆 12/23），跟共用小遊戲的 .mg-count 同一個位置 */
+.rf-event .ev-count { position: absolute; top: 0; left: calc(var(--side, 0px) - 8px); z-index: 3; flex-direction: column-reverse !important; gap: 8px; margin: 0 !important; min-width: 100px; }
+body.rf-hostmode .rf-event .ev-count-text { font-size: clamp(16px, 2.4vh, 24px); }
+body.rf-hostmode .rf-event .rf-ring { width: clamp(68px, 10vh, 100px); height: clamp(68px, 10vh, 100px); }
+.rs-block:has(.rf-rank) { flex-direction: column !important; align-items: center !important; justify-content: flex-start !important; gap: 2px !important; }
+.rs-block .rf-rank .rs-name { padding-top: 0; }
+
+/* 加分貼紙：答對的人在玩家欄自己那一列跳出「+幾分」（老闆 12/23） */
+.ps-side .sp-item.is-got { position: relative; background: #fff1c4; border-color: #22222c; }
+.sp-got { position: absolute; right: 4px; top: 50%; z-index: 2; margin-top: -19px; padding: 0 10px; height: 38px; display: grid; place-items: center; border-radius: 13px; background: #e2483d; color: #fff; border: 4px solid #fff; box-shadow: 0 0 0 2px #22222c, 0 4px 5px rgba(34, 34, 44, .3); font: 700 21px/1 Fredoka, system-ui, sans-serif; transform: rotate(-7deg); animation: sp-got .5s cubic-bezier(.2, 1.7, .4, 1) both; }
+@keyframes sp-got { from { transform: scale(0) rotate(20deg); } }
+/* 貼紙凸出玩家欄外一點，像真的貼上去（老闆 12/23）；兩排時左排旁邊就是別人，只凸一點點 */
+.ps-screen .ps-side .sp-list:has(.is-got), .ps-screen .ps-side .sp-list .sp-item.is-got { overflow: visible !important; }
+.is-got .sp-tag { visibility: hidden; }
+.sp-list:not(.is-many) .sp-got { right: -36px; height: 44px; margin-top: -22px; font-size: 25px; }
+.is-many .sp-got { right: -5px; top: auto; bottom: -5px; margin: 0; height: 24px; padding: 0 6px; font-size: 14px; border-width: 2px; border-radius: 9px; } /* 貼在分數的位置，不要蓋到名字 */
+
+/* 舊式車站看板的翻牌（老闆 12/23）：flap() 把每一張切成上下兩半，翻的時候中間有一條軸 */
+.is-flap { position: relative; overflow: visible !important; opacity: 1 !important; }
+.ps-screen .ps-side .sp-list:has(.is-flap) { overflow: visible !important; }
+.flap { position: absolute; z-index: 1; }
+.flap::after { content: ''; position: absolute; z-index: 2; left: 0; right: 0; top: 50%; height: 2px; margin-top: -1px; background: rgba(34, 34, 44, .45); }
+.flap .flap-face { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; box-sizing: border-box; animation: none; }
+.flap .is-top { clip-path: inset(-4px -4px 50% -4px); }
+.flap .is-bottom { clip-path: inset(50% -4px -10px -4px); }
+.is-blank > * { visibility: hidden; }
+
+/* 換獎項的紅布幕：蓋滿整個大螢幕，也擋住下一步鍵，免得過場時誤按 */
+.rf-curtain { position: fixed; inset: 0; z-index: 40; overflow: hidden; display: grid; place-items: center; }
+.rf-curtain i { position: absolute; top: 0; bottom: 0; width: 51%; background: repeating-linear-gradient(90deg, #e2483d 0 5vw, #cf3c32 5vw 7vw); box-sizing: border-box; transition: transform .6s cubic-bezier(.6, 0, .3, 1); }
+.rf-curtain .is-left { left: 0; border-right: 4px solid #22222c; animation: rf-shut-l .6s cubic-bezier(.6, 0, .3, 1) both; }
+.rf-curtain .is-right { right: 0; border-left: 4px solid #22222c; animation: rf-shut-r .6s cubic-bezier(.6, 0, .3, 1) both; }
+.rf-curtain.is-open i { animation: none; }
+.rf-curtain.is-open .is-left { transform: translateX(-102%); }
+.rf-curtain.is-open .is-right { transform: translateX(102%); }
+@keyframes rf-shut-l { from { transform: translateX(-102%); } }
+@keyframes rf-shut-r { from { transform: translateX(102%); } }
+.rf-curtain-text { position: relative; display: grid; justify-items: center; gap: 4vh; max-width: 86vw; padding: 5vh 5vw; box-sizing: border-box; background: #fff6e8; color: #22222c; border: 4px solid #22222c; border-radius: 28px; box-shadow: 0 8px 0 #22222c; animation: rf-pop .4s .55s cubic-bezier(.2, 1.5, .4, 1) both; transition: opacity .2s; }
+.rf-curtain.is-open .rf-curtain-text { opacity: 0; }
+.rf-curtain-text > b { font-size: clamp(36px, 8vh, 84px); font-weight: 900; line-height: 1.2; text-align: center; overflow-wrap: anywhere; text-wrap: balance; }
+.rf-curtain-text > small { font-size: 22px; font-weight: 800; }
+.rf-curtain .rf-crowd { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.rf-curtain .rf-won-item { font-size: clamp(20px, 3.4vh, 32px); padding: 6px 20px 6px 8px; }
+
+/* 13～24 人兩排時，分數放在名字下面；25 人以上放不下，只留名字 */
+.ps-side .sp-list.is-many:not(.is-crowd) .sp-item { display: grid; grid-template-columns: auto minmax(0, 1fr); align-content: center; column-gap: 6px; row-gap: 0; }
+.ps-side .sp-list.is-many:not(.is-crowd) .sp-item > svg.avatar { grid-row: 1 / 3; align-self: center; }
+.ps-side .sp-list.is-many:not(.is-crowd) .sp-name { line-height: 1.25; }
+/* 手機：目前總分和名次 */
+.rf-total { margin: 4px 0 0; padding: 6px 18px; border-radius: 999px; background: #ffc628; border: 3px solid #22222c; color: #22222c; font-size: 20px; font-weight: 900; }
+.is-many.is-crowd .sp-got { height: 20px; bottom: auto; top: 50%; margin-top: -10px; font-size: 12px; padding: 0 4px; }
+
+/* 分隊玩的結果：一隊一區 */
+.rf-teamwin { font-size: clamp(44px, 9vh, 92px) !important; color: var(--tc, #22222c) !important; animation: rf-pop .5s cubic-bezier(.2, 1.6, .4, 1) both; }
+#event.rf-event:has(> .rf-teams) { padding-bottom: 56px; }
+.rf-teams { flex: 1 1 auto; display: grid; grid-template-columns: repeat(var(--teams), minmax(0, 1fr)); gap: 14px; width: 100%; max-height: calc(var(--rows) * 8.4vh + 11vh); }
+.rf-team { display: flex; flex-direction: column; gap: 1.2vh; min-width: 0; padding: 1.4vh 12px; background: var(--tl); border: 3px solid #22222c; border-radius: 20px; }
+.rf-teamhead { display: flex; align-items: baseline; justify-content: center; gap: 12px; margin: 0; font-size: clamp(20px, 3.4vh, 32px); color: var(--tc); }
+.rf-teamhead b { font-weight: 900; } .rf-teamhead span { font-size: .75em; font-weight: 800; color: #55555f; }
+.rf-team .ev-rank { flex: 1; width: 100%; grid-template-columns: repeat(var(--inner), minmax(0, 1fr)); grid-template-rows: repeat(var(--rows), minmax(min-content, 1fr)); gap: 5px 8px; }
+.rf-team .ev-rank-row { gap: 6px; min-width: 0; padding: 2px 10px; font-size: clamp(14px, 2.35vh, 21px); }
+.rf-team .rf-who { min-width: 0; } .rf-team .ev-score { flex: none; white-space: nowrap; }
+.rf-team svg.avatar { width: 4vh; height: 4vh; }
+.rf-team .ev-place { color: var(--tc); }
+.rf-teams.is-list { max-height: calc(var(--rows) * 9vh + 12vh); }
+.rf-teams.is-list .ev-rank-row { justify-content: center; font-size: clamp(16px, 2.8vh, 26px); font-weight: 800; }
+.rf-mates { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 16px; font-size: 17px; }
+
+/* 斷行：手機上的句子不要最後一行只剩一個字 */
+.rf-pevent.is-phone p { text-wrap: balance; }
+.rf-lines { white-space: pre-line; line-height: 1.3; }
+
+/* 丟券的引導：箱子的洞、往上跑的箭頭、示範的手指 */
+.rf-pad { border: 0; background: #fff3dc; }
+.rf-slot { position: absolute; z-index: 2; inset: 0 0 auto; height: 62px; background: #e2483d; border: 4px solid #22222c; border-radius: 18px 18px 0 0; box-sizing: border-box; }
+.rf-slot::after { content: ''; position: absolute; left: 12%; right: 12%; bottom: -4px; height: 24px; background: #22222c; border-radius: 10px 10px 0 0; }
+.rf-arrows { position: absolute; top: 80px; left: 0; right: 0; display: grid; justify-items: center; gap: 4px; pointer-events: none; }
+.rf-arrows i { width: 26px; height: 26px; border: solid #e2483d; border-width: 7px 0 0 7px; border-radius: 5px; rotate: 45deg; opacity: .15; animation: rf-arrow 1.2s infinite; }
+.rf-arrows i:nth-child(2) { animation-delay: -.2s; } .rf-arrows i:nth-child(1) { animation-delay: 0s; } .rf-arrows i:nth-child(3) { animation-delay: -.4s; }
+@keyframes rf-arrow { 0%, 60%, 100% { opacity: .15; } 25% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .rf-arrows i { animation: none; opacity: .7; } .rf-finger { animation: none; } }
+
+/* 手機的中獎卡：留到整場結束 */
+.rf-prize { position: relative; margin-top: 22px; padding: 18px 16px 20px; display: grid; justify-items: center; gap: 8px; text-align: center; color: #22222c; background: #ffc628; border: 4px solid #22222c; border-radius: 24px; box-shadow: 0 7px 0 #22222c; animation: rf-pop .5s cubic-bezier(.2, 1.6, .4, 1) both; }
+.rf-prize p { margin: 0; }
+.rf-prize-top { font-size: 20px; font-weight: 900; }
+.rf-prize-name { color: #c92f1f; font-size: 44px; font-weight: 900; line-height: 1.15; overflow-wrap: anywhere; }
+.rf-prize .rf-who { font-size: 20px; font-weight: 800; }
+.rf-prize-hint { padding: 6px 18px; border-radius: 999px; background: #22222c; color: #fff; font-size: 16px; font-weight: 800; }
+.rf-prize:has(+ #p-event) { margin: 0 0 22px; }
+.rf-prize.is-big { margin-top: 0; padding: 56px 18px 52px; gap: 20px; }
+.rf-prize.is-big .rf-prize-top { font-size: 32px; }
+.rf-prize.is-big .rf-prize-name { font-size: 76px; }
+.rf-prize.is-big .rf-who { font-size: 26px; }
+.rf-prize.is-big .rf-prize-hint { font-size: 20px; padding: 10px 24px; }
+/* 手機的得獎名單：一張表，獎項和名字對齊成兩欄、一人一行，不要框裡再一層框（老闆 12/23） */
+.is-phone .rs-tiers { display: grid; gap: 0; width: 100%; }
+.is-phone .rs-tier, .is-phone .rs-tier.is-top { display: grid; grid-template-columns: minmax(84px, 1fr) minmax(0, 1fr); align-items: start; gap: 14px; margin: 0; padding: 12px 4px; background: none; border: 0; border-radius: 0; box-shadow: none; color: var(--ink); }
+.is-phone .rs-tier + .rs-tier { border-top: 2px dashed var(--line, #dcdce4); }
+.is-phone .rs-tier .rs-name { min-width: 0; padding: 4px 0; text-align: left; font-size: 18px; font-weight: 900; line-height: 24px; overflow-wrap: anywhere; }
+.is-phone .rs-tier.is-top .rs-name { color: #e2483d; }
+.is-phone .rs-tier .rs-people { display: grid; justify-items: start; gap: 8px; }
+.is-phone .rs-tier .rf-who { min-height: 32px; font-size: 17px; }
+.is-phone .rs-tier svg.avatar { width: 32px; height: 32px; }
+#p-event[hidden] { display: none !important; }
+
+/* 小遊戲的倒數跟著兩側留白一起往內（老闆 12/23） */
+#event.rf-event .mg-count { left: calc(var(--side) - 8px); }
+
+/* 設定視窗的加減鈕：視窗矮的時候不要被壓扁（老闆 12/23） */
+.rf-settings .m-body { grid-auto-rows: max-content; }
+.rf-settings .stepper { justify-self: center; }
+.rf-settings .stepper button:disabled { opacity: .4; cursor: default; }
+.rf-settings .hint { text-wrap: balance; }
+
+/* 玩家名單平常收起來，畫面全部給題目；左邊留一顆小把手可以打開（老闆 12/23） */
+/* 玩家名單是抽屜（老闆 12/23）：貼著螢幕左邊、上下到底，蓋在畫面上滑進滑出，底下的畫面不會跟著擠 */
+body.rf-hostmode .rf-screen { grid-template-columns: minmax(0, 1fr); gap: 0; }
+#event.rf-event:not(.is-tub) { --side: clamp(24px, 4.5vw, 84px); }
+body.rf-hostmode .rf-left { position: fixed; z-index: 30; left: 0; top: 0; bottom: 0; width: clamp(280px, 23vw, 380px); padding: 0; transition: transform .38s cubic-bezier(.3, 1.1, .4, 1); }
+body.rf-hostmode.rf-noside .rf-left { transform: translateX(-100%); }
+body.rf-hostmode .rf-left .rf-side { box-sizing: border-box; width: 100%; margin: 0; padding: 26px 18px 18px !important; background: #fffaf2 !important; border: 0 !important; border-right: 4px solid #22222c !important; border-radius: 0 !important; box-shadow: none !important; transition: visibility 0s; }
+body.rf-hostmode.rf-noside .rf-left .rf-side { visibility: hidden; transition: visibility 0s .38s; }
+body.rf-hostmode .rf-left .rf-side > h2 { position: static; align-self: stretch; margin: 0 0 14px !important; padding: 0 0 12px; width: auto; background: none; color: #22222c !important; -webkit-text-fill-color: #22222c; border: 0; border-bottom: 3px dashed #22222c33; border-radius: 0; box-shadow: none; transform: none; font-size: 24px !important; text-align: left; }
+.rf-sidebtn { position: absolute; z-index: 4; right: -31px; bottom: 32px; width: 35px; height: 64px; display: grid; place-items: center; padding: 0; background: #fffaf2; color: #22222c; border: 4px solid #22222c; border-left: 0; border-radius: 0 16px 16px 0; cursor: pointer; }
+.rf-sidebtn svg { width: 20px; height: 20px; transition: transform .38s; }
+.rf-noside .rf-sidebtn { opacity: .6; }
+.rf-noside .rf-sidebtn svg { transform: rotate(180deg); }
+.rf-sidebtn:hover, .rf-sidebtn:focus-visible { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { body.rf-hostmode .rf-left, .rf-sidebtn svg { transition: none; } }
+/* 說明的步驟圓點固定在畫面最下面（老闆 12/23） */
+#event .mg-stepdots { position: fixed; left: 50%; bottom: 46px; transform: translateX(-50%); }
+@media (max-width: 600px) { .rf-sidebtn { display: none; } }
+
+/* 公布答案時，這回合得分的人 */
+.rf-gots { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.8vh 26px; max-width: 1080px; font-size: clamp(18px, 3vh, 28px); }
+.rf-gots > * { animation: rf-in .3s both; }
+.rf-gots > * { position: relative; }
+.rf-gots i, .rf-plus1 { flex: none; margin-left: 4px; padding: .25em .5em; border-radius: 13px; background: #e2483d; color: #fff; border: 4px solid #fff; box-shadow: 0 0 0 2px #22222c, 0 4px 5px rgba(34, 34, 44, .3); font: 700 1em/1 Fredoka, system-ui, sans-serif; transform: rotate(-7deg); animation: sp-got .5s cubic-bezier(.2, 1.7, .4, 1) both; } /* 跟名單上同一款加分貼紙 */
+.rf-gots svg.avatar { width: 5.6vh; height: 5.6vh; }
+.rf-gots.is-many { gap: 2.4vh 3vh; }
+.rf-gots.is-many b { display: none; }
+.rf-gots.is-many i { position: absolute; right: -2vh; bottom: -1.4vh; margin: 0; padding: .2em .35em; border-width: 2px; border-radius: 9px; font-size: max(13px, 2.2vh); }
+
+/* 目前排名：前五名站在柱子上長高，其他人排在下面 */
+#event.rf-event:has(> .rf-bars) { padding-bottom: 24px; }
+.rf-bars { list-style: none; margin: 0; padding: 0; display: flex; align-items: flex-end; justify-content: center; gap: 1.6vw; width: 100%; height: 38vh; }
+.rf-bar { flex: 0 1 190px; min-width: 0; display: flex; flex-direction: column; align-items: center; }
+.rf-bar-head { position: relative; z-index: 1; margin-bottom: -1.2vh; }
+.rf-bar-head svg.avatar { width: 12vh; height: 12vh; border: 4px solid #22222c; box-shadow: 0 0 0 5px #fff, 0 6px 8px 4px rgba(34, 34, 44, .22); }
+.rf-crown { position: absolute; left: 50%; top: -5.4vh; width: 9vh; margin-left: -4.5vh; opacity: 0; }
+.rf-bars.is-done .rf-crown { opacity: 1; animation: rf-crown .5s steps(5) both; }
+@keyframes rf-crown { from { transform: translateY(-9vh) rotate(-24deg); } }
+.rf-bars.is-done .rf-bar-head { animation: rf-hop .5s steps(5); }
+@keyframes rf-hop { 40% { transform: translateY(-2.4vh) rotate(-5deg); } 70% { transform: translateY(0) rotate(4deg); } }
+.rf-bar-col { width: 100%; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: .4vh; padding-bottom: 1vh; overflow: hidden; border: 4px solid #22222c; border-radius: 18px 18px 0 0; background: var(--bar); color: #22222c; }
+.rf-bar-col b { font: 700 4.6vh/1 Fredoka, system-ui, sans-serif; opacity: 0; }
+.rf-bars.is-done .rf-bar-col b { opacity: 1; }
+.rf-bar-score { font-size: 2.9vh; font-weight: 900; line-height: 1.2; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.b0 { --bar: #ffc628; } .b1 { --bar: #a9c4fb; } .b2 { --bar: #f9b1a8; } .b3 { --bar: #aee0bf; } .b4 { --bar: #d8c5f3; }
+.rf-bar-name { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; height: 5vh; margin: 0; font-size: 2.9vh; font-weight: 900; }
+.rf-bar-name > span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rf-bar-name .rf-move { visibility: hidden; }
+.rf-bars.is-done .rf-move { visibility: visible; }
+.rf-others { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 1.2vh 1.6vh; max-width: calc(100% - 180px); --f: 8vh; }
+.rf-others.is-many, .rf-others.is-crowd { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1.4vh .8vh; width: 78%; max-width: 1500px; --f: 6.6vh; }
+.rf-others.is-crowd { --f: 5.8vh; gap: 1vh .8vh; }
+.rf-others.is-many li, .rf-others.is-crowd li { width: auto; min-width: 0; font-size: max(12px, 2vh); }
+.rf-others li { width: calc(var(--f) + 2.6vh); display: grid; justify-items: center; gap: .3vh; font-size: max(12px, calc(var(--f) * .3)); font-weight: 800; animation: rf-in .3s both; }
+.rf-others li > span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rf-face { position: relative; }
+.rf-face svg.avatar { width: var(--f); height: var(--f); }
+.rf-face b { position: absolute; right: -1vh; top: -.6vh; min-width: 1.5em; box-sizing: border-box; padding: .15em .3em; border-radius: 99px; background: #e2483d; color: #fff; border: 2px solid #fff; font: 700 max(11px, calc(var(--f) * .28))/1.1 Fredoka, system-ui, sans-serif; text-align: center; }
+.rf-move { flex: none; font-size: .72em; font-weight: 900; }
+.rf-move.is-up { color: #2f9e5b; } .rf-move.is-down { color: #8a8a96; }
+.is-phone .rf-move { font-size: 24px; margin: 0; }
+
+/* 玩家名單的名次、還有幾人 */
+.sp-place { flex: none; width: 1.3em; text-align: center; font: 700 18px/1 Fredoka, system-ui, sans-serif; color: #e2483d; }
+.sp-more { margin: 10px 0 0; text-align: center; font-size: 15px; font-weight: 800; color: #6b7280; }
+.sp-more:empty { display: none; }
+.ps-screen .ps-side .sp-tag { font-size: 14px; }
+
+/* 開場布幕：歡迎來到＋遊戲名稱 */
+.rf-curtain-text.is-welcome { gap: 1.5vh; padding: 6vh 7vw 7vh; }
+.rf-curtain-text.is-welcome > small { font-size: clamp(24px, 5vh, 52px); font-weight: 900; }
+.rf-curtain-text.is-welcome > b { color: #e2483d; font-size: clamp(48px, 15vh, 160px); line-height: 1.1; }
+
+/* 今天的獎品：左邊聚光燈一次一個，右邊排成清單；不用卡片，直接寫在舞台上（老闆 12/23） */
+.rf-show { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 5vw; width: 100%; max-width: 1500px; height: 72vh; }
+.rf-show.is-one { grid-template-columns: minmax(0, 1fr); }
+.rf-spot { position: relative; display: grid; place-items: center; height: 100%; }
+.rf-rays { position: absolute; left: 50%; top: 40%; width: 74vh; height: 74vh; margin: -37vh; background: repeating-conic-gradient(#ffc62866 0 15deg, transparent 15deg 30deg); -webkit-mask: radial-gradient(circle, #000 20%, transparent 68%); mask: radial-gradient(circle, #000 20%, transparent 68%); animation: rf-rays 14s steps(56) infinite; }
+@keyframes rf-rays { to { transform: rotate(360deg); } }
+.rf-spot-in { position: relative; display: grid; justify-items: center; gap: 1.6vh; max-width: 100%; }
+.rf-spot-art { position: relative; animation: rf-gift .5s steps(6) both; }
+@keyframes rf-gift { 0% { transform: translateY(-10vh) scale(.2) rotate(-14deg); opacity: 0; } 50% { transform: scale(1.12) rotate(5deg); opacity: 1; } 80% { transform: scale(.96) rotate(-3deg); opacity: 1; } 100% { transform: none; opacity: 1; } }
+.rf-gift-art { display: block; overflow: visible; filter: drop-shadow(0 3px 2px rgba(34, 34, 44, .25)); }
+.rf-spot .rf-gift-art { width: 30vh; height: 30vh; }
+.rf-spot .rf-gift-lid { transform-origin: 20px 56px; animation: rf-lid .8s steps(1) .5s both; }
+@keyframes rf-lid { 0%, 100% { transform: none; } 20% { transform: translateY(-9px) rotate(-7deg); } 40% { transform: translateY(-15px) rotate(6deg); } 60% { transform: translateY(-8px) rotate(-4deg); } 80% { transform: translateY(-3px); } }
+.rf-show.is-done .rf-spot .rf-crown { top: -6vh; width: 13vh; margin-left: -6.5vh; opacity: 1; animation: rf-crown .5s steps(5) .5s both; }
+.rf-spot-in > b { max-width: 100%; font-size: 12vh; font-weight: 900; line-height: 1.15; text-align: center; text-wrap: balance; overflow-wrap: anywhere; animation: rf-in .3s .25s both; }
+.rf-spot-in.is-mid > b { font-size: 8.4vh; } .rf-spot-in.is-long > b { font-size: 6.6vh; } .rf-spot-in.is-xl > b { font-size: 5.6vh; }
+.rf-spot-n { padding: .2em .7em; border-radius: 16px; background: #e2483d; color: #fff; border: 4px solid #fff; box-shadow: 0 0 0 2px #22222c, 0 4px 5px rgba(34, 34, 44, .3); font-size: 4vh; font-weight: 900; line-height: 1.2; transform: rotate(-4deg); animation: sp-got .5s .45s cubic-bezier(.2, 1.7, .4, 1) both; }
+.rf-lineup { list-style: none; margin: 0; padding: 0; --h: min(13vh, calc(62vh / var(--n))); }
+.rf-lineup li { display: flex; align-items: center; gap: 2vh; min-height: var(--h); padding: .4vh 1vh; box-sizing: border-box; font-size: min(5.2vh, calc(var(--h) * .47)); opacity: 0; }
+.rf-lineup li + li { border-top: 3px dashed #22222c2e; }
+.rf-lineup li.is-in { opacity: 1; animation: rf-row .4s steps(6) both; }
+@keyframes rf-row { from { transform: translateX(-16vw) rotate(-4deg); opacity: 0; } }
+.rf-lineup .rf-gift-art { flex: none; width: calc(var(--h) * .68); height: calc(var(--h) * .68); }
+.rf-lineup b { flex: 1; min-width: 0; text-align: left; font-weight: 900; line-height: 1.15; overflow-wrap: anywhere; }
+.rf-lineup span { flex: none; color: #b0341f; font-weight: 900; }
+.rf-gift-list { list-style: none; width: 100%; margin: 0; padding: 0; }
+.rf-gift-list li { display: flex; justify-content: space-between; gap: 14px; padding: 12px 4px; font-size: 19px; color: var(--ink); }
+.rf-gift-list li + li { border-top: 2px dashed var(--line, #dcdce4); }
+.rf-gift-list li:first-child b { color: #e2483d; }
+.rf-gift-list span { flex: none; font-weight: 800; color: var(--text-2); }
+
+/* 標題列：跟右上角的音樂鍵同一列，每個畫面都在同一個位置（老闆 12/23） */
+.rf-head { position: absolute; z-index: 3; left: 200px; right: 200px; top: 0; height: 84px; margin: 0; display: grid; place-items: center; font-size: clamp(24px, 4.6vh, 46px); font-weight: 900; line-height: 1.1; text-align: center; color: #22222c; white-space: nowrap; pointer-events: none; }
+.rf-head:empty { display: none; }
+#event.rf-event.has-head { padding-top: 92px; }
+#event > .ev-chip, #event > .ev-title, #event .mg-host > .mg-round { position: absolute; visibility: hidden; }
+#event .mg-count { position: fixed; top: 20px; left: 26px; }
+.rf-gift-list b { flex: 1; min-width: 0; text-align: left; overflow-wrap: anywhere; }
+/* 獎項名稱很長時，下一步的字收成「…」 */
+#next-text { display: inline-block; max-width: 13em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: bottom; }
+
+.rf-plus1 { display: inline-block; vertical-align: middle; }
+.mg-siden .rf-plus1 { margin-left: 24px; font-size: .62em; }
+.ps-screen .host-bar:has(#redraw:not([hidden])) .bar-next { min-width: 150px; }
+.mg-near .is-top { box-shadow: none; }
+/* 會自動往下的畫面也把下一步寫出來，只是不跳動 */
+.ps-screen .host-bar.is-words .bar-next { width: auto; padding: 6px 22px; }
+.ps-screen .host-bar.is-words .bar-next .bar-text { display: grid; }
+/* 換券：一格的高度＝可用高度 ÷ 列數，頭像、名字、券都照格子的高度縮放 */
+.rf-count { --h: min(8.6vh, calc((49vh - (var(--rows) - 1) * .7vh) / var(--rows))); list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: .7vh 14px; width: 100%; max-width: calc(var(--cols) * 480px); }
+.rf-count li { display: flex; align-items: center; gap: 10px; min-width: 0; height: var(--h); box-sizing: border-box; padding: 0 12px; background: #fff; border: 3px solid #22222c; border-radius: 14px; font-size: calc(var(--h) * .46); line-height: 1.2; font-weight: 800; animation: rf-in .4s both; }
+.rf-count .rf-who { flex: 1; }
+.rf-count svg.avatar { flex: none; width: calc(var(--h) * .74); height: calc(var(--h) * .74); }
+.rf-count .ev-place { flex: none; width: 1.4em; text-align: center; }
+.rf-count .rf-ticket.is-sm { width: calc(var(--h) * 1.42); height: calc(var(--h) * .77); }
+.rf-count .rf-ticket.is-sm .rf-ticket-text { font-size: calc(var(--h) * .42); }
+.rf-myplace { font-size: 34px !important; }
+/* 「超過 40 人？跟我說」放在人數按鈕右邊（老闆 12/23） */
+.rf-maxrow { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; }
+.rf-maxrow .hint { margin: 0; }
+/* 三隊以上：每一欄上面掛一個名次牌（老闆 12/23） */
+.rf-team { position: relative; }
+.rf-teams:has(.rf-teamplace) { margin-top: 3.4vh; }
+.rf-teamplace { position: absolute; left: 50%; bottom: calc(100% - 1.1vh); translate: -50% 0; padding: .3vh 16px; background: #fff; border: 3px solid #22222c; border-radius: 999px; color: #22222c; font-size: clamp(17px, 2.7vh, 26px); line-height: 1.25; font-weight: 900; white-space: nowrap; }
+.rf-teamplace.n1 { background: #ffc628; }
+.rf-team:has(.rf-teamplace) { padding-top: 2.6vh; }
+.rf-pevent .rf-ourteam { color: var(--tc); }
+.rf-react { flex: none; color: #55555f; font-size: .82em; font-weight: 700; white-space: nowrap; }
