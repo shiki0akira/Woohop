@@ -756,6 +756,7 @@ a.feature-link .xd-trees { right: auto; left: 30px; } /* 按鈕移到右下角�
  */
 .related-games { width: min(1080px, calc(100% - 32px)); margin: 8px auto 0; padding: 32px 0 56px; }
 .related-games h2 { margin: 0 0 16px; font-size: 24px; }
+.related-games .related-guides-title { margin-top: 36px; }
 .related-games .game-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 @media (max-width: 900px) {
   .related-games .game-grid {

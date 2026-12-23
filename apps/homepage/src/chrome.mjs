@@ -7,6 +7,7 @@
 
 import { readFileSync } from 'node:fs';
 import { LANGS, LANG_NAMES, gameInLang } from './locales.mjs';
+import { ARTICLES } from './guides.mjs';
 
 // tools 是「桌遊助手」總覽（阿瓦隆＋小工具，2026-10-22），下面三頁是小工具
 export const PAGES = {
@@ -213,12 +214,31 @@ const RELATED_HEADING = {
   ja: 'こちらもおすすめ', ko: '이런 게임도 있어요', es: 'También te puede gustar', 'zh-CN': '你可能也会喜欢',
 };
 const relatedUrl = (lang, key) => (key === 'avalon' ? `/avalon/${lang}` : key === 'gift-auction' ? `/gift/auction/${lang}/` : key === 'gift-zhuyin' ? `/gift/zhuyin/${lang}/` : key === 'gift-steal' ? `/gift/steal/${lang}/` : key === 'yearend-bingo' ? `/yearend/bingo/${lang}/` : key === 'yearend-raffle' ? `/yearend/raffle/${lang}/` : `/${key}/${lang}/`);
+/*
+ * 「相關攻略」（2026-12-23）：遊戲的玩法頁連到有介紹它的攻略，讓搜尋引擎和讀者找得到文章。
+ * 自動找：文章的遊戲區塊、大遊戲卡、內文連結有這個遊戲就算，專門介紹的排前面，最多兩篇。先只有繁中。
+ */
+const GUIDES_HEADING = { 'zh-TW': '相關攻略' };
+function relatedGuides(lang, id) {
+  if (!GUIDES_HEADING[lang]) return '';
+  const weight = (a) => {
+    const blocks = a.langs[lang]?.blocks || [];
+    if (blocks.some((b) => b.game === id || b.cta === id)) return 2;
+    return JSON.stringify(blocks).includes(`(game:${id})`) ? 1 : 0;
+  };
+  const list = ARTICLES.map((a) => [a, weight(a)]).filter(([, w]) => w).sort((x, y) => y[1] - x[1]).slice(0, 2);
+  if (!list.length) return '';
+  return `
+        <h2 class="related-guides-title">${esc(GUIDES_HEADING[lang])}</h2>
+        <div class="guides">${list.map(([a]) => `<a class="guide" href="/${lang}/guides/${a.slug}/"><h3>${esc(a.langs[lang].title)}</h3><p>${esc(a.langs[lang].desc)}</p></a>`).join('')}</div>`;
+}
+
 export function relatedGames(s, lang, id) {
   const keys = relatedKeys(id, lang).filter((k) => s.games[k]);
   if (!keys.length) return '';
   const links = keys.map((k) => `<a class="game" href="${relatedUrl(lang, k)}"><h3>${esc(s.games[k][0])}</h3><p>${esc(s.games[k][1])}</p></a>`).join('');
   return `<section class="related-games">
         <h2>${esc(RELATED_HEADING[lang] || RELATED_HEADING.en)}</h2>
-        <div class="game-grid" data-games="${keys.join(',')}">${links}</div>
+        <div class="game-grid" data-games="${keys.join(',')}">${links}</div>${relatedGuides(lang, id)}
       </section>`;
 }

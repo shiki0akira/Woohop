@@ -338,6 +338,7 @@ function hreflangTags({ LANGS, DEFAULT_LANG, ORIGIN }, page, pagePath) {
  * sitemap 的 lastmod 用各遊戲 build.mjs 的 CONTENT_UPDATED。**內容真的有變才手動改那個日期**——
  * 用 build 當下的時間會讓每次部署都宣稱「內容更新了」，那是假的新鮮度，
  * 爬蟲被騙幾次之後就不會再認真看這個欄位。
+ * 只改了部分語言時寫成 { default: 日期, 'zh-TW': 日期 }。
  */
 function sitemap({ LANGS, ORIGIN }, contentUpdated, pagePath) {
   if (!contentUpdated) throw new Error('build.mjs 少了 CONTENT_UPDATED');
@@ -353,7 +354,7 @@ function sitemap({ LANGS, ORIGIN }, contentUpdated, pagePath) {
         [
           '  <url>',
           `    <loc>${ORIGIN}${pagePath(lang, page)}</loc>`,
-          `    <lastmod>${contentUpdated}</lastmod>`,
+          `    <lastmod>${contentUpdated[lang] || contentUpdated.default || contentUpdated}</lastmod>`,
           alternates,
           '  </url>',
         ].join('\n'),

@@ -126,3 +126,12 @@
 
 /* 玩法頁：題目範例一類一行 */
 .rules-pairs li b { margin-right: 2px; }
+
+/* 開場下面的說明（題目範例、人數表、常見問題）：只有開場看得到 */
+.more { margin-top: 40px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+.undercover-app:not([data-screen="setup"]) .more { display: none; }
+.more-faq h2 { margin: 0 0 12px; }
+.more-faq .faq { max-width: none; }
+.count-table { width: 100%; border-collapse: collapse; margin: 0 0 12px; font-size: 15px; }
+.count-table th, .count-table td { white-space: normal; padding: 10px 8px; text-align: left; vertical-align: top; border-bottom: 2px solid var(--edge-n); }
+.count-table th, .count-table td:nth-child(2) { white-space: nowrap; }

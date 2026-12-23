@@ -2,14 +2,16 @@
  * 誰是臥底的建置設定。共用的流程在 ../../scripts/build.js，這裡只放這個遊戲不一樣的地方。
  */
 
+import { MORE } from './app/more.mjs';
+
 // sitemap 的 lastmod：**內容真的有變才手動改**
-export const CONTENT_UPDATED = '2026-11-23';
+export const CONTENT_UPDATED = { default: '2026-11-23', 'zh-TW': '2026-12-23' };
 
 // 每個語言長度要一樣的清單（題目 pairCats 各語言可以不一樣多，在地挑）
 export const LIST_KEYS = ['ruleCards', 'rulesFacts', 'rulesHowSteps', 'rulesLeadSteps'];
 
-// 玩法頁的題目範例直接塞 HTML
-export const RAW_TOKENS = ['rulesPairsList'];
+// 玩法頁的題目範例、遊戲頁下面的說明直接塞 HTML
+export const RAW_TOKENS = ['rulesPairsList', 'moreHtml'];
 
 /*
  * 題目（老闆 11/23）：要相近、但不能是同一種東西（珍奶／奶茶不行，西瓜／哈密瓜可以）。
@@ -41,8 +43,44 @@ export function gameBar({ page, strings }) {
   return { musicLabel: page.dir === 'rules' ? '' : strings.soundLabel };
 }
 
-export function tokens({ strings, page, escapeHtml }) {
-  if (page.dir !== 'rules') return {};
+// 遊戲頁「開始遊戲」下面的說明（app/more.mjs，沒有的語言不放）＋常見問題的結構化資料
+function moreHtml({ lang, strings, escapeHtml: e, toScriptJson }) {
+  const m = MORE[lang];
+  if (!m) return '';
+  const pairs = strings.pairCats.map(([cat, [[a, b]]]) => `<li><b>${e(cat)}</b>：${e(a)}／${e(b)}</li>`).join('');
+  const rows = m.countRows.map(([n, spies, note]) => `<tr><th scope="row">${e(n)}</th><td>${e(spies)}</td><td>${e(note)}</td></tr>`).join('');
+  const ld = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    inLanguage: lang,
+    mainEntity: m.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+  };
+  return `<div class="more" id="more">
+        <section class="panel prose rules-pairs">
+          <h2>${e(m.pairsHeading)}</h2>
+          <p>${e(m.pairsIntro)}</p>
+          <ul>${pairs}</ul>
+        </section>
+        <section class="panel prose">
+          <h2>${e(m.countHeading)}</h2>
+          <table class="count-table"><thead><tr>${m.countHead.map((h) => `<th scope="col">${e(h)}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table>
+          <p>${e(m.countNote)}</p>
+        </section>
+        <section class="more-faq">
+          <h2>${e(m.faqHeading)}</h2>
+          <div class="faq">${m.faq.map(([q, a]) => `<details><summary>${e(q)}</summary><p>${e(a)}</p></details>`).join('')}</div>
+        </section>
+        <section class="panel prose">
+          <h2>${e(m.guidesHeading)}</h2>
+          <ul>${m.guides.map(([slug, title]) => `<li><a class="link" href="/${lang}/guides/${slug}/">${e(title)}</a></li>`).join('')}</ul>
+        </section>
+        <script type="application/ld+json">${toScriptJson(ld)}</script>
+      </div>`;
+}
+
+export function tokens(ctx) {
+  const { strings, page, escapeHtml } = ctx;
+  if (page.dir !== 'rules') return { moreHtml: moreHtml(ctx) };
   // 玩法頁每類只列前兩組當範例：給搜「誰是臥底 題目」的人看，但不把整份題庫公開（老闆 11/23：大家看過就不好玩了）
   return {
     rulesPairsList: strings.pairCats

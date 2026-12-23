@@ -21,6 +21,10 @@
 - **聲音**：揭曉音效，沒有背景配樂。頂欄音符鍵開場藏起來，存在 `woohop-undercover-settings`。
 - **詞庫**：10 類 × 20 組＝200 組（`pairCats`）。`build.mjs` 的 `check()` 擋兩個詞一樣、同一組出現兩次、某類少於 10 組、總數少於 150；同一個詞出現在兩組可以（佐助／鳴人、魯夫／鳴人）。**玩法頁每類只列前兩組當範例**（老闆 11/23：整份公開大家就看過了）。
 
+## 遊戲頁下面的說明（SEO，2026-12-23）
+
+「開始遊戲」下面的題目範例、人數表、常見問題在 `app/more.mjs`，由 `build.mjs` 的 `moreHtml()` 產生，只有開場看得到。先只有 zh-TW。題目每類只放第一組（玩法頁已公開的）。
+
 ## GA4
 
 `send_page_view: false`，畫面切換時送 page_view，路徑 `/undercover/{lang}/{setup|rules|deal|play|end}`。
