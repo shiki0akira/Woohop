@@ -30,7 +30,7 @@ export default {
         "**Name the actual prize**: the names go up on the big screen, so write what it is. That’s a lot more tempting than “3rd prize”. You have up to 16 characters."
       ]
     },
-    { "figs": [["02-prizes", "The big screen lists tonight’s prizes: one grand prize, two second prizes and three third prizes"]], "caption": "The game opens by showing the prizes, which is your moment to talk them up." },
+    { "figs": [["02-prizes", "The big screen shows today’s prizes: one grand prize, two second prizes and three third prizes"]], "caption": "The game opens by showing the prizes, which is your moment to talk them up." },
 
     { "h2": "One, two or three lines? Check your schedule" },
     { "p": "There are two more choices when you open the room: how many lines make a bingo, and whether to play with special balls and mini-games. With 30 people and 6 prizes, expect roughly this:" },
@@ -71,24 +71,23 @@ export default {
     { "h3": "Before the first ball" },
     { "p": "“**When your number comes up, you have to tap it yourself. If you forget, it doesn’t count! Get two lines and hit Bingo. Every five balls there’s a mini-game, and the winners pick a free square.**” Change the number of lines to match your settings." },
     { "h3": "When someone is one away" },
-    { "p": "Anyone who needs just one more square lights up on the left of the big screen. “**Jake and Leo are one away! If you’re sitting next to them, tell us: which number do they need?**” Reading out names is the simplest way to warm up a room, and it works every time." },
-    { "figs": [["03-board", "The big screen: names marked “One away!” on the left, the latest ball and all the numbers drawn so far on the right"]], "caption": "The highlighted names are one square away. Read them out." },
+    { "p": "When someone needs just one more square, their name takes over the whole big screen for a few seconds. “**Jake and Leo are one away! If you’re sitting next to them, tell us: which number do they need?**” Reading out names is the simplest way to warm up a room, and it works every time." },
+    { "figs": [["03-board", "“One away!” fills the big screen with Jake’s and Leo’s names and avatars"]], "caption": "As soon as the names pop up, read them out." },
     { "h3": "When the VIP ball comes up" },
     { "p": "“**It’s the VIP ball! The machine doesn’t choose this one, the boss does. Come on up! And everyone else, shout out the number you need!**” Let the room shout for a few seconds before they tap. It’s usually the loudest moment of the night." },
-    { "figs": [["05-boss", "The VIP ball on the big screen, with all the remaining numbers to choose from"]], "caption": "The game waits while your guest taps a number directly on the laptop." },
+    { "figs": [["05-boss", "The VIP ball on the big screen, with all the remaining numbers to choose from"]], "caption": "The game waits while your guest taps a number directly on the laptop. Nobody to call up? The button at the bottom right draws one at random." },
     { "h3": "When someone gets bingo" },
     { "p": "“**We have our first bingo! What did they win? I’m not telling you yet. Everyone else, keep going, there are more prizes to come!**”" },
-    { "figs": [["06-bingo", "The big screen announces the first player to get bingo"]], "caption": "Only the placing is announced. The prizes stay secret until the end." },
+    { "figs": [["06-bingo", "“Bingo!” fills the big screen with the winner’s name"]], "caption": "The big screen celebrates the winner. What they’ve won stays secret until the end." },
     { "h3": "Prize-giving" },
-    { "p": "Once every prize has a winner, each press reveals one level, starting with the smallest and finishing with the grand prize. Bring each group up for their prize and a photo before you press again. “**And finally, this year’s grand prize goes to…**” Take your time with that one." },
-    { "figs": [["07-result", "The podium: the grand prize winner in the middle, second and third prize winners on either side"]], "caption": "It ends on the podium, which makes a good backdrop for the group photo." },
+    { "p": "Once every prize has a winner, a curtain closes and the awards begin. Winners are revealed one by one on their own, from the smallest prize up to the grand prize, so there’s nothing to press. When the grand prize is out, call all the winners up together for their prizes and a photo. “**And finally, this year’s grand prize goes to…**” Save that line for when only the grand prize is left." },
+    { "figs": [["07-result", "The podium: the grand prize winner in the middle, second prize winners on either side, third prize winners in a row below"]], "caption": "It ends on the podium, which makes a good backdrop for the group photo." },
 
     { "h2": "Tips for running it smoothly" },
     {
       "ul": [
-        "**Press the space bar to move on**, or use the button at the bottom right. After the first ball, the next one is drawn automatically every 5 seconds even if you don’t press anything, so you’re free to talk.",
-        "**Pressed too soon? Go back**: there are two arrows at the bottom right, and the left one takes you back a step.",
-        "**Read out the mini-game rules**: they stay on screen for 15 seconds. When you’ve finished, press next to start right away.",
+        "**The game moves along by itself**: once you press start, the rules, the prizes, the cards and the balls all follow automatically, with 5 seconds between balls. When someone gets bingo it stops and waits, so congratulate them first, then press next. To go faster, press the space bar or the button at the bottom right.",
+        "**No need to explain the mini-games**: a short animation on the big screen shows how each one works before it starts. You just cheer people on.",
         "**No arguments over a tie**: if several people get bingo on the same ball and it affects who wins what, a mini-game decides it on the spot."
       ]
     },

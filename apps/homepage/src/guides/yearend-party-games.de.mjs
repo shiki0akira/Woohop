@@ -36,14 +36,14 @@ export default {
       "game": "yearend-bingo",
       "need": "2–40 Personen · 20–30 Min. · Laptop am Beamer für die Moderation + ein Handy pro Person",
       "p": [
-        "Der Laptop der Moderation ist der große Bildschirm: Er zieht die Kugeln und zeigt, wem nur noch ein Feld fehlt. Jedes Handy ist eine 5×5-Bingokarte, und gezogene Zahlen stempelst du selbst. Neben den Zahlenkugeln gibt es **Spezialkugeln** (die Glückskugel schenkt allen ein Feld, die Bombenkugel sprengt eins weg, die Tauschkugel lässt zwei Leute ihre ganzen Karten tauschen …) und **alle 5 Kugeln ein Minispiel**. Wer gewinnt, stempelt ein beliebiges Feld – auch wer hinten liegt, kann noch aufholen."
+        "Der Laptop der Moderation ist der große Bildschirm: Er zieht die Kugeln und zeigt, wem nur noch ein Feld fehlt. Jedes Handy ist eine 5×5-Bingokarte, und gezogene Zahlen stempelst du selbst. Neben den Zahlenkugeln gibt es **Spezialkugeln** (die Glückskugel schenkt allen ein Feld, die Bombenkugel sprengt eins weg, die Tauschkugel lässt mehrere Leute ihre ganzen Karten tauschen …) und **alle 5 Kugeln ein Minispiel**. Wer gewinnt, stempelt ein beliebiges Feld – auch wer hinten liegt, kann noch aufholen."
       ],
       "steps": [
         "**Raum öffnen und Preise eintragen**: Öffne [Bingo-Chaos](game:yearend-bingo) auf dem Laptop, trag die Preise vom größten zum kleinsten ein und wähle, wie viele Reihen ein Bingo sind (1–3, Standard 2). Ohne Spezialkugeln: „Klassisch“.",
         "**Alle scannen sich rein**: Laptop an den Beamer, alle scannen den QR-Code auf dem großen Bildschirm, geben einen Spitznamen ein und bekommen ihre Karte.",
-        "**Ziehen und stempeln**: Die Moderation zieht mit dem Button unten rechts (oder der Leertaste). Alle tippen die gezogene Zahl auf ihrer Karte an. Wem nur noch ein Feld fehlt, dessen Name leuchtet auf dem großen Bildschirm.",
+        "**Ziehen und stempeln**: Die Kugeln werden automatisch gezogen. Alle tippen die gezogene Zahl auf ihrer Karte an. Wem nur noch ein Feld fehlt, dessen Name füllt den großen Bildschirm.",
         "**„Bingo!“ drücken**: Je früher, desto größer der Preis. Haben mehrere mit derselben Kugel Bingo und ändert das, wer welchen Preis bekommt, entscheidet ein Minispiel sofort.",
-        "**Preisverleihung**: Wenn alle Preise vergeben sind, werden sie vom kleinsten an aufgedeckt, der Hauptpreis zuletzt."
+        "**Preisverleihung**: Wenn alle Preise vergeben sind, werden sie vom kleinsten an automatisch aufgedeckt, der Hauptpreis zuletzt."
       ],
       "tip": "Zur Orientierung bei 30 Leuten und 6 Preisen: mit Spezialkugeln bei 1 / 2 / 3 Reihen etwa 16 / 24 / 29 Minuten, Klassisch etwa 12 / 15 / 17 Minuten. Kommt die Wunschkugel, hol die Chefin oder den Chef auf die Bühne, um die nächste Zahl auf dem großen Bildschirm anzutippen – das gibt immer den größten Jubel."
     },

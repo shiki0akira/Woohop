@@ -36,14 +36,14 @@ export default {
       "game": "yearend-bingo",
       "need": "2–40 players · 20–30 min · a laptop on the projector for the host + a phone each",
       "p": [
-        "The host’s laptop is the big screen: it draws the balls and shows who is one square away. Each phone is a 5×5 bingo card, and you tap your numbers yourself when they come up. Besides the number balls there are **special balls** (a Lucky ball gives everyone a free square, a Bomb ball knocks one out, a Swap ball makes two players trade cards…) and **a mini-game every 5 balls**. Winners stamp any square they like, so whoever is behind can still catch up."
+        "The host’s laptop is the big screen: it draws the balls and shows who is one square away. Each phone is a 5×5 bingo card, and you tap your numbers yourself when they come up. Besides the number balls there are **special balls** (a Lucky ball gives everyone a free square, a Bomb ball knocks one out, a Swap ball makes several players trade cards…) and **a mini-game every 5 balls**. Winners stamp any square they like, so whoever is behind can still catch up."
       ],
       "steps": [
         "**Open a room and set the prizes**: on the laptop, open [Bingo Brawl](game:yearend-bingo), list the prizes from biggest to smallest and choose how many lines make a bingo (1–3, 2 by default). Don’t want special balls? Pick “Classic”.",
         "**Everyone scans in**: put the laptop on the projector. Players scan the QR code on the big screen, pick a nickname and get their own card.",
-        "**Draw and stamp**: the host presses the button at the bottom right (or the space bar) to draw. Players tap the number on their card. When someone is one square away, their name lights up on the big screen.",
+        "**Draw and stamp**: balls are drawn automatically. Players tap the number on their card. When someone is one square away, their name fills the big screen.",
         "**Press “Bingo!”**: the earlier your bingo, the bigger the prize. If several people hit bingo on the same ball and it changes who gets which prize, a mini-game settles it on the spot.",
-        "**Prize-giving**: once every prize has a winner, they are revealed from the smallest up, with the grand prize last."
+        "**Prize-giving**: once every prize has a winner, they are revealed automatically from the smallest up, with the grand prize last."
       ],
       "tip": "Rough timing for 30 people and 6 prizes: with special balls, about 16 / 24 / 29 minutes for 1 / 2 / 3 lines; Classic mode about 12 / 15 / 17 minutes. When the VIP ball comes up, call the boss on stage to tap the next number on the big screen — it always gets the loudest reaction."
     },

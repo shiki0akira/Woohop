@@ -505,7 +505,7 @@
       "destination": "https://woohop-yearend.shiki0akira.workers.dev/yearend/bingo/:file"
     },
     {
-      "source": "/yearend/bingo/woohop/:file(woohop.css|site.css|game.css|party-screen.css|minis.css|woohop-art.js|site.js|game.js|party-screen.js|minis.js)",
+      "source": "/yearend/bingo/woohop/:file(woohop.css|site.css|game.css|party-screen.css|minis.css|woohop-art.js|site.js|game.js|party-screen.js|stickers.js|steps.js|minis.js)",
       "destination": "https://woohop-yearend.shiki0akira.workers.dev/yearend/bingo/woohop/:file"
     },
     {

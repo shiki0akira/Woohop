@@ -36,14 +36,14 @@ export default {
       "game": "yearend-bingo",
       "need": "2–40 personas · 20–30 min · un portátil con proyector para quien presenta + un móvil por persona",
       "p": [
-        "El portátil de quien presenta es la pantalla grande: saca las bolas y muestra a quién le falta solo una casilla. Cada móvil es un cartón de 5×5, y cada uno marca sus números cuando salen. Además de las bolas con número hay **bolas especiales** (la bola de la suerte regala una casilla a todos, la bola bomba hace explotar una, la bola de intercambio hace que dos personas se cambien el cartón entero…) y **un minijuego cada 5 bolas**. Quien gana marca la casilla que quiera, así que quien va por detrás aún puede remontar."
+        "El portátil de quien presenta es la pantalla grande: saca las bolas y muestra a quién le falta solo una casilla. Cada móvil es un cartón de 5×5, y cada uno marca sus números cuando salen. Además de las bolas con número hay **bolas especiales** (la bola de la suerte regala una casilla a todos, la bola bomba hace explotar una, la bola de intercambio hace que varias personas se cambien el cartón entero…) y **un minijuego cada 5 bolas**. Quien gana marca la casilla que quiera, así que quien va por detrás aún puede remontar."
       ],
       "steps": [
         "**Abre la sala y pon los premios**: en el portátil, abre [Bingo a lo loco](game:yearend-bingo), escribe los premios del mejor al más pequeño y elige cuántas líneas hacen falta para cantar bingo (de 1 a 3, 2 por defecto). Sin bolas especiales: «Clásico».",
         "**Todos escanean**: conecta el portátil al proyector. La gente escanea el código QR de la pantalla grande, pone un apodo y recibe su cartón.",
-        "**Saca y marca**: quien presenta saca bolas con el botón de abajo a la derecha (o la barra espaciadora). Cada uno toca el número en su cartón. Cuando a alguien le falta una casilla, su nombre se ilumina en la pantalla grande.",
+        "**Saca y marca**: las bolas salen solas. Cada uno toca el número en su cartón. Cuando a alguien le falta una casilla, su nombre ocupa toda la pantalla grande.",
         "**Pulsa «¡Bingo!»**: cuanto antes, mejor premio. Si varias personas cantan bingo con la misma bola y eso cambia quién se lleva qué premio, un minijuego lo decide en el momento.",
-        "**Entrega de premios**: cuando todos los premios tienen dueño, se desvelan del más pequeño al más grande, y el primer premio al final."
+        "**Entrega de premios**: cuando todos los premios tienen dueño, se desvelan solos del más pequeño al más grande, y el primer premio al final."
       ],
       "tip": "Para calcular, con 30 personas y 6 premios: con bolas especiales, unos 16 / 24 / 29 minutos para 1 / 2 / 3 líneas; en modo Clásico, unos 12 / 15 / 17 minutos. Cuando salga la bola invitada, sube a la jefa o al jefe al escenario para que toque el siguiente número en la pantalla grande: siempre es el momento más ruidoso."
     },

@@ -30,7 +30,7 @@ export default {
         "**Écrivez le vrai nom du lot** : il s’affiche sur le grand écran, et c’est bien plus tentant que « 3e lot ». Vous avez 16 caractères."
       ]
     },
-    { "figs": [["02-prizes", "Le grand écran présente les lots de la soirée : un gros lot, deux deuxièmes lots et trois troisièmes lots"]], "caption": "La partie commence par la présentation des lots : c’est le moment de les mettre en valeur." },
+    { "figs": [["02-prizes", "Le grand écran présente les lots du jour : un gros lot, deux deuxièmes lots et trois troisièmes lots"]], "caption": "La partie commence par la présentation des lots : c’est le moment de les mettre en valeur." },
 
     { "h2": "Une, deux ou trois lignes ? Selon le temps disponible" },
     { "p": "Deux autres réglages à l’ouverture : le nombre de lignes pour faire bingo, et la présence ou non des boules spéciales et des mini-jeux. Avec 30 personnes et 6 lots, comptez environ :" },
@@ -71,24 +71,23 @@ export default {
     { "h3": "Avant la première boule" },
     { "p": "« **Quand votre numéro sort, c’est à vous de le toucher. Si vous oubliez, il ne compte pas ! Dès que vous avez deux lignes, appuyez sur Bingo. Et toutes les cinq boules, un mini-jeu : les gagnants choisissent une case.** » Adaptez le nombre de lignes à votre réglage." },
     { "h3": "Quand il ne manque qu’une case" },
-    { "p": "À gauche du grand écran, le nom de ceux à qui il ne manque qu’une case s’allume. « **Plus qu’une case pour Alice et Louis ! Les voisins, regardez leur carton : quel numéro leur faut-il ?** » Citer des prénoms reste le moyen le plus simple de réveiller une salle." },
-    { "figs": [["03-board", "Le grand écran : à gauche les noms allumés avec la mention « Plus qu’une », à droite la dernière boule et tous les numéros sortis"]], "caption": "Les noms allumés n’attendent plus qu’une case : lisez-les à voix haute." },
+    { "p": "Quand il ne manque plus qu’une case à quelqu’un, son nom occupe tout le grand écran pendant quelques secondes. « **Plus qu’une case pour Alice et Louis ! Les voisins, regardez leur carton : quel numéro leur faut-il ?** » Citer des prénoms reste le moyen le plus simple de réveiller une salle." },
+    { "figs": [["03-board", "« Presque ! » occupe tout le grand écran avec les noms et avatars d’Alice et de Louis"]], "caption": "Dès que les noms apparaissent, lisez-les à voix haute." },
     { "h3": "Quand sort la boule invité" },
     { "p": "« **La boule invité ! Ce numéro, ce n’est pas la machine qui le choisit, c’est notre directrice. On l’applaudit ! Et vous, criez le numéro qu’il vous faut !** » Laissez la salle crier quelques secondes avant de toucher l’écran : c’est en général le moment le plus bruyant de la soirée." },
-    { "figs": [["05-boss", "La boule invité sur le grand écran, avec tous les numéros encore disponibles"]], "caption": "Le jeu attend que la personne sur scène touche un numéro sur l’ordinateur." },
+    { "figs": [["05-boss", "La boule invité sur le grand écran, avec tous les numéros encore disponibles"]], "caption": "Le jeu attend que la personne sur scène touche un numéro sur l’ordinateur. Personne à faire monter ? Le bouton en bas à droite tire un numéro au hasard." },
     { "h3": "Au premier bingo" },
     { "p": "« **Premier bingo de la soirée ! Et qu’est-ce qu’on gagne ? Je ne dis rien pour l’instant. Les autres, on continue, il reste des lots !** »" },
-    { "figs": [["06-bingo", "Le grand écran annonce la première personne à faire bingo"]], "caption": "Seule la place est annoncée. Les lots restent secrets jusqu’à la fin." },
+    { "figs": [["06-bingo", "« Bingo ! » occupe tout le grand écran avec le nom de la personne"]], "caption": "Le grand écran fête chaque bingo. Le lot gagné, lui, reste secret jusqu’à la fin." },
     { "h3": "Pour la remise des lots" },
-    { "p": "Une fois tous les lots gagnés, chaque appui dévoile un niveau, du plus petit jusqu’au gros lot. Faites monter les gagnants, prenez la photo, puis appuyez de nouveau. « **Et enfin, le gros lot de cette année est pour…** » Prenez tout votre temps." },
-    { "figs": [["07-result", "Le podium : le gros lot au centre, les deuxièmes et troisièmes lots de chaque côté"]], "caption": "La partie se termine sur le podium, un bon décor pour la photo de groupe." },
+    { "p": "Une fois tous les lots gagnés, le rideau se ferme et la remise des prix commence. Les gagnants sont dévoilés tout seuls, un par un, du plus petit lot jusqu’au gros lot : rien à toucher. Une fois le gros lot dévoilé, faites monter tous les gagnants ensemble pour les lots et la photo. « **Et enfin, le gros lot de cette année est pour…** » Gardez cette phrase pour le moment où il ne reste que le gros lot." },
+    { "figs": [["07-result", "Le podium : le gros lot au centre, les deuxièmes lots de chaque côté, les troisièmes lots en dessous"]], "caption": "La partie se termine sur le podium, un bon décor pour la photo de groupe." },
 
     { "h2": "Quelques astuces d’animation" },
     {
       "ul": [
-        "**La barre d’espace fait avancer le jeu**, tout comme le bouton en bas à droite. Après la première boule, la suivante est tirée toute seule au bout de 5 secondes : vous pouvez parler sans surveiller l’ordinateur.",
-        "**Appuyé trop vite ?** En bas à droite, il y a deux flèches : celle de gauche revient à l’étape précédente.",
-        "**Lisez la règle des mini-jeux à voix haute** : elle reste affichée 15 secondes. Quand vous avez fini, passez à la suite pour lancer le jeu.",
+        "**Le jeu avance tout seul** : une fois la partie lancée, les règles, les lots, les cartons et les boules s’enchaînent, avec 5 secondes entre deux boules. Quand quelqu’un fait bingo, il s’arrête et vous attend : félicitez la personne, puis passez à la suite. Pour aller plus vite, appuyez sur la barre d’espace ou sur le bouton en bas à droite.",
+        "**Pas besoin d’expliquer les mini-jeux** : avant chacun, une petite animation sur le grand écran montre comment jouer. Vous n’avez qu’à encourager la salle.",
         "**Pas de dispute en cas d’égalité** : si plusieurs personnes font bingo sur la même boule et que cela change qui gagne quoi, un mini-jeu les départage tout de suite."
       ]
     },

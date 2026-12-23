@@ -30,7 +30,7 @@ export default {
         "**Pon el nombre del regalo**: se ve en la pantalla grande y atrae mucho más que «Tercer premio». Tienes 16 caracteres."
       ]
     },
-    { "figs": [["02-prizes", "La pantalla grande muestra los premios de la noche: un primer premio, dos segundos y tres terceros"]], "caption": "La partida empieza enseñando los premios: es tu momento para presentarlos." },
+    { "figs": [["02-prizes", "La pantalla grande muestra los premios de hoy: un primer premio, dos segundos y tres terceros"]], "caption": "La partida empieza enseñando los premios: es tu momento para presentarlos." },
 
     { "h2": "¿Una, dos o tres líneas? Depende del tiempo que tengas" },
     { "p": "Al abrir la sala decides dos cosas más: cuántas líneas hacen falta para cantar bingo y si jugáis con bolas especiales y minijuegos. Con 30 personas y 6 premios, calcula más o menos esto:" },
@@ -71,24 +71,23 @@ export default {
     { "h3": "Antes de la primera bola" },
     { "p": "«**Cuando salga vuestro número, tenéis que tocarlo vosotros. ¡Si se os olvida, no cuenta! Con dos líneas, pulsad Bingo. Y cada cinco bolas hay un minijuego: quien gana elige una casilla.**» Cambia el número de líneas según lo que hayas puesto." },
     { "h3": "Cuando a alguien le falta una casilla" },
-    { "p": "A la izquierda de la pantalla grande se ilumina el nombre de quien está a una casilla. «**¡A Diego y a Carla les falta solo una! Los de al lado, mirad su cartón: ¿qué número necesitan?**» Decir nombres es la forma más fácil de animar la sala, y nunca falla." },
-    { "figs": [["03-board", "La pantalla grande: a la izquierda, los nombres iluminados con «A una»; a la derecha, la última bola y todos los números que han salido"]], "caption": "A los nombres iluminados les falta una casilla: léelos en voz alta." },
+    { "p": "Cuando a alguien le falta una sola casilla, su nombre ocupa toda la pantalla grande durante unos segundos. «**¡A Diego y a Carla les falta solo una! Los de al lado, mirad su cartón: ¿qué número necesitan?**» Decir nombres es la forma más fácil de animar la sala, y nunca falla." },
+    { "figs": [["03-board", "«¡Falta una!» ocupa toda la pantalla grande con los nombres y avatares de Diego y Carla"]], "caption": "En cuanto aparezcan los nombres, léelos en voz alta." },
     { "h3": "Cuando sale la bola invitada" },
     { "p": "«**¡La bola invitada! Este número no lo elige la máquina, lo elige nuestra jefa. ¡Un aplauso, que suba! Y vosotros, ¡gritad el número que necesitáis!**» Deja que la gente grite unos segundos antes de tocar la pantalla: suele ser el momento más ruidoso de la noche." },
-    { "figs": [["05-boss", "La bola invitada en la pantalla grande, con todos los números que quedan para elegir"]], "caption": "El juego espera a que la persona que ha subido toque un número en el portátil." },
+    { "figs": [["05-boss", "La bola invitada en la pantalla grande, con todos los números que quedan para elegir"]], "caption": "El juego espera a que la persona que ha subido toque un número en el portátil. ¿No quieres hacer subir a nadie? El botón de abajo a la derecha saca uno al azar." },
     { "h3": "Con el primer bingo" },
     { "p": "«**¡Primer bingo de la noche! ¿Y qué se lleva? Todavía no os lo digo. Los demás, a seguir, ¡que quedan premios!**»" },
-    { "figs": [["06-bingo", "La pantalla grande anuncia a la primera persona que canta bingo"]], "caption": "Solo se anuncia el puesto. Los premios son secretos hasta el final." },
+    { "figs": [["06-bingo", "«¡Bingo!» ocupa toda la pantalla grande con el nombre de quien lo ha cantado"]], "caption": "La pantalla grande celebra cada bingo. Qué premio toca es secreto hasta el final." },
     { "h3": "Para la entrega de premios" },
-    { "p": "Cuando todos los premios tienen dueño, cada pulsación desvela un nivel, del más pequeño al primer premio. Haz subir a quienes han ganado, haced la foto y vuelve a pulsar. «**Y por último, el primer premio de este año es para…**» Aquí, tómate tu tiempo." },
-    { "figs": [["07-result", "El podio: el primer premio en el centro y, a los lados, los segundos y terceros premios"]], "caption": "La partida acaba en el podio, un buen fondo para la foto de grupo." },
+    { "p": "Cuando todos los premios tienen dueño, se cierra el telón y empieza la entrega. Los premios se desvelan solos, uno a uno, del más pequeño al primer premio: no hay que pulsar nada. Cuando salga el primer premio, haz subir a la vez a todos los que han ganado para darles su premio y hacer la foto. «**Y por último, el primer premio de este año es para…**» Guárdate la frase para cuando solo quede el primer premio." },
+    { "figs": [["07-result", "El podio: el primer premio en el centro, los segundos a los lados y los terceros en la fila de abajo"]], "caption": "La partida acaba en el podio, un buen fondo para la foto de grupo." },
 
     { "h2": "Trucos para que todo fluya" },
     {
       "ul": [
-        "**Con la barra espaciadora avanzas**, igual que con el botón de abajo a la derecha. Después de la primera bola, la siguiente sale sola a los 5 segundos, así que puedes hablar sin estar pendiente del portátil.",
-        "**¿Has pulsado sin querer?** Abajo a la derecha hay dos flechas: la de la izquierda vuelve al paso anterior.",
-        "**Lee en voz alta las reglas de cada minijuego**: se quedan 15 segundos en pantalla. Cuando acabes, pulsa siguiente y empieza.",
+        "**El juego avanza solo**: después de empezar, las reglas, los premios, los cartones y las bolas van saliendo uno tras otro, con 5 segundos entre bola y bola. Solo se para cuando alguien canta bingo: felicítale y luego pulsa siguiente. Si quieres ir más rápido, pulsa la barra espaciadora o el botón de abajo a la derecha.",
+        "**No hace falta explicar los minijuegos**: antes de cada uno, una animación en la pantalla grande enseña cómo se juega. Tú solo tienes que animar.",
         "**Sin discusiones por un empate**: si varias personas cantan bingo con la misma bola y eso cambia quién se lleva qué, un minijuego lo decide en el momento."
       ]
     },

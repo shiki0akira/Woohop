@@ -36,14 +36,14 @@ export default {
       "game": "yearend-bingo",
       "need": "2 à 40 joueurs · 20 à 30 min · un ordinateur au vidéoprojecteur pour l’animateur + un téléphone chacun",
       "p": [
-        "L’ordinateur de l’animateur sert de grand écran : il tire les boules et montre à qui il ne manque plus qu’une case. Chaque téléphone est un carton de 5×5, et chacun coche ses numéros lui-même. En plus des boules à numéro, il y a des **boules spéciales** (la boule chance offre une case à tout le monde, la boule bombe en fait sauter une, la boule échange fait échanger leur carton à deux joueurs…) et **un mini-jeu toutes les 5 boules**. Les gagnants cochent la case de leur choix : ceux qui sont à la traîne peuvent encore revenir."
+        "L’ordinateur de l’animateur sert de grand écran : il tire les boules et montre à qui il ne manque plus qu’une case. Chaque téléphone est un carton de 5×5, et chacun coche ses numéros lui-même. En plus des boules à numéro, il y a des **boules spéciales** (la boule chance offre une case à tout le monde, la boule bombe en fait sauter une, la boule échange fait échanger leur carton à plusieurs joueurs…) et **un mini-jeu toutes les 5 boules**. Les gagnants cochent la case de leur choix : ceux qui sont à la traîne peuvent encore revenir."
       ],
       "steps": [
         "**Créez la salle et les lots** : sur l’ordinateur, ouvrez [Bingo en folie](game:yearend-bingo), entrez les lots du plus gros au plus petit et choisissez combien de lignes font un bingo (1 à 3, 2 par défaut). Sans boules spéciales : « Classique ».",
         "**Tout le monde scanne** : branchez l’ordinateur au vidéoprojecteur. Les joueurs scannent le QR code du grand écran, choisissent un pseudo et reçoivent leur carton.",
-        "**Tirez et cochez** : l’animateur tire avec le bouton en bas à droite (ou la barre d’espace). Chacun touche le numéro sur son carton. Quand il ne manque qu’une case à quelqu’un, son nom s’allume sur le grand écran.",
+        "**Tirez et cochez** : les boules sont tirées automatiquement. Chacun touche le numéro sur son carton. Quand il ne manque qu’une case à quelqu’un, son nom occupe tout le grand écran.",
         "**Appuyez sur « Bingo ! »** : plus c’est tôt, plus le lot est gros. Si plusieurs joueurs font bingo sur la même boule et que cela change qui gagne quel lot, un mini-jeu les départage tout de suite.",
-        "**Remise des lots** : une fois tous les lots attribués, on les dévoile du plus petit au plus gros, le premier lot en dernier."
+        "**Remise des lots** : une fois tous les lots attribués, ils sont dévoilés automatiquement du plus petit au plus gros, le premier lot en dernier."
       ],
       "tip": "Pour vous repérer, avec 30 personnes et 6 lots : avec boules spéciales, environ 16 / 24 / 29 minutes pour 1 / 2 / 3 lignes ; en mode Classique, environ 12 / 15 / 17 minutes. Quand sort la boule invité, faites monter la direction sur scène pour toucher le numéro suivant sur le grand écran : c’est toujours le moment le plus bruyant."
     },

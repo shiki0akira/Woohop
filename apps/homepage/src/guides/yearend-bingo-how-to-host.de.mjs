@@ -30,7 +30,7 @@ export default {
         "**Den Preis beim Namen nennen**: Die Bezeichnung steht groß auf dem Bildschirm. Schreib hin, was es ist, das lockt mehr als „3. Preis“. Platz ist für 16 Zeichen."
       ]
     },
-    { "figs": [["02-prizes", "Der große Bildschirm zeigt die Preise des Abends: ein Hauptpreis, zwei zweite und drei dritte Preise"]], "caption": "Zum Start werden die Preise gezeigt. Das ist dein Moment, sie vorzustellen." },
+    { "figs": [["02-prizes", "Der große Bildschirm zeigt die Preise: ein Hauptpreis, zwei zweite und drei dritte Preise"]], "caption": "Zum Start werden die Preise gezeigt. Das ist dein Moment, sie vorzustellen." },
 
     { "h2": "Wie viele Reihen? Schau auf die Uhr" },
     { "p": "Zwei Dinge legst du beim Öffnen noch fest: wie viele Reihen für ein Bingo nötig sind und ob ihr mit Spezialkugeln und Minispielen spielt. Bei 30 Leuten und 6 Preisen dauert es ungefähr so lange:" },
@@ -71,24 +71,23 @@ export default {
     { "h3": "Vor der ersten Kugel" },
     { "p": "„**Kommt eure Zahl, müsst ihr sie selbst antippen. Wer es vergisst, hat Pech gehabt! Bei zwei Reihen drückt ihr auf Bingo. Und alle fünf Kugeln gibt es ein Minispiel: Wer gewinnt, sucht sich ein Feld aus.**“ Pass die Zahl der Reihen an deine Einstellung an." },
     { "h3": "Wenn jemandem nur noch ein Feld fehlt" },
-    { "p": "Links auf dem großen Bildschirm leuchten die Namen auf, denen nur noch ein Feld fehlt. „**Paul und Sophie fehlt nur noch ein Feld! Wer sitzt daneben? Welche Zahl brauchen die beiden?**“ Namen vorlesen ist der einfachste Weg, Stimmung in den Saal zu bringen." },
-    { "figs": [["03-board", "Großer Bildschirm: links leuchten die Namen mit „Fast“, rechts die aktuelle Kugel und alle bisher gezogenen Zahlen"]], "caption": "Wer links leuchtet, braucht nur noch ein Feld. Lies die Namen vor." },
+    { "p": "Fehlt jemandem nur noch ein Feld, füllt der Name ein paar Sekunden lang den ganzen großen Bildschirm. „**Paul und Sophie fehlt nur noch ein Feld! Wer sitzt daneben? Welche Zahl brauchen die beiden?**“ Namen vorlesen ist der einfachste Weg, Stimmung in den Saal zu bringen." },
+    { "figs": [["03-board", "„Fast Bingo!“ füllt den großen Bildschirm, dazu die Namen und Avatare von Paul und Sophie"]], "caption": "Sobald die Namen erscheinen, lies sie vor." },
     { "h3": "Wenn die Wunschkugel kommt" },
     { "p": "„**Die Wunschkugel! Diese Zahl bestimmt nicht die Maschine, sondern unsere Chefin. Komm nach vorn! Und ihr ruft jetzt alle laut eure Zahl!**“ Lass den Saal ein paar Sekunden rufen, bevor getippt wird. Das ist meistens der lauteste Moment des Abends." },
-    { "figs": [["05-boss", "Die Wunschkugel auf dem großen Bildschirm, darunter alle Zahlen, die noch zur Wahl stehen"]], "caption": "Das Spiel wartet, bis die Person auf der Bühne am Laptop eine Zahl antippt." },
+    { "figs": [["05-boss", "Die Wunschkugel auf dem großen Bildschirm, darunter alle Zahlen, die noch zur Wahl stehen"]], "caption": "Das Spiel wartet, bis die Person auf der Bühne am Laptop eine Zahl antippt. Soll niemand nach vorn? Der Knopf unten rechts zieht eine zufällige Zahl." },
     { "h3": "Beim Bingo" },
     { "p": "„**Das erste Bingo des Abends! Und was gibt es dafür? Das verrate ich noch nicht. Alle anderen: weiterspielen, es sind noch Preise da!**“" },
-    { "figs": [["06-bingo", "Der große Bildschirm meldet das erste Bingo"]], "caption": "Gezeigt wird nur der Platz. Die Preise bleiben bis zum Schluss geheim." },
+    { "figs": [["06-bingo", "„Bingo!“ füllt den großen Bildschirm, dazu der Name"]], "caption": "Der große Bildschirm feiert jedes Bingo. Welcher Preis es ist, bleibt bis zum Schluss geheim." },
     { "h3": "Preisverleihung" },
-    { "p": "Sind alle Preise vergeben, deckt jeder Klick eine Stufe auf: zuerst die kleinen Preise, ganz am Ende den Hauptpreis. Hol die Gewinner jeder Stufe nach vorn, macht ein Foto, dann drückst du weiter. „**Und jetzt der Hauptpreis. Er geht dieses Jahr an …**“ Hier darfst du ruhig eine lange Pause machen." },
-    { "figs": [["07-result", "Das Siegertreppchen: in der Mitte der Hauptpreis, daneben die zweiten und dritten Preise"]], "caption": "Am Ende bleibt das Treppchen stehen, ein guter Hintergrund fürs Gruppenfoto." },
+    { "p": "Sind alle Preise vergeben, schließt sich der Vorhang und die Preisverleihung beginnt. Die Gewinne werden von allein nacheinander aufgedeckt, vom kleinsten bis zum Hauptpreis. Du musst nichts drücken. Steht der Hauptpreis fest, hol alle zusammen für Preise und Foto nach vorn. „**Und jetzt der Hauptpreis. Er geht dieses Jahr an …**“ Den Satz hebst du dir auf, bis nur noch der Hauptpreis fehlt." },
+    { "figs": [["07-result", "Das Siegertreppchen: in der Mitte der Hauptpreis, daneben die zweiten Preise, darunter in einer Reihe die dritten"]], "caption": "Am Ende bleibt das Treppchen stehen, ein guter Hintergrund fürs Gruppenfoto." },
 
     { "h2": "Tipps für einen reibungslosen Ablauf" },
     {
       "ul": [
-        "**Weiter geht’s mit der Leertaste** oder mit dem Knopf unten rechts. Nach der ersten Kugel kommt die nächste auch von allein, alle 5 Sekunden. Du kannst also in Ruhe reden.",
-        "**Zu früh gedrückt?** Unten rechts sind zwei Pfeile, der linke geht einen Schritt zurück.",
-        "**Lies die Regeln der Minispiele kurz vor**: Sie stehen 15 Sekunden auf dem Bildschirm. Bist du fertig, startest du mit „Weiter“ sofort.",
+        "**Das Spiel läuft von allein weiter**: Nach dem Start folgen Regeln, Preise, Karten und Kugeln automatisch, zwischen zwei Kugeln liegen 5 Sekunden. Nur bei einem Bingo hält es an und wartet: erst gratulieren, dann weiterdrücken. Soll es schneller gehen, drück die Leertaste oder den Knopf unten rechts.",
+        "**Minispiele musst du nicht erklären**: Vor jedem zeigt eine kurze Animation auf dem großen Bildschirm, wie es geht. Du feuerst einfach alle an.",
         "**Kein Streit bei Gleichstand**: Haben mehrere mit derselben Kugel Bingo und geht es darum, wer welchen Preis bekommt, entscheidet sofort ein Minispiel."
       ]
     },
