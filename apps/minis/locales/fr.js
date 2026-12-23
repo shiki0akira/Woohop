@@ -13,7 +13,7 @@ export default {
   tapButton: 'Tapez !',
   tapCount: '{n} touches',
   reactWait: 'Attendez le vert…',
-  reactGo: 'Maintenant !',
+  reactGo: 'Allez !',
   reactEarly: 'Trop tôt, éliminé !',
   reactMs: '{ms} ms',
   secondsStop: 'Stop !',
