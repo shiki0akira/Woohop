@@ -11,7 +11,8 @@
 | `steps.js` | 說明頁的步驟動畫（貼紙逐格），一步一格；放在 `stickers.js` 後面 |
 | `minis.js`、`minis.css` | 大螢幕和手機「進行中」的畫面。build 時複製進各遊戲的 `dist/…/woohop/` |
 | `locales/{語言}.js` | 8 語都有的文案 |
-| `locales/more.zh-TW.js` | 只有繁中的新小遊戲，翻好 8 語再給賓果這種已上線的遊戲用 |
+| `locales/more.{語言}.js` | 摸彩券作戰才有的小遊戲和逐步說明（2026-12-23 8 語都有），賓果改版時一起接上 |
+| `locales/color.zh-TW.js` | 拿掉的「拍顏色」，沒有遊戲在用 |
 
 這裡不能單獨部署。**改了這裡，用到的遊戲要各自重新 build、部署**，並且先跑 `npm test`（這裡和各遊戲的）。
 
@@ -25,5 +26,5 @@
 
 ## 加新的小遊戲
 
-`rules.js` 加出題和算分、`minis.js` 加大螢幕和手機畫面、文案加在 `more.zh-TW.js`，再把代號放進各遊戲自己的清單。
+`rules.js` 加出題和算分、`minis.js` 加大螢幕和手機畫面、文案加在 `more.zh-TW.js`（上線前 8 語都要補；`{n\|單數\|複數}` 會依 n 選字），再把代號放進各遊戲自己的清單。
 答案不能提早出現在 `miniPublic()`（手機看得到），只給大螢幕的放 `extra.show`；`test/rules.test.js` 有檢查。

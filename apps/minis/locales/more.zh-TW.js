@@ -1,9 +1,8 @@
-// 還沒翻成 8 語的共用小遊戲（先做繁中，老闆確認後再補 more.{語言}.js）
+// 摸彩券作戰的小遊戲文案（賓果大亂鬥還沒用到，改版時一起套）。8 語都有，key 要一致（各遊戲 build 會檢查）
 export default {
   mini_joker: '找鬼牌',
   mini_count: '數數看',
   mini_spot: '哪個出現過',
-  mini_color: '拍顏色',
   mini_relay: '燈亮傳下去',
   mini_sync: '全隊同拍',
   mini_seconds: '心裡讀秒',
@@ -65,24 +64,6 @@ export default {
 
   spotShow: '把這些記起來！',
   spotAsk: '哪一個剛剛出現過？',
-
-  colorTitle: '找到這個顏色，拍下來！',
-  colorOpen: '打開相機',
-  colorOpenFirst: '先打開相機，等一下比較快',
-  colorReady: '相機準備好了',
-  colorPrivacy: '照片只留在你的手機，不會上傳，只送出顏色。',
-  colorPalette: '不開相機，用調的（最高 80 分）',
-  colorBackCamera: '改用相機',
-  colorTarget: '目標',
-  colorMine: '你拍的',
-  colorMineMix: '你調的',
-  colorAim: '讓東西填滿圈圈',
-  colorSnap: '拍！',
-  colorRetake: '重拍',
-  colorSend: '就用這個',
-  colorHue: '顏色',
-  colorSat: '鮮豔',
-  colorLight: '深淺',
 
   team0: '紅隊',
   team1: '藍隊',

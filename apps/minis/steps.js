@@ -3,6 +3,7 @@
  * WoohopSteps.draw(小遊戲, 第幾步) 回傳 SVG 字串；動作的 class（st-*）在 minis.css。要放在 stickers.js 後面、minis.js 前面。
  */
 (function () {
+  var word = function (key) { return (window.T && window.T[key]) || ''; }; // 圖上的字跟著頁面語言
   var K = '#22222c', R = '#e2483d', Y = '#ffc628', B = '#2f6fe0', G = '#2f9e5b', W = '#fffdf7', X = '#d9d9e2';
 
   // 一張貼紙：先畫一層白的當裁切邊，再畫本體。外層管位置、內層管動作
@@ -107,7 +108,7 @@
       function () { return put(135, 110, face('#ffd9b8')+ '', 'st-bump') + put(135, 190, tag('+100', Y), 'st-in', 0.3) + put(345, 110, face('#ffd9b8', 'o'), 'st-shake') + put(345, 190, tag('0', X), 'st-in', 0.9) + put(135, 48, txt('⚡', 48), 'st-bob') + put(345, 48, dot(20, R), 'st-wob'); },
     ],
     seconds: [
-      function () { return clock(140, 132) + put(320, 132, tile('7 秒', 170, 104, Y, 58, K), 'st-bump'); },
+      function () { return clock(140, 132) + put(320, 132, tile(word('secondsResult').replace('{s}', 7), 170, 104, Y, 58, K), 'st-bump'); },
       function () { return put(240, 132, tile('', 200, 130, W)) + ['1', '2', '3', '?'].map(function (s, i) { return '<g transform="translate(240 134)"><g class="st-one" style="animation-delay:' + i * 0.6 + 's">' + txt(s, 88, s === '?' ? R : K) + '</g></g>'; }).join('') + put(400, 100, face('#ffd9b8', 'o'), 'st-wob') + put(80, 100, face('#cfe3ff', 'o'), 'st-wob', 0.2); },
       function () { return '<g transform="translate(150 160) scale(1.25)">' + put(0, 0, dome(R), 'st-press') + '</g>' + hand(156, 142) + put(345, 130, tile('7.02', 176, 100, Y, 58), 'st-on'); },
     ],
@@ -122,9 +123,9 @@
       function () { return put(130, 130, box(200, 210, W, 18) + txt('A', 34, K, -78)) + put(350, 130, box(200, 210, Y, 18) + txt('B', 34, K, -78)) + [[90, 105], [165, 105], [90, 175], [165, 175]].map(function (p, i) { return put(p[0], p[1], face('#ffd9b8', 'o'), 'st-in', i * 0.15); }).join('') + put(350, 120, face('#cfe3ff'), 'st-in', 0.7) + put(350, 190, tag('+30', '#fff'), 'st-in', 1.2); },
     ],
     tug: [
-      function () { return [0, 1, 2, 3, 4, 5].map(function (i) { var red = i % 2 === 0; return put(65 + i * 70, i % 3 === 1 ? 165 : 110, face(red ? '#f59a90' : '#93b5f5'), 'st-side', 0, '--dx:' + ((red ? 70 + (i / 2) * 60 : 290 + ((i - 1) / 2) * 60) - (65 + i * 70)) + 'px'); }).join('') + put(130, 34, tag('紅隊', R, '#fff'), 'st-in', 1.2) + put(350, 34, tag('藍隊', B, '#fff'), 'st-in', 1.2); },
+      function () { return [0, 1, 2, 3, 4, 5].map(function (i) { var red = i % 2 === 0; return put(65 + i * 70, i % 3 === 1 ? 165 : 110, face(red ? '#f59a90' : '#93b5f5'), 'st-side', 0, '--dx:' + ((red ? 70 + (i / 2) * 60 : 290 + ((i - 1) / 2) * 60) - (65 + i * 70)) + 'px'); }).join('') + put(130, 34, tag(word('team0'), R, '#fff'), 'st-in', 1.2) + put(350, 34, tag(word('team1'), B, '#fff'), 'st-in', 1.2); },
       function () { return rope('st-pull') + '<g transform="translate(240 200) scale(1.05)">' + put(0, 0, dome(R), 'st-press is-fast') + '</g>' + hand(246, 186, 'st-tap is-fast'); },
-      function () { return rope('st-won') + put(55, 90, face('#f59a90'), 'st-bump') + put(195, 90, face('#f59a90'), 'st-bump', 0.1) + put(395, 100, face('#93b5f5', 'o')) + put(110, 214, tag('紅隊贏', Y), 'st-in', 0.9); },
+      function () { return rope('st-won') + put(55, 90, face('#f59a90'), 'st-bump') + put(195, 90, face('#f59a90'), 'st-bump', 0.1) + put(395, 100, face('#93b5f5', 'o')) + put(110, 214, tag('🏆 ' + word('team0'), Y), 'st-in', 0.9); },
     ],
     relay: [
       function () { return [R, B, G].map(function (c, i) { return bulb(110 + i * 130, 130, '#ffe27a', 'st-in', i * 0.3, 1.5) + put(110 + i * 130, 222, box(80, 20, c, 9), 'st-in', i * 0.3); }).join(''); },

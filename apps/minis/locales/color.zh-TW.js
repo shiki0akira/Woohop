@@ -1,0 +1,22 @@
+// 「拍顏色」的文案：老闆 2026-12-23 說太難先拿掉，沒有遊戲在用。要放回來再補 8 語，接進各遊戲的 strings.js
+export default {
+  mini_color: '拍顏色',
+  colorTitle: '找到這個顏色，拍下來！',
+  colorOpen: '打開相機',
+  colorOpenFirst: '先打開相機，等一下比較快',
+  colorReady: '相機準備好了',
+  colorPrivacy: '照片只留在你的手機，不會上傳，只送出顏色。',
+  colorPalette: '不開相機，用調的（最高 80 分）',
+  colorBackCamera: '改用相機',
+  colorTarget: '目標',
+  colorMine: '你拍的',
+  colorMineMix: '你調的',
+  colorAim: '讓東西填滿圈圈',
+  colorSnap: '拍！',
+  colorRetake: '重拍',
+  colorSend: '就用這個',
+  colorHue: '顏色',
+  colorSat: '鮮豔',
+  colorLight: '深淺',
+  gameHow_color: '大螢幕出現一個顏色，用手機在身邊找東西拍下來。顏色越像分數越高。',
+};

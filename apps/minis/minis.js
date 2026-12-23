@@ -32,7 +32,10 @@
       return { key: key, at: 0, sent: false, value: null, taps: 0, buf: 0, holding: false, card: null, passed: '' };
     }
     function t(key, vars) {
-      return String(T[key] == null ? key : T[key]).replace(/\{(\w+)\}/g, function (w, k) { return vars && k in vars ? vars[k] : w; });
+      return String(T[key] == null ? key : T[key])
+        // {n|person|people}：n 是 1 用前面那個，其他用後面（中日韓不用）
+        .replace(/\{(\w+)\|([^|}]*)\|([^}]*)\}/g, function (w, k, one, many) { return vars && Number(vars[k]) === 1 ? one : many; })
+        .replace(/\{(\w+)\}/g, function (w, k) { return vars && k in vars ? vars[k] : w; });
     }
     function add(box) {
       for (var i = 1; i < arguments.length; i += 1) if (arguments[i]) box.append(arguments[i]);

@@ -625,7 +625,8 @@ body.rf-hostmode .rf-left .rf-side > h2 { position: static; align-self: stretch;
 .rf-head:empty { display: none; }
 #event.rf-event.has-head { padding-top: 92px; }
 #event > .ev-chip, #event > .ev-title, #event .mg-host > .mg-round { position: absolute; visibility: hidden; }
-#event .mg-count { position: fixed; top: 20px; left: 26px; }
+#event .mg-count, #event.rf-event .ev-count { position: fixed; top: 20px; left: 26px; } /* 丟券的張數外語比較長，留在舞台裡會被切掉 */
+body.rf-hostmode .sl-people { padding-bottom: 56px; } /* 右下角的開始鍵不要蓋住最後一個人的名字 */
 .rf-gift-list b { flex: 1; min-width: 0; text-align: left; overflow-wrap: anywhere; }
 /* 獎項名稱很長時，下一步的字收成「…」 */
 #next-text { display: inline-block; max-width: 13em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: bottom; }

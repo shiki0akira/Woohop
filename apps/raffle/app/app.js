@@ -96,6 +96,8 @@
   function t(key, vars) {
     var text = T[key] || '';
     if (!vars) return text;
+    // {n|ticket|tickets}：n 是 1 用前面那個，其他用後面（中日韓不用）
+    text = text.replace(/\{(\w+)\|([^|}]*)\|([^}]*)\}/g, function (whole, name, one, many) { return Number(vars[name]) === 1 ? one : many; });
     return text.replace(/\{(\w+)\}/g, function (whole, name) {
       return Object.prototype.hasOwnProperty.call(vars, name) ? String(vars[name]) : whole;
     });
