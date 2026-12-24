@@ -111,5 +111,5 @@ export default {
     ['一个人会中两次奖吗？', '抽奖券大作战抽中的人不会再被抽到；宾果大乱斗按宾果的顺序发，每个人拿一份。'],
   ],
   guidesTitle: '带活动的人可以先看',
-  guides: ['yearend-bingo-how-to-host', 'yearend-party-games'],
+  guides: ['raffle-how-to-play', 'yearend-bingo-how-to-host', 'yearend-party-games'],
 };

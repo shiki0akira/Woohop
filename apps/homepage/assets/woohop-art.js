@@ -903,6 +903,18 @@
     },
     // 尾牙遊戲推薦：中間大螢幕上一張賓果卡（連成一條線），左邊開球的搖獎機、右邊一座獎盃，前面兩個人舉手歡呼（2026-12-14）
     // 尾牙賓果怎麼帶：左邊主持人拿麥克風喊號碼，中間一張快連線的賓果卡，右邊照大小排好的三個獎品
+    // 摸彩怎麼玩（2026-12-24）：中間摸彩箱張嘴笑，左右兩個人拿手機，券沿著弧線飛進箱子
+    'raffle-how-to-play': function () {
+      var ticket = function (x, y, r, fill, shade) {
+        return '<g transform="translate(' + x + ' ' + y + ') rotate(' + r + ')">' + body('<path d="M-19-10h38v6a4 4 0 0 0 0 8v6h-38v-6a4 4 0 0 0 0-8z"/>', fill, '<path d="M9-12h12v26H9z" fill="' + shade + '"/>', false) + '<circle cx="-4" cy="0" r="4" fill="#fff"/></g>';
+      };
+      var phone = function (x, r) { return '<g transform="translate(' + x + ' 72) rotate(' + r + ')">' + body('<rect x="-13" y="-22" width="26" height="44" rx="6"/>', '#3D54B6', '', false) + '<rect x="-8" y="-15" width="16" height="27" rx="2" fill="#fff"/></g>'; };
+      var box = body('<rect x="172" y="62" width="96" height="56" rx="9"/>', '#EE7B6A', '<path d="M250 54h26v72h-26z" fill="#d4685a"/>') + body('<rect x="164" y="48" width="112" height="20" rx="8"/>', '#EE7B6A', '<path d="M256 42h28v30h-28z" fill="#d4685a"/>') +
+        '<rect x="194" y="54" width="52" height="8" rx="4" fill="#22222c"/>' + face('grin', 220, 90, 2);
+      return line('M14 118h412') + person(66, 76, 18, '#4FB59A', 'happy', '') + phone(114, 12) + person(376, 76, 18, '#F3A4FB', 'grin', '') + phone(326, -12) + box +
+        ticket(148, 34, -28, '#aebcf3', '#8799E9') + ticket(196, 18, -12, '#FFC628', '#f0b010') + ticket(246, 18, 14, '#a8dccb', '#7cc4ad') + ticket(294, 34, 28, '#fbb3a8', '#ef9a8d') +
+        W.burst(28, 24, '#FFC628') + W.plus(412, 26, '#EE7B6A') + W.ring(104, 22, '#F3A4FB') + W.dot(340, 18, '#7489E6', 4);
+    },
     'yearend-bingo-how-to-host': function () {
       var cells = '';
       for (var r = 0; r < 4; r++) for (var c = 0; c < 4; c++) {

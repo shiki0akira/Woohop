@@ -111,5 +111,5 @@ export default {
     ['Can one person win twice?', 'In Raffle Rumble, once you’ve won you won’t be drawn again. In Bingo Brawl, prizes go out in the order people get bingo, one each.'],
   ],
   guidesTitle: 'Hosting? Read these first',
-  guides: ['yearend-bingo-how-to-host', 'yearend-party-games'],
+  guides: ['raffle-how-to-play', 'yearend-bingo-how-to-host', 'yearend-party-games'],
 };

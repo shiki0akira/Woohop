@@ -111,5 +111,5 @@ export default {
     ['Peut-on gagner deux fois ?', 'Dans Tombola en folie, un gagnant n’est plus tiré au sort. Dans Bingo en folie, les lots suivent l’ordre des bingos, un par personne.'],
   ],
   guidesTitle: 'Vous animez ? À lire avant',
-  guides: ['yearend-bingo-how-to-host', 'yearend-party-games'],
+  guides: ['raffle-how-to-play', 'yearend-bingo-how-to-host', 'yearend-party-games'],
 };

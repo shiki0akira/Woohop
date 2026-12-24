@@ -111,5 +111,5 @@ export default {
     ['¿Puede alguien ganar dos veces?', 'En Rifa a lo loco, quien gana ya no vuelve a salir. En Bingo a lo loco, los premios se reparten por orden de bingo, uno por persona.'],
   ],
   guidesTitle: '¿Presentas tú? Lee esto antes',
-  guides: ['yearend-bingo-how-to-host', 'yearend-party-games'],
+  guides: ['raffle-how-to-play', 'yearend-bingo-how-to-host', 'yearend-party-games'],
 };

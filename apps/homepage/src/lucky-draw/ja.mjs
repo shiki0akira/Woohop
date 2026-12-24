@@ -111,5 +111,5 @@ export default {
     ['同じ人が2回当たることはありますか？', '抽選会バトルでは、一度当たった人はもう抽選されません。ビンゴ大会は、ビンゴした順に1人1つずつ景品を渡します。'],
   ],
   guidesTitle: '幹事さん、こちらもどうぞ',
-  guides: ['yearend-bingo-how-to-host', 'yearend-party-games'],
+  guides: ['raffle-how-to-play', 'yearend-bingo-how-to-host', 'yearend-party-games'],
 };

@@ -111,5 +111,5 @@ export default {
     ['한 사람이 두 번 당첨될 수 있나요?', '경품 추첨 대작전에서는 한 번 당첨되면 다시 뽑히지 않아요. 빙고 대난투는 빙고한 순서대로 한 사람에 하나씩 받아요.'],
   ],
   guidesTitle: '진행하기 전에 읽어 보세요',
-  guides: ['yearend-bingo-how-to-host', 'yearend-party-games'],
+  guides: ['raffle-how-to-play', 'yearend-bingo-how-to-host', 'yearend-party-games'],
 };

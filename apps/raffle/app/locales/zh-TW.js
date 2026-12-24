@@ -7,8 +7,8 @@
 export default {
   htmlLang: 'zh-Hant-TW',
   ogLocale: 'zh_TW',
-  seoTitle: '摸彩券作戰｜尾牙、春酒的抽獎遊戲：玩小遊戲換摸彩券，大螢幕開獎 - Woohop',
-  seoDesc: '尾牙、春酒的抽獎遊戲：主持人用電腦開房接投影，大家用手機一起玩小遊戲，分數換成摸彩券，自己把券丟進大螢幕的摸彩箱，最後開獎。每人保底一張，最後一名也可能中頭獎。',
+  seoTitle: '摸彩券作戰｜摸彩、抽獎遊戲：玩小遊戲換摸彩券，大螢幕開獎 - Woohop',
+  seoDesc: '婚禮、生日、公司活動、尾牙都能玩的摸彩遊戲：主持人用電腦開房接投影，大家用手機一起玩小遊戲，分數換成摸彩券，自己把券丟進大螢幕的摸彩箱，最後開獎。每人保底一張，最後一名也可能中頭獎。',
   navTitle: '摸彩券作戰',
   navRules: '玩法',
   heroTitle: '摸彩券作戰：先玩小遊戲搶摸彩券，再開獎',
@@ -57,7 +57,7 @@ export default {
   copied: '已複製',
   copyFailed: '複製失敗，請手動選取網址',
   screenPlayersTitle: '玩家',
-  screenRibbon: '尾牙特別企劃',
+  screenRibbon: '摸彩特別企劃',
   screenJoined: '已加入 {n} 人',
   startNeed: '至少 {n} 人才能開始，還差 {lack} 人',
   startGameButton: '開始遊戲',
@@ -227,8 +227,8 @@ export default {
   lobbyWaitDesc: '開始後看大螢幕，用這支手機作答。',
 
   // ---------- 玩法頁 ----------
-  rulesSeoTitle: '摸彩券作戰怎麼玩｜尾牙抽獎遊戲的小遊戲、計分和開獎規則 - Woohop',
-  rulesSeoDesc: '摸彩券作戰玩法（尾牙、春酒都適用）：主持人用電腦開房接投影，大家用手機玩小遊戲得分，每 100 分換一張摸彩券、每人保底一張，最後在大螢幕開獎。',
+  rulesSeoTitle: '摸彩券作戰怎麼玩｜摸彩、抽獎遊戲的小遊戲、計分和開獎規則 - Woohop',
+  rulesSeoDesc: '摸彩券作戰玩法（婚禮、生日、公司活動、尾牙都適用）：主持人用電腦開房接投影，大家用手機玩小遊戲得分，每 100 分換一張摸彩券、每人保底一張，最後在大螢幕開獎。',
   rulesHeading: '摸彩券作戰怎麼玩',
   rulesIntro: '一台電腦接投影當大螢幕，大家用自己的手機玩。2～40 人。',
   rulesFacts: [

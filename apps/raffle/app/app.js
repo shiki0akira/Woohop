@@ -1848,7 +1848,13 @@
       card = node('div', 'rf-prize');
       card.id = 'p-prize';
       var mine = playerById(me.id);
-      card.append(node('p', 'rf-prize-top', T.youWin), node('p', 'rf-prize-name', prizeName(s, now ? s.raffle.tier : won.tier)));
+      var wonName = node('p', 'rf-prize-name', prizeName(s, now ? s.raffle.tier : won.tier));
+      // 最長的字放得進一行就不從字中間斷開（西文「cafetería」、日文「ワイヤレスイヤホン」）；最小 28px
+      var wide = Math.max.apply(null, wonName.textContent.split(/[\s-]+/).map(function (w) {
+        return Array.from(w).reduce(function (n, c) { return n + (/[\u1100-\uffef]/.test(c) ? 1 : 0.62); }, 0);
+      }));
+      wonName.style.fontSize = Math.max(28, Math.min(44, Math.floor(300 / wide))) + 'px';
+      card.append(node('p', 'rf-prize-top', T.youWin), wonName);
       if (mine) card.append(whoOf(mine, 40));
       card.append(node('p', 'rf-prize-hint', T.youWinHint));
       box.after(card);

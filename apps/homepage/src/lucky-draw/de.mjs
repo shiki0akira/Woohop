@@ -111,5 +111,5 @@ export default {
     ['Kann jemand zweimal gewinnen?', 'Im Tombola-Battle wird niemand zweimal gezogen. Im Bingo-Chaos gibt es die Preise in der Reihenfolge der Bingos, einen pro Person.'],
   ],
   guidesTitle: 'Du moderierst? Lies das zuerst',
-  guides: ['yearend-bingo-how-to-host', 'yearend-party-games'],
+  guides: ['raffle-how-to-play', 'yearend-bingo-how-to-host', 'yearend-party-games'],
 };

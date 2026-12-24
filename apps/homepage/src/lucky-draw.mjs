@@ -129,7 +129,7 @@ export const LUCKY = {
       ['一個人會中兩次獎嗎？', '摸彩券作戰抽中的人不會再被抽到；賓果大亂鬥照賓果的順序發，每個人拿一份。'],
     ],
     guidesTitle: '帶活動的人可以先看',
-    guides: ['yearend-bingo-how-to-host', 'yearend-party-games'],
+    guides: ['raffle-how-to-play', 'yearend-bingo-how-to-host', 'yearend-party-games'],
   },
   en, de, fr, ja, ko, es, 'zh-CN': zhCN,
 };
