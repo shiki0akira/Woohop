@@ -9,6 +9,7 @@ import { readFileSync } from 'node:fs';
 import { LANGS, LANG_NAMES, gameInLang } from './locales.mjs';
 import { ARTICLES } from './guides.mjs';
 import { LUCKY } from './lucky-draw.mjs';
+import { GIFT } from './gift-exchange.mjs';
 
 // tools 是「桌遊助手」總覽（阿瓦隆＋小工具，2026-10-22），下面三頁是小工具
 export const PAGES = {
@@ -21,17 +22,20 @@ export const local = (lang, page) => `/${lang}/${PAGES[page]}`;
 // 抽獎遊戲專頁（src/lucky-draw.mjs）；標題兩行接成一句，當連結文字用
 export const luckyPath = (lang) => `/${lang}/lucky-draw/`;
 export const luckyTitle = (lang) => LUCKY[lang].h1.join(lang.startsWith('zh') ? '，' : lang === 'ja' ? '' : ' ');
+// 交換禮物遊戲專頁（src/gift-exchange.mjs）；還沒有的語言退回特別企劃頁那一段
+export const giftPath = (lang) => (GIFT[lang] ? `/${lang}/gift-exchange/` : `${local(lang, 'specials')}#gift`);
+export const giftTitle = (lang) => GIFT[lang].h1.join(lang.startsWith('zh') ? '，' : lang === 'ja' ? '、' : lang === 'ko' ? ', ' : ' ');
 export const esc = (s) =>
   String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 // 導覽列「特別企劃」底下的場合頁（2026-12-24）：電腦是下拉、手機面板直接列在下面。只放場合，不放個別遊戲。
-// 交換禮物先連到特別企劃頁那一段，專頁做好再換網址；檔期拿掉時這一項會自己消失
+// 交換禮物有專頁的語言連專頁；還沒有的連特別企劃頁那一段，檔期拿掉時會自己消失
 const CHEVRON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 export function specialsSub(s, lang) {
   const gift = s.specialsSeasons.find((x) => x[3].includes('gift-auction'));
   return [
     [s.navLucky, luckyPath(lang), 'lucky-draw'],
-    ...(gift ? [[gift[1], `${local(lang, 'specials')}#gift`, 'gift-season']] : []),
+    ...(gift || GIFT[lang] ? [[gift ? gift[1] : GIFT[lang].crumb, giftPath(lang), 'gift-exchange']] : []),
   ];
 }
 
@@ -69,7 +73,7 @@ export function navbar(s, lang, page, langHref = (l) => local(l, page)) {
       </div>
       <dialog class="sheet" id="sheet" aria-label="${esc(s.menu)}" tabindex="-1">
         <div class="grabber"></div>
-        <div class="sheet-list">${nav.map(([t, h, id]) => link(t, h, id, 'btn btn-secondary btn-block') + (id === 'specials' ? `<div class="sheet-sub">${sub}</div>` : '')).join('')}</div>
+        <div class="sheet-list">${nav.map(([t, h, id]) => link(t, h, id, 'sheet-link') + (id === 'specials' ? `<div class="sheet-sub">${sub}</div>` : '')).join('')}</div>
       </dialog>`;
 }
 
@@ -263,6 +267,7 @@ export function relatedGames(s, lang, id) {
   return `<section class="related-games">
         <h2>${esc(RELATED_HEADING[lang] || RELATED_HEADING.en)}</h2>
         <div class="game-grid" data-games="${keys.join(',')}">${links}</div>${relatedGuides(lang, id)}${id.startsWith('yearend-') ? `
-        <p style="margin:28px 0 0"><a class="link" href="${luckyPath(lang)}">${esc(luckyTitle(lang))}</a></p>` : ''}
+        <p style="margin:28px 0 0"><a class="link" href="${luckyPath(lang)}">${esc(luckyTitle(lang))}</a></p>` : ''}${id.startsWith('gift-') && GIFT[lang] ? `
+        <p style="margin:28px 0 0"><a class="link" href="${giftPath(lang)}">${esc(giftTitle(lang))}</a></p>` : ''}
       </section>`;
 }

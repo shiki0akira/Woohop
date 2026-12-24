@@ -18,7 +18,7 @@
 import { readFileSync, writeFileSync, mkdirSync, copyFileSync, existsSync, readdirSync, rmSync, cpSync } from 'node:fs';
 import path from 'node:path';
 import { STRINGS, LANGS, DEFAULT_LANG, LANG_NAMES, GAME_LANGS, gameInLang } from '../src/locales.mjs';
-import { navbar, footer, PAGES, local, esc, luckyPath, luckyTitle, THEME_HEAD } from '../src/chrome.mjs';
+import { navbar, footer, PAGES, local, esc, luckyPath, luckyTitle, giftPath, giftTitle, THEME_HEAD } from '../src/chrome.mjs';
 import { TOOLS, TOOL_KEYS, TOOL_GAMES } from '../src/tools-strings.mjs';
 import { SLOT } from '../src/slot-prompts.mjs';
 import { THEMES, groupsFor } from '../src/name-pools.mjs';
@@ -29,6 +29,7 @@ import { choicesFor, checkChoices, optionsOf } from '../src/choice-bank.mjs';
 import { ABOUT, FEEDBACK_TYPES } from '../src/about-strings.mjs';
 import { TERMS } from '../src/terms-strings.mjs';
 import { LUCKY } from '../src/lucky-draw.mjs';
+import { GIFT } from '../src/gift-exchange.mjs';
 import { MINI_ART } from '../src/lucky-minis-art.mjs';
 import { ARTICLES, articleBySlug, GUIDE_UI } from '../src/guides.mjs';
 
@@ -45,7 +46,7 @@ const OUT = path.resolve('dist');
 // 不給 Google 收錄、不放進 sitemap 的頁面。帶領指南列表 2026-11-24 起開放（老闆：有兩篇文章、列表改成一排一篇，可以做 SEO 了）
 const NOINDEX = new Set([]);
 // 改了 assets/ 底下的檔案要換這個版本號，瀏覽器才會抓新的（檔名後面的 ?v=）
-const ASSET_VERSION = '2026-12-24d';
+const ASSET_VERSION = '2026-12-24e';
 // 分享縮圖改版時加一：LINE、Facebook 認圖片網址快取，檔名不變的話會一直顯示舊圖（2026-10-23 改成置中版 → 2）
 const OG_VERSION = 2;
 
@@ -483,6 +484,7 @@ function specialsPage(lang) {
           <div class="section-head"><div><span class="kicker">${esc(when)}</span><h2>${esc(name)}</h2><p>${esc(lead)}</p></div></div>
           ${live.map((key) => specialsFeature(s, lang, key)).join('')}
           ${live.includes('yearend-raffle') && LUCKY[lang] ? `<p class="season-soon"><a class="link" href="${luckyPath(lang)}">${esc(luckyTitle(lang))}</a></p>` : ''}
+          ${live.includes('gift-auction') && GIFT[lang] ? `<p class="season-soon"><a class="link" href="${giftPath(lang)}">${esc(giftTitle(lang))}</a></p>` : ''}
           ${soon.length ? `<ul class="season-soon">${soon.map((x) => `<li><span class="badge b-soon">${esc(s.specialsSoon)}</span><span>${esc(x)}</span></li>`).join('')}</ul>` : ''}
         </section>`).join('');
   return `${head(s, lang, 'specials', title, desc, jsonLd(s, lang, 'specials', title, desc))}
@@ -914,9 +916,11 @@ function buildSitemap() {
     for (const l of LANGS) entries.push(`  <url>\n    <loc>${url(l, page)}</loc>\n${alternates}\n${xDefault}\n  </url>`);
   }
   // 抽獎遊戲專頁
-  const luckyLangs = LANGS.filter((l) => LUCKY[l]);
-  const luckyAlt = [...luckyLangs.map((l) => [l, l]), ['x-default', DEFAULT_LANG]].map(([h, l]) => `    <xhtml:link rel="alternate" hreflang="${h}" href="${SITE}${luckyPath(l)}"/>`).join('\n');
-  for (const l of luckyLangs) entries.push(`  <url>\n    <loc>${SITE}${luckyPath(l)}</loc>\n${luckyAlt}\n  </url>`);
+  for (const [data, to] of [[LUCKY, luckyPath], [GIFT, giftPath]]) {
+    const langs = LANGS.filter((l) => data[l]);
+    const alt = [...langs.map((l) => [l, l]), ['x-default', DEFAULT_LANG]].map(([h, l]) => `    <xhtml:link rel="alternate" hreflang="${h}" href="${SITE}${to(l)}"/>`).join('\n');
+    for (const l of langs) entries.push(`  <url>\n    <loc>${SITE}${to(l)}</loc>\n${alt}\n  </url>`);
+  }
   // 帶領指南文章：每個語言版本一筆，互相帶 hreflang
   for (const a of ARTICLES) {
     const ls = LANGS.filter((l) => a.langs[l]);
@@ -933,9 +937,61 @@ function buildSitemap() {
 const phrases = (x) => !/[\u4e00-\u9fff]/.test(x) ? esc(x) : esc(x).replace(/[^，？！：]+[，？！：]?/g, '<span class="ld-ph">$&</span>');
 // 各語言的欄位、陣列長度要跟繁中一樣，漏翻就停下來
 function sameShape(a, b, at) {
-  if (typeof a !== typeof b) throw new Error(`[lucky-draw] ${at} 型別跟繁中不同`);
-  if (a && typeof a === 'object') for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) { if (!(k in a) || !(k in b)) throw new Error(`[lucky-draw] ${at}.${k} 跟繁中對不上`); sameShape(a[k], b[k], `${at}.${k}`); }
+  if (typeof a !== typeof b) throw new Error(`[專頁文案] ${at} 型別跟繁中不同`);
+  if (a && typeof a === 'object') for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) { if (!(k in a) || !(k in b)) throw new Error(`[專頁文案] ${at}.${k} 跟繁中對不上`); if (!/^word\d$/.test(k)) sameShape(a[k], b[k], `${at}.${k}`); }
 }
+// 滾動試玩：說明文字寫在 HTML 裡（爬蟲、沒開 JS 都看得到），畫面由 lucky-draw.js 畫
+function playSection(t, lang, id, key, color) {
+    const g = t[id];
+    return `
+        <section class="ld-play is-${id}" id="${id}" data-play="${id}" style="--n:${g.steps.length}">
+          <div class="ld-stick">
+            <div class="ld-cap">
+              <h2><span class="ld-chip">${esc(g.name)}</span></h2>
+              <ol class="ld-steps">${g.steps.map(([h, p]) => `<li><h3>${esc(h)}</h3><p>${esc(p)}</p></li>`).join('')}</ol>
+            </div>
+            <div class="ld-stage"></div>
+            <div class="ld-foot"><div class="ld-dots" aria-hidden="true">${g.steps.map(() => '<i></i>').join('')}</div><button class="ld-next" type="button">${esc(t.next)}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v13M6 12l6 6 6-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><a class="ld-skip" href="#${id}-end">${esc(t.skip)}</a></div>
+          </div>
+        </section>
+        <section class="ld-end is-${id}" id="${id}-end">
+          <h2>${phrases(g.end)}</h2>
+          <a class="btn btn-lg ${color}" href="${gameUrl(lang, key)}" data-lucky="${key}" data-from="end">${esc(g.cta)}</a>
+        </section>`;
+  }
+const scenesSection = (t) => `        <section class="ld-play is-scenes" id="scenes" data-play="scenes" style="--n:${t.scenes.length}">
+          <div class="ld-stick">
+            <div class="ld-cap">
+              <h2>${phrases(t.scenesTitle)}</h2>
+              <ol class="ld-steps">${t.scenes.map(([, h, where, who, how]) => `<li><h3>${esc(h)}</h3><dl><dt>${esc(t.sceneLabels[0])}</dt><dd>${esc(where)}</dd><dt>${esc(t.sceneLabels[1])}</dt><dd>${esc(who)}</dd></dl><p>${esc(how)}</p></li>`).join('')}</ol>
+            </div>
+            <div class="ld-stage" aria-hidden="true"></div>
+            <div class="ld-foot"><div class="ld-dots" aria-hidden="true">${t.scenes.map(() => '<i></i>').join('')}</div><button class="ld-next" type="button">${esc(t.next)}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v13M6 12l6 6 6-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><a class="ld-skip" href="#start">${esc(t.scenesSkip)}</a></div>
+          </div>
+        </section>`;
+const bigSection = (s, t, lang) => `        <section class="ld-big" id="big">
+          <div class="ld-big-text">
+            <span class="kicker">${esc(t.big.kicker)}</span>
+            <h2>${phrases(t.big.title)}</h2>
+            <p>${esc(t.big.lead)}</p>
+            <ul>${t.big.points.map((x) => `<li><svg aria-hidden="true"><use href="#i-check"/></svg>${esc(x)}</li>`).join('')}</ul>
+            <div class="ld-pic" data-lart="big"></div>
+          </div>
+          <form class="ld-form" id="big-form" novalidate>
+            ${[['people', t.big.people, t.big.peopleOpts], ['kind', t.big.kind, t.big.kindOpts]].map(([n, label, opts]) => `<fieldset><legend>${esc(label)}</legend><div class="ld-opts">${opts.map((o, i) => `<label><input type="radio" name="${n}" value="${esc(o)}"${i ? '' : ' checked'} /><span>${esc(o)}</span></label>`).join('')}</div></fieldset>`).join('')}
+            <div class="ld-two"><label class="ld-field">${esc(t.big.date)}<input class="input" type="date" name="date" /></label>
+            <label class="ld-field">${esc(t.big.email)}<input class="input" type="email" name="email" autocomplete="email" required aria-describedby="big-email-err" /></label>
+            </div>
+            <p class="ld-err" id="big-email-err" role="alert" hidden>${esc(t.big.emailErr)}</p>
+            <label class="ld-field">${esc(t.big.note)}<textarea class="input" name="note" rows="2" maxlength="1000" placeholder="${esc(t.big.notePh)}"></textarea></label>
+            <input class="ld-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <p class="ld-err" id="big-err" role="alert" hidden>${esc(t.big.err)}</p>
+            <button class="btn btn-lg btn-solid" type="submit">${esc(t.big.send)}</button>
+            <p class="ld-privacy">${esc(s.about.form.privacyNote).replace('{link}', `<a class="link" href="${local(lang, 'privacy')}">${esc(s.about.privacy.h1)}</a>`)}</p>
+          </form>
+          <p class="ld-done" id="big-done" role="status" tabindex="-1" hidden>${esc(t.big.done)}</p>
+        </section>`;
+
 function luckyPage(lang) {
   sameShape(LUCKY[DEFAULT_LANG], LUCKY[lang], lang);
   const s = STRINGS[lang], t = LUCKY[lang], self = SITE + luckyPath(lang);
@@ -952,25 +1008,7 @@ function luckyPage(lang) {
     ],
   };
   const langHref = (l) => (LUCKY[l] ? luckyPath(l) : local(l, 'specials'));
-  // 滾動試玩：說明文字寫在 HTML 裡（爬蟲、沒開 JS 都看得到），畫面由 lucky-draw.js 畫
-  const play = (id, key) => {
-    const g = t[id];
-    return `
-        <section class="ld-play is-${id}" id="${id}" data-play="${id}" style="--n:${g.steps.length}">
-          <div class="ld-stick">
-            <div class="ld-cap">
-              <h2><span class="ld-chip">${esc(g.name)}</span></h2>
-              <ol class="ld-steps">${g.steps.map(([h, p]) => `<li><h3>${esc(h)}</h3><p>${esc(p)}</p></li>`).join('')}</ol>
-            </div>
-            <div class="ld-stage"></div>
-            <div class="ld-foot"><div class="ld-dots" aria-hidden="true">${g.steps.map(() => '<i></i>').join('')}</div><button class="ld-next" type="button">${esc(t.next)}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v13M6 12l6 6 6-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><a class="ld-skip" href="#${id}-end">${esc(t.skip)}</a></div>
-          </div>
-        </section>
-        <section class="ld-end is-${id}" id="${id}-end">
-          <h2>${phrases(g.end)}</h2>
-          <a class="btn btn-lg ${id === 'bingo' ? 'g-coral' : 'g-blue'}" href="${gameUrl(lang, key)}" data-lucky="${key}" data-from="end">${esc(g.cta)}</a>
-        </section>`;
-  };
+  const play = (id, key) => playSection(t, lang, id, key, id === 'bingo' ? 'g-coral' : 'g-blue');
   return `${head(s, lang, 'lucky-draw', t.seoTitle, t.seoDesc, ld, ['lucky-draw.css'], { path: luckyPath(lang), alt: (l) => (LUCKY[l] ? SITE + luckyPath(l) : null), ogImage: existsSync(`og/lucky-draw/${lang}.png`) ? `${SITE}/og/lucky-draw/${lang}.png?v=${OG_VERSION}` : null }).replace('content="article"', 'content="website"')}
   <body class="lucky-page">${navbar(s, lang, 'lucky-draw', langHref)}
       <main id="main">
@@ -998,16 +1036,7 @@ ${play('raffle', 'yearend-raffle')}
           <div class="ld-head"><h2>${phrases(t.minisTitle)}</h2><p>${esc(t.minisSub)}</p></div>
           <ul class="ld-minis">${t.minis.map(([k, h, p]) => `<li><div class="mi"><h3>${esc(h)}</h3>${MINI_ART[k]}<p>${esc(p)}</p></div></li>`).join('')}</ul>
         </section>
-        <section class="ld-play is-scenes" id="scenes" data-play="scenes" style="--n:${t.scenes.length}">
-          <div class="ld-stick">
-            <div class="ld-cap">
-              <h2>${phrases(t.scenesTitle)}</h2>
-              <ol class="ld-steps">${t.scenes.map(([, h, where, who, how]) => `<li><h3>${esc(h)}</h3><dl><dt>${esc(t.sceneLabels[0])}</dt><dd>${esc(where)}</dd><dt>${esc(t.sceneLabels[1])}</dt><dd>${esc(who)}</dd></dl><p>${esc(how)}</p></li>`).join('')}</ol>
-            </div>
-            <div class="ld-stage" aria-hidden="true"></div>
-            <div class="ld-foot"><div class="ld-dots" aria-hidden="true">${t.scenes.map(() => '<i></i>').join('')}</div><button class="ld-next" type="button">${esc(t.next)}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v13M6 12l6 6 6-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><a class="ld-skip" href="#start">${esc(t.scenesSkip)}</a></div>
-          </div>
-        </section>
+${scenesSection(t)}
         <section class="ld-sec">
           <p class="ld-teaser">${esc(t.big.teaser)} <a class="link" href="#big" data-big="scenes">${esc(t.big.teaserLink)}</a></p>
         </section>
@@ -1015,28 +1044,7 @@ ${play('raffle', 'yearend-raffle')}
           <div class="ld-head"><h2>${phrases(t.duoTitle)}</h2><p>${esc(t.duoSub)}</p></div>
           <div class="ld-duo">${t.duo.map(([key, kicker, name, hook, facts, cta], i) => `<div class="ld-half ${i ? 'is-raffle' : 'is-bingo'}"><div class="ld-half-in"><div class="ld-half-art" data-art="${key}"></div><span class="ld-half-k">${esc(kicker)}</span><h3>${esc(name)}</h3><p class="ld-hook">${esc(hook)}</p><dl>${facts.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl><a class="btn btn-lg" href="${gameUrl(lang, key)}" data-lucky="${key}" data-from="duo">${esc(cta)}</a><a class="ld-rules" href="${gameUrl(lang, key)}rules/">${esc(t.duoHow)}</a></div></div>`).join('')}</div>
         </section>
-        <section class="ld-big" id="big">
-          <div class="ld-big-text">
-            <span class="kicker">${esc(t.big.kicker)}</span>
-            <h2>${phrases(t.big.title)}</h2>
-            <p>${esc(t.big.lead)}</p>
-            <ul>${t.big.points.map((x) => `<li><svg aria-hidden="true"><use href="#i-check"/></svg>${esc(x)}</li>`).join('')}</ul>
-            <div class="ld-pic" data-lart="big"></div>
-          </div>
-          <form class="ld-form" id="big-form" novalidate>
-            ${[['people', t.big.people, t.big.peopleOpts], ['kind', t.big.kind, t.big.kindOpts]].map(([n, label, opts]) => `<fieldset><legend>${esc(label)}</legend><div class="ld-opts">${opts.map((o, i) => `<label><input type="radio" name="${n}" value="${esc(o)}"${i ? '' : ' checked'} /><span>${esc(o)}</span></label>`).join('')}</div></fieldset>`).join('')}
-            <div class="ld-two"><label class="ld-field">${esc(t.big.date)}<input class="input" type="date" name="date" /></label>
-            <label class="ld-field">${esc(t.big.email)}<input class="input" type="email" name="email" autocomplete="email" required aria-describedby="big-email-err" /></label>
-            </div>
-            <p class="ld-err" id="big-email-err" role="alert" hidden>${esc(t.big.emailErr)}</p>
-            <label class="ld-field">${esc(t.big.note)}<textarea class="input" name="note" rows="2" maxlength="1000" placeholder="${esc(t.big.notePh)}"></textarea></label>
-            <input class="ld-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
-            <p class="ld-err" id="big-err" role="alert" hidden>${esc(t.big.err)}</p>
-            <button class="btn btn-lg btn-solid" type="submit">${esc(t.big.send)}</button>
-            <p class="ld-privacy">${esc(s.about.form.privacyNote).replace('{link}', `<a class="link" href="${local(lang, 'privacy')}">${esc(s.about.privacy.h1)}</a>`)}</p>
-          </form>
-          <p class="ld-done" id="big-done" role="status" tabindex="-1" hidden>${esc(t.big.done)}</p>
-        </section>
+${bigSection(s, t, lang)}
         <section class="ld-sec" id="faq">
           <div class="section-head"><h2>${esc(t.faqTitle)}</h2></div>
           <div class="faq-wrap">
@@ -1051,6 +1059,74 @@ ${play('raffle', 'yearend-raffle')}
       </main>
 ${footer(s, lang, 'lucky-draw', langHref)}
 ${scripts(s, lang, 'lucky-draw', ['hero-art.js', 'lucky-art.js', 'lucky-draw.js'], { demo: t.demo, sceneLabels: t.sceneLabels, scenes: t.scenes, big: { sending: t.big.sending, send: t.big.send } })}
+  </body>
+</html>
+`;
+}
+
+/* ---------- 交換禮物遊戲專頁（src/gift-exchange.mjs 有寫的語言才產生；版面、試玩引擎跟抽獎頁共用） ---------- */
+// 分岔圖上的設備小圖示
+const GX_DEV = {
+  tv: '<svg viewBox="0 0 26 22" aria-hidden="true"><path d="M2 2h22v14H2zM8 20h10"/></svg>',
+  phone: '<svg viewBox="0 0 16 22" aria-hidden="true"><rect x="2" y="2" width="12" height="18" rx="3"/><path d="M7 16.5h2"/></svg>',
+};
+function giftPage(lang) {
+  sameShape(GIFT[DEFAULT_LANG], GIFT[lang], lang);
+  const s = STRINGS[lang], t = GIFT[lang], self = SITE + giftPath(lang);
+  const faq = faqItems(t.faq);
+  const ld = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      { '@type': 'WebSite', '@id': `${SITE}/#website`, url: `${SITE}/`, name: 'Woohop', alternateName: ['Web100', 'vibeweb100'] },
+      { '@type': 'WebPage', '@id': `${self}#webpage`, url: self, name: t.seoTitle, description: t.seoDesc, inLanguage: lang, isPartOf: { '@id': `${SITE}/#website` } },
+      { '@type': 'ItemList', name: t.crumb, numberOfItems: 3, itemListElement: ['gift-zhuyin', 'gift-auction', 'gift-steal'].map((k, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'WebApplication', name: s.games[k][0], description: s.games[k][1], url: SITE + gameUrl(lang, k), applicationCategory: 'GameApplication', operatingSystem: 'Any', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'TWD' } } })) },
+      ...(t.video.id ? [{ '@type': 'VideoObject', name: t.video.title, description: t.video.desc, uploadDate: t.video.uploaded, thumbnailUrl: `https://i.ytimg.com/vi/${t.video.id}/hqdefault.jpg`, embedUrl: `https://www.youtube-nocookie.com/embed/${t.video.id}` }] : []),
+      { '@type': 'FAQPage', '@id': `${self}#faq`, mainEntity: faq.map((it) => ({ '@type': 'Question', name: it.q, acceptedAnswer: { '@type': 'Answer', text: it.a.map(plain).join('\n') } })) },
+      { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: s.home, item: url(lang, 'home') }, { '@type': 'ListItem', position: 2, name: t.crumb, item: self }] },
+    ],
+  };
+  const langHref = (l) => (GIFT[l] ? giftPath(l) : local(l, 'specials'));
+  return `${head(s, lang, 'gift-exchange', t.seoTitle, t.seoDesc, ld, ['lucky-draw.css', 'gift-exchange.css'], { path: giftPath(lang), alt: (l) => (GIFT[l] ? SITE + giftPath(l) : null), ogImage: existsSync(`og/gift-exchange/${lang}.png`) ? `${SITE}/og/gift-exchange/${lang}.png?v=${OG_VERSION}` : null }).replace('content="article"', 'content="website"')}
+  <body class="lucky-page gift-page">${navbar(s, lang, 'gift-exchange', langHref)}
+      <main id="main">
+        <section class="ld-hero">
+          <div class="ld-bg" aria-hidden="true"></div>
+          <div>
+            <h1>${t.h1.map((x) => `<span>${esc(x)}</span>`).join(' ')}</h1>
+            <p class="lead">${esc(t.lead)}</p>
+            <div class="ld-cta"><a class="btn btn-lg ld-go" href="#start">${esc(t.jump.start)}</a><a class="btn btn-lg btn-secondary" href="#zhuyin">${esc(t.jump.play)}</a></div>
+            <div class="trust">${t.trust.map((x) => `<span><svg><use href="#i-check"/></svg>${esc(x)}</span>`).join('')}</div>
+          </div>
+          <div class="ld-art">${t.video.id ? `<button class="ld-video" type="button" data-video="${esc(t.video.id)}" data-title="${esc(t.video.title)}"><span class="ld-pic" data-lart="ghero"></span><span class="btn btn-lg g-coral"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z" fill="currentColor"/></svg>${esc(t.videoPlay)}</span></button>` : '<div class="ld-pic" data-lart="ghero"></div>'}</div>
+        </section>
+        <section class="ld-sec">
+          <div class="ld-head"><h2>${phrases(t.painTitle)}</h2></div>
+          <div class="gx-tree">${t.groups.map(([gid, h, p, rows]) => `<section class="gx-group is-${gid}" id="${gid}"><h3 class="gx-h"><b>${esc(h)}</b></h3><p class="gx-when">${esc(p)}</p>
+          <ul class="gx-ways">${rows.map(([fix, how, id, dev, devName]) => `<li class="gx-way is-${id}">${dev ? `<b class="gx-dev">${GX_DEV[dev]}${esc(devName)}</b>` : ''}<div class="ld-pic" data-art="gift-${id}"></div><div class="ld-fix"><strong><a href="#${id}">${esc(fix)}</a></strong><p>${phrases(how)}</p></div></li>`).join('')}</ul></section>`).join('')}</div>
+          <div class="gx-more">${[['phoneplay', t.also], ['online', t.online]].map(([art, [h, p]]) => `<div class="gx-one"><div class="ld-pic" data-lart="${art}"></div><div><h3>${phrases(h)}</h3><p>${esc(p)}</p></div></div>`).join('')}</div>
+        </section>
+${playSection(t, lang, 'zhuyin', 'gift-zhuyin', 'g-yellow')}
+${playSection(t, lang, 'auction', 'gift-auction', 'g-coral')}
+${playSection(t, lang, 'steal', 'gift-steal', 'g-pink')}
+        <section class="ld-sec" id="start">
+          <div class="ld-head"><h2>${phrases(t.duoTitle)}</h2><p>${esc(t.duoSub)}</p></div>
+          <div class="ld-duo is-trio">${t.duo.map(([key, kicker, name, hook, facts, cta]) => `<div class="ld-half is-${key.slice(5)}"><div class="ld-half-in"><div class="ld-half-art" data-art="${key}"></div><span class="ld-half-k">${esc(kicker)}</span><h3>${esc(name)}</h3><p class="ld-hook">${esc(hook)}</p><dl>${facts.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl><a class="btn btn-lg" href="${gameUrl(lang, key)}" data-lucky="${key}" data-from="duo">${esc(cta)}</a><a class="ld-rules" href="${gameUrl(lang, key)}rules/">${esc(t.duoHow)}</a></div></div>`).join('')}</div>
+        </section>
+${bigSection(s, t, lang)}
+        <section class="ld-sec" id="faq">
+          <div class="section-head"><h2>${esc(t.faqTitle)}</h2></div>
+          <div class="faq-wrap">
+            <div class="faq">${faqHtml(faq)}</div>
+            <div class="faq-art"><svg id="faq-illo" viewBox="0 0 320 300" role="img" aria-label="${esc(t.faqTitle)}"></svg></div>
+          </div>
+        </section>
+        <section class="ld-sec">
+          <div class="section-head"><h2>${esc(t.guidesTitle)}</h2></div>
+          <div class="guides">${t.guides.map((g) => guideCard(s, lang, g)).join('')}</div>
+        </section>
+      </main>
+${footer(s, lang, 'gift-exchange', langHref)}
+${scripts(s, lang, 'gift-exchange', ['hero-art.js', 'lucky-art.js', 'gift-art.js', 'gift-exchange.js', 'lucky-draw.js'], { ev: 'gifthub', bigFrom: '/gift-exchange/over-max', demo: t.demo, big: { sending: t.big.sending, send: t.big.send } })}
   </body>
 </html>
 `;
@@ -1081,13 +1157,15 @@ for (const lang of LANGS) {
   }
 }
 
-// 抽獎遊戲專頁
-for (const lang of LANGS.filter((l) => LUCKY[l])) {
-  const html = luckyPage(lang);
-  if (/\{\{|undefined|\[object Object\]/.test(html.replace(/<script>window\.WOOHOP[\s\S]*?<\/script>/, ''))) throw new Error(`[${lang}/lucky-draw] 產出的 HTML 有沒填到的值`);
-  mkdirSync(path.join(OUT, lang, 'lucky-draw'), { recursive: true });
-  writeFileSync(path.join(OUT, lang, 'lucky-draw', 'index.html'), html);
-  count++;
+// 抽獎、交換禮物專頁
+for (const [slug, data, page] of [['lucky-draw', LUCKY, luckyPage], ['gift-exchange', GIFT, giftPage]]) {
+  for (const lang of LANGS.filter((l) => data[l])) {
+    const html = page(lang);
+    if (/\{\{|undefined|\[object Object\]/.test(html.replace(/<script>window\.WOOHOP[\s\S]*?<\/script>/, ''))) throw new Error(`[${lang}/${slug}] 產出的 HTML 有沒填到的值`);
+    mkdirSync(path.join(OUT, lang, slug), { recursive: true });
+    writeFileSync(path.join(OUT, lang, slug, 'index.html'), html);
+    count++;
+  }
 }
 
 // 帶領指南文章：每個語言版本都要在該語言的指南列表有一張卡片（locales.mjs 的 guides／moreGuides 放 slug 字串）

@@ -11,7 +11,7 @@ export function siteStrings(lang) {
 }
 
 // 首頁各頁的網址（跟 chrome.mjs 的 local() 一樣）
-const PAGES = { home: '', games: 'games/', specials: 'specials/', tools: 'tools/', guides: 'guides/', about: 'about/', terms: 'terms/', privacy: 'privacy/', 'lucky-draw': 'lucky-draw/' };
+const PAGES = { home: '', games: 'games/', specials: 'specials/', tools: 'tools/', guides: 'guides/', about: 'about/', terms: 'terms/', privacy: 'privacy/', 'lucky-draw': 'lucky-draw/', 'gift-exchange': 'gift-exchange/' };
 export function sitePath(lang, page) {
   return `/${lang}/${PAGES[page]}`;
 }

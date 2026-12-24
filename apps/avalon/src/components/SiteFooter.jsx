@@ -74,7 +74,7 @@ export default function SiteFooter() {
         <div className="footer-col">
           <h4><a href={sitePath(lang, 'specials')}>{s.navSpecials}</a></h4>
           <a className="link" href={sitePath(lang, 'lucky-draw')}>{s.navLucky.replace(/\s*[（(].*$/, '')}</a>
-          {gift && <a className="link" href={`${sitePath(lang, 'specials')}#gift`}>{gift[1]}</a>}
+          {gift && <a className="link" href={sitePath(lang, 'gift-exchange')}>{gift[1]}</a>}
         </div>
         <div className="footer-col">
           <h4>{s.footerMore}</h4>

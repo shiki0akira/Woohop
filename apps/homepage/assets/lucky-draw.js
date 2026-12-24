@@ -9,6 +9,8 @@
   const { nav, artSvg, track, fmt, esc } = window.Site;
   const { AVATARS, foodSvg } = window.Woohop;
   const D = window.WOOHOP.demo;
+  // 交換禮物專頁共用這支：window.LdGames（gift-exchange.js）帶自己的三段試玩；GA 事件和表單來源也換成自己的
+  const X = window.LdGames, EV = window.WOOHOP.ev || 'lucky';
   // 字大約幾個全形字寬：外語字數多，大字照這個縮小
   const wide = x => [...x].reduce((n, ch) => n + (/[ilI.,!¡'’ ]/.test(ch) ? 0.36 : ch > '\u2e80' ? 1 : 0.68), 0).toFixed(2);
   nav();
@@ -21,7 +23,7 @@
   faqs.forEach(d => d.addEventListener('toggle', () => { if (d.open) faqs.forEach(o => { if (o !== d) o.open = false; }); }));
   document.addEventListener('click', e => {
     const a = e.target.closest('[data-lucky]');
-    if (a) track('lucky_click', { game: a.dataset.lucky, source: a.dataset.from || 'end' });
+    if (a) track(`${EV}_click`, { game: a.dataset.lucky, source: a.dataset.from || 'end' });
     const v = e.target.closest('[data-video]'); // 按了才載入 YouTube
     if (v) {
       const f = document.createElement('iframe');
@@ -29,10 +31,10 @@
       f.referrerPolicy = 'strict-origin-when-cross-origin';
       f.src = `https://www.youtube-nocookie.com/embed/${v.dataset.video}?autoplay=1&rel=0`;
       v.replaceWith(f); f.focus();
-      track('lucky_video_play', {});
+      track(`${EV}_video_play`, {});
     }
     const b = e.target.closest('[data-big]');
-    if (b) track('lucky_big_click', { source: b.dataset.big });
+    if (b) track(`${EV}_big_click`, { source: b.dataset.big });
   });
 
   /* 超過 40 人的詢問：走意見表單同一支 API（apps/feedback），信裡的「來自頁面」是 /lucky-draw/over-max */
@@ -50,10 +52,10 @@
     // 這封信是老闆自己看的，欄位名固定用中文
     const message = `【大型活動詢問】\n人數：${f.people.value}\n活動：${f.kind.value}\n日期：${f.date.value || '未定'}\n\n${f.note.value.trim()}`.trim();
     try {
-      const res = await fetch('/api/feedback', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ type: 'collab', game: '', message, email: f.email.value.trim(), website: f.website.value, elapsed: Date.now() - openedAt, lang: window.WOOHOP.lang, from: '/lucky-draw/over-max' }) });
+      const res = await fetch('/api/feedback', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ type: 'collab', game: '', message, email: f.email.value.trim(), website: f.website.value, elapsed: Date.now() - openedAt, lang: window.WOOHOP.lang, from: window.WOOHOP.bigFrom || '/lucky-draw/over-max' }) });
       const data = await res.json().catch(() => ({}));
       if (!res.ok || !data.ok) throw new Error('send');
-      track('lucky_big_sent', { people: f.people.value, kind: f.kind.value });
+      track(`${EV}_big_sent`, { people: f.people.value, kind: f.kind.value });
       form.hidden = true;
       const done = document.getElementById('big-done');
       done.hidden = false; done.focus();
@@ -93,7 +95,8 @@
     <div class="tv"><div class="tv-in">${tv}</div></div>
     <div class="ph"><div class="ph-in">${phone}</div></div>${over}`;
   const sc = (id, html, c = '') => `<div class="sc ${c}" data-sc="${id}" hidden>${html}</div>`;
-  const cut = (text, people, mono) => `<div class="dim"></div><div class="cut${mono ? ' is-mono' : ''}"><b class="cut-t">${esc(text)}</b><div class="cut-p">${people.map((i, k) => `<div class="cut-c c${k}"><span>${who(i)}</span></div>`).join('')}</div></div>`;
+  // 人多時字的位子窄：外語長句折成兩行，字級照比較寬的那行縮
+  const cut = (text, people, mono) => `<div class="dim"></div><div class="cut${mono ? ' is-mono' : ''}${people.length > 1 ? ' is-many' : ''}"><b class="cut-t" style="--u:${Math.max(wide(text) / 2 * 1.15, ...text.split(' ').map(wide), 2.5)}">${esc(text)}</b><div class="cut-p">${people.map((i, k) => `<div class="cut-c c${k}"><span>${who(i)}</span></div>`).join('')}</div></div>`;
   const drawCut = (el, t) => {
     const a = seg(t, 0.02, 0.28);
     el.querySelector('.dim').style.opacity = a;
@@ -173,7 +176,7 @@
       if (tvId === 'ball' && now) {
         const x = i > 3 ? 1 : out(seg(p, now[0], now[0] + (now[0] === 2 ? 0.3 : 0.12)));
         const b = $('[data-ball]');
-        b.innerHTML = now[1] === 'L' ? `<span class="lucky">${esc(D.lucky)}</span>` : String(now[1]);
+        b.innerHTML = now[1] === 'L' ? `<span class="lucky" style="--u:${Math.max(...D.lucky.split(' ').map(wide))}">${esc(D.lucky)}</span>` : String(now[1]);
         b.style.setProperty('--c', now[2]);
         cls(b, 'is-lucky', now[1] === 'L');
         b.style.transform = `translateX(${(1 - x) * -90}%) rotate(${(1 - x) * -300}deg) scale(${0.3 + 0.7 * x})`;
@@ -376,7 +379,7 @@
 
   /* 三件怕的事、三步驟、小遊戲分鏡：整列進到畫面裡就演，停著不滑也會一列接一列演完；退回畫面底下就復原，再滑下來會重演 */
   if (!calm) {
-    const waits = [...document.querySelectorAll('.ld-fear, .ld-how, .ld-minis')];
+    const waits = [...document.querySelectorAll('.ld-fear, .gx-way, .ld-how, .ld-minis')];
     waits.forEach(el => el.classList.add('is-wait'));
     let q = 0, next = 0, timer = 0;
     const look = () => {
@@ -386,7 +389,7 @@
         const r = el.getBoundingClientRect(), wait = el.classList.contains('is-wait');
         if (wait && (r.bottom < vh - 4 || r.top < vh * 0.72 || bottom)) {
           const now = performance.now();
-          if (el.matches('.ld-fear') && r.bottom > 0) { // 同時看得到好幾列：隔 0.35 秒演一列
+          if (el.matches('.ld-fear, .gx-way') && r.bottom > 0) { // 同時看得到好幾列：隔 0.35 秒演一列
             if (now < next) { clearTimeout(timer); timer = setTimeout(look, next - now + 5); return; }
             next = now + 350;
           }
@@ -431,11 +434,12 @@
   const STOPS = {
     bingo: [0.95, 1.95, 2.6, 5.5, 7.97], // 進場／獎品、發卡／等你蓋章／特殊球、聽牌到狂點／賓果、頒獎
     raffle: [0.95, 1.5, 2.95, 3.12, 4.97], // 規則／等你答題／換券／等你丟／開獎
-    scenes: window.WOOHOP.scenes.map((_, i) => i + 0.9),
+    scenes: (window.WOOHOP.scenes || []).map((_, i) => i + 0.9), ...X?.stops,
   };
   const CAP = { bingo: [0, 1, 2, 3, 3, 3, 4, 4] }; // 賓果的畫面有八段，濃縮成五幕：每段畫面屬於第幾幕
-  const SPEED = { bingo: 0.65, raffle: 0.5, scenes: 0.42 }; // 每秒走幾幕
+  const SPEED = { bingo: 0.65, raffle: 0.5, scenes: 0.42, ...X?.speed }; // 每秒走幾幕
   document.documentElement.classList.add('ld-on');
+  const more = X?.make({ D, own, esc, fmt, seg, out, back, face, who, set, cls, pop, sc, frame, cut, drawCut, joinTv, joinPh, drawJoin, point, confetti, CONFETTI, HAND, wide, update: () => update(), go: (stage, d) => plays.find(g => g.sec.contains(stage)).go(d) });
   const plays = [...document.querySelectorAll('.ld-play')].map(sec => {
     const id = sec.dataset.play, stops = STOPS[id], m = stops.length;
     sec.style.setProperty('--m', m);
@@ -443,13 +447,14 @@
     const g = {
       sec, id, stops, marks, n: Math.ceil(stops[m - 1]), p: 0, to: 0, at: 0,
       caps: [...sec.querySelectorAll('.ld-steps > li')], dots: [...sec.querySelectorAll('.ld-dots i')],
-      draw: ({ bingo, raffle, scenes })[id](sec.querySelector('.ld-stage')), seen: false, end: false,
+      draw: ({ bingo, raffle, scenes, ...more })[id](sec.querySelector('.ld-stage')), seen: false, end: false,
       // 走到下一格／上一格；走出頭尾就離開這一段
       go(d) {
         const k = g.at + d, y = scrollY + (k < 0 ? sec.getBoundingClientRect().top - innerHeight * 0.6 : k >= m ? sec.getBoundingClientRect().bottom - 60 : marks[k].getBoundingClientRect().top);
         scrollTo({ top: y, behavior: calm ? 'auto' : 'smooth' });
       },
     };
+    sec.ldShow = p => { g.p = g.to = p; paint(g); }; // 檢查用：直接畫某個進度
     sec.querySelector('.ld-next').addEventListener('click', () => g.go(1));
     return g;
   });
@@ -458,8 +463,8 @@
     g.caps.forEach((c, k) => { cls(c, 'on', k === i); });
     g.dots.forEach((d, k) => cls(d, 'on', k <= i));
     g.draw(p);
-    if (!g.seen && p > 0.5) { g.seen = true; track('lucky_play_start', { game: g.id }); }
-    if (!g.end && p > g.n - 0.4) { g.end = true; track('lucky_play_end', { game: g.id }); }
+    if (!g.seen && p > 0.5) { g.seen = true; track(`${EV}_play_start`, { game: g.id }); }
+    if (!g.end && p > g.n - 0.4) { g.end = true; track(`${EV}_play_end`, { game: g.id }); }
   }
   let last = 0, running = 0;
   function tick(now) {

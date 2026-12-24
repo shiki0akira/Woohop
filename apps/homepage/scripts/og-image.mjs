@@ -44,6 +44,15 @@ const TARGETS = {
       scripts: ['lucky-art.js'], art: 'window.LuckyArt.hero()', viewBox: '0 0 330 206', artWidth: 560, centerWidth: 480, stroke: 5, cjkBreak: true,
     };
   },
+  // 交換禮物遊戲專頁 /{lang}/gift-exchange/
+  'gift-exchange': async () => {
+    const { GIFT } = await import(pathToFileURL(path.join(ROOT, 'src', 'gift-exchange.mjs')).href);
+    return {
+      out: path.join(ROOT, 'og', 'gift-exchange'), langs: Object.keys(GIFT),
+      title: (lang) => GIFT[lang].h1,
+      scripts: ['lucky-art.js', 'gift-art.js'], art: 'window.LuckyArt.ghero()', viewBox: '0 0 330 206', artWidth: 560, centerWidth: 480, stroke: 5, cjkBreak: true,
+    };
+  },
   home: async () => ({
     out: path.join(ROOT, 'og'),
     title: (lang) => [STRINGS[lang].heroTitle1, STRINGS[lang].heroTitle2],
