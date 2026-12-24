@@ -34,7 +34,7 @@ export default function GameBar({ page }) {
   const home = `/${gameSlug}/${lang}`;
   const links = [
     [s.navGames, sitePath(lang, 'games')],
-    [s.navCombo, sitePath(lang, 'combo')],
+    [s.navSpecials, sitePath(lang, 'specials')],
     [s.navBoardgame, home],
     [s.navGuides, sitePath(lang, 'guides')],
   ];

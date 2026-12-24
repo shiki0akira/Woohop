@@ -8,6 +8,7 @@
 import { readFileSync } from 'node:fs';
 import { LANGS, LANG_NAMES, gameInLang } from './locales.mjs';
 import { ARTICLES } from './guides.mjs';
+import { LUCKY } from './lucky-draw.mjs';
 
 // tools 是「桌遊助手」總覽（阿瓦隆＋小工具，2026-10-22），下面三頁是小工具
 export const PAGES = {
@@ -17,8 +18,25 @@ export const PAGES = {
   about: 'about/', terms: 'terms/', privacy: 'privacy/',
 };
 export const local = (lang, page) => `/${lang}/${PAGES[page]}`;
+// 抽獎遊戲專頁（src/lucky-draw.mjs）；標題兩行接成一句，當連結文字用
+export const luckyPath = (lang) => `/${lang}/lucky-draw/`;
+export const luckyTitle = (lang) => LUCKY[lang].h1.join(lang.startsWith('zh') ? '，' : lang === 'ja' ? '' : ' ');
 export const esc = (s) =>
   String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+// 導覽列「特別企劃」底下的場合頁（2026-12-24）：電腦是下拉、手機面板直接列在下面。只放場合，不放個別遊戲。
+// 交換禮物先連到特別企劃頁那一段，專頁做好再換網址；檔期拿掉時這一項會自己消失
+const CHEVRON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+export function specialsSub(s, lang) {
+  const gift = s.specialsSeasons.find((x) => x[3].includes('gift-auction'));
+  return [
+    [s.navLucky, luckyPath(lang), 'lucky-draw'],
+    ...(gift ? [[gift[1], `${local(lang, 'specials')}#gift`, 'gift-season']] : []),
+  ];
+}
+
+// 頁尾的位子窄，拿掉括號裡的說明：互動抽獎（賓果、摸彩）→ 互動抽獎
+export const shortName = (t) => t.replace(/\s*[（(].*$/, '');
 
 export function navbar(s, lang, page, langHref = (l) => local(l, page)) {
   const nav = [
@@ -27,6 +45,8 @@ export function navbar(s, lang, page, langHref = (l) => local(l, page)) {
     [s.navBoardgame, local(lang, 'tools'), 'tools'],
     [s.navGuides, local(lang, 'guides'), 'guides'],
   ];
+  const link = (t, h, id, c = '') => `<a${c ? ` class="${c}"` : ''} href="${h}"${id === page ? ' aria-current="page"' : ''}>${esc(t)}</a>`;
+  const sub = specialsSub(s, lang).map(([t, h, id]) => link(t, h, id)).join('');
   const langMenu = LANGS.map(
     (l) => `<a href="${langHref(l)}" hreflang="${l}" lang="${l}" data-lang="${l}"${l === lang ? ' aria-current="page"' : ''}>${esc(LANG_NAMES[l])}</a>`,
   ).join('');
@@ -35,7 +55,9 @@ export function navbar(s, lang, page, langHref = (l) => local(l, page)) {
       <div class="top nav-host" id="site-nav">
         <header class="navbar">
           <a class="brand wordmark" href="${local(lang, 'home')}" aria-label="Woohop"><svg viewBox="0 0 59 48" aria-hidden="true"><use href="#w" fill="#7489E6"/></svg>Woohop</a>
-          <nav class="nav-links" aria-label="${esc(s.menu)}">${nav.map(([t, h, id]) => `<a href="${h}"${id === page ? ' aria-current="page"' : ''}>${esc(t)}</a>`).join('')}</nav>
+          <nav class="nav-links" aria-label="${esc(s.menu)}">${nav.map(([t, h, id]) => id === 'specials'
+    ? `<div class="nav-more nav-sub">${link(t, h, id)}<button type="button" aria-expanded="false" aria-haspopup="true" aria-label="${esc(t)}">${CHEVRON}</button><div class="nav-menu" hidden>${sub}</div></div>`
+    : link(t, h, id)).join('')}</nav>
           <div class="nav-actions">
             <div class="nav-more lang-wrap">
               <button class="lang" type="button" aria-expanded="false" aria-haspopup="true" aria-label="${esc(s.langMenu)}"><svg><use href="#i-globe"/></svg>${esc(s.langShort)}</button>
@@ -47,7 +69,7 @@ export function navbar(s, lang, page, langHref = (l) => local(l, page)) {
       </div>
       <dialog class="sheet" id="sheet" aria-label="${esc(s.menu)}" tabindex="-1">
         <div class="grabber"></div>
-        <div class="sheet-list">${nav.map(([t, h, id]) => `<a class="btn btn-secondary btn-block" href="${h}"${id === page ? ' aria-current="page"' : ''}>${esc(t)}</a>`).join('')}</div>
+        <div class="sheet-list">${nav.map(([t, h, id]) => link(t, h, id, 'btn btn-secondary btn-block') + (id === 'specials' ? `<div class="sheet-sub">${sub}</div>` : '')).join('')}</div>
       </dialog>`;
 }
 
@@ -82,8 +104,9 @@ export function footer(s, lang, page, langHref = (l) => local(l, page)) {
               <a class="footer-icon" href="https://www.threads.com/@woohop.app" target="_blank" rel="noopener" aria-label="Threads @woohop.app" title="Threads @woohop.app"><svg aria-hidden="true"><use href="#i-threads"/></svg></a>
             </div>
           </div>
-          <div class="footer-col"><h4>${esc(s.footerSite)}</h4><a class="link" href="${local(lang, 'games')}">${esc(s.navGames)}</a><a class="link" href="${local(lang, 'specials')}">${esc(s.navSpecials)}</a><a class="link" href="${local(lang, 'tools')}">${esc(s.navBoardgame)}</a><a class="link" href="${local(lang, 'guides')}">${esc(s.navGuides)}</a></div>
-          <div class="footer-col"><h4>${esc(s.footerOther)}</h4><a class="link" href="/happiness/zh-TW/">${esc(s.games.happy[0])}</a><span class="t-small">${esc(s.happyShort)}</span></div>
+          <div class="footer-col"><h4>${esc(s.footerGames)}</h4><a class="link" href="${local(lang, 'games')}">${esc(s.navGames)}</a><a class="link" href="${local(lang, 'tools')}">${esc(s.navBoardgame)}</a></div>
+          <div class="footer-col"><h4><a href="${local(lang, 'specials')}">${esc(s.navSpecials)}</a></h4>${specialsSub(s, lang).map(([t, h]) => `<a class="link" href="${h}">${esc(shortName(t))}</a>`).join('')}</div>
+          <div class="footer-col"><h4>${esc(s.footerMore)}</h4><a class="link" href="${local(lang, 'guides')}">${esc(s.navGuides)}</a><a class="link" href="/happiness/zh-TW/">${esc(s.games.happy[0])}</a><span class="t-small">${esc(s.happyShort)}</span></div>
           <div class="footer-col"><h4>${esc(s.footerAbout)}</h4><a class="link" href="${local(lang, 'about')}">${esc(s.aboutUs)}</a><a class="link" href="${local(lang, 'terms')}">${esc(s.terms)}</a><a class="link" href="${local(lang, 'privacy')}">${esc(s.privacy)}</a></div>
         </div>
         <div class="footer-bottom">
@@ -239,6 +262,7 @@ export function relatedGames(s, lang, id) {
   const links = keys.map((k) => `<a class="game" href="${relatedUrl(lang, k)}"><h3>${esc(s.games[k][0])}</h3><p>${esc(s.games[k][1])}</p></a>`).join('');
   return `<section class="related-games">
         <h2>${esc(RELATED_HEADING[lang] || RELATED_HEADING.en)}</h2>
-        <div class="game-grid" data-games="${keys.join(',')}">${links}</div>${relatedGuides(lang, id)}
+        <div class="game-grid" data-games="${keys.join(',')}">${links}</div>${relatedGuides(lang, id)}${id.startsWith('yearend-') ? `
+        <p style="margin:28px 0 0"><a class="link" href="${luckyPath(lang)}">${esc(luckyTitle(lang))}</a></p>` : ''}
       </section>`;
 }

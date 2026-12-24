@@ -295,19 +295,42 @@
   const nav = () => {
     const host = document.getElementById('site-nav');
     const links = host.querySelector('.nav-links');
+    // 「特別企劃」的下拉：項目寫在 HTML 裡（chrome.mjs 的 specialsSub），這裡只是照抄回去
+    const subHtml = (links.querySelector('.nav-sub .nav-menu') || {}).innerHTML || '';
+    const chevron = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    const item = ([label, href, id]) => {
+      const a = `<a href="${href}"${id === navPage ? ' aria-current="page"' : ''}>${esc(label)}</a>`;
+      return id === 'specials' && subHtml ? `<div class="nav-more nav-sub">${a}<button type="button" aria-expanded="false" aria-haspopup="true" aria-label="${esc(label)}">${chevron}</button><div class="nav-menu" hidden>${subHtml}</div></div>` : a;
+    };
+    const setOpen = (b, on) => { b.setAttribute('aria-expanded', String(on)); b.nextElementSibling.hidden = !on; };
     const render = n => {
       const shown = NAV.slice(0, n), more = NAV.slice(n);
-      links.innerHTML = shown.map(([label, href, id]) => `<a href="${href}"${id === navPage ? ' aria-current="page"' : ''}>${esc(label)}</a>`).join('') +
-        (more.length ? `<div class="nav-more"><button type="button" aria-expanded="false" aria-haspopup="true">${esc(t.more)}<svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav-menu" hidden>${more.map(([label, href]) => `<a href="${href}">${esc(label)}</a>`).join('')}</div></div>` : '');
+      links.innerHTML = shown.map(item).join('') +
+        (more.length ? `<div class="nav-more"><button type="button" aria-expanded="false" aria-haspopup="true">${esc(t.more)}${chevron}</button><div class="nav-menu" hidden>${more.map(([label, href, id]) => `<a href="${href}">${esc(label)}</a>` + (id === 'specials' && subHtml ? `<div class="menu-sub">${subHtml}</div>` : '')).join('')}</div></div>` : '');
     };
-    const fit = () => { for (let n = NAV.length; n >= 0; n--) { render(n); if (links.scrollWidth <= links.clientWidth + 1) return; } };
+    // 選單開著時不重排（重排會把它關掉），字型晚一點載入時會碰到
+    const fit = () => { if (links.querySelector('[aria-expanded="true"]') && links.scrollWidth <= links.clientWidth + 1) return; for (let n = NAV.length; n >= 0; n--) { render(n); if (links.scrollWidth <= links.clientWidth + 1) return; } };
     new ResizeObserver(fit).observe(links);
+
+    // 滑鼠移到「特別企劃」就展開，移開稍等一下再收（中間有空隙）。觸控、鍵盤用旁邊的箭頭
+    let closing = 0;
+    const subOf = e => e.pointerType === 'mouse' && e.target.closest('.nav-sub');
+    links.addEventListener('pointerover', e => { const w = subOf(e); if (w) { clearTimeout(closing); setOpen(w.querySelector('button'), true); } });
+    links.addEventListener('pointerout', e => {
+      const w = subOf(e);
+      if (w && !w.contains(e.relatedTarget)) { clearTimeout(closing); closing = setTimeout(() => setOpen(w.querySelector('button'), false), 180); }
+    });
+    host.addEventListener('keydown', e => {
+      const b = e.key === 'Escape' && host.querySelector('.nav-more > button[aria-expanded="true"]');
+      if (b) { setOpen(b, false); b.focus(); }
+    });
 
     // 下拉選單（「更多」與語言）：點按鈕開關，點其他地方關
     document.addEventListener('click', e => {
       const b = e.target.closest('.nav-more > button');
-      document.querySelectorAll('.nav-more > button').forEach(x => { if (x !== b) { x.setAttribute('aria-expanded', 'false'); x.nextElementSibling.hidden = true; } });
-      if (b) { const open = b.getAttribute('aria-expanded') === 'true'; b.setAttribute('aria-expanded', String(!open)); b.nextElementSibling.hidden = open; }
+      document.querySelectorAll('.nav-more > button').forEach(x => { if (x !== b) setOpen(x, false); });
+      // 滑鼠移過去已經展開了，再點箭頭不要反而收起來
+      if (b) setOpen(b, (e.pointerType === 'mouse' && !!b.closest('.nav-sub')) || b.getAttribute('aria-expanded') !== 'true');
       const l = e.target.closest('[data-lang]');
       if (l) { remember(l.dataset.lang); track('change_language', { from: lang, to: l.dataset.lang }); }
     });

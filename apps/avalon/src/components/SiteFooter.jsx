@@ -14,6 +14,7 @@ export default function SiteFooter() {
   const location = useLocation();
   const navigate = useNavigate();
   const s = siteStrings(lang);
+  const gift = s.specialsSeasons.find((x) => x[3].includes('gift-auction')); // 檔期拿掉就不放（同 chrome.mjs 的 specialsSub）
   const [langOpen, setLangOpen] = useState(false);
   // 信箱掛載後才放上去：預渲染的 HTML 裡不出現完整地址，少被爬蟲抓去寄垃圾信（同 site.js）
   const [mail, setMail] = useState('');
@@ -66,22 +67,26 @@ export default function SiteFooter() {
           </div>
         </div>
         <div className="footer-col">
-          <h4>{s.footerSite}</h4>
+          <h4>{s.footerGames}</h4>
           <a className="link" href={sitePath(lang, 'games')}>{s.navGames}</a>
-          <a className="link" href={sitePath(lang, 'combo')}>{s.navCombo}</a>
-          <a className="link" href={`/${gameSlug}/${lang}`}>{s.navBoardgame}</a>
-          <a className="link" href={sitePath(lang, 'guides')}>{s.navGuides}</a>
+          <a className="link" href={sitePath(lang, 'tools')}>{s.navBoardgame}</a>
         </div>
         <div className="footer-col">
-          <h4>{s.footerOther}</h4>
+          <h4><a href={sitePath(lang, 'specials')}>{s.navSpecials}</a></h4>
+          <a className="link" href={sitePath(lang, 'lucky-draw')}>{s.navLucky.replace(/\s*[（(].*$/, '')}</a>
+          {gift && <a className="link" href={`${sitePath(lang, 'specials')}#gift`}>{gift[1]}</a>}
+        </div>
+        <div className="footer-col">
+          <h4>{s.footerMore}</h4>
+          <a className="link" href={sitePath(lang, 'guides')}>{s.navGuides}</a>
           <a className="link" href="/happiness/zh-TW/">{s.games.happy[0]}</a>
           <span className="t-small">{s.happyShort}</span>
         </div>
         <div className="footer-col">
           <h4>{s.footerAbout}</h4>
-          <span className="link is-disabled" aria-disabled="true">{s.aboutUs}</span>
-          <span className="link is-disabled" aria-disabled="true">{s.privacy}</span>
-          <span className="link is-disabled" aria-disabled="true">{s.contact}</span>
+          <a className="link" href={sitePath(lang, 'about')}>{s.aboutUs}</a>
+          <a className="link" href={sitePath(lang, 'terms')}>{s.terms}</a>
+          <a className="link" href={sitePath(lang, 'privacy')}>{s.privacy}</a>
         </div>
       </div>
       <div className="footer-bottom">

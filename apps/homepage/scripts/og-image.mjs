@@ -35,6 +35,15 @@ const ogStroke = (T) => T.stroke || Math.max(4, Math.round(4 * (T.artWidth / Num
 // 空白要寫 \s：之前少了反斜線（s*），名稱最後一個字母是 s 的（Reto al revés）會被吃掉
 const splitTitle = (t) => { const m = t.match(/^(.+?)\s*[:：]\s*(.+)$/); return m ? [m[1], m[2]] : [t, '']; };
 const TARGETS = {
+  // 抽獎遊戲專頁 /{lang}/lucky-draw/
+  'lucky-draw': async () => {
+    const { LUCKY } = await import(pathToFileURL(path.join(ROOT, 'src', 'lucky-draw.mjs')).href);
+    return {
+      out: path.join(ROOT, 'og', 'lucky-draw'),
+      title: (lang) => LUCKY[lang].h1,
+      scripts: ['lucky-art.js'], art: 'window.LuckyArt.hero()', viewBox: '0 0 330 206', artWidth: 560, centerWidth: 480, stroke: 5, cjkBreak: true,
+    };
+  },
   home: async () => ({
     out: path.join(ROOT, 'og'),
     title: (lang) => [STRINGS[lang].heroTitle1, STRINGS[lang].heroTitle2],
