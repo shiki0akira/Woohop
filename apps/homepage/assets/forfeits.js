@@ -89,6 +89,12 @@
     };
     const view = name => root.querySelectorAll('[data-view]').forEach(v => { v.hidden = v.dataset.view !== name; });
 
+    // 換畫面時把焦點帶到下一顆按鈕，只在用鍵盤操作時做：iPhone 上用程式給焦點會畫出外框（老闆 12/25 回報）
+    let byKey = false;
+    root.addEventListener('keydown', () => { byKey = true; }, true);
+    root.addEventListener('pointerdown', () => { byKey = false; }, true);
+    const focus = n => { if (byKey) n.focus({ preventScroll: true }); };
+
     const last = {};
     const pick = (key, list) => { // 不連續抽到同一個
       let i;
@@ -273,7 +279,7 @@
         });
         el.eggs.appendChild(b);
       });
-      el.eggs.firstChild.focus({ preventScroll: true }); // 上一個畫面藏起來了，鍵盤才接得下去
+      focus(el.eggs.firstChild); // 上一個畫面藏起來了，鍵盤才接得下去
     };
 
     // ---------- 結果 ----------
@@ -316,7 +322,7 @@
       if (now.special) sfx.special();
       el.next.textContent = opts.inGame ? ui.again : now.special === 'gold' ? ui.nextGold : ui.next;
       el.swap.hidden = now.special === 'gold';
-      el.next.focus({ preventScroll: true });
+      focus(el.next);
       if (opts.onLand) opts.onLand();
     };
     el.swap.addEventListener('click', () => { now.how = pick('how', hows); sfx.open(); renderResult(); });
@@ -337,7 +343,7 @@
       el.hint.textContent = ui.start;
       view('machine');
     };
-    el.next.addEventListener('click', () => { reset(); el.knob.focus({ preventScroll: true }); });
+    el.next.addEventListener('click', () => { reset(); focus(el.knob); });
 
     el.machine.setAttribute('aria-label', ui.machine);
     el.knob.setAttribute('aria-label', ui.knob);

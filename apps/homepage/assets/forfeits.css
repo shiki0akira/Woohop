@@ -20,7 +20,7 @@
 /* 敲蛋：兩顆並排；三顆時上面兩顆、神祕蛋在下面，蛋才夠大好點 */
 .fc-eggs { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 20px; width: 100%; margin-top: 16px; }
 .fc-egg { flex: 0 1 calc(50% - 10px); max-width: 180px; min-width: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
-.fc-egg:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; border-radius: var(--r-md); }
+.fc-egg:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; border-radius: var(--r-md); }
 .fc-egg svg { width: 100%; height: 170px; display: block; overflow: visible; }
 .fc-eggs.is-three .fc-egg svg { height: 128px; }
 .fc-egg b { display: block; margin-top: 4px; font-size: 17px; font-weight: 900; }
@@ -63,3 +63,11 @@
 
 /* 放在遊戲結束的卡片裡（Leader.penalty） */
 .boom-card .fc { margin-top: 20px; }
+
+/* 卡片夠寬（電腦、平板）時三顆蛋排同一排；看的是卡片寬度，遊戲裡的卡片比較窄也適用 */
+.fc { container-type: inline-size; }
+@container (min-width: 460px) {
+  .fc-eggs.is-three { flex-wrap: nowrap; }
+  .fc-eggs.is-three .fc-egg { flex: 0 1 180px; }
+  .fc-eggs.is-three .fc-egg svg { height: 160px; }
+}
