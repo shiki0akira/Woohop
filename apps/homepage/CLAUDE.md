@@ -1,6 +1,6 @@
 # apps/homepage（Woohop 首頁）
 
-Woohop 的網站首頁。純 HTML/CSS/JS、沒有框架，部署在 Vercel（push 到 main 自動部署），綁定正式網域 `www.vibeweb100.com`。2026-10 改版成 Woohop 的新設計，視覺規則以 `design/brand-exploration.html`（設計系統頁）為準。
+Woohop 的網站首頁。純 HTML/CSS/JS、沒有框架，**2026-12-25 起由 Cloudflare 送出正式網域 `www.vibeweb100.com`：上線要在 `apps/edge` 跑 `npm run deploy`，push 不會更新正式網站**（步驟與退回方法見 `apps/edge/README.md`；Vercel 仍會跟著 push 建置，只當備援）。2026-10 改版成 Woohop 的新設計，視覺規則以 `design/brand-exploration.html`（設計系統頁）為準。
 
 ## 結構
 
