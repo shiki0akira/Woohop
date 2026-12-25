@@ -6,6 +6,7 @@
 - 轉址與代理規則的唯一來源仍是 `apps/homepage/vercel.json`，建置時轉成 `_redirects` 與 `src/rules.gen.json`。
 - 遊戲在各自的 `wrangler.jsonc` 有 `routes`，比這裡的 `/*` 精確，直接送到遊戲的 Worker。**加新的房間型遊戲、暖場遊戲都要加 routes，而且要留 `"workers_dev": true`**（房間 API 走 workers.dev）。
 - `apex/`：不帶 www 的網址轉到 www。
+- `node scripts/cf-usage.mjs`：讀每天的實際用量，對照免費版上限（每週日的進度檢查會跑；任一項超過六成就該升級每月 5 美元的付費版）。
 - `npm run compare`：workers.dev 跟正式網站逐一比對。
 
 ## 切換（2026-12-25 晚上已完成 DNS；房間型遊戲 12/26 04:00 排程部署）
