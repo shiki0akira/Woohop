@@ -63,7 +63,7 @@
 1. **遊戲的 Worker 先上**（暖場：`cd apps/warmup && npm run deploy`；房間型：`cd apps/{代號} && npm run deploy`，第一次會建出新 Worker）
 2. 共用檔（`apps/homepage/assets` 的 css／js、`chrome.mjs`）有改到的話，**每個會複製它們的遊戲都要重新部署**：`apps/warmup`、`buzzer`、`match`、`bingo`、`lineup`、`sneaky-artist`、`truths`、`gift`、`gift-steal`、`zhuyin`、`yearend`（新的房間型也算）。**加了新遊戲也要全部重新部署一次**，其他遊戲玩法頁的「你可能也會喜歡」才會算進它
 3. 有改聯絡表單就部署 `apps/feedback`
-4. 最後才 `git push origin main`：首頁靠 Vercel 自動部署，代理規則要等 Worker 已經在了才指得過去
+4. 最後 `git push origin main`，再到 `apps/edge` 跑 `npm run deploy`（2026-12-25 起首頁走 Cloudflare，push 不會更新正式網站）。遊戲的 `wrangler.jsonc` 要有正式網域的 `routes` 和 `"workers_dev": true`（照抄現有遊戲），新 Worker 也要加進 `apps/edge/wrangler.jsonc` 的 `services`
 5. 用 `npx wrangler deployments list` 看每個 Worker 的最新部署時間是不是今天
 
 還沒上線的遊戲資料夾（例如別的新遊戲的繁中版）在 `apps/warmup/games/` 裡的話，部署前先**暫時搬出去**，不然會跟著上到 workers.dev。
