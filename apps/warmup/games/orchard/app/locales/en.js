@@ -25,7 +25,7 @@ export default {
     setup: ['Get ready', 'Let’s play Concentration! Everyone stand in a circle — in a moment we’ll clap along to my beat.'],
     rules: ['Explain the rules', 'Three beats: clap, clap, say — clap twice, then say one word. First we all chant together, "The category is…", then I call today’s category, like "Breakfast". Starting with me, we go around the circle naming breakfast foods: clap, clap, pancakes; clap, clap, bacon… No repeats and no wrong answers — and if you freeze too long, you’re out too. Whoever loses picks up with a new category!'],
     play: ['Go!', 'All together: "The category is…" {topic}! Name {say}. I’ll go first.'],
-    end: ['Who lost?', 'Everyone who messed up: pick truth, dare or random, then pull the lever!'],
+    end: ['Who lost?', 'Everyone who messed up: pick truth, dare or random, then pull the lever!', "Everyone who messed up: turn the knob on the capsule machine, crack the capsules open and do what they say!"],
   },
   ruleCards: [
     ['Pick a category', 'The host calls a category — "Breakfast" means breakfast foods, "The zoo" means animals. The phone can pick one at random.'],
@@ -81,14 +81,14 @@ export default {
     'The phone keeps a three-beat count: clap, clap, say. Everyone claps on the first two beats, and whoever’s turn it is names something on beat three — like "pancakes".',
     'The next person goes on the next three beats — clap, clap, "bacon" — and so on around the circle.',
     'Repeating something already said, going off-category ("lion" for breakfast), or freezing too long (the host decides) means you’re out.',
-    'When someone loses, switch categories and start with them. When the host decides you’re done, the people who lost spin the truth-or-dare slot.',
+    'When someone loses, switch categories and start with them. When the host decides you’re done, the people who lost get a random forfeit (the truth-or-dare slot or the capsule machine).',
   ],
   rulesLeadHeading: 'Hosting tips',
   rulesLeadSay: 'Let’s chant together to the beat: "The category is…" Breakfast! Name a breakfast food, starting with me: clap, clap, pancakes; clap, clap, bacon… No repeats, nothing off-category, and freezing too long counts too. Whoever loses starts the next category!',
   rulesLeadSteps: [
     'Start with a slow beat. Once everyone gets it, tap "faster" or turn on auto speed-up.',
     'The host decides how long is too long — go easy at first, then get stricter.',
-    'At the end, let everyone who lost pull the lever once, or just the person who lost the most.',
+    'At the end, let everyone who lost do one forfeit, or just the person who lost the most.',
   ],
   rulesBack: '← Back to the game',
 };

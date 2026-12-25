@@ -57,7 +57,7 @@ export default {
   lead: {
     setup: ["Elige las pruebas","¡Vamos a jugar a la bomba de tiempo! Primero elegid: preguntas, acciones o las dos cosas."],
     rules: ["Las reglas","Este móvil es la bomba. Aparece una prueba: quien lo tiene la hace en el momento, pulsa «Hecho» y lo pasa al de al lado. Nadie sabe cuándo explota. ¡Quien lo tenga en la mano cuando explote, pierde!"],
-    boom: ["¿Quién perdió?","¿En qué manos explotó? Quien pierde elige verdad, reto o al azar, ¡y tira de la tragaperras!"],
+    boom: ["¿Quién perdió?","¿En qué manos explotó? Quien pierde elige verdad, reto o al azar, ¡y tira de la tragaperras!", "¿En qué manos explotó? Quien pierde gira la manivela de la máquina de cápsulas, las abre ¡y hace lo que diga!"],
   },
   // 「說明規則」那一步的三張插圖卡：[標題, 說明]
   ruleCards: [

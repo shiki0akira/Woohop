@@ -25,7 +25,7 @@ export default {
     setup: ['C’est parti', 'On joue à Catégories en rythme ! Mettez-vous en cercle : dans un instant, on tape dans les mains sur mon rythme.'],
     rules: ['Expliquer les règles', 'Trois temps : clap, clap, mot – on tape deux fois, et au troisième temps on dit un mot. D’abord, tous ensemble : « Un, deux, trois ! », puis j’annonce le thème, par exemple « Le petit-déj ». À partir de moi, chacun son tour cite quelque chose du petit-déj : clap, clap, croissant ; clap, clap, tartine… Pas de répétition, pas de hors-sujet, et si on bloque trop longtemps, c’est perdu aussi. Celui ou celle qui perd relance avec un nouveau thème !'],
     play: ['C’est parti !', 'Tous ensemble : « Un, deux, trois ! » Thème : « {topic} » – {say} ! Je commence.'],
-    end: ['Qui a perdu ?', 'Ceux qui ont perdu : choisissez action, vérité ou au hasard, puis tirez le levier !'],
+    end: ['Qui a perdu ?', 'Ceux qui ont perdu : choisissez action, vérité ou au hasard, puis tirez le levier !', "Ceux qui ont perdu : tournez la poignée de la machine à capsules, ouvrez-les et faites ce qui est écrit !"],
   },
   ruleCards: [
     ['Annoncer le thème', 'L’animateur annonce un thème : « Le petit-déj », on cite ce qu’on mange le matin ; « Le zoo », des animaux. Le téléphone peut en tirer un au hasard.'],
@@ -81,14 +81,14 @@ export default {
     'Le téléphone bat trois temps : clap, clap, mot. Tout le monde tape sur les deux premiers, et au troisième, la personne dont c’est le tour cite quelque chose – « croissant », par exemple.',
     'La personne suivante enchaîne sur les trois temps suivants – clap, clap, « tartine » – et ainsi de suite dans le cercle.',
     'Répéter un mot déjà dit, sortir du thème (« lion » pour le petit-déj) ou bloquer trop longtemps (l’animateur décide) : c’est perdu.',
-    'Quand quelqu’un perd, on change de thème et il ou elle commence. Quand l’animateur décide d’arrêter, les perdants tirent la machine action ou vérité.',
+    'Quand quelqu’un perd, on change de thème et il ou elle commence. Quand l’animateur décide d’arrêter, les perdants reçoivent un gage au hasard (machine action ou vérité, ou machine à capsules).',
   ],
   rulesLeadHeading: 'Conseils pour l’animateur',
   rulesLeadSay: 'Tous ensemble en rythme : « Un, deux, trois ! » Thème : « Le petit-déj » – citez quelque chose du petit-déj ! Je commence : clap, clap, croissant ; clap, clap, tartine… Pas de répétition, pas de hors-sujet, et bloquer trop longtemps compte aussi. Le perdant relance avec un nouveau thème !',
   rulesLeadSteps: [
     'Commencez avec un rythme lent. Quand tout le monde a compris, appuyez sur « plus vite » ou activez l’accélération automatique.',
     'C’est l’animateur qui décide quand on a bloqué trop longtemps : d’abord coulant, puis de plus en plus strict.',
-    'À la fin, faites tirer le levier une fois à tous ceux qui ont perdu, ou seulement à celui ou celle qui a perdu le plus souvent.',
+    'À la fin, donnez un gage à tous ceux qui ont perdu, ou seulement à celui ou celle qui a perdu le plus souvent.',
   ],
   rulesBack: '← Retour au jeu',
 };

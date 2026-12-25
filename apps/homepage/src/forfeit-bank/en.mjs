@@ -12,6 +12,6 @@ export default {
     machine: 'Capsule machine', knob: 'Turn the knob, or press Enter to turn it automatically', auto: 'Too tricky? Turn it for me',
     hit: 'Tap each capsule twice to crack it!', left: '{n} more', opened: 'Open!',
     eggs: { act: 'What to do', how: 'How to do it', special: 'Mystery', gold: 'Golden one' },
-    next: 'Done! Next player', nextGold: 'Phew! Next player', swap: 'Can’t do it? Change the how',
+    next: 'Done! Next player', nextGold: 'Phew! Next player', again: 'Spin again', swap: 'Can’t do it? Change the how',
   },
 };

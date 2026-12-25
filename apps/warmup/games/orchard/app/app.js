@@ -187,9 +187,15 @@
   var slotTool = null;
   function resetSlot() {
     if (!slotTool) {
-      slotTool = Leader.slot(el.slotRoot, {
+      slotTool = Leader.penalty(el.slotRoot, {
         prompts: window.ORCHARD.slot.prompts,
         actions: window.ORCHARD.slot.actions,
+        forfeits: window.ORCHARD.slot.forfeits,
+        forfeitSay: T.lead.end[2],
+        onForfeit: function (info) {
+          if (metro) metro.duck(true);
+          track('orchard_forfeit_drawn', { round_number: roundNumber, level: info.level, special: info.special || 'none' });
+        },
         sound: function () { return settings.sound; },
         // 拉霸轉的時候配樂再壓低，停下來回到背景音量（使用者要求）
         onPull: function (info) {

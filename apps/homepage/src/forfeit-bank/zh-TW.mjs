@@ -91,6 +91,6 @@ export default {
     eggs: { act: '做什麼', how: '怎麼做', special: '神祕蛋', gold: '金色的蛋' },
     next: '完成！下一位',
     nextGold: '太好了！下一位',
-    swap: '做不來？換一種做法',
+    again: '再轉一次', swap: '做不來？換一種做法',
   },
 };

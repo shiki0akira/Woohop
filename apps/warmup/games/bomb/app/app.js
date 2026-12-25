@@ -743,9 +743,14 @@
   function resetSlot() {
     if (!window.Leader) return;
     if (!slotTool) {
-      slotTool = window.Leader.slot(el.slotRoot, {
+      slotTool = window.Leader.penalty(el.slotRoot, {
         prompts: window.BOMB.slot.prompts,
         actions: window.BOMB.slot.actions,
+        forfeits: window.BOMB.slot.forfeits,
+        forfeitSay: T.lead.boom[2],
+        onForfeit: function (info) {
+          track('bomb_forfeit_drawn', { round_number: roundNumber, level: info.level, special: info.special || 'none' });
+        },
         sound: function () { return settings.sound; },
         onPull: function (info) {
           track('bomb_slot_pulled', { round_number: roundNumber, kind: info.kind, mode: info.mode });

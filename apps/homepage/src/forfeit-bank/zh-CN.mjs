@@ -12,6 +12,6 @@ export default {
     machine: '扭蛋机', knob: '转动把手，按 Enter 会自动转', auto: '不好转？帮我转',
     hit: '每颗点两下，敲开它！', left: '再 {n} 下', opened: '开了！',
     eggs: { act: '做什么', how: '怎么做', special: '神秘蛋', gold: '金色的蛋' },
-    next: '完成！下一位', nextGold: '太好了！下一位', swap: '做不来？换一种做法',
+    next: '完成！下一位', nextGold: '太好了！下一位', again: '再转一次', swap: '做不来？换一种做法',
   },
 };

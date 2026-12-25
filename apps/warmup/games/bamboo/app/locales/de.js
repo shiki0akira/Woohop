@@ -27,7 +27,7 @@ export default {
     name: ['Namen ziehen', 'Gebt das Handy herum. Alle ziehen einen Namen und lesen ihn laut vor, damit alle ihn hören!'],
     rules: ['Die Regeln', 'Alle hocken sich hin wie kleine Bambussprossen. Nach dem Spruch darf jede und jeder aufstehen und die nächste Zahl rufen, angefangen bei 1. Stehen zwei gleichzeitig auf, ruft schnell den Namen des anderen! Wer zuletzt noch hockt, verliert.'],
     play: ['Los!', 'Alle runter! Sprecht mit mir – Bambus, Bambus, hoch hinaus!'],
-    end: ['Wer hat verloren?', 'Wer zuletzt noch hockt: Wahrheit, Pflicht oder Zufall wählen und dann am Automaten ziehen!'],
+    end: ['Wer hat verloren?', 'Wer zuletzt noch hockt: Wahrheit, Pflicht oder Zufall wählen und dann am Automaten ziehen!', "Wer zuletzt noch hockt: Griff am Kapselautomaten einmal rumdrehen, Kapseln öffnen und machen, was drinsteht!"],
   },
   ruleCards: [
     ['Aufstehen und zählen', 'Alle dürfen jederzeit aufstehen und die nächste Zahl rufen. Absprechen ist verboten!'],
@@ -75,7 +75,7 @@ export default {
   rulesLeadSteps: [
     'Wenn alle Namen gezogen sind, haltet das Handy hoch, damit alle die Liste sehen.',
     'Wer zuerst gerufen hat, entscheidet die Gruppe. Die Spielleitung ruft nur „Zusammenstoß!“.',
-    'Wer verliert, zieht am Automaten, beantwortet die Frage oder macht die Aufgabe – und dann gleich „Noch eine Runde“.',
+    'Wer verliert, bekommt eine Zufallsstrafe (Wahrheit-oder-Pflicht-Automat oder Kapselautomat) – und dann gleich „Noch eine Runde“.',
   ],
   rulesBack: '← Zurück zum Spiel',
 };

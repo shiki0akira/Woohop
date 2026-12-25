@@ -26,7 +26,7 @@ export default {
   lead: {
     setup: ['On commence', 'On joue à « À ras bord » ! Tout le monde en cercle — ce téléphone va passer entre toutes les mains.'],
     rules: ['Expliquer les règles', 'Il y a un verre sur le téléphone. À ton tour, un appui sur « Verser », un autre pour couper — une fois chacun, puis tu passes. La tension de surface retient l’eau en bombé au-dessus du bord : on croit toujours que c’est fini et ça tient encore. Des petites gorgées et ça dure longtemps, une grosse gorgée gourmande et tu perds tout de suite. Le récipient change à chaque manche, et il y en a où on ne voit rien : il faut écouter !'],
-    end: ['Ça a débordé !', 'C’est lui ! Le perdant tire une action ou vérité, puis quelqu’un d’autre commence et on en remplit un autre.'],
+    end: ['Ça a débordé !', 'C’est lui ! Le perdant tire une action ou vérité, puis quelqu’un d’autre commence et on en remplit un autre.', "C’est lui ! Le perdant tourne la machine à capsules, les ouvre et fait ce qui est écrit. Puis quelqu’un d’autre commence et on en remplit un autre."],
   },
   // Les trois cartes illustrées de l’étape « Expliquer les règles » : [titre, texte]
   ruleCards: [
@@ -98,7 +98,7 @@ export default {
     'À son tour, on appuie sur « Verser » et l’eau coule dans le verre ; un deuxième appui la coupe. Il n’y a pas de limite en haut — mais dès que tu touches, un peu d’eau tombe.',
     'Ensuite on appuie sur « Passer le téléphone » et on le tend à son voisin. Une fois chacun, et on continue à tourner.',
     'Au bord, la tension de surface retient l’eau en bombé : on croit que ça déborde et ça tient. L’image se rapproche du bord, c’est le meilleur moment. À petites gorgées, ça peut encore tenir huit à dix fois ; en laissant le robinet ouvert, ça déborde en une seconde environ.',
-    'Celui qui fait déborder a perdu. Il tire une action ou vérité, puis quelqu’un d’autre commence et on remplit le verre suivant.',
+    'Celui qui fait déborder a perdu. Il reçoit un gage au hasard (machine action ou vérité, ou machine à capsules), puis quelqu’un d’autre commence et on remplit le verre suivant.',
   ],
   rulesShapesHeading: 'Un récipient différent à chaque manche',
   rulesShapesIntro: 'Le récipient est tiré au sort parmi huit, et ils ne se jouent pas du tout pareil. Trois sont opaques : on ne voit pas le niveau. On peut quand même jouer sans le son (au bord, l’eau finit par apparaître à l’ouverture), mais avec le son on est avantagé : la hauteur du bruit dit plus tôt si c’est bientôt plein.',
@@ -118,7 +118,7 @@ export default {
     'Si tu veux du vrai matériel : un verre transparent et une carafe d’eau, et tu verses pour de vrai pendant que l’eau coule sur le téléphone — l’ambiance n’est pas la même. Sans matériel, le téléphone seul marche aussi bien.',
     'Choisis toujours la taille du verre selon le groupe (2–5, 6–9, 10–12 joueurs). Bien choisie, quelqu’un perd après un ou deux tours de cercle. Au-delà de 12 joueurs : deux groupes, un téléphone chacun.',
     'Au premier tour tout le monde n’appuie qu’une fraction de seconde — laisse faire. Dès que l’eau bombe, ça ralentit tout seul.',
-    'Après l’action ou vérité, le verre suivant commence par la personne qui suit le perdant : ce n’est pas toujours le même qui ouvre.',
+    'Après le gage, le verre suivant commence par la personne qui suit le perdant : ce n’est pas toujours le même qui ouvre.',
   ],
   rulesBack: '← Retour au jeu',
 };

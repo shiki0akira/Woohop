@@ -1,8 +1,9 @@
 /*
  * 懲罰扭蛋機 Leader.forfeits（2026-12-25）：轉把手一圈掉蛋 → 每顆點兩下敲開 → 「做什麼」＋「怎麼做」。
- * 桌遊助手 tools/forfeits/ 在用；之後遊戲結束的懲罰也用這一份。要先載入 game.js，樣式在 forfeits.css。
+ * 桌遊助手 tools/forfeits/ 和遊戲結束的懲罰（game.js 的 Leader.penalty）共用。要先載入 game.js，樣式在 forfeits.css。
  *
- *   Leader.forfeits(rootEl, { data: FORFEITS[lang], onDraw({ level, special }) })
+ *   Leader.forfeits(rootEl, { data: FORFEITS[lang], onDraw({ level, special }), onLand, sound, inGame })  回傳 { reset() }
+ *       onLand 看到結果時；sound 回傳 true／false 的函式（沒給就一律有聲）；inGame 時最後的按鈕寫「再轉一次」
  *
  * 題庫與所有文字都在 src/forfeit-bank.mjs。
  */
@@ -113,6 +114,7 @@
     // iPhone 靜音鍵：切回頁面時丟掉重建（原因見 game.js 的 onAudioReset）
     window.Leader.onAudioReset(() => { window.Leader.closeAudio(ac); ac = null; });
     const tone = (freq, dur, { type = 'triangle', vol = 0.08, at = 0, to = freq } = {}) => {
+      if (opts.sound && !opts.sound()) return;
       const c = audio();
       if (!c) return;
       const t = c.currentTime + at, o = c.createOscillator(), g = c.createGain();
@@ -186,7 +188,7 @@
     paintBalls();
 
     // ---------- 轉把手 ----------
-    let state = 'ready', angle = 0, total = 0, tickAt = 0, grab = null, auto = 0, now = null;
+    let state = 'ready', angle = 0, total = 0, tickAt = 0, grab = null, auto = 0, now = null, wait = 0;
     const turn = d => { // 只能順時針；倒轉不算
       if (state !== 'ready' || d <= 0) return;
       angle += d;
@@ -236,7 +238,7 @@
       stir(11);
       el.out.innerHTML = eggs.map(([, c], i) => `<g transform="translate(${160 + (i - (eggs.length - 1) / 2) * 50} 402)"><g class="fc-drop" style="animation-delay:${0.25 + i * 0.35}s" stroke="${INK}" stroke-width="4" stroke-linejoin="round">${ballSvg(c)}</g></g>`).join('');
       eggs.forEach((_, i) => sfx.drop(0.4 + i * 0.35));
-      setTimeout(() => showEggs(eggs), 1500 + eggs.length * 350);
+      wait = setTimeout(() => showEggs(eggs), 1500 + eggs.length * 350);
       if (opts.onDraw) opts.onDraw({ level: now.act.level, special });
     };
 
@@ -267,7 +269,7 @@
           b.classList.add('open');
           sfx.open();
           left -= 1;
-          if (!left) setTimeout(showResult, 750);
+          if (!left) wait = setTimeout(showResult, 750);
         });
         el.eggs.appendChild(b);
       });
@@ -312,13 +314,20 @@
       view('result');
       renderResult();
       if (now.special) sfx.special();
-      el.next.textContent = now.special === 'gold' ? ui.nextGold : ui.next;
+      el.next.textContent = opts.inGame ? ui.again : now.special === 'gold' ? ui.nextGold : ui.next;
       el.swap.hidden = now.special === 'gold';
       el.next.focus({ preventScroll: true });
+      if (opts.onLand) opts.onLand();
     };
     el.swap.addEventListener('click', () => { now.how = pick('how', hows); sfx.open(); renderResult(); });
 
     const reset = () => {
+      // 遊戲可能在掉蛋、敲蛋的途中就開始下一局
+      clearTimeout(wait);
+      clearInterval(auto);
+      auto = 0;
+      grab = null;
+      if ((state === 'drop' || state === 'eggs') && opts.onLand) opts.onLand();
       state = 'ready';
       total = tickAt = 0;
       el.out.textContent = '';
@@ -336,6 +345,7 @@
     el.eggHint.textContent = ui.hit;
     el.swap.textContent = ui.swap;
     reset();
+    return { reset };
   }
 
   window.Leader.forfeits = forfeits;

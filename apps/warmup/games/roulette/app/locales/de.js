@@ -14,7 +14,7 @@ export default {
   rulesLinkText: 'Alle Regeln →',
 
   heroTitle: 'Russisches Roulette: Handy reihum – wer macht PENG?',
-  heroDesc: 'Russisches Roulette in der Partyversion. Das Handy ist eine Konfettikanone: Jeder zieht einmal, gezogene Kammern kommen nicht zurück, und es wird von Mal zu Mal spannender. Wer PENG macht, bekommt eine Ladung Konfetti – und dreht danach den Wahrheit-oder-Pflicht-Automaten.',
+  heroDesc: 'Russisches Roulette in der Partyversion. Das Handy ist eine Konfettikanone: Jeder zieht einmal, gezogene Kammern kommen nicht zurück, und es wird von Mal zu Mal spannender. Wer PENG macht, bekommt eine Ladung Konfetti – und danach eine Strafe.',
 
   playersLabel: 'Mitspieler',
   playersLess: 'Eine Person weniger',
@@ -31,9 +31,9 @@ export default {
 
   lead: {
     setup: ['Los geht’s', 'Wir spielen Russisches Roulette! Setzt euch in einen Kreis – dieses Handy wird gleich zur Konfettikanone.'],
-    rules: ['Die Regeln', 'Wer das Handy hat, zieht einmal. Meistens macht es nur „klick“ und ihr gebt weiter. Bei „PENG“ merkt ihr euch, wer es war – wenn alle Treffer geknallt haben, drehen die Getroffenen den Wahrheit-oder-Pflicht-Automaten! Gezogene Kammern kommen nicht zurück, also wird es immer riskanter.'],
-    pop: ['Wen hat’s erwischt?', 'Erwischt hat es {who}! Wähle Wahrheit, Pflicht oder Zufall und dreh den Automaten!'],
-    popMany: ['Wen hat’s erwischt?', 'Erwischt hat es {who}! Einer nach dem anderen: Wahrheit, Pflicht oder Zufall wählen und den Automaten drehen!'],
+    rules: ['Die Regeln', 'Wer das Handy hat, zieht einmal. Meistens macht es nur „klick“ und ihr gebt weiter. Bei „PENG“ merkt ihr euch, wer es war – wenn alle Treffer geknallt haben, gibt’s für die Getroffenen eine Strafe! Gezogene Kammern kommen nicht zurück, also wird es immer riskanter.'],
+    pop: ['Wen hat’s erwischt?', 'Erwischt hat es {who}! Wähle Wahrheit, Pflicht oder Zufall und dreh den Automaten!', "Erwischt hat es {who}! Dreh den Griff am Kapselautomaten, öffne die Kapseln und mach, was drinsteht!"],
+    popMany: ['Wen hat’s erwischt?', 'Erwischt hat es {who}! Einer nach dem anderen: Wahrheit, Pflicht oder Zufall wählen und den Automaten drehen!', "Erwischt hat es {who}! Einer nach dem anderen: am Kapselautomaten drehen, Kapseln öffnen und machen, was drinsteht!"],
   },
   seat: 'Person {n}',
   seatTimes: 'Person {n} ({times}×)',
@@ -41,7 +41,7 @@ export default {
   ruleCards: [
     ['Das Handy ist die Kanone', 'Wer das Handy hat, tippt einmal auf „Ziehen!“.'],
     ['Klick – Glück gehabt', 'Kein PENG? Weiter an die nächste Person. Gezogene Kammern kommen nicht zurück.'],
-    ['PENG! Ab zum Automaten', 'Konfetti! Merkt euch, wer es war. Sind alle Treffer weg, drehen die Getroffenen den Automaten.'],
+    ['PENG! Strafe fällig', 'Konfetti! Merkt euch, wer es war. Sind alle Treffer weg, bekommen die Getroffenen eine Strafe.'],
   ],
   rulesNext: 'Weiter: Spiel starten',
 
@@ -70,7 +70,7 @@ export default {
   leaveCancel: 'Weiterspielen',
 
   rulesTitle: 'So spielt man Russisches Roulette',
-  rulesIntro: 'Russisches Roulette in der Partyversion: Ein Handy geht als Konfettikanone reihum, jeder zieht einmal, gezogene Kammern kommen nicht zurück. Haben alle Treffer geknallt, drehen die Getroffenen nacheinander den Wahrheit-oder-Pflicht-Automaten.',
+  rulesIntro: 'Russisches Roulette in der Partyversion: Ein Handy geht als Konfettikanone reihum, jeder zieht einmal, gezogene Kammern kommen nicht zurück. Haben alle Treffer geknallt, bekommen die Getroffenen nacheinander eine Strafe.',
   rulesFacts: [
     ['Mitspieler', '2–20'],
     ['Dauer', '5–15 Minuten'],
@@ -82,10 +82,10 @@ export default {
     'Setzt euch in einen Kreis. Wer das Handy hat, tippt auf „Ziehen!“.',
     '„Klick“ heißt Glück gehabt – weitergeben. Gezogene Kammern kommen nicht zurück, also wird es immer riskanter.',
     'Bei „PENG“ fliegt Konfetti. Gibt es mehrere Treffer, merkt euch, wer es war, und gebt weiter.',
-    'Sind alle Treffer weg, sagt das Handy, welche Personen es erwischt hat. Nacheinander wählen sie Wahrheit, Pflicht oder Zufall und drehen den Automaten.',
+    'Sind alle Treffer weg, sagt das Handy, welche Personen es erwischt hat. Nacheinander bekommen sie eine Zufallsstrafe (Wahrheit-oder-Pflicht-Automat oder Kapselautomat).',
   ],
   rulesLeadHeading: 'Tipps für die Spielleitung',
-  rulesLeadSay: 'Dieses Handy ist jetzt eine Konfettikanone! Wer es hat, zieht einmal. „Klick“ heißt Glück gehabt – bei „PENG“ geht’s später an den Wahrheit-oder-Pflicht-Automaten. Gezogene Kammern kommen nicht zurück, also wird es immer gefährlicher!',
+  rulesLeadSay: 'Dieses Handy ist jetzt eine Konfettikanone! Wer es hat, zieht einmal. „Klick“ heißt Glück gehabt – bei „PENG“ gibt’s später eine Strafe. Gezogene Kammern kommen nicht zurück, also wird es immer gefährlicher!',
   rulesLeadSteps: [
     'In kleinen Gruppen reicht ein Treffer; in großen Gruppen lieber ein paar mehr, damit mehr Leute drankommen und die Runde nicht sofort vorbei ist.',
     'Mehr Kammern als Mitspieler: Dann kann eine ganze Runde ohne PENG vergehen – und die Spannung steigt.',

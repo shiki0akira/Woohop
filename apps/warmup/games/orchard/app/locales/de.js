@@ -25,7 +25,7 @@ export default {
     setup: ['Los geht’s', 'Wir spielen Kategorien-Klatschen! Stellt euch alle im Kreis auf – gleich klatschen wir zusammen in meinem Takt.'],
     rules: ['Regeln erklären', 'Drei Schläge: klatsch, klatsch, sag – zweimal klatschen, beim dritten Schlag ein Wort. Zuerst rufen wir alle zusammen „Eins, zwei, drei!“, dann nenne ich das Thema, zum Beispiel „Frühstück“. Ab mir geht’s reihum, jeder nennt etwas zum Frühstück: klatsch, klatsch, Brötchen; klatsch, klatsch, Müsli … Nichts doppelt, nichts am Thema vorbei, und wer zu lange hängt, ist auch raus. Wer verliert, fängt mit einem neuen Thema an!'],
     play: ['Los!', 'Alle zusammen: „Eins, zwei, drei!“ Thema: „{topic}“ – {say}! Ich fange an.'],
-    end: ['Wer hat verloren?', 'Alle, die raus waren: Wahrheit, Pflicht oder Zufall wählen und dann am Hebel ziehen!'],
+    end: ['Wer hat verloren?', 'Alle, die raus waren: Wahrheit, Pflicht oder Zufall wählen und dann am Hebel ziehen!', "Alle, die raus waren: Griff am Kapselautomaten einmal rumdrehen, Kapseln öffnen und machen, was drinsteht!"],
   },
   ruleCards: [
     ['Thema nennen', 'Die Spielleitung nennt ein Thema – „Frühstück“ heißt Frühstückssachen, „Zoo“ heißt Tiere. Das Handy kann auch eins auslosen.'],
@@ -81,14 +81,14 @@ export default {
     'Das Handy gibt drei Schläge vor: klatsch, klatsch, sag. Bei den ersten zwei klatschen alle, beim dritten nennt die Person, die dran ist, etwas zum Thema – etwa „Brötchen“.',
     'Die nächste Person ist bei den nächsten drei Schlägen dran – klatsch, klatsch, „Müsli“ – und so weiter im Kreis.',
     'Wer etwas wiederholt, am Thema vorbei antwortet („Löwe“ beim Frühstück) oder zu lange hängt (entscheidet die Spielleitung), ist raus.',
-    'Wer verliert, fängt mit einem neuen Thema an. Wenn die Spielleitung Schluss macht, drehen alle, die verloren haben, am Wahrheit-oder-Pflicht-Automaten.',
+    'Wer verliert, fängt mit einem neuen Thema an. Wenn die Spielleitung Schluss macht, bekommen alle, die verloren haben, eine Zufallsstrafe (Wahrheit-oder-Pflicht-Automat oder Kapselautomat).',
   ],
   rulesLeadHeading: 'Tipps für die Spielleitung',
   rulesLeadSay: 'Alle zusammen im Takt: „Eins, zwei, drei!“ Thema: „Frühstück“ – nennt etwas zum Frühstück! Ich fange an: klatsch, klatsch, Brötchen; klatsch, klatsch, Müsli … Nichts doppelt, nichts am Thema vorbei, und zu langes Hängen zählt auch. Wer verliert, fängt mit einem neuen Thema an!',
   rulesLeadSteps: [
     'Fangt mit einem langsamen Takt an. Sobald alle drin sind, auf „schneller“ tippen oder das automatische Tempo einschalten.',
     'Wie lange zu lange ist, entscheidet die Spielleitung – erst locker, dann immer strenger.',
-    'Am Ende dürfen alle, die verloren haben, einmal am Hebel ziehen – oder nur die Person, die am häufigsten raus war.',
+    'Am Ende bekommen alle, die verloren haben, eine Strafe – oder nur die Person, die am häufigsten raus war.',
   ],
   rulesBack: '← Zurück zum Spiel',
 };

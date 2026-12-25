@@ -189,9 +189,15 @@
   var slotTool = null;
   function resetSlot() {
     if (!slotTool) {
-      slotTool = Leader.slot(el.slotRoot, {
+      slotTool = Leader.penalty(el.slotRoot, {
         prompts: window.NEVER.slot.prompts,
         actions: window.NEVER.slot.actions,
+        forfeits: window.NEVER.slot.forfeits,
+        forfeitSay: leadTexts().end[2],
+        onForfeit: function (info) {
+          duckMusic(true);
+          track('never_forfeit_drawn', { game_number: gameNumber, level: info.level, special: info.special || 'none' });
+        },
         sound: function () { return settings.sound; },
         // 拉霸轉的時候配樂再壓低，停下來回到背景音量（照果園菜園動物園）
         onPull: function (info) {

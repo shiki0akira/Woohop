@@ -12,6 +12,6 @@ export default {
     machine: 'Máquina de cápsulas', knob: 'Gira la manivela, o pulsa Intro para que gire sola', auto: '¿Te cuesta? Girar por mí',
     hit: '¡Toca cada cápsula dos veces!', left: 'Toques: {n}', opened: '¡Abierta!',
     eggs: { act: 'Qué hacer', how: 'Cómo hacerlo', special: 'Misterio', gold: 'Cápsula dorada' },
-    next: '¡Hecho! Siguiente', nextGold: '¡Uf! Siguiente', swap: '¿No te sale? Cambiar el cómo',
+    next: '¡Hecho! Siguiente', nextGold: '¡Uf! Siguiente', again: 'Girar otra vez', swap: '¿No te sale? Cambiar el cómo',
   },
 };

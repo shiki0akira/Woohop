@@ -26,7 +26,7 @@ export default {
   lead: {
     setup: ['Empezamos', '¡Vamos a jugar a «Hasta el borde»! Poneos todos en corro: este móvil va a pasar por las manos de cada uno.'],
     rules: ['Explicar las reglas', 'En el móvil hay un vaso. Cuando te toque, pulsa una vez «Echar agua» y otra vez para cortarla: cada persona echa una sola vez y pasa el móvil. La tensión superficial aguanta el agua en una cúpula por encima del borde, así que siempre parece que se va a desbordar y no lo hace. A sorbitos aguanta muchísimo; una pasada de codicia y pierdes al momento. El recipiente cambia cada partida, y algunos no son transparentes: ¡entonces hay que escuchar!'],
-    end: ['¡Se ha desbordado!', '¡Ha sido esta persona! Que tire de la ruleta de verdad o atrevimiento y luego empieza otro, que vamos con otro vaso.'],
+    end: ['¡Se ha desbordado!', '¡Ha sido esta persona! Que tire de la ruleta de verdad o atrevimiento y luego empieza otro, que vamos con otro vaso.', "¡Ha sido esta persona! Que gire la máquina de cápsulas, las abra y haga lo que diga. Luego empieza otro, que vamos con otro vaso."],
   },
   // Las tres tarjetas ilustradas del paso «Explicar las reglas»: [título, texto]
   ruleCards: [
@@ -98,7 +98,7 @@ export default {
     'A quien le toque pulsa «Echar agua» y el agua entra en el vaso; otro toque la corta. No hay límite por arriba, pero en cuanto tocas, algo cae siempre.',
     'Después pulsa «Pasar el móvil» y se lo da a quien tiene al lado. Una vez cada persona, y así vuelta y vuelta.',
     'Cuando el agua llega al borde, la tensión superficial la aguanta formando una cúpula: parece desbordada y todavía no lo está. La imagen se acerca al borde y es el mejor momento del juego. A sorbitos aún caben ocho o diez veces más; si dejas el grifo abierto, se desborda en un segundo.',
-    'Quien la haga desbordar pierde. Tira de verdad o atrevimiento y luego empieza otra persona con el siguiente vaso.',
+    'Quien la haga desbordar pierde. Recibe un castigo al azar (verdad o atrevimiento, o máquina de cápsulas) y luego empieza otra persona con el siguiente vaso.',
   ],
   rulesShapesHeading: 'Cada partida, un recipiente distinto',
   rulesShapesIntro: 'El recipiente se sortea entre ocho y la sensación cambia muchísimo. Tres son opacos y no dejan ver el nivel: se puede jugar con el sonido apagado (al llegar al borde el agua asoma por la boca), pero con sonido vas con ventaja, porque lo agudo del agua te avisa antes de que esté llena.',
@@ -118,7 +118,7 @@ export default {
     'Si queréis material de verdad, preparad un vaso transparente y una jarra de agua, y echad agua de verdad mientras en el móvil está saliendo: el ambiente cambia por completo. Sin material, con el móvil solo funciona igual de bien.',
     'Elige siempre el tamaño del vaso según el grupo (2–5, 6–9, 10–12 personas). Bien elegido, alguien pierde a la primera o segunda vuelta. Si sois más de 12: dos grupos con un móvil cada uno.',
     'En la primera vuelta todos tocan un instante nada más; no hace falta meterles prisa. En cuanto el agua empieza a abombarse, se frenan solos.',
-    'Después de verdad o atrevimiento, el siguiente vaso empieza por quien está al lado de quien ha perdido, así no abre siempre la misma persona.',
+    'Después del castigo, el siguiente vaso empieza por quien está al lado de quien ha perdido, así no abre siempre la misma persona.',
   ],
   rulesBack: '← Volver al juego',
 };

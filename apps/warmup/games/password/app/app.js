@@ -282,9 +282,14 @@
   var slotTool = null;
   function resetSlot() {
     if (!slotTool) {
-      slotTool = Leader.slot(el.slotRoot, {
+      slotTool = Leader.penalty(el.slotRoot, {
         prompts: window.PASSWORD.slot.prompts,
         actions: window.PASSWORD.slot.actions,
+        forfeits: window.PASSWORD.slot.forfeits,
+        forfeitSay: T.lead.boom[2],
+        onForfeit: function (info) {
+          track('password_forfeit_drawn', { game_number: gameNumber, level: info.level, special: info.special || 'none' });
+        },
         sound: function () { return settings.sound; },
         onPull: function (info) {
           track('password_slot_pulled', { game_number: gameNumber, kind: info.kind, mode: info.mode });

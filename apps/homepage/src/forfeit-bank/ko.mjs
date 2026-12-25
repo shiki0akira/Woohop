@@ -12,6 +12,6 @@ export default {
     machine: '캡슐 뽑기 기계', knob: '손잡이 돌리기, Enter 키를 누르면 자동으로 돌아가요', auto: '돌리기 어렵나요? 자동으로',
     hit: '캡슐을 두 번씩 톡톡!', left: '{n}번 더', opened: '열렸다!',
     eggs: { act: '무엇을', how: '어떻게', special: '비밀 캡슐', gold: '황금 캡슐' },
-    next: '완료! 다음 사람', nextGold: '살았다! 다음 사람', swap: '못 하겠나요? 방법 바꾸기',
+    next: '완료! 다음 사람', nextGold: '살았다! 다음 사람', again: '한 번 더 돌리기', swap: '못 하겠나요? 방법 바꾸기',
   },
 };

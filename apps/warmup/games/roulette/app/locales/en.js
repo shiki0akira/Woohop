@@ -14,7 +14,7 @@ export default {
   rulesLinkText: 'Full rules →',
 
   heroTitle: 'Russian Roulette: pass the phone – who goes POP?',
-  heroDesc: 'A party version of Russian roulette. The phone is a party popper: everyone takes one pull, and used chambers never spin back, so it gets tenser every turn. Whoever goes POP gets showered in confetti – then spins the truth-or-dare slot.',
+  heroDesc: 'A party version of Russian roulette. The phone is a party popper: everyone takes one pull, and used chambers never spin back, so it gets tenser every turn. Whoever goes POP gets showered in confetti – then does a forfeit.',
 
   playersLabel: 'Players',
   playersLess: 'One fewer player',
@@ -31,9 +31,9 @@ export default {
 
   lead: {
     setup: ['Get ready', 'Let’s play Russian Roulette! Everyone sit in a circle – this phone is about to become a party popper.'],
-    rules: ['The rules', 'Whoever has the phone takes one pull. Most of the time it just clicks and you pass it on. If it goes POP, remember who – once every popper has gone off, everyone who got popped spins the truth-or-dare slot! Used chambers never come back, so it gets riskier every turn.'],
-    pop: ['Who got popped?', '{who} got popped! Pick truth, dare or random, then spin the slot!'],
-    popMany: ['Who got popped?', '{who} got popped! One at a time: pick truth, dare or random, then spin the slot!'],
+    rules: ['The rules', 'Whoever has the phone takes one pull. Most of the time it just clicks and you pass it on. If it goes POP, remember who – once every popper has gone off, everyone who got popped does a forfeit! Used chambers never come back, so it gets riskier every turn.'],
+    pop: ['Who got popped?', '{who} got popped! Pick truth, dare or random, then spin the slot!', "{who} got popped! Turn the knob on the capsule machine, crack the capsules open and do what they say!"],
+    popMany: ['Who got popped?', '{who} got popped! One at a time: pick truth, dare or random, then spin the slot!', "{who} got popped! One at a time: turn the capsule machine, crack the capsules open and do what they say!"],
   },
   seat: 'player {n}',
   seatTimes: 'player {n} (×{times})',
@@ -41,7 +41,7 @@ export default {
   ruleCards: [
     ['The phone is the popper', 'Whoever has the phone taps “Pull!” once.'],
     ['Click – you’re safe', 'No POP? Pass the phone to the next person. Used chambers never come back.'],
-    ['POP! Spin the slot', 'Confetti everywhere – remember who it was. When all poppers are gone, they spin truth or dare.'],
+    ['POP! Forfeit time', 'Confetti everywhere – remember who it was. When all poppers are gone, they each do a forfeit.'],
   ],
   rulesNext: 'Next: start playing',
 
@@ -70,7 +70,7 @@ export default {
   leaveCancel: 'Keep playing',
 
   rulesTitle: 'How to play Russian Roulette',
-  rulesIntro: 'A party version of Russian roulette: one phone is a party popper passed around the circle. Everyone pulls once and used chambers never spin back. When every popper has gone off, the people who got popped take turns on the truth-or-dare slot.',
+  rulesIntro: 'A party version of Russian roulette: one phone is a party popper passed around the circle. Everyone pulls once and used chambers never spin back. When every popper has gone off, the people who got popped each do a forfeit.',
   rulesFacts: [
     ['Players', '2–20'],
     ['Time', '5–15 minutes'],
@@ -82,10 +82,10 @@ export default {
     'Sit in a circle. Whoever has the phone taps “Pull!”.',
     'A click means you’re safe – pass the phone on. Used chambers never come back, so it gets riskier every turn.',
     'If it goes POP, confetti flies. With more than one popper, remember who it was and keep passing.',
-    'When all poppers are gone, the phone tells you which players got popped. One at a time, they pick truth, dare or random and spin the slot.',
+    'When all poppers are gone, the phone tells you which players got popped. One at a time, they get a random forfeit (the truth-or-dare slot or the capsule machine).',
   ],
   rulesLeadHeading: 'Tips for the host',
-  rulesLeadSay: 'This phone is now a party popper! Whoever has it takes one pull. A click means you’re safe – but if it goes POP, you’ll be spinning the truth-or-dare slot. Used chambers never come back, so it gets riskier every turn!',
+  rulesLeadSay: 'This phone is now a party popper! Whoever has it takes one pull. A click means you’re safe – but if it goes POP, you’ll be doing a forfeit. Used chambers never come back, so it gets riskier every turn!',
   rulesLeadSteps: [
     'With a small group one popper is plenty; with a big group add a few so more people get a turn and the round doesn’t end too fast.',
     'Set more chambers than players and a whole lap may go by with no POP – the tension builds.',

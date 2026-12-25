@@ -26,7 +26,7 @@ export default {
   lead: {
     setup: ['Los geht’s', 'Wir spielen „Randvoll“! Alle in einen Kreis — dieses Handy wandert gleich einmal durch alle Hände.'],
     rules: ['Regeln erklären', 'Auf dem Handy ist ein Glas. Wer dran ist, tippt einmal auf „Wasser“, dann noch einmal zum Stoppen — eine Füllung pro Person, dann weitergeben. Die Oberflächenspannung hält das Wasser als Wölbung über dem Rand, es sieht ständig aus, als wäre es gleich vorbei — kleine Schlückchen halten ewig, ein gieriger Schwall und du hast sofort verloren. Jede Runde ein anderes Gefäß, und bei einigen siehst du nichts: dann hilft nur das Ohr!'],
-    end: ['Übergelaufen!', 'Das war’s — und zwar für den da! Einmal am Wahrheit-oder-Pflicht-Automaten ziehen, dann fängt jemand anderes an und wir füllen das nächste.'],
+    end: ['Übergelaufen!', 'Das war’s — und zwar für den da! Einmal am Wahrheit-oder-Pflicht-Automaten ziehen, dann fängt jemand anderes an und wir füllen das nächste.', "Das war’s — und zwar für den da! Einmal am Kapselautomaten drehen, Kapseln öffnen und machen, was drinsteht. Dann fängt jemand anderes an und wir füllen das nächste."],
   },
   // Die drei Bildkarten im Schritt „Regeln erklären“: [Titel, Text]
   ruleCards: [
@@ -98,7 +98,7 @@ export default {
     'Wer dran ist, tippt auf „Wasser“, dann läuft es ins Glas; noch einmal tippen stoppt es. Nach oben gibt es keine Grenze — aber sobald du tippst, läuft mindestens ein Schluck hinein.',
     'Dann auf „Weitergeben“ tippen und das Handy der Person daneben geben. Eine Füllung pro Person, immer weiter im Kreis.',
     'Am Rand hält die Oberflächenspannung das Wasser als Wölbung — es sieht aus wie übergelaufen, ist es aber nicht. Das Bild zoomt auf den Rand, und genau das ist der beste Teil. Mit kleinen Schlückchen gehen noch acht bis zehn Füllungen; wer den Hahn offen lässt, hat nach etwa einer Sekunde verloren.',
-    'Wer es überlaufen lässt, verliert. Diese Person zieht einmal Wahrheit oder Pflicht, dann fängt jemand anderes an und das nächste Glas wird gefüllt.',
+    'Wer es überlaufen lässt, verliert. Diese Person bekommt eine Zufallsstrafe (Wahrheit-oder-Pflicht-Automat oder Kapselautomat), dann fängt jemand anderes an und das nächste Glas wird gefüllt.',
   ],
   rulesShapesHeading: 'Jede Runde ein anderes Gefäß',
   rulesShapesIntro: 'Das Gefäß wird jede Runde aus acht gezogen, und sie spielen sich sehr verschieden. Drei sind undurchsichtig, da siehst du den Stand nicht — ohne Ton geht es trotzdem (am Rand kommt das Wasser sichtbar hoch), mit Ton bist du aber klar im Vorteil: die Tonhöhe verrät dir früher, wie voll es ist.',
@@ -118,7 +118,7 @@ export default {
     'Mit echtem Material wird’s noch besser: ein durchsichtiges Glas und eine Kanne Wasser, und du gießt wirklich mit, solange auf dem Handy Wasser läuft. Ohne Material geht es genauso, dann spielt ihr nur mit dem Handy.',
     'Wähl am Anfang immer die Glasgröße nach der Gruppe (2–5, 6–9, 10–12 Leute). Passt sie, verliert nach etwa einer bis zwei Runden jemand. Über 12 Leute: zwei Gruppen mit je einem Handy.',
     'In der ersten Runde tippen alle nur ganz kurz — lass sie. Sobald sich das Wasser wölbt, werden sie von selbst langsamer.',
-    'Nach Wahrheit oder Pflicht fängt das nächste Glas mit der Person nach dem Verlierer an, dann ist nicht immer dieselbe Person zuerst dran.',
+    'Nach der Strafe fängt das nächste Glas mit der Person nach dem Verlierer an, dann ist nicht immer dieselbe Person zuerst dran.',
   ],
   rulesBack: '← Zurück zum Spiel',
 };

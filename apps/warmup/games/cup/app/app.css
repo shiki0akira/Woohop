@@ -158,3 +158,6 @@
 .end-best { margin: 0; color: var(--muted); font-weight: 700; }
 .slot-panel { display: grid; gap: 14px; margin-top: 14px; }
 .slot-panel h2 { margin: 0; font-size: 17px; text-wrap: balance; }
+
+/* 出懲罰扭蛋機時（Leader.penalty），「真心話還是大冒險？」這句小標不適用 */
+.slot-panel:has([data-penalty='forfeits']) h2 { display: none; }

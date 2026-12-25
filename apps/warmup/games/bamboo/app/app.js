@@ -563,9 +563,14 @@
 
   function resetSlot() {
     if (!slotTool) {
-      slotTool = Leader.slot(el.slotRoot, {
+      slotTool = Leader.penalty(el.slotRoot, {
         prompts: window.BAMBOO.slot.prompts,
         actions: window.BAMBOO.slot.actions,
+        forfeits: window.BAMBOO.slot.forfeits,
+        forfeitSay: T.lead.end[2],
+        onForfeit: function (info) {
+          track('bamboo_forfeit_drawn', { round_number: roundNumber, level: info.level, special: info.special || 'none' });
+        },
         onPull: function (info) {
           track('bamboo_slot_pulled', { round_number: roundNumber, kind: info.kind, mode: info.mode });
         },

@@ -27,7 +27,7 @@ export default {
     name: ['Tirer les noms', 'Faites passer le téléphone. Chacun tire un nom et le lit à voix haute pour que tout le monde l’entende !'],
     rules: ['Les règles', 'Tout le monde s’accroupit comme une pousse de bambou. Après le refrain, chacun peut se lever et annoncer le nombre suivant, en commençant par 1. Si deux personnes se lèvent ensemble, criez vite le nom de l’autre ! Le dernier accroupi a perdu.'],
     play: ['C’est parti !', 'Tout le monde en bas ! Répétez avec moi — bambou, bambou, tous debout !'],
-    end: ['Qui a perdu ?', 'Le dernier accroupi choisit action, vérité ou hasard, puis tire la machine à sous !'],
+    end: ['Qui a perdu ?', 'Le dernier accroupi choisit action, vérité ou hasard, puis tire la machine à sous !', "Le dernier accroupi tourne la poignée de la machine à capsules, ouvre les capsules et fait ce qui est écrit !"],
   },
   ruleCards: [
     ['Se lever et compter', 'Chacun peut se lever quand il veut et annoncer le nombre suivant. Interdit de se mettre d’accord !'],
@@ -75,7 +75,7 @@ export default {
   rulesLeadSteps: [
     'Une fois les noms tirés, montrez le téléphone pour que tout le monde voie la liste.',
     'C’est le groupe qui décide qui a crié en premier. L’animateur n’a qu’à crier « Collision ! ».',
-    'Le perdant tire la machine à sous, répond ou fait l’action, puis « Encore une manche ».',
+    'Le perdant reçoit un gage au hasard (machine action ou vérité, ou machine à capsules), puis « Encore une manche ».',
   ],
   rulesBack: '← Retour au jeu',
 };

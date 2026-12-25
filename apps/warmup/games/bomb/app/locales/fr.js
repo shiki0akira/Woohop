@@ -57,7 +57,7 @@ export default {
   lead: {
     setup: ["Choisir les défis","On joue à la bombe à retardement ! Choisissez d’abord : des questions, des actions, ou les deux."],
     rules: ["Les règles","Ce téléphone, c’est la bombe. Un défi s’affiche : celui qui l’a le fait tout de suite, appuie sur « Terminé » et le passe au voisin. Personne ne sait quand elle explose. Celui qui l’a en main au moment du boum a perdu !"],
-    boom: ["Qui a perdu ?","Qui tenait la bombe ? Le perdant choisit vérité, action ou hasard, puis tire la machine à sous !"],
+    boom: ["Qui a perdu ?","Qui tenait la bombe ? Le perdant choisit vérité, action ou hasard, puis tire la machine à sous !", "Qui tenait la bombe ? Le perdant tourne la poignée de la machine à capsules, ouvre les capsules et fait ce qui est écrit !"],
   },
   // 「說明規則」那一步的三張插圖卡：[標題, 說明]
   ruleCards: [

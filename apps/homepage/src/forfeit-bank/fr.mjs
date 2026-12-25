@@ -12,6 +12,6 @@ export default {
     machine: 'Distributeur de capsules', knob: 'Tourner la poignée, ou appuyer sur Entrée pour la faire tourner', auto: 'Pas facile ? Tourner pour moi',
     hit: 'Touchez chaque capsule deux fois !', left: 'Encore {n}', opened: 'Ouverte !',
     eggs: { act: 'Quoi ?', how: 'Comment ?', special: 'Mystère', gold: 'Capsule en or' },
-    next: 'C’est fait ! Au suivant', nextGold: 'Ouf ! Au suivant', swap: 'Trop dur ? Changer la manière',
+    next: 'C’est fait ! Au suivant', nextGold: 'Ouf ! Au suivant', again: 'Tourner encore', swap: 'Trop dur ? Changer la manière',
   },
 };

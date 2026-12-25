@@ -21,7 +21,7 @@ export default {
     rules: ['Les règles', 'Le premier duo commence. Je pose une question, je compte 3, 2, 1, et vous répondez tous les deux en même temps. Même réponse ? C’est gagné, vous passez derrière. Réponses différentes ? Vous avez une autre question. Personne ne sait quand la bombe va exploser, et le duo qui est devant à ce moment-là a perdu !'],
     rulesTimed: ['Les règles', 'Les duos passent l’un après l’autre, {n} secondes chacun. Je pose une question, je compte 3, 2, 1, et vous répondez tous les deux en même temps. Même réponse, un point. À la fin du temps, au duo suivant. Le meilleur score désigne le duo le plus télépathe !'],
     rank: ['Quel duo est le plus télépathe ?', 'Tout le monde est passé ! Regardons les scores : le premier est le duo le plus télépathe de la salle !'],
-    boom: ['Quel duo a perdu ?', 'Boum ! Le duo qui est devant a perdu. Choisissez vérité, action ou hasard, puis tirez la machine à sous !'],
+    boom: ['Quel duo a perdu ?', 'Boum ! Le duo qui est devant a perdu. Choisissez vérité, action ou hasard, puis tirez la machine à sous !', "Boum ! Le duo qui est devant a perdu. Tournez la poignée de la machine à capsules, ouvrez-les et faites ensemble ce qui est écrit !"],
   },
   ruleCards: [
     ['En file, deux par deux', 'Trouvez la personne qui vous connaît le mieux. Le premier duo répond en premier.'],
@@ -104,7 +104,7 @@ export default {
     'Chacun trouve la personne qui le connaît le mieux. Mettez-vous en file, deux par deux. L’animateur tient le téléphone et pose les questions, il ne joue pas.',
     'Le premier duo commence. L’animateur lit la question, compte 3, 2, 1, et les deux répondent en même temps.',
     'Il y a deux types de questions. « Même idée » : chacun dit ce qui lui vient. « Mon binôme » : la question porte sur la personne à gauche ou à droite. L’animateur la montre du doigt, et les deux disent sa réponse.',
-    '« La bombe » : même réponse, le duo passe derrière, au suivant. Sinon, le même duo continue. Personne ne sait quand la bombe va exploser. Le duo qui est devant a perdu et tire ensemble la machine à sous action ou vérité.',
+    '« La bombe » : même réponse, le duo passe derrière, au suivant. Sinon, le même duo continue. Personne ne sait quand la bombe va exploser. Le duo qui est devant a perdu et fait ensemble un gage au hasard (machine action ou vérité, ou machine à capsules).',
     '« Contre la montre » : choisissez le temps par duo, puis passez l’un après l’autre. Appuyez sur « Pareil ! » pour marquer un point. À la fin du temps, au duo suivant. Quand tout le monde est passé, appuyez sur « Terminé, voir le classement ». Le meilleur score gagne.',
     'Si une question ne convient pas au groupe, appuyez sur « Passer », dans les deux modes.',
   ],

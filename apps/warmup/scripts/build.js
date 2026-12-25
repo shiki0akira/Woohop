@@ -27,6 +27,8 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 // 真心話大冒險拉霸的題目（全站共用，每個暖場遊戲都有拉霸）
 import { SLOT, checkSlot } from '../../homepage/src/slot-prompts.mjs';
+// 懲罰扭蛋機的題庫：遊戲結束時跟拉霸隨機出一種（Leader.penalty）
+import { FORFEITS, checkForfeits } from '../../homepage/src/forfeit-bank.mjs';
 // Woohop 全站共用的導覽列、頁尾與樣式：唯一來源在首頁（apps/homepage），build 時直接拿來用，
 // 改首頁那份就是全站一起改。樣式與程式複製進 dist/{遊戲}/woohop/，跟遊戲一起部署（不跨網域引用）
 import { STRINGS as SITE_STRINGS } from '../../homepage/src/locales.mjs';
@@ -35,7 +37,7 @@ import { navbar, footer, gameBar, THEME_HEAD, relatedGames } from '../../homepag
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const shared = join(root, 'shared');
 const siteAssets = join(root, '..', 'homepage', 'assets');
-const SITE_ASSET_FILES = ['woohop.css', 'site.css', 'game.css', 'woohop-art.js', 'site.js', 'game.js'];
+const SITE_ASSET_FILES = ['woohop.css', 'site.css', 'game.css', 'forfeits.css', 'woohop-art.js', 'site.js', 'game.js', 'forfeits.js'];
 const dist = join(root, 'dist');
 
 // 這幾個 token 是直接塞 HTML / JSON，不做跳脫；其餘一律當純文字處理。各遊戲可以在 build.mjs 的 RAW_TOKENS 加自己的
@@ -114,6 +116,7 @@ async function buildGame(id, partials, cleanOwn) {
   checkStrings(ctx, game.LIST_KEYS || []);
   game.check?.(ctx);
   checkSlot(LANGS);
+  checkForfeits();
 
   /*
    * 靜態資源帶上版本號（app.js?v=xxxx）。部署完瀏覽器（尤其是行動裝置與內嵌
@@ -132,7 +135,13 @@ async function buildGame(id, partials, cleanOwn) {
 
   for (const page of PAGES) {
     const template = await readFile(join(app, page.template), 'utf8');
-    const withPartials = injectPartials(template, partials);
+    let withPartials = injectPartials(template, partials);
+    // 有懲罰的遊戲（template 有 slotJson）才載入扭蛋機
+    if (template.includes('{{slotJson}}')) {
+      withPartials = withPartials
+        .replace(/( *)<link rel="stylesheet" href="{{base}}\/woohop\/game\.css[^>]*>/, (m) => m + '\n' + m.replace('game.css', 'forfeits.css'))
+        .replace(/( *)<script src="{{base}}\/woohop\/game\.js[^>]*><\/script>/, (m) => m + '\n' + m.replace('game.js', 'forfeits.js'));
+    }
 
     for (const lang of LANGS) {
       const html = render(withPartials, tokensFor(ctx, game, lang, page, pagePath, assetVersion), rawTokens);
@@ -270,8 +279,8 @@ function tokensFor(ctx, game, lang, page, pagePath, assetVersion) {
     canonical: ORIGIN + pagePath(lang, page),
     hreflang: hreflangTags(ctx, page, pagePath),
     stringsJson: toScriptJson(strings),
-    // 真心話大冒險拉霸的題目（全站共用，只嵌這個語言的）
-    slotJson: toScriptJson(SLOT[lang]),
+    // 遊戲結束的懲罰：真心話大冒險拉霸＋懲罰扭蛋機的題目（全站共用，只嵌這個語言的）
+    slotJson: toScriptJson({ ...SLOT[lang], forfeits: FORFEITS[lang] }),
 
     jsonLd: jsonLdFor(ORIGIN + pagePath(lang, page), lang, page, strings),
     // 玩法頁刻意精簡（2026-10-17）：人數／時間／準備、4 步流程、主持人怎麼帶。長文與常見問題拿掉了

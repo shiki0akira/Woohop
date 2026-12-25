@@ -27,7 +27,7 @@ export default {
     name: ['Sacad los nombres', 'Pasad el móvil. Cada uno saca un nombre y lo lee en voz alta para que todos lo oigan.'],
     rules: ['Las reglas', 'Todos se agachan como brotes de bambú. Después de la canción, cualquiera puede levantarse y decir el siguiente número, empezando por el 1. Si dos se levantan a la vez, ¡a gritar el nombre del otro! El último agachado pierde.'],
     play: ['¡Ya!', '¡Todos abajo! Repetid conmigo: bambú, bambú, ¡arriba!'],
-    end: ['¿Quién perdió?', 'El último agachado elige verdad, reto o al azar, ¡y tira de la tragaperras!'],
+    end: ['¿Quién perdió?', 'El último agachado elige verdad, reto o al azar, ¡y tira de la tragaperras!', "El último agachado gira la manivela de la máquina de cápsulas, las abre ¡y hace lo que diga!"],
   },
   ruleCards: [
     ['Levántate y cuenta', 'Cualquiera puede levantarse cuando quiera y decir el siguiente número. ¡Prohibido ponerse de acuerdo!'],
@@ -75,7 +75,7 @@ export default {
   rulesLeadSteps: [
     'Cuando estén todos los nombres, levanta el móvil para que todos vean la lista.',
     'Quién gritó antes lo decide el grupo. Quien dirige solo tiene que gritar «¡Choque!».',
-    'Quien pierde tira de la tragaperras, responde o hace el reto, y directos a «Otra ronda».',
+    'Quien pierde recibe un castigo al azar (tragaperras de verdad o reto, o máquina de cápsulas), y directos a «Otra ronda».',
   ],
   rulesBack: '← Volver al juego',
 };

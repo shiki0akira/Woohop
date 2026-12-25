@@ -3,7 +3,7 @@
  */
 
 // sitemap 的 lastmod：**內容真的有變才手動改**
-export const CONTENT_UPDATED = '2026-11-16';
+export const CONTENT_UPDATED = '2026-12-25';
 
 // 每個語言長度要一樣的清單
 export const LIST_KEYS = ['ruleCards', 'ruleCardsDid', 'rulesFacts', 'rulesHowSteps', 'rulesDidSteps', 'rulesLeadSteps'];

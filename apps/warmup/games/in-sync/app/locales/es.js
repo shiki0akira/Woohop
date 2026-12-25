@@ -21,7 +21,7 @@ export default {
     rules: ['Explicar las reglas', 'Empieza la primera pareja. Hago una pregunta, cuento 3, 2, 1 y respondéis los dos a la vez. ¿La misma respuesta? Os habéis salvado: al final de la fila. ¿Distinta? Os toca otra pregunta. Nadie sabe cuándo explotará la bomba, ¡y pierde la pareja que esté delante en ese momento!'],
     rulesTimed: ['Explicar las reglas', 'Las parejas salen de una en una, {n} segundos cada una. Hago una pregunta, cuento 3, 2, 1 y respondéis los dos a la vez. Si coincidís, un punto. Cuando se acaba el tiempo, pasa la siguiente. ¡La que más puntos tenga es la pareja más telepática!'],
     rank: ['¿Qué pareja es la más telepática?', '¡Ya han salido todas! Vamos a ver los puntos: la primera es la pareja más telepática de la sala.'],
-    boom: ['¿Qué pareja ha perdido?', '¡Bum! Pierde la pareja que está delante. Elegid verdad, reto o al azar, ¡y tirad de la tragaperras!'],
+    boom: ['¿Qué pareja ha perdido?', '¡Bum! Pierde la pareja que está delante. Elegid verdad, reto o al azar, ¡y tirad de la tragaperras!', "¡Bum! Pierde la pareja que está delante. Girad la manivela de la máquina de cápsulas, abridlas ¡y haced juntos lo que diga!"],
   },
   ruleCards: [
     ['En fila, de dos en dos', 'Busca a la persona que mejor te conoce. La primera pareja responde antes.'],
@@ -104,7 +104,7 @@ export default {
     'Cada uno busca a la persona que mejor le conoce. Poneos en fila de dos en dos. El anfitrión tiene el móvil y pregunta, pero no juega.',
     'Empieza la primera pareja. El anfitrión lee la pregunta, cuenta 3, 2, 1 y los dos responden a la vez.',
     'Hay dos tipos de preguntas. «Pensar igual»: cada uno dice lo primero que piensa. «Sobre tu pareja»: es sobre la persona de la izquierda o la de la derecha. El anfitrión la señala y los dos dicen su respuesta.',
-    '«La bomba»: si coincidís, vais al final de la fila y pasa la siguiente. Si no, sigue la misma pareja. Nadie sabe cuándo explotará. La pareja que esté delante pierde y tira junta de la tragaperras de verdad o reto.',
+    '«La bomba»: si coincidís, vais al final de la fila y pasa la siguiente. Si no, sigue la misma pareja. Nadie sabe cuándo explotará. La pareja que esté delante pierde y hace junta un castigo al azar (tragaperras de verdad o reto, o máquina de cápsulas).',
     '«Contrarreloj»: elegid el tiempo por pareja y salid una tras otra. Pulsad «¡Igual!» para sumar un punto. Cuando se acaba el tiempo, pasa la siguiente. Cuando hayan jugado todas, pulsad «Ya está, ver clasificación». Gana quien tenga más puntos.',
     'Si una pregunta no encaja con el grupo, pulsad «Cambiar» en cualquiera de los dos modos.',
   ],

@@ -27,7 +27,7 @@ export default {
     name: ['Get your names', 'Pass the phone around. Everyone draws a name and reads it out loud so we all hear it!'],
     rules: ['The rules', 'Everyone crouches down like a bamboo shoot. After the chant, anyone can pop up and call the next number, starting from 1. If two of you stand up together, race to shout the other person’s name! Last one still down loses.'],
     play: ['Go!', 'Everybody down! Chant with me — bamboo, bamboo, pop up now!'],
-    end: ['Who lost?', 'Last one down: pick truth, dare or random, then pull the slot machine!'],
+    end: ['Who lost?', 'Last one down: pick truth, dare or random, then pull the slot machine!', "Last one down: turn the knob on the capsule machine, crack the capsules open and do what they say!"],
   },
   ruleCards: [
     ['Pop up and count', 'Anyone can stand up and call the next number. No planning the order!'],
@@ -75,7 +75,7 @@ export default {
   rulesLeadSteps: [
     'After the names are drawn, hold up the phone so everyone can see the list.',
     'Let the group decide who shouted first. As host, you only need to call “Clash!”',
-    'The loser pulls the slot machine and answers or does the dare, then tap “Another round”.',
+    'The loser gets a random forfeit (the truth-or-dare slot or the capsule machine), then tap “Another round”.',
   ],
   rulesBack: '← Back to the game',
 };

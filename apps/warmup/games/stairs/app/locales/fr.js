@@ -24,7 +24,7 @@ export default {
     setup: ['Nombre de joueurs', 'On joue à L’ascenseur ! On compte d’abord combien on est, et on voit si on ajoute un toit et un sous-sol pour ceux qui arrivent en retard.'],
     rules: ['Expliquer les règles', 'On se numérote en commençant par moi : je suis l’étage 1, toi l’étage 2… On parle sur quatre temps, un mot par temps : « Un, monte, au, quatre ! » D’abord son étage, puis monte ou descend, puis l’étage qu’on appelle. La personne appelée répond sur les quatre temps suivants. Se tromper de sens, appeler un étage qui n’existe pas, rater son tour ou répondre alors qu’on n’était pas appelé : c’est perdu. Celui ou celle qui se trompe passe à l’étage 1, tous ceux d’en dessous montent d’un étage, et l’étage 1 relance !'],
     play: ['C’est parti !', 'L’étage 1 commence ! En rythme : un, monte, au… quel étage ?'],
-    end: ['Qui a perdu ?', 'Ceux qui se sont trompés : choisissez action, vérité ou au hasard, puis tirez le levier !'],
+    end: ['Qui a perdu ?', 'Ceux qui se sont trompés : choisissez action, vérité ou au hasard, puis tirez le levier !', "Ceux qui se sont trompés : tournez la poignée de la machine à capsules, ouvrez-les et faites ce qui est écrit !"],
   },
   ruleCards: [
     ['On se numérote', 'En cercle, on compte à partir de l’animateur : étage 1, étage 2, étage 3…'],
@@ -68,14 +68,14 @@ export default {
     'Le téléphone bat la mesure sur quatre temps. L’étage 1 commence : « Un, monte, au, quatre ! », un mot par temps.',
     'La personne appelée répond sur les quatre temps suivants, en commençant par son étage : « Quatre descend au deux ! », « Deux monte au toit ! »… Attention au sens : l’étage 4 ne peut pas dire « Quatre descend au cinq ».',
     'Se tromper de sens, appeler un étage qui n’existe pas, rater son tour ou répondre sans avoir été appelé : tout ça compte comme une erreur.',
-    'Celui ou celle qui se trompe passe à l’étage 1, ceux qui étaient en dessous montent d’un étage, et l’étage 1 relance. Quand l’animateur décide d’arrêter, les perdants tirent la machine action ou vérité.',
+    'Celui ou celle qui se trompe passe à l’étage 1, ceux qui étaient en dessous montent d’un étage, et l’étage 1 relance. Quand l’animateur décide d’arrêter, les perdants reçoivent un gage au hasard (machine action ou vérité, ou machine à capsules).',
   ],
   rulesLeadHeading: 'Conseils pour l’animateur',
   rulesLeadSay: 'On se numérote en commençant par moi : je suis l’étage 1, toi l’étage 2… On parle sur quatre temps : « Un, monte, au, quatre ! » Son étage, monte ou descend, puis l’étage qu’on appelle, et la personne appelée enchaîne tout de suite. Une erreur, et c’est l’étage 1 !',
   rulesLeadSteps: [
     'Commencez avec un rythme lent. Quand tout le monde a compris, appuyez sur « plus vite » ou activez l’accélération automatique.',
     'C’est le groupe qui juge les erreurs : l’animateur dit juste « Perdu ! » et envoie la personne à l’étage 1.',
-    'À la fin, faites tirer le levier une fois à tous ceux qui ont perdu, ou seulement à celui ou celle qui s’est le plus trompé.',
+    'À la fin, donnez un gage à tous ceux qui ont perdu, ou seulement à celui ou celle qui s’est le plus trompé.',
   ],
   rulesBack: '← Retour au jeu',
 };

@@ -865,7 +865,7 @@
       "destination": "https://woohop-warmup.shiki0akira.workers.dev/:game/:file"
     },
     {
-      "source": "/:game(bomb|bamboo|stairs|orchard|reverse|statue|charades|charades-relay|drawing-relay|cup|seconds|never|password|roulette|undercover|majority|in-sync|werewolf)/woohop/:file(woohop.css|site.css|game.css|woohop-art.js|site.js|game.js)",
+      "source": "/:game(bomb|bamboo|stairs|orchard|reverse|statue|charades|charades-relay|drawing-relay|cup|seconds|never|password|roulette|undercover|majority|in-sync|werewolf)/woohop/:file(woohop.css|site.css|game.css|forfeits.css|woohop-art.js|site.js|game.js|forfeits.js)",
       "destination": "https://woohop-warmup.shiki0akira.workers.dev/:game/woohop/:file"
     },
     {

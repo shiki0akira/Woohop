@@ -14,7 +14,7 @@ export default {
   rulesLinkText: 'Toutes les règles →',
 
   heroTitle: 'Roulette russe : le téléphone tourne, qui va faire PAN ?',
-  heroDesc: 'La roulette russe version soirée. Le téléphone est un canon à confettis : chacun tire une fois, les chambres tirées ne reviennent pas, et le suspense monte à chaque tour. Celui qui fait PAN reçoit une pluie de confettis, puis lance la machine action ou vérité.',
+  heroDesc: 'La roulette russe version soirée. Le téléphone est un canon à confettis : chacun tire une fois, les chambres tirées ne reviennent pas, et le suspense monte à chaque tour. Celui qui fait PAN reçoit une pluie de confettis, puis un gage.',
 
   playersLabel: 'Joueurs',
   playersLess: 'Un joueur de moins',
@@ -31,9 +31,9 @@ export default {
 
   lead: {
     setup: ['C’est parti', 'On joue à la roulette russe ! Mettez-vous en cercle : ce téléphone va devenir un canon à confettis.'],
-    rules: ['Les règles', 'Celui qui a le téléphone tire une fois. La plupart du temps, ça fait juste « clic » et on passe au suivant. Si ça fait « PAN », retenez qui c’était : quand tous les coups sont partis, ceux qui ont été touchés lancent la machine action ou vérité ! Les chambres tirées ne reviennent pas, donc c’est de plus en plus risqué.'],
-    pop: ['Qui a été touché ?', 'Touché : {who} ! Choisis action, vérité ou au hasard, puis lance la machine !'],
-    popMany: ['Qui a été touché ?', 'Touchés : {who} ! Chacun son tour : choisissez action, vérité ou au hasard, puis lancez la machine !'],
+    rules: ['Les règles', 'Celui qui a le téléphone tire une fois. La plupart du temps, ça fait juste « clic » et on passe au suivant. Si ça fait « PAN », retenez qui c’était : quand tous les coups sont partis, ceux qui ont été touchés reçoivent un gage ! Les chambres tirées ne reviennent pas, donc c’est de plus en plus risqué.'],
+    pop: ['Qui a été touché ?', 'Touché : {who} ! Choisis action, vérité ou au hasard, puis lance la machine !', "Touché : {who} ! Tourne la poignée de la machine à capsules, ouvre-les et fais ce qui est écrit !"],
+    popMany: ['Qui a été touché ?', 'Touchés : {who} ! Chacun son tour : choisissez action, vérité ou au hasard, puis lancez la machine !', "Touchés : {who} ! Chacun son tour : tournez la machine à capsules, ouvrez-les et faites ce qui est écrit !"],
   },
   seat: 'joueur n° {n}',
   seatTimes: 'joueur n° {n} ({times} fois)',
@@ -41,7 +41,7 @@ export default {
   ruleCards: [
     ['Le téléphone est le canon', 'Celui qui a le téléphone appuie une fois sur « Tirer ! ».'],
     ['Clic, ouf', 'Pas de PAN ? On passe au suivant. Les chambres tirées ne reviennent pas.'],
-    ['PAN ! À la machine', 'Confettis ! Retenez qui c’était. Quand tout a éclaté, les touchés lancent la machine.'],
+    ['PAN ! Un gage', 'Confettis ! Retenez qui c’était. Quand tout a éclaté, les touchés reçoivent un gage.'],
   ],
   rulesNext: 'Suivant : on joue',
 
@@ -70,7 +70,7 @@ export default {
   leaveCancel: 'Continuer',
 
   rulesTitle: 'Comment jouer à la roulette russe',
-  rulesIntro: 'La roulette russe version soirée : un téléphone passe de main en main comme un canon à confettis, chacun tire une fois et les chambres tirées ne reviennent pas. Quand tous les coups sont partis, les joueurs touchés lancent tour à tour la machine action ou vérité.',
+  rulesIntro: 'La roulette russe version soirée : un téléphone passe de main en main comme un canon à confettis, chacun tire une fois et les chambres tirées ne reviennent pas. Quand tous les coups sont partis, les joueurs touchés reçoivent un gage, chacun son tour.',
   rulesFacts: [
     ['Joueurs', '2 à 20'],
     ['Durée', '5 à 15 minutes'],
@@ -82,10 +82,10 @@ export default {
     'Mettez-vous en cercle. Celui qui a le téléphone appuie sur « Tirer ! ».',
     '« Clic » : ouf, on passe au suivant. Les chambres tirées ne reviennent pas, donc c’est de plus en plus risqué.',
     '« PAN » : pluie de confettis. S’il y a plusieurs coups, retenez qui c’était et continuez.',
-    'Quand tout a éclaté, le téléphone annonce quels joueurs ont été touchés. Chacun son tour, ils choisissent action, vérité ou au hasard et lancent la machine.',
+    'Quand tout a éclaté, le téléphone annonce quels joueurs ont été touchés. Chacun son tour, ils reçoivent un gage au hasard (machine action ou vérité, ou machine à capsules).',
   ],
   rulesLeadHeading: 'Conseils pour l’animateur',
-  rulesLeadSay: 'Ce téléphone est maintenant un canon à confettis ! Celui qui l’a tire une fois. « Clic », c’est bon – mais si ça fait « PAN », tu passeras à la machine action ou vérité. Les chambres tirées ne reviennent pas, donc c’est de plus en plus dangereux !',
+  rulesLeadSay: 'Ce téléphone est maintenant un canon à confettis ! Celui qui l’a tire une fois. « Clic », c’est bon – mais si ça fait « PAN », tu auras un gage. Les chambres tirées ne reviennent pas, donc c’est de plus en plus dangereux !',
   rulesLeadSteps: [
     'En petit groupe, un seul coup suffit ; en grand groupe, mettez-en plusieurs pour que plus de monde y passe et que ça ne finisse pas trop vite.',
     'Avec plus de chambres que de joueurs, un tour entier peut passer sans PAN : le suspense grimpe.',

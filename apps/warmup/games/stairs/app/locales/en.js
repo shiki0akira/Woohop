@@ -24,7 +24,7 @@ export default {
     setup: ['Set the group size', 'Let’s play Elevator! First let’s count how many of us there are — and decide if we want a roof and a basement for anyone who joins late.'],
     rules: ['Explain the rules', 'Let’s number off, starting with me: I’m Floor 1, you’re Floor 2… We chant in four beats, one word per beat: "One, up, to, four!" Say your own floor, then up or down, then the floor you’re calling. Whoever gets called answers in the next four beats. Going the wrong way, calling a floor that doesn’t exist, missing your turn or jumping in when it isn’t yours — that’s a mistake. Whoever messes up moves to Floor 1, everyone below them moves up one, and Floor 1 starts again!'],
     play: ['Go!', 'Floor 1 starts! To the beat — one, up, to… which floor?'],
-    end: ['Who lost?', 'Everyone who messed up: pick truth, dare or random, then pull the lever!'],
+    end: ['Who lost?', 'Everyone who messed up: pick truth, dare or random, then pull the lever!', "Everyone who messed up: turn the knob on the capsule machine, crack the capsules open and do what they say!"],
   },
   ruleCards: [
     ['Number off', 'Stand in a circle and count off from the host: Floor 1, Floor 2, Floor 3…'],
@@ -68,14 +68,14 @@ export default {
     'The phone keeps a four-beat count. Floor 1 starts by chanting "One, up, to, four!" — one word per beat.',
     'Whoever is called answers in the next four beats, starting with their own floor: "Four down to two!", "Two up to roof!"… Get the direction right: Floor 4 can’t say "Four down to five."',
     'Going the wrong way, calling a floor that doesn’t exist, missing your turn, or answering when you weren’t called all count as a mistake.',
-    'Whoever messes up moves to Floor 1, everyone who was below them moves up one, and Floor 1 starts again. When the host decides you’re done, the people who lost spin the truth-or-dare slot.',
+    'Whoever messes up moves to Floor 1, everyone who was below them moves up one, and Floor 1 starts again. When the host decides you’re done, the people who lost get a random forfeit (the truth-or-dare slot or the capsule machine).',
   ],
   rulesLeadHeading: 'Hosting tips',
   rulesLeadSay: 'Let’s number off, starting with me: I’m Floor 1, you’re Floor 2… We chant in four beats: "One, up, to, four!" Your floor, up or down, then the floor you’re calling — and whoever’s called answers right away. Mess up and you go to Floor 1!',
   rulesLeadSteps: [
     'Start with a slow beat. Once everyone gets it, tap "faster" or turn on auto speed-up.',
     'The group decides who messed up — the host just calls "Wrong!" and moves that person to Floor 1.',
-    'At the end, let everyone who lost pull the lever once, or just the person who lost the most.',
+    'At the end, let everyone who lost do one forfeit, or just the person who lost the most.',
   ],
   rulesBack: '← Back to the game',
 };

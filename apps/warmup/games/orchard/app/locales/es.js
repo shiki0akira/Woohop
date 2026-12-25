@@ -25,7 +25,7 @@ export default {
     setup: ['A preparar', '¡Vamos a jugar a Categorías al ritmo! Poneos en círculo: enseguida damos palmas a mi ritmo.'],
     rules: ['Explicar las reglas', 'Tres tiempos: palmas, palmas, palabra; dos palmadas y en el tercer tiempo se dice una palabra. Primero todos juntos: «¡Un, dos, tres!», y luego digo el tema, por ejemplo «El desayuno». Empezando por mí, por turnos decimos algo de desayuno: palmas, palmas, tostada; palmas, palmas, churros… Nada repetido, nada fuera del tema, y si te quedas en blanco demasiado rato, también pierdes. ¡Quien pierde empieza con un tema nuevo!'],
     play: ['¡A jugar!', 'Todos juntos: «¡Un, dos, tres!». Tema: «{topic}»: ¡{say}! Empiezo yo.'],
-    end: ['¿Quién ha perdido?', 'Quienes hayan perdido: elegid verdad, reto o al azar, ¡y tirad de la palanca!'],
+    end: ['¿Quién ha perdido?', 'Quienes hayan perdido: elegid verdad, reto o al azar, ¡y tirad de la palanca!', "Quienes hayan perdido: girad la manivela de la máquina de cápsulas, abridlas ¡y haced lo que diga!"],
   },
   ruleCards: [
     ['Decir el tema', 'Quien dirige dice un tema: «El desayuno» es algo de desayuno; «El zoo», animales. El móvil también puede sacar uno al azar.'],
@@ -81,14 +81,14 @@ export default {
     'El móvil marca tres tiempos: palmas, palmas, palabra. En los dos primeros todos dan palmas y en el tercero, a quien le toca dice algo del tema, como «tostada».',
     'La siguiente persona sigue en los tres tiempos siguientes –palmas, palmas, «churros»– y así por todo el círculo.',
     'Repetir algo ya dicho, salirse del tema («león» en el desayuno) o quedarse en blanco demasiado rato (decide quien dirige) es perder.',
-    'Cuando alguien pierde, se cambia de tema y empieza esa persona. Cuando quien dirige decide parar, quienes han perdido giran la tragaperras de verdad o reto.',
+    'Cuando alguien pierde, se cambia de tema y empieza esa persona. Cuando quien dirige decide parar, quienes han perdido reciben un castigo al azar (tragaperras de verdad o reto, o máquina de cápsulas).',
   ],
   rulesLeadHeading: 'Consejos para quien dirige',
   rulesLeadSay: 'Todos juntos al ritmo: «¡Un, dos, tres!». Tema: «El desayuno»: ¡di algo de desayuno! Empiezo yo: palmas, palmas, tostada; palmas, palmas, churros… Nada repetido, nada fuera del tema, y quedarse en blanco demasiado rato también cuenta. ¡Quien pierda empieza con un tema nuevo!',
   rulesLeadSteps: [
     'Empezad con un ritmo lento. Cuando todo el mundo lo pille, pulsad «más rápido» o activad la aceleración automática.',
     'Cuánto rato en blanco es demasiado lo decide quien dirige: al principio con manga ancha, luego cada vez más estricto.',
-    'Al final, que tiren de la palanca todos los que han perdido, o solo quien más veces ha perdido.',
+    'Al final, un castigo para todos los que han perdido, o solo para quien más veces ha perdido.',
   ],
   rulesBack: '← Volver al juego',
 };

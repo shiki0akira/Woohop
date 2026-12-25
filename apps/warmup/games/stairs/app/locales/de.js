@@ -24,7 +24,7 @@ export default {
     setup: ['Gruppengröße einstellen', 'Wir spielen Fahrstuhl! Zählen wir erst mal, wie viele wir sind – und ob wir ein Dach und einen Keller für Leute brauchen, die später dazukommen.'],
     rules: ['Regeln erklären', 'Wir zählen durch, ich fange an: Ich bin Etage 1, du bist Etage 2 … Wir rufen im Vierertakt, ein Wort pro Schlag: „Eins, hoch, auf, vier!“ Zuerst die eigene Etage, dann hoch oder runter, dann die Etage, die du rufst. Wer gerufen wird, antwortet in den nächsten vier Schlägen. Falsche Richtung, eine Etage, die es nicht gibt, den Einsatz verpasst oder dazwischengerufen, obwohl du nicht dran warst – das ist ein Fehler. Wer patzt, geht auf Etage 1, alle darunter rücken eins hoch, und Etage 1 fängt neu an!'],
     play: ['Los!', 'Etage 1 fängt an! Im Takt – eins, hoch, auf … welche Etage?'],
-    end: ['Wer hat verloren?', 'Alle, die gepatzt haben: Wahrheit, Pflicht oder Zufall wählen und dann am Hebel ziehen!'],
+    end: ['Wer hat verloren?', 'Alle, die gepatzt haben: Wahrheit, Pflicht oder Zufall wählen und dann am Hebel ziehen!', "Alle, die gepatzt haben: Griff am Kapselautomaten einmal rumdrehen, Kapseln öffnen und machen, was drinsteht!"],
   },
   ruleCards: [
     ['Durchzählen', 'Im Kreis aufstellen und ab der Spielleitung durchzählen: Etage 1, Etage 2, Etage 3 …'],
@@ -68,14 +68,14 @@ export default {
     'Das Handy gibt einen Vierertakt vor. Etage 1 fängt an und ruft „Eins, hoch, auf, vier!“ – ein Wort pro Schlag.',
     'Wer gerufen wird, antwortet in den nächsten vier Schlägen und nennt zuerst die eigene Etage: „Vier runter auf zwei!“, „Zwei hoch aufs Dach!“ … Die Richtung muss stimmen: Etage 4 darf nicht „Vier runter auf fünf“ rufen.',
     'Falsche Richtung, eine Etage, die es nicht gibt, den Einsatz verpasst oder geantwortet, obwohl man nicht gerufen wurde – alles Fehler.',
-    'Wer patzt, geht auf Etage 1, alle, die darunter waren, rücken eins hoch, und Etage 1 fängt neu an. Wenn die Spielleitung Schluss macht, drehen alle, die verloren haben, am Wahrheit-oder-Pflicht-Automaten.',
+    'Wer patzt, geht auf Etage 1, alle, die darunter waren, rücken eins hoch, und Etage 1 fängt neu an. Wenn die Spielleitung Schluss macht, bekommen alle, die verloren haben, eine Zufallsstrafe (Wahrheit-oder-Pflicht-Automat oder Kapselautomat).',
   ],
   rulesLeadHeading: 'Tipps für die Spielleitung',
   rulesLeadSay: 'Wir zählen durch, ich fange an: Ich bin Etage 1, du bist Etage 2 … Wir rufen im Vierertakt: „Eins, hoch, auf, vier!“ Eigene Etage, hoch oder runter, dann die Etage, die du rufst – und wer gerufen wird, antwortet sofort. Wer patzt, geht auf Etage 1!',
   rulesLeadSteps: [
     'Fangt mit einem langsamen Takt an. Sobald alle drin sind, auf „schneller“ tippen oder das automatische Tempo einschalten.',
     'Ob jemand gepatzt hat, entscheidet die Gruppe – die Spielleitung ruft nur „Falsch!“ und schickt die Person auf Etage 1.',
-    'Am Ende dürfen alle, die verloren haben, einmal am Hebel ziehen – oder nur die Person, die am häufigsten gepatzt hat.',
+    'Am Ende bekommen alle, die verloren haben, eine Strafe – oder nur die Person, die am häufigsten gepatzt hat.',
   ],
   rulesBack: '← Zurück zum Spiel',
 };

@@ -57,7 +57,7 @@ export default {
   lead: {
     setup: ["Aufgaben wählen","Wir spielen Zeitbombe! Wählt zuerst: Fragen beantworten, Aktionen machen oder beides."],
     rules: ["Die Regeln","Dieses Handy ist die Bombe. Eine Aufgabe erscheint – wer das Handy hat, erledigt sie sofort, tippt auf „Fertig“ und gibt weiter. Niemand weiß, wann sie hochgeht. Wer sie beim Knall in der Hand hat, verliert!"],
-    boom: ["Wer hat verloren?","Bei wem ist die Bombe hochgegangen? Wer verliert, wählt Wahrheit, Pflicht oder Zufall und zieht dann am Automaten!"],
+    boom: ["Wer hat verloren?","Bei wem ist die Bombe hochgegangen? Wer verliert, wählt Wahrheit, Pflicht oder Zufall und zieht dann am Automaten!", "Bei wem ist die Bombe hochgegangen? Wer verliert, dreht den Griff am Kapselautomaten, öffnet die Kapseln und macht, was drinsteht!"],
   },
   // 「說明規則」那一步的三張插圖卡：[標題, 說明]
   ruleCards: [

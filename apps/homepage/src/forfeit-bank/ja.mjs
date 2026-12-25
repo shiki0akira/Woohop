@@ -12,6 +12,6 @@ export default {
     machine: 'ガチャガチャ', knob: 'ハンドルを回す（Enter キーで自動で回ります）', auto: '回しにくい？自動で回す',
     hit: 'カプセルを2回ずつタップ！', left: 'あと{n}回', opened: '開いた！',
     eggs: { act: '何をする', how: 'どうやって', special: 'ひみつ', gold: '金のカプセル' },
-    next: 'できた！次の人へ', nextGold: 'ラッキー！次の人へ', swap: '難しい？やり方を変える',
+    next: 'できた！次の人へ', nextGold: 'ラッキー！次の人へ', again: 'もう一回まわす', swap: '難しい？やり方を変える',
   },
 };

@@ -1140,9 +1140,14 @@
   function resetSlot() {
     if (!Leader) return;
     if (!slotTool) {
-      slotTool = Leader.slot(el.slotRoot, {
+      slotTool = Leader.penalty(el.slotRoot, {
         prompts: window.CUP.slot.prompts,
         actions: window.CUP.slot.actions,
+        forfeits: window.CUP.slot.forfeits,
+        forfeitSay: T.lead.end[2],
+        onForfeit: function (info) {
+          track('cup_forfeit_drawn', { level: info.level, special: info.special || 'none' });
+        },
         sound: function () { return settings.sound; },
         onPull: function (info) {
           track('cup_slot_pulled', { kind: info.kind, mode: info.mode });

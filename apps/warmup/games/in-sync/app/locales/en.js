@@ -21,7 +21,7 @@ export default {
     rules: ['Explain the rules', 'The pair at the front goes first. I’ll ask a question and count 3, 2, 1, then you both answer at the same time. Same answer? You’re safe – go to the back of the line. Different answers? You get another question. Nobody knows when the bomb will go off, and whichever pair is up when it does loses!'],
     rulesTimed: ['Explain the rules', 'Pairs come up one at a time, {n} seconds each. I’ll ask a question and count 3, 2, 1, then you both answer at the same time. Same answer, one point. When time’s up, the next pair takes over. The highest score is the most in-sync pair here!'],
     rank: ['Who’s most in sync?', 'That’s everyone! Let’s see the scores – first place is the most in-sync pair in the room!'],
-    boom: ['Which pair lost?', 'Boom! The pair at the front loses. Pick truth, dare or random, then pull the slot machine!'],
+    boom: ['Which pair lost?', 'Boom! The pair at the front loses. Pick truth, dare or random, then pull the slot machine!', "Boom! The pair at the front loses. Turn the knob on the capsule machine, crack the capsules open and do what they say together!"],
   },
   ruleCards: [
     ['Line up in pairs', 'Find the person who knows you best. The front pair answers first.'],
@@ -104,7 +104,7 @@ export default {
     'Everyone finds the person who knows them best. Line up in pairs. The host holds the phone and asks the questions, but doesn’t play.',
     'The front pair goes first. The host reads the question and counts 3, 2, 1, and both partners answer at the same time.',
     'There are two kinds of questions. “Think alike”: you both say what comes to mind. “Know your partner”: it’s about the person on the left or right. The host points at them, and you both say their answer.',
-    'Pass the Bomb: match and your pair goes to the back, next pair up. No match, and you keep answering. Nobody knows when the bomb goes off. Whichever pair is up loses and pulls the truth-or-dare slot machine together.',
+    'Pass the Bomb: match and your pair goes to the back, next pair up. No match, and you keep answering. Nobody knows when the bomb goes off. Whichever pair is up loses and does a random forfeit together (the truth-or-dare slot or the capsule machine).',
     'Time Attack: choose the seconds per pair and come up one pair at a time. Tap “Match!” for one point. When time’s up, it’s the next pair. Once everyone has played, tap “All done, show ranking”. Highest score wins.',
     'If a question doesn’t suit the group, tap “Skip” in either mode.',
   ],

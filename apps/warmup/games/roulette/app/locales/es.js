@@ -14,7 +14,7 @@ export default {
   rulesLinkText: 'Reglas completas →',
 
   heroTitle: 'Ruleta rusa: pasa el móvil, ¿a quién le hará PUM?',
-  heroDesc: 'La ruleta rusa en versión fiesta. El móvil es un cañón de confeti: cada uno tira una vez, las recámaras usadas no vuelven y cada turno da más nervios. A quien le hace PUM le cae una lluvia de confeti y luego gira la máquina de verdad o reto.',
+  heroDesc: 'La ruleta rusa en versión fiesta. El móvil es un cañón de confeti: cada uno tira una vez, las recámaras usadas no vuelven y cada turno da más nervios. A quien le hace PUM le cae una lluvia de confeti y luego un castigo.',
 
   playersLabel: 'Jugadores',
   playersLess: 'Un jugador menos',
@@ -31,9 +31,9 @@ export default {
 
   lead: {
     setup: ['Empezamos', '¡Vamos a jugar a la ruleta rusa! Poneos en círculo: este móvil va a ser un cañón de confeti.'],
-    rules: ['Las reglas', 'Quien tenga el móvil tira una vez. Casi siempre hace «clic» y se pasa al siguiente. Si hace «PUM», recordad quién fue: cuando hayan explotado todos los disparos, a quienes les tocó giran la máquina de verdad o reto. Las recámaras usadas no vuelven, así que cada vez es más arriesgado.'],
-    pop: ['¿A quién le tocó?', '¡Le tocó a {who}! Elige verdad, reto o al azar y gira la máquina.'],
-    popMany: ['¿A quién le tocó?', '¡Les tocó a {who}! De uno en uno: elegid verdad, reto o al azar y girad la máquina.'],
+    rules: ['Las reglas', 'Quien tenga el móvil tira una vez. Casi siempre hace «clic» y se pasa al siguiente. Si hace «PUM», recordad quién fue: cuando hayan explotado todos los disparos, quienes hayan explotado reciben un castigo. Las recámaras usadas no vuelven, así que cada vez es más arriesgado.'],
+    pop: ['¿A quién le tocó?', '¡Ha explotado {who}! Elige verdad, reto o al azar y gira la máquina.', "¡Ha explotado {who}! Gira la manivela de la máquina de cápsulas, ábrelas y haz lo que diga."],
+    popMany: ['¿A quién le tocó?', '¡Han explotado {who}! De uno en uno: elegid verdad, reto o al azar y girad la máquina.', "¡Han explotado {who}! De uno en uno: girad la máquina de cápsulas, abridlas y haced lo que diga."],
   },
   seat: 'el jugador n.º {n}',
   seatTimes: 'el jugador n.º {n} ({times} veces)',
@@ -70,7 +70,7 @@ export default {
   leaveCancel: 'Seguir jugando',
 
   rulesTitle: 'Cómo se juega a la ruleta rusa',
-  rulesIntro: 'La ruleta rusa en versión fiesta: un móvil va pasando como cañón de confeti, cada uno tira una vez y las recámaras usadas no vuelven. Cuando explotan todos los disparos, a quienes les tocó giran por turnos la máquina de verdad o reto.',
+  rulesIntro: 'La ruleta rusa en versión fiesta: un móvil va pasando como cañón de confeti, cada uno tira una vez y las recámaras usadas no vuelven. Cuando explotan todos los disparos, quienes hayan explotado reciben un castigo, por turnos.',
   rulesFacts: [
     ['Jugadores', 'De 2 a 20'],
     ['Duración', '5–15 minutos'],
@@ -82,10 +82,10 @@ export default {
     'Poneos en círculo. Quien tenga el móvil pulsa «¡Tirar!».',
     '«Clic» significa que te libras: pásalo al siguiente. Las recámaras usadas no vuelven, así que cada vez es más arriesgado.',
     'Si hace «PUM», vuela el confeti. Si hay varios disparos, recordad quién fue y seguid pasándolo.',
-    'Cuando exploten todos, el móvil dice a qué jugadores les tocó. De uno en uno, eligen verdad, reto o al azar y giran la máquina.',
+    'Cuando exploten todos, el móvil dice a qué jugadores les tocó. De uno en uno, reciben un castigo al azar (tragaperras de verdad o reto, o máquina de cápsulas).',
   ],
   rulesLeadHeading: 'Consejos para quien dirige',
-  rulesLeadSay: '¡Este móvil ahora es un cañón de confeti! Quien lo tenga tira una vez. Si hace «clic», te libras; si hace «PUM», luego te toca la máquina de verdad o reto. Las recámaras usadas no vuelven, ¡así que cada vez es más peligroso!',
+  rulesLeadSay: '¡Este móvil ahora es un cañón de confeti! Quien lo tenga tira una vez. Si hace «clic», te libras; si hace «PUM», luego te toca un castigo. Las recámaras usadas no vuelven, ¡así que cada vez es más peligroso!',
   rulesLeadSteps: [
     'En grupos pequeños basta con un disparo; en grupos grandes poned varios, así juega más gente y la partida no se acaba enseguida.',
     'Con más recámaras que jugadores puede pasar una vuelta entera sin PUM, y los nervios suben.',

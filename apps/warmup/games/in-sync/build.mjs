@@ -6,7 +6,7 @@ import { QUESTIONS, checkQuestions } from './app/questions.js';
 import { choicesFor, checkChoices, optionsOf } from '../../../homepage/src/choice-bank.mjs';
 
 // sitemap 的 lastmod：**內容真的有變才手動改**
-export const CONTENT_UPDATED = '2026-12-21';
+export const CONTENT_UPDATED = '2026-12-25';
 
 export const LIST_KEYS = ['ruleCards', 'ruleCardsTimed', 'rulesFacts', 'rulesHowSteps', 'rulesLeadSteps'];
 

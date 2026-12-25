@@ -455,9 +455,16 @@
   var slotTool = null;
   function resetSlot() {
     if (!slotTool) {
-      slotTool = Leader.slot(el.slotRoot, {
+      slotTool = Leader.penalty(el.slotRoot, {
         prompts: window.ROULETTE.slot.prompts,
         actions: window.ROULETTE.slot.actions,
+        forfeits: window.ROULETTE.slot.forfeits,
+        forfeitSay: T.lead.pop[2] && function () {
+          return fill(T.lead[uniqueHits() > 1 ? 'popMany' : 'pop'][2], { who: seatText(game.hits) });
+        },
+        onForfeit: function (info) {
+          track('roulette_forfeit_drawn', { game_number: gameNumber, level: info.level, special: info.special || 'none' });
+        },
         sound: function () { return settings.sound; },
         onPull: function (info) {
           track('roulette_slot_pulled', { game_number: gameNumber, kind: info.kind, mode: info.mode });
@@ -515,10 +522,8 @@
 
     if (next === 'rules') Leader.ruleCards(el.ruleCards, T.ruleCards, RULE_ART);
     if (next === 'play') readyToPull();
-    if (next === 'pop') {
-      resetSlot();
-    }
     renderLead();
+    if (next === 'pop') resetSlot(); // 要在 renderLead 之後：出扭蛋機時會換掉照著念
     if (next === 'play' || next === 'pop') requestWakeLock();
     else releaseWakeLock();
     syncSoundButton();

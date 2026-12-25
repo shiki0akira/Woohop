@@ -26,7 +26,7 @@ export default {
   lead: {
     setup: ['Get started', 'Let’s play “One Drop Too Many”! Everyone in a circle — this phone is going to make its way around all of you.'],
     rules: ['Explain the rules', 'There’s a glass on the phone. On your turn, tap “Add water” once, tap again to stop — one pour each, then pass the phone on. Surface tension will hold the water in a dome above the rim, so it looks like it’s spilling when it isn’t — tiny sips keep you safe for ages, one greedy gulp and you lose on the spot. Every round the container changes, and some of them you can’t see through, so use your ears!'],
-    end: ['It spilled!', 'That’s our loser! Pull the truth-or-dare slot, then someone else starts and we fill another one.'],
+    end: ['It spilled!', 'That’s our loser! Pull the truth-or-dare slot, then someone else starts and we fill another one.', "That’s our loser! Turn the capsule machine, crack the capsules and do what they say. Then someone else starts and we fill another one."],
   },
   // Three illustrated cards on the "explain the rules" step: [title, text]
   ruleCards: [
@@ -98,7 +98,7 @@ export default {
     'On your turn, tap “Add water” and the water starts running; tap again to stop. There’s no upper limit — but the moment you touch it, at least a little goes in.',
     'Tap “Pass the phone” and hand it to the person next to you. One pour each, round and round.',
     'Once the water reaches the rim, surface tension holds it in a dome — it looks like it’s spilling, but it isn’t. The view zooms in on the rim, and this is the best part. Tiny sips can keep it going eight or ten more times; hold the tap open and it spills in about a second.',
-    'Whoever makes it spill loses. They pull the truth-or-dare slot, then someone else starts and you fill another one.',
+    'Whoever makes it spill loses. They get a random forfeit (the truth-or-dare slot or the capsule machine), then someone else starts and you fill another one.',
   ],
   rulesShapesHeading: 'A different container every round',
   rulesShapesIntro: 'The container is drawn at random from eight, and they feel very different. Three of them are opaque, so you can’t see the level — you can still play with the sound off (the water shows at the mouth once it reaches the rim), but sound gives you an edge: the pitch tells you how full it is before you can see it.',
@@ -118,7 +118,7 @@ export default {
     'Want props? Get a clear glass and a jug of water, and pour for real while the phone’s tap is running — it changes the whole mood. No props is fine too, the phone alone plays the same.',
     'Always pick the glass size for your group (2–5, 6–9, 10–12 people). Get it right and someone loses after about one or two times round. More than 12 players: split into two groups with a phone each.',
     'On the first lap everyone taps very briefly — don’t rush them. They slow down by themselves once the water starts to bulge.',
-    'After the truth-or-dare, start the next glass with the person after the loser, so it isn’t the same player going first every time.',
+    'After the forfeit, start the next glass with the person after the loser, so it isn’t the same player going first every time.',
   ],
   rulesBack: '← Back to the game',
 };

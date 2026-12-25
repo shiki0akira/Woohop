@@ -60,3 +60,6 @@
 .fc:lang(ko) { word-break: keep-all; }
 /* 日文頁用日文字型：全站的字型順序是中文在前，「悪」「変」會混到別的字型（全站的還沒處理，這裡只管這一頁） */
 :root:lang(ja) body.tool-page { font-family: "Nunito", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", "Meiryo", system-ui, sans-serif; }
+
+/* 放在遊戲結束的卡片裡（Leader.penalty） */
+.boom-card .fc { margin-top: 20px; }

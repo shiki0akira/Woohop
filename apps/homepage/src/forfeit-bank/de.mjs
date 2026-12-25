@@ -12,6 +12,6 @@ export default {
     machine: 'Kapselautomat', knob: 'Griff drehen, mit Enter dreht er sich von selbst', auto: 'Zu fummelig? Automatisch drehen',
     hit: 'Tippe jede Kapsel zweimal an!', left: 'Noch {n}-mal', opened: 'Offen!',
     eggs: { act: 'Was?', how: 'Wie?', special: 'Geheimnis', gold: 'Goldene Kapsel' },
-    next: 'Geschafft! Weiter', nextGold: 'Puh! Weiter', swap: 'Geht nicht? Anderes „Wie“',
+    next: 'Geschafft! Weiter', nextGold: 'Puh! Weiter', again: 'Noch mal drehen', swap: 'Geht nicht? Anderes „Wie“',
   },
 };

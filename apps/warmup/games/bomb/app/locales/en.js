@@ -56,7 +56,7 @@ export default {
   lead: {
     setup: ["Pick the tasks","Let’s play Time Bomb! First choose: questions to answer, actions to do, or both."],
     rules: ["The rules","This phone is the bomb. A task pops up — whoever holds it does it right away, taps “Done” and passes it on. Nobody knows when it goes off. Whoever is holding it when it explodes loses!"],
-    boom: ["Who lost?","Who was holding the bomb? The loser picks truth, dare or random, then pulls the slot machine!"],
+    boom: ["Who lost?","Who was holding the bomb? The loser picks truth, dare or random, then pulls the slot machine!", "Who was holding the bomb? Loser, turn the knob on the capsule machine, crack the capsules open and do what they say!"],
   },
   // 「說明規則」那一步的三張插圖卡：[標題, 說明]
   ruleCards: [

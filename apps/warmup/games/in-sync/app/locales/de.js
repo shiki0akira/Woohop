@@ -21,7 +21,7 @@ export default {
     rules: ['Regeln erklären', 'Das vorderste Paar fängt an. Ich stelle eine Frage und zähle 3, 2, 1, dann antwortet ihr beide gleichzeitig. Gleiche Antwort? Geschafft, ihr geht nach hinten. Verschiedene Antworten? Dann kommt die nächste Frage. Keiner weiß, wann die Bombe hochgeht. Wer dann vorne steht, hat verloren!'],
     rulesTimed: ['Regeln erklären', 'Die Paare kommen nacheinander dran, jedes hat {n} Sekunden. Ich stelle eine Frage und zähle 3, 2, 1, dann antwortet ihr beide gleichzeitig. Gleiche Antwort, ein Punkt. Ist die Zeit um, kommt das nächste Paar. Wer die meisten Punkte hat, tickt am ähnlichsten!'],
     rank: ['Wer tickt am ähnlichsten?', 'Alle waren dran! Schauen wir uns die Punkte an: Auf Platz eins steht das Paar, das am ähnlichsten tickt!'],
-    boom: ['Welches Paar hat verloren?', 'Bumm! Das Paar ganz vorne hat verloren. Wählt Wahrheit, Pflicht oder Zufall und zieht dann am Automaten!'],
+    boom: ['Welches Paar hat verloren?', 'Bumm! Das Paar ganz vorne hat verloren. Wählt Wahrheit, Pflicht oder Zufall und zieht dann am Automaten!', "Bumm! Das Paar ganz vorne hat verloren. Dreht den Griff am Kapselautomaten, öffnet die Kapseln und macht zusammen, was drinsteht!"],
   },
   ruleCards: [
     ['Zu zweit hintereinander', 'Such dir die Person, die dich am besten kennt. Das vorderste Paar antwortet zuerst.'],
@@ -104,7 +104,7 @@ export default {
     'Alle suchen sich die Person, die sie am besten kennt, und stellen sich paarweise hintereinander auf. Die Spielleitung hat das Handy, stellt die Fragen und spielt nicht mit.',
     'Das vorderste Paar fängt an. Die Spielleitung liest die Frage vor, zählt 3, 2, 1, und beide antworten gleichzeitig.',
     'Es gibt zwei Arten von Fragen. „Gleich gedacht“: Beide sagen, was ihnen einfällt. „Gut gekannt“: Es geht um die Person links oder rechts. Die Spielleitung zeigt auf sie, und beide nennen ihre Antwort.',
-    '„Bombe weitergeben“: Bei gleicher Antwort geht das Paar nach hinten und das nächste ist dran. Sonst antwortet dasselbe Paar weiter. Keiner weiß, wann die Bombe hochgeht. Wer dann vorne steht, verliert und zieht gemeinsam am Wahrheit-oder-Pflicht-Automaten.',
+    '„Bombe weitergeben“: Bei gleicher Antwort geht das Paar nach hinten und das nächste ist dran. Sonst antwortet dasselbe Paar weiter. Keiner weiß, wann die Bombe hochgeht. Wer dann vorne steht, verliert und bekommt gemeinsam eine Zufallsstrafe (Wahrheit-oder-Pflicht-Automat oder Kapselautomat).',
     '„Auf Zeit“: Zeit pro Paar wählen, dann kommt ein Paar nach dem anderen. Für „Gleich!“ gibt es einen Punkt. Ist die Zeit um, folgt das nächste Paar. Waren alle dran, tippt auf „Alle fertig, zur Rangliste“. Die meisten Punkte gewinnen.',
     'Passt eine Frage nicht zur Gruppe, tippt auf „Andere“ – das geht in beiden Spielarten.',
   ],

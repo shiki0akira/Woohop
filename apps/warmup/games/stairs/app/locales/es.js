@@ -24,7 +24,7 @@ export default {
     setup: ['Número de personas', '¡Vamos a jugar a El ascensor! Primero contamos cuántos somos y vemos si añadimos azotea y sótano para quien llegue tarde.'],
     rules: ['Explicar las reglas', 'Nos numeramos empezando por mí: yo soy el piso 1, tú el piso 2… Hablamos en cuatro tiempos, una palabra por tiempo: «¡Uno, sube, al, cuatro!». Primero tu piso, luego sube o baja, y luego el piso al que llamas. A quien llaman contesta en los cuatro tiempos siguientes. Equivocarse de dirección, llamar a un piso que no existe, perder el turno o contestar cuando no te tocaba: eso es fallo. Quien falla pasa al piso 1, todos los de debajo suben uno, ¡y el piso 1 vuelve a empezar!'],
     play: ['¡A jugar!', '¡Empieza el piso 1! Al ritmo: uno, sube, al… ¿qué piso?'],
-    end: ['¿Quién ha perdido?', 'Quienes hayan fallado: elegid verdad, reto o al azar, ¡y tirad de la palanca!'],
+    end: ['¿Quién ha perdido?', 'Quienes hayan fallado: elegid verdad, reto o al azar, ¡y tirad de la palanca!', "Quienes hayan fallado: girad la manivela de la máquina de cápsulas, abridlas ¡y haced lo que diga!"],
   },
   ruleCards: [
     ['Numeraos', 'En círculo, contad a partir de quien dirige: piso 1, piso 2, piso 3…'],
@@ -68,14 +68,14 @@ export default {
     'El móvil marca un compás de cuatro tiempos. Empieza el piso 1: «¡Uno, sube, al, cuatro!», una palabra por tiempo.',
     'A quien llaman contesta en los cuatro tiempos siguientes, empezando por su piso: «¡Cuatro baja al dos!», «¡Dos sube a la azotea!»… Ojo con la dirección: el piso 4 no puede decir «Cuatro baja al cinco».',
     'Equivocarse de dirección, llamar a un piso que no existe, perder el turno o contestar sin que te llamen: todo eso es fallo.',
-    'Quien falla pasa al piso 1, los que estaban debajo suben uno y el piso 1 vuelve a empezar. Cuando quien dirige decide parar, quienes han perdido giran la tragaperras de verdad o reto.',
+    'Quien falla pasa al piso 1, los que estaban debajo suben uno y el piso 1 vuelve a empezar. Cuando quien dirige decide parar, quienes han perdido reciben un castigo al azar (tragaperras de verdad o reto, o máquina de cápsulas).',
   ],
   rulesLeadHeading: 'Consejos para quien dirige',
   rulesLeadSay: 'Nos numeramos empezando por mí: yo soy el piso 1, tú el piso 2… Hablamos en cuatro tiempos: «¡Uno, sube, al, cuatro!». Tu piso, sube o baja, y el piso al que llamas, y a quien llaman contesta enseguida. ¡Quien falle, al piso 1!',
   rulesLeadSteps: [
     'Empezad con un ritmo lento. Cuando todo el mundo lo pille, pulsad «más rápido» o activad la aceleración automática.',
     'Quién ha fallado lo decide el grupo: quien dirige solo dice «¡Fallo!» y manda a esa persona al piso 1.',
-    'Al final, que tiren de la palanca todos los que han perdido, o solo quien más veces ha fallado.',
+    'Al final, un castigo para todos los que han perdido, o solo para quien más veces ha fallado.',
   ],
   rulesBack: '← Volver al juego',
 };

@@ -112,6 +112,7 @@
  *   Leader.ruleCards(listEl, cards, arts)   說明規則的插圖卡：cards 是 [[標題, 說明]]，arts 是回傳 SVG 內容的函式
  *   Leader.slot(rootEl, { prompts, actions, onPull, onLand, sound })  真心話大冒險拉霸，回傳 { reset() }。onPull 開始轉、onLand 停下來
  *       sound：可選，回傳 true／false 的函式，遊戲的聲音開關關著時拉霸也不出聲
+ *   Leader.penalty(rootEl, { …slot 的選項, forfeits, forfeitSay, onForfeit })  遊戲結束的懲罰：每次 reset() 隨機出拉霸或懲罰扭蛋機
  */
 (function () {
   'use strict';
@@ -432,8 +433,48 @@
     return { reset: reset };
   }
 
+  /*
+   * ---------- 遊戲結束的懲罰（2026-12-25）：隨機出拉霸或懲罰扭蛋機 ----------
+   * 選項跟 slot 一樣，再加：
+   *   forfeits     當頁語言的扭蛋機題庫（build 時跟拉霸題目一起嵌進 slotJson）
+   *   forfeitSay   出扭蛋機時的「照著念」（各遊戲 locale 的 lead 第三格，字串或函式）。沒寫的語言只出拉霸
+   *   onForfeit({ level, special })   掉蛋的時候；看到結果時一樣呼叫 onLand
+   * reset() 要在畫面已經顯示、步驟頭（lead）填好之後呼叫：拉霸要量列高，扭蛋機會換掉照著念。
+   * 只想看其中一種時，網址加 ?penalty=slot 或 ?penalty=forfeits。
+   */
+  function penalty(rootEl, opts) {
+    var boxes = { slot: rootEl.appendChild(make('div')), forfeits: rootEl.appendChild(make('div')) };
+    var tools = {};
+    var recent = [];
+    var canForfeit = Boolean(opts.forfeits && opts.forfeitSay && window.Leader.forfeits);
+    var fixed = new URLSearchParams(location.search).get('penalty');
+
+    function open(kind) {
+      Object.keys(boxes).forEach(function (k) { boxes[k].hidden = k !== kind; });
+      rootEl.setAttribute('data-penalty', kind);
+      if (!tools[kind]) {
+        tools[kind] = kind === 'slot' ? slot(boxes.slot, opts) : window.Leader.forfeits(boxes.forfeits, {
+          data: opts.forfeits, sound: opts.sound, inGame: true, onDraw: opts.onForfeit, onLand: opts.onLand,
+        });
+      }
+      tools[kind].reset();
+      if (kind === 'forfeits' && head) parts.say.textContent = typeof opts.forfeitSay === 'function' ? opts.forfeitSay() : opts.forfeitSay;
+    }
+
+    return {
+      reset: function () {
+        var kind = Math.random() < 0.5 ? 'slot' : 'forfeits';
+        // 最多連續兩次同一種，不然連出好幾次會以為只有一種
+        if (recent[0] === kind && recent[1] === kind) kind = kind === 'slot' ? 'forfeits' : 'slot';
+        recent = [kind, recent[0]];
+        if (fixed === 'slot' || fixed === 'forfeits') kind = fixed;
+        open(canForfeit ? kind : 'slot');
+      },
+    };
+  }
+
   window.Leader = {
-    lead: lead, hideSay: hideSay, ruleCards: ruleCards, slot: slot,
+    lead: lead, hideSay: hideSay, ruleCards: ruleCards, slot: slot, penalty: penalty,
     onAudioReset: onAudioReset, resetAudio: resetAudio, closeAudio: closeAudio,
   };
 })();
