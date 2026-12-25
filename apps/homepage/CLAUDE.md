@@ -27,7 +27,7 @@ Woohop 的網站首頁。純 HTML/CSS/JS、沒有框架，部署在 Vercel（pus
 | `404.html` | 獨立頁（不走 prerender），Woohop 新設計：直接連 `/assets/woohop.css`＋`woohop-art.js`，八語文案內嵌、執行期判斷語言。深淺模式照記住的選擇或裝置（沒有切換鈕） |
 | `design-tokens.css` | 舊的配色檔。monorepo 裡已經沒有人引用（阿瓦隆、404 都改版了），但舊專案可能用絕對網址連它，先留著照樣輸出 |
 
-文案在建置時寫進靜態 HTML（給爬蟲），當頁語言的那一份也嵌進 `window.WOOHOP.t` 給執行期 JS 用，兩邊同一個來源。改了 `assets/` 的檔案要換 `prerender.js` 的 `ASSET_VERSION`，瀏覽器才會抓新版。
+文案在建置時寫進靜態 HTML（給爬蟲），當頁語言的那一份也嵌進 `window.WOOHOP.t` 給執行期 JS 用，兩邊同一個來源。`ASSET_VERSION` 跟著 `assets/` 內容自動變，不用手動改；帶 `?v=` 的 js、css 瀏覽器會記住 7 天，圖片 1 天（`vercel.json` 的 `headers`，2026-12-25）。
 
 本機預覽：`node scripts/prerender.js` 之後用 launch.json 的 `homepage-preview`（伺服器開在 `dist/`）。
 

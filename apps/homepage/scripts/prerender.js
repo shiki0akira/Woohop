@@ -17,6 +17,7 @@
 
 import { readFileSync, writeFileSync, mkdirSync, copyFileSync, existsSync, readdirSync, rmSync, cpSync } from 'node:fs';
 import path from 'node:path';
+import { createHash } from 'node:crypto';
 import { STRINGS, LANGS, DEFAULT_LANG, LANG_NAMES, GAME_LANGS, gameInLang } from '../src/locales.mjs';
 import { navbar, footer, PAGES, local, esc, luckyPath, luckyTitle, giftPath, giftTitle, THEME_HEAD } from '../src/chrome.mjs';
 import { TOOLS, TOOL_KEYS, TOOL_GAMES, toolInLang } from '../src/tools-strings.mjs';
@@ -49,8 +50,13 @@ const SITE = 'https://www.vibeweb100.com';
 const OUT = path.resolve('dist');
 // 不給 Google 收錄、不放進 sitemap 的頁面。帶領指南列表 2026-11-24 起開放（老闆：有兩篇文章、列表改成一排一篇，可以做 SEO 了）
 const NOINDEX = new Set([]);
-// 改了 assets/ 底下的檔案要換這個版本號，瀏覽器才會抓新的（檔名後面的 ?v=）
-const ASSET_VERSION = '2026-12-25j';
+// 跟著 assets/ 的內容自動變（2026-12-25 起瀏覽器會把帶 ?v= 的檔案記住 7 天，手動改版本號忘了改就會卡在舊版）
+const ASSET_VERSION = (() => {
+  const dir = new URL('../assets/', import.meta.url);
+  const h = createHash('sha256');
+  for (const f of readdirSync(dir).filter((n) => /\.(js|css)$/.test(n)).sort()) h.update(f).update(readFileSync(new URL(f, dir), 'utf8').replace(/\r\n/g, '\n'));
+  return h.digest('hex').slice(0, 8);
+})();
 // 分享縮圖改版時加一：LINE、Facebook 認圖片網址快取，檔名不變的話會一直顯示舊圖（2026-10-23 改成置中版 → 2）
 const OG_VERSION = 2;
 
