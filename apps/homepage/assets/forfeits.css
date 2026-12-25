@@ -1,0 +1,62 @@
+/* 懲罰扭蛋機（Leader.forfeits，元件在 forfeits.js）。2026-12-25 */
+.fc { position: relative; overflow: hidden; }
+.fc-view { min-height: var(--fc-h, 500px); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.fc-view[hidden] { display: none; }
+.fc-hint { margin: 0; min-height: 28px; font-size: 18px; font-weight: 800; text-align: center; color: var(--ink); }
+
+/* 機器 */
+.fc-machine { width: 100%; height: calc(var(--fc-h, 500px) - 92px); margin-top: 16px; display: block; overflow: visible; }
+.fc-knob { cursor: grab; touch-action: none; outline: none; }
+.fc-knob:active { cursor: grabbing; }
+.fc-knob:focus-visible .fc-knob-ring { stroke: var(--focus); }
+.fc-arrow { transform-origin: 160px 300px; animation: fc-nudge 1.6s ease-in-out infinite; }
+.is-turned .fc-arrow { display: none; }
+@keyframes fc-nudge { 0%, 100% { transform: rotate(-8deg); } 50% { transform: rotate(16deg); } }
+.fc-shake { animation: fc-shake .5s ease; }
+@keyframes fc-shake { 0%, 100% { transform: none; } 20% { transform: translateX(-5px) rotate(-1deg); } 40% { transform: translateX(5px) rotate(1deg); } 60% { transform: translateX(-4px); } 80% { transform: translateX(3px); } }
+.fc-drop { animation: fc-drop .7s cubic-bezier(.3, .7, .4, 1) both; }
+@keyframes fc-drop { 0% { transform: translateY(-34px) scale(.6); opacity: 0; } 45% { transform: translateY(6px) scale(1); opacity: 1; } 65% { transform: translateY(-9px); } 100% { transform: none; opacity: 1; } }
+
+/* 敲蛋：兩顆並排；三顆時上面兩顆、神祕蛋在下面，蛋才夠大好點 */
+.fc-eggs { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 20px; width: 100%; margin-top: 16px; }
+.fc-egg { flex: 0 1 calc(50% - 10px); max-width: 180px; min-width: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.fc-egg:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; border-radius: var(--r-md); }
+.fc-egg svg { width: 100%; height: 170px; display: block; overflow: visible; }
+.fc-eggs.is-three .fc-egg svg { height: 128px; }
+.fc-egg b { display: block; margin-top: 4px; font-size: 17px; font-weight: 900; }
+.fc-egg small { display: block; font-size: 14px; font-weight: 700; color: var(--text-2); }
+.fc-body { transform-origin: 80px 130px; }
+.fc-egg.hit .fc-body { animation: fc-hit .28s ease; }
+@keyframes fc-hit { 0%, 100% { transform: none; } 30% { transform: rotate(-9deg) scale(1.05, .95); } 65% { transform: rotate(8deg) scale(.97, 1.04); } }
+.fc-top, .fc-bottom { transition: transform .45s cubic-bezier(.2, .8, .3, 1), opacity .45s; transform-origin: 80px 80px; }
+.fc-egg.open { cursor: default; }
+.fc-egg.open .fc-top { transform: translate(-22px, -66px) rotate(-34deg); opacity: 0; }
+.fc-egg.open .fc-bottom { transform: translate(14px, 46px) rotate(18deg); opacity: 0; }
+.fc-inside { opacity: 0; transform: scale(.3); transform-origin: 80px 80px; transition: transform .4s .12s cubic-bezier(.3, 1.7, .5, 1), opacity .15s .12s; }
+.fc-egg.open .fc-inside { opacity: 1; transform: none; }
+
+/* 結果：按鈕固定在最下面 */
+.fc-result { flex: 1; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 8px 0 20px; text-align: center; animation: fc-pop .4s cubic-bezier(.3, 1.5, .5, 1); }
+@keyframes fc-pop { from { transform: scale(.85); opacity: 0; } }
+.fc-tag { display: inline-flex; align-items: center; height: 32px; padding: 0 14px; border-radius: 999px; border: 2px solid var(--tag-edge); background: var(--tag-face); color: var(--tag-text); font-weight: 900; font-size: 15px; }
+.fc-do, .fc-how { line-height: 1.35; font-weight: 900; text-wrap: balance; word-break: auto-phrase; }
+.fc-do { margin: 16px 0 0; font-size: clamp(28px, 8vw, 36px); color: var(--ink); }
+.fc-how { margin: 0; font-size: clamp(25px, 7vw, 31px); color: var(--indigo-text, var(--blue-text)); }
+/* 有逗號的先在逗號換行，不要把「馬拉松」拆成兩行 */
+.fc-do span, .fc-how span { display: inline-block; }
+.fc-plus { margin: 8px 0; font: 700 28px/1 Fredoka, sans-serif; color: var(--text-2); }
+.fc-special { margin: 18px 0 0; padding: 10px 16px; border-radius: var(--r-md); border: 2px solid var(--yellow-edge); background: var(--yellow-face); color: var(--yellow-text); font-size: 18px; font-weight: 900; line-height: 1.5; }
+.fc-actions { width: 100%; display: grid; gap: 12px; }
+.fc-actions .btn { width: 100%; min-width: 0; }
+.fc-actions [hidden] { display: none; }
+
+.fc-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (max-height: 740px) { .fc { --fc-h: 440px; } .fc-egg svg { height: 150px; } .fc-eggs.is-three .fc-egg svg { height: 108px; } }
+@media (prefers-reduced-motion: reduce) { .fc-arrow, .fc-shake, .fc-drop, .fc-result, .fc-egg.hit .fc-body { animation: none; } }
+
+/* 歐語題目比較長，字小一點，卡片高度才不會跳 */
+.fc:is(:lang(en), :lang(de), :lang(fr), :lang(es)) .fc-do { font-size: clamp(24px, 6.4vw, 32px); }
+.fc:is(:lang(en), :lang(de), :lang(fr), :lang(es)) .fc-how { font-size: clamp(21px, 5.6vw, 28px); }
+.fc:lang(ko) { word-break: keep-all; }
+/* 日文頁用日文字型：全站的字型順序是中文在前，「悪」「変」會混到別的字型（全站的還沒處理，這裡只管這一頁） */
+:root:lang(ja) body.tool-page { font-family: "Nunito", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", "Meiryo", system-ui, sans-serif; }

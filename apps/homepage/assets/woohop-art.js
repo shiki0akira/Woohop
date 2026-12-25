@@ -490,6 +490,17 @@
       ${body('<path d="M56 80h52l14 12l-14 12h-52q-4 0-4-4v-16q0-4 4-4z"/>', '#EE7B6A', '<path d="M52 96h72v12h-72z" fill="#d4685a"/>', false)}
       ${[['A', 88, 31], ['B', 55, 62], ['C', 84, 93]].map(([t, x, y]) => `<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="middle" font-size="18" font-weight="900" fill="#22222c" font-family="Fredoka, Nunito, sans-serif">${t}</text>`).join('')}
       ${makeFace('happy', 86, 61, 1.3)}`,
+    // 桌遊助手「懲罰扭蛋機」（2026-12-25）：扭蛋機，玻璃罩裡幾顆蛋、出口掉了一顆黃的
+    toolForfeits: () => {
+      const egg = (x, y, c, a) => `<g transform="translate(${x} ${y}) rotate(${a})"><circle r="9" fill="${c}"/><path d="M-9 0a9 9 0 0 1 18 0z" fill="#fff"/><circle r="9" fill="none" stroke="#22222c" stroke-width="3"/><path d="M-9 0h18" stroke="#22222c" stroke-width="3"/></g>`;
+      return `
+      ${ground}${burst(26, 26, '#FFC628')}${ring(142, 40, '#4FB59A')}${dot(136, 78, '#F3A4FB', 4)}${plus(24, 82, '#7489E6')}
+      ${body('<circle cx="80" cy="42" r="35"/>', '#dfe7ff', '', false)}
+      ${egg(62, 58, '#4FB59A', -20)}${egg(81, 62, '#FFC628', 15)}${egg(99, 57, '#F3A4FB', 30)}${egg(71, 41, '#EE7B6A', 40)}${egg(91, 41, '#7489E6', -30)}
+      ${body('<path d="M52 70h56l5 48h-66z"/>', '#EE7B6A', '<path d="M98 64h22v60h-22z" fill="#d4685a"/>')}
+      ${body('<circle cx="80" cy="86" r="10"/>', '#ffffff', '', false)}<path d="M70 86h20" stroke="#22222c" stroke-width="4" stroke-linecap="round"/>
+      <path d="M70 118v-7a5 5 0 0 1 5-5h10a5 5 0 0 1 5 5v7z" fill="#22222c"/>${egg(120, 109, '#FFC628', -15)}`;
+    },
     // 桌遊助手的小工具（2026-10-22）：拉霸機、節拍器（擺錘正中間、不放表情）、一疊名稱卡
     toolSlot: () => `
       ${ground}${burst(140, 22, '#FFC628')}${ring(22, 32, '#EE7B6A')}${dot(150, 96, '#7489E6', 4)}

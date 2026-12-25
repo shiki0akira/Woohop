@@ -19,12 +19,13 @@ import { readFileSync, writeFileSync, mkdirSync, copyFileSync, existsSync, readd
 import path from 'node:path';
 import { STRINGS, LANGS, DEFAULT_LANG, LANG_NAMES, GAME_LANGS, gameInLang } from '../src/locales.mjs';
 import { navbar, footer, PAGES, local, esc, luckyPath, luckyTitle, giftPath, giftTitle, THEME_HEAD } from '../src/chrome.mjs';
-import { TOOLS, TOOL_KEYS, TOOL_GAMES } from '../src/tools-strings.mjs';
+import { TOOLS, TOOL_KEYS, TOOL_GAMES, toolInLang } from '../src/tools-strings.mjs';
 import { SLOT } from '../src/slot-prompts.mjs';
 import { THEMES, groupsFor } from '../src/name-pools.mjs';
 import { actionsFor, checkActions } from '../src/action-cards.mjs';
 import { wordsFor, checkWords } from '../src/word-bank.mjs';
 import { choicesFor, checkChoices, optionsOf } from '../src/choice-bank.mjs';
+import { FORFEITS, checkForfeits } from '../src/forfeit-bank.mjs';
 
 import { ABOUT, FEEDBACK_TYPES } from '../src/about-strings.mjs';
 import { TERMS } from '../src/terms-strings.mjs';
@@ -38,15 +39,18 @@ import { ARTICLES, articleBySlug, GUIDE_UI } from '../src/guides.mjs';
 checkActions(readFileSync(path.resolve('assets/woohop-art.js'), 'utf8'));
 checkWords();
 checkChoices();
+checkForfeits();
 for (const lang of LANGS) Object.assign(STRINGS[lang], { tools: TOOLS[lang], about: { ...ABOUT[lang], terms: TERMS[lang] } });
 const isTool = (page) => TOOL_KEYS.includes(page);
+// 這一頁有哪些語言（只有小工具可能不滿 8 種，見 TOOL_LANGS）
+const pageLangs = (page) => LANGS.filter((l) => !isTool(page) || toolInLang(page, l));
 
 const SITE = 'https://www.vibeweb100.com';
 const OUT = path.resolve('dist');
 // 不給 Google 收錄、不放進 sitemap 的頁面。帶領指南列表 2026-11-24 起開放（老闆：有兩篇文章、列表改成一排一篇，可以做 SEO 了）
 const NOINDEX = new Set([]);
 // 改了 assets/ 底下的檔案要換這個版本號，瀏覽器才會抓新的（檔名後面的 ?v=）
-const ASSET_VERSION = '2026-12-24e';
+const ASSET_VERSION = '2026-12-25g';
 // 分享縮圖改版時加一：LINE、Facebook 認圖片網址快取，檔名不變的話會一直顯示舊圖（2026-10-23 改成置中版 → 2）
 const OG_VERSION = 2;
 
@@ -61,7 +65,7 @@ const jsonForScript = (data) => JSON.stringify(data).replace(/</g, '\\u003c');
 // opts.path：不在 PAGES 裡的頁面（帶領指南文章）自己給網址；opts.alt(l) 給各語言的網址（沒有這個語言就回 null）
 function head(s, lang, page, title, desc, jsonLd, css = [], opts = {}) {
   const self = opts.path ? SITE + opts.path : url(lang, page);
-  const alt = opts.alt || ((l) => url(l, page));
+  const alt = opts.alt || ((l) => (pageLangs(page).includes(l) ? url(l, page) : null));
   const langs = LANGS.filter((l) => alt(l));
   const alternates = langs.map((l) => `    <link rel="alternate" hreflang="${l}" href="${alt(l)}" />`).join('\n')
     + (alt(DEFAULT_LANG) ? `\n    <link rel="alternate" hreflang="x-default" href="${alt(DEFAULT_LANG)}" />` : '') + '\n';
@@ -709,7 +713,7 @@ const toolCrumbs = (s, lang, page) => `<nav class="crumbs" aria-label="breadcrum
 // 阿瓦隆以外的桌遊助手（狼人殺主持人助手 2026-12-15）：跟阿瓦隆一樣是遊戲頁、排在小工具前面；還沒做的語言不列
 const boardLinks = (s, lang) => ['werewolf'].filter((k) => gameInLang(k, lang))
   .map((k) => `<a class="game tool-card" href="${gameUrl(lang, k)}" data-board="${k}"><h3>${esc(s.games[k][0])}</h3><p>${esc(s.games[k][1])}</p></a>`).join('');
-const toolLinks = (s, lang) => TOOL_KEYS
+const toolLinks = (s, lang) => TOOL_KEYS.filter((k) => toolInLang(k, lang))
   .map((k) => `<a class="game tool-card" href="${local(lang, k)}" data-tool="${k}"><h3>${esc(s.tools.items[k].name)}</h3><p>${esc(s.tools.items[k].short)}</p></a>`)
   .join('');
 
@@ -747,9 +751,17 @@ const toolPage = (key) => (lang) => {
   // 二選一題目：選擇題題庫（src/choice-bank.mjs），整份嵌進去，選項數在頁面上算
   if (key === 'choices') tool.choices = choicesFor(lang);
   if (key === 'names') tool.names = { themes: THEMES, groups: Object.fromEntries(THEMES.map((th) => [th, groupsFor(th, lang)])) };
+  if (key === 'forfeits') tool.forfeits = FORFEITS[lang];
+  // 題目範例（文案有 examplesHeading 的語言才有）：[標籤, 題目] 一組一個小標＋條列
+  const groups = !it.examplesHeading ? null
+    : tool.forfeits ? [...Object.entries(tool.forfeits.acts).map(([l, list]) => [tool.forfeits.ui.levels[l], list.slice(0, 6)]), [it.howsLabel, tool.forfeits.hows.slice(0, 10)]]
+    : tool.slot ? [[s.slotAsk, tool.slot.prompts.slice(0, 20)], [s.slotDo, tool.slot.actions.slice(0, 12)]]
+    : null;
   const games = TOOL_GAMES[key].filter((k) => gameInLang(k, lang));
-  return `${head(s, lang, key, it.seoTitle, it.seoDesc, jsonLd(s, lang, key, it.seoTitle, it.seoDesc), ['game.css'])}
-  <body class="tool-page" data-tool="${key}">${navbar(s, lang, 'tools', (l) => local(l, key))}
+  const own = key === 'forfeits' ? key : null; // 自己一份元件檔的工具：assets/{key}.js、.css
+  const langHref = (l) => local(l, toolInLang(key, l) ? key : 'tools'); // 沒有這個語言就帶去桌遊助手總覽
+  return `${head(s, lang, key, it.seoTitle, it.seoDesc, jsonLd(s, lang, key, it.seoTitle, it.seoDesc), ['game.css', ...(own ? [`${own}.css`] : [])])}
+  <body class="tool-page" data-tool="${key}">${navbar(s, lang, 'tools', langHref)}
       <main id="main">
         <div class="page-head">
           ${toolCrumbs(s, lang, key)}
@@ -779,17 +791,24 @@ ${it.examplesHeading && tool.choices ? `        <section class="tool-how tool-ex
             ${(() => { const cjk = lang.startsWith('zh') || lang === 'ja'; return tool.words.map(([, cat, list]) => `<p><strong>${esc(cat)}</strong>${cjk ? '：' : ': '}${list.slice(0, 8).map(esc).join(cjk ? '、' : ', ')}</p>`).join(''); })()}
           </div>
         </section>
-` : ''}        <section class="tool-used">
+` : ''}${groups ? `        <section class="tool-how tool-examples">
+          <div class="panel prose">
+            <h2>${esc(it.examplesHeading)}</h2>
+            <p>${esc(it.examplesNote)}</p>
+            ${groups.map(([h, list]) => `<h3>${esc(h)}</h3><ul class="tool-list">${list.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`).join('')}
+${it.more && toolInLang(it.more[1], lang) ? `            <p><a class="link" href="${local(lang, it.more[1])}">${esc(it.more[0])}</a></p>\n` : ''}          </div>
+        </section>
+` : ''}${games.length ? `        <section class="tool-used">
           <div class="section-head"><div><h2>${esc(T.usedIn)}</h2></div></div>
           <div class="game-grid" data-games="${games.join(',')}">${staticGames(s, lang, games)}</div>
         </section>
-${it.faq ? `        <section class="tool-how" id="faq">
+` : ''}${it.faq ? `        <section class="tool-how" id="faq">
           <div class="section-head"><div><h2>${esc(it.faqHeading)}</h2></div></div>
           <div class="faq">${faqHtml(faqItems(it.faq))}</div>
         </section>
 ` : ''}      </main>
-${footer(s, lang, key, (l) => local(l, key))}
-${scripts(s, lang, key, ['game.js', 'tools.js'], { navPage: 'tools', tool })}
+${footer(s, lang, key, langHref)}
+${scripts(s, lang, key, ['game.js', ...(own ? [`${own}.js`] : []), 'tools.js'], { navPage: 'tools', tool })}
   </body>
 </html>
 `;
@@ -819,7 +838,7 @@ function aboutPage(lang) {
   const s = STRINGS[lang];
   const A = s.about, F = A.form;
   // 「跟哪個遊戲有關」：這個語言玩得到的遊戲＋小工具（幸福模擬器不是遊戲，2026-10-23 使用者要求拿掉）
-  const games = [...gameKeysFor(lang).map((k) => [k, s.games[k][0]]), ...TOOL_KEYS.map((k) => [k, s.tools.items[k].name])];
+  const games = [...gameKeysFor(lang).map((k) => [k, s.games[k][0]]), ...TOOL_KEYS.filter((k) => toolInLang(k, lang)).map((k) => [k, s.tools.items[k].name])];
   const privacyLink = `<a class="link" href="${local(lang, 'privacy')}">${esc(A.privacy.h1)}</a>`;
   return `${head(s, lang, 'about', A.seoTitle, A.seoDesc, jsonLd(s, lang, 'about', A.seoTitle, A.seoDesc), ['game.css'])}
   <body class="about-page">${navbar(s, lang, 'about')}
@@ -911,9 +930,10 @@ ${scripts(s, lang, page, ['about.js'])}
 function buildSitemap() {
   const entries = [];
   for (const page of Object.keys(PAGES).filter((p) => !NOINDEX.has(p))) {
-    const alternates = LANGS.map((l) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${url(l, page)}"/>`).join('\n');
+    const langs = pageLangs(page);
+    const alternates = langs.map((l) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${url(l, page)}"/>`).join('\n');
     const xDefault = `    <xhtml:link rel="alternate" hreflang="x-default" href="${url(DEFAULT_LANG, page)}"/>`;
-    for (const l of LANGS) entries.push(`  <url>\n    <loc>${url(l, page)}</loc>\n${alternates}\n${xDefault}\n  </url>`);
+    for (const l of langs) entries.push(`  <url>\n    <loc>${url(l, page)}</loc>\n${alternates}\n${xDefault}\n  </url>`);
   }
   // 抽獎遊戲專頁
   for (const [data, to] of [[LUCKY, luckyPath], [GIFT, giftPath]]) {
@@ -1145,7 +1165,7 @@ const render = {
 };
 let count = 0;
 for (const lang of LANGS) {
-  for (const page of Object.keys(PAGES)) {
+  for (const page of Object.keys(PAGES).filter((p) => pageLangs(p).includes(lang))) {
     const html = render[page](lang);
     if (/\{\{|undefined|\[object Object\]/.test(html.replace(/<script>window\.WOOHOP[\s\S]*?<\/script>/, ''))) {
       throw new Error(`[${lang}/${page}] 產出的 HTML 有沒填到的值（undefined 或 [object Object]）`);

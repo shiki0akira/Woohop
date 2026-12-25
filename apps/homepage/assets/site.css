@@ -411,6 +411,9 @@
 @media (max-width: 400px) { .choice-n button { min-width: 0; padding: 0 8px; font-size: 13px; } }
 @media (max-width: 340px) { .choice-n button { padding: 0 4px; font-size: 12px; } }
 .tool-panel .prose ol { margin: 0; }
+/* 題目範例的條列（扭蛋機、真心話大冒險）：電腦兩欄 */
+.prose .tool-list { margin: 8px 0 22px; gap: 2px 32px; }
+@media (min-width: 600px) { .prose .tool-list { grid-template-columns: 1fr 1fr; } }
 /*
  * 計時器（2026-11-13）：數字一位一個底塊（跟秒數挑戰 apps/warmup/games/seconds 的 .clock-digit 同一款，
  * 改樣子兩邊一起看）。碼錶 6 位（mm:ss.cc）、倒數 4 位（mm:ss），格子寬度跟著畫面縮

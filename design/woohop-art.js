@@ -490,6 +490,17 @@
       ${body('<path d="M56 80h52l14 12l-14 12h-52q-4 0-4-4v-16q0-4 4-4z"/>', '#EE7B6A', '<path d="M52 96h72v12h-72z" fill="#d4685a"/>', false)}
       ${[['A', 88, 31], ['B', 55, 62], ['C', 84, 93]].map(([t, x, y]) => `<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="middle" font-size="18" font-weight="900" fill="#22222c" font-family="Fredoka, Nunito, sans-serif">${t}</text>`).join('')}
       ${makeFace('happy', 86, 61, 1.3)}`,
+    // 桌遊助手「懲罰扭蛋機」（2026-12-25）：扭蛋機，玻璃罩裡幾顆蛋、出口掉了一顆黃的
+    toolForfeits: () => {
+      const egg = (x, y, c, a) => `<g transform="translate(${x} ${y}) rotate(${a})"><circle r="9" fill="${c}"/><path d="M-9 0a9 9 0 0 1 18 0z" fill="#fff"/><circle r="9" fill="none" stroke="#22222c" stroke-width="3"/><path d="M-9 0h18" stroke="#22222c" stroke-width="3"/></g>`;
+      return `
+      ${ground}${burst(26, 26, '#FFC628')}${ring(142, 40, '#4FB59A')}${dot(136, 78, '#F3A4FB', 4)}${plus(24, 82, '#7489E6')}
+      ${body('<circle cx="80" cy="42" r="35"/>', '#dfe7ff', '', false)}
+      ${egg(62, 58, '#4FB59A', -20)}${egg(81, 62, '#FFC628', 15)}${egg(99, 57, '#F3A4FB', 30)}${egg(71, 41, '#EE7B6A', 40)}${egg(91, 41, '#7489E6', -30)}
+      ${body('<path d="M52 70h56l5 48h-66z"/>', '#EE7B6A', '<path d="M98 64h22v60h-22z" fill="#d4685a"/>')}
+      ${body('<circle cx="80" cy="86" r="10"/>', '#ffffff', '', false)}<path d="M70 86h20" stroke="#22222c" stroke-width="4" stroke-linecap="round"/>
+      <path d="M70 118v-7a5 5 0 0 1 5-5h10a5 5 0 0 1 5 5v7z" fill="#22222c"/>${egg(120, 109, '#FFC628', -15)}`;
+    },
     // 桌遊助手的小工具（2026-10-22）：拉霸機、節拍器（擺錘正中間、不放表情）、一疊名稱卡
     toolSlot: () => `
       ${ground}${burst(140, 22, '#FFC628')}${ring(22, 32, '#EE7B6A')}${dot(150, 96, '#7489E6', 4)}
@@ -903,6 +914,18 @@
     },
     // 尾牙遊戲推薦：中間大螢幕上一張賓果卡（連成一條線），左邊開球的搖獎機、右邊一座獎盃，前面兩個人舉手歡呼（2026-12-14）
     // 尾牙賓果怎麼帶：左邊主持人拿麥克風喊號碼，中間一張快連線的賓果卡，右邊照大小排好的三個獎品
+    // 摸彩怎麼玩（2026-12-24）：中間摸彩箱張嘴笑，左右兩個人拿手機，券沿著弧線飛進箱子
+    'raffle-how-to-play': function () {
+      var ticket = function (x, y, r, fill, shade) {
+        return '<g transform="translate(' + x + ' ' + y + ') rotate(' + r + ')">' + body('<path d="M-19-10h38v6a4 4 0 0 0 0 8v6h-38v-6a4 4 0 0 0 0-8z"/>', fill, '<path d="M9-12h12v26H9z" fill="' + shade + '"/>', false) + '<circle cx="-4" cy="0" r="4" fill="#fff"/></g>';
+      };
+      var phone = function (x, r) { return '<g transform="translate(' + x + ' 72) rotate(' + r + ')">' + body('<rect x="-13" y="-22" width="26" height="44" rx="6"/>', '#3D54B6', '', false) + '<rect x="-8" y="-15" width="16" height="27" rx="2" fill="#fff"/></g>'; };
+      var box = body('<rect x="172" y="62" width="96" height="56" rx="9"/>', '#EE7B6A', '<path d="M250 54h26v72h-26z" fill="#d4685a"/>') + body('<rect x="164" y="48" width="112" height="20" rx="8"/>', '#EE7B6A', '<path d="M256 42h28v30h-28z" fill="#d4685a"/>') +
+        '<rect x="194" y="54" width="52" height="8" rx="4" fill="#22222c"/>' + face('grin', 220, 90, 2);
+      return line('M14 118h412') + person(66, 76, 18, '#4FB59A', 'happy', '') + phone(114, 12) + person(376, 76, 18, '#F3A4FB', 'grin', '') + phone(326, -12) + box +
+        ticket(148, 34, -28, '#aebcf3', '#8799E9') + ticket(196, 18, -12, '#FFC628', '#f0b010') + ticket(246, 18, 14, '#a8dccb', '#7cc4ad') + ticket(294, 34, 28, '#fbb3a8', '#ef9a8d') +
+        W.burst(28, 24, '#FFC628') + W.plus(412, 26, '#EE7B6A') + W.ring(104, 22, '#F3A4FB') + W.dot(340, 18, '#7489E6', 4);
+    },
     'yearend-bingo-how-to-host': function () {
       var cells = '';
       for (var r = 0; r < 4; r++) for (var c = 0; c < 4; c++) {
