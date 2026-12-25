@@ -5,7 +5,7 @@
   "description": "Woohop 禮物爭奪戰：每人一張功能牌，輪流上台抽禮物，出牌指定、交換、搶走別人的禮物（Cloudflare Workers + Durable Objects）",
   "type": "module",
   "scripts": {
-    "build": "node scripts/build.js",
+    "build": "node scripts/build.js && node ../../scripts/cf-assets.mjs",
     "test": "node --test test/*.test.js",
     "dev": "npm run build && wrangler dev",
     "dev:lan": "npm run build && wrangler dev --ip 0.0.0.0",

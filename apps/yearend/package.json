@@ -5,7 +5,7 @@
   "description": "Woohop 尾牙賓果：大螢幕開球、大家用手機拿賓果卡蓋章，特殊球和小遊戲搶格子，越快連線獎越大（Cloudflare Workers + Durable Objects）",
   "type": "module",
   "scripts": {
-    "build": "node scripts/build.js",
+    "build": "node scripts/build.js && node ../../scripts/cf-assets.mjs",
     "test": "node --test test/*.test.js",
     "dev": "node scripts/build.js --dev && wrangler dev --var TRY:1",
     "dev:lan": "node scripts/build.js --dev && wrangler dev --var TRY:1 --ip 0.0.0.0",

@@ -5,7 +5,7 @@
   "description": "Woohop 摸彩券作戰：大螢幕＋每人一支手機的小遊戲，分數換摸彩券、最後抽獎（Cloudflare Workers + Durable Objects）",
   "type": "module",
   "scripts": {
-    "build": "node scripts/build.js",
+    "build": "node scripts/build.js && node ../../scripts/cf-assets.mjs",
     "test": "node --test test/*.test.js",
     "dev": "npm run build -- --dev && wrangler dev",
     "dev:lan": "npm run build -- --dev && wrangler dev --ip 0.0.0.0",

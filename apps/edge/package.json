@@ -1,0 +1,14 @@
+{
+  "name": "woohop-edge",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "wrangler dev --port 8799",
+    "deploy": "npm run build && wrangler deploy",
+    "compare": "node scripts/compare.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

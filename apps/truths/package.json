@@ -5,7 +5,7 @@
   "description": "Woohop 兩真一假：大家同時在自己手機上寫三件事（兩真一假），再一個一個猜哪句是假的（Cloudflare Workers + Durable Objects）",
   "type": "module",
   "scripts": {
-    "build": "node scripts/build.js",
+    "build": "node scripts/build.js && node ../../scripts/cf-assets.mjs",
     "test": "node --test test/*.test.js",
     "dev": "npm run build && wrangler dev",
     "dev:lan": "npm run build && wrangler dev --ip 0.0.0.0",

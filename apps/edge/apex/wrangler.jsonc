@@ -1,0 +1,7 @@
+{
+  "name": "woohop-apex",
+  "main": "worker.js",
+  "compatibility_date": "2025-11-01",
+  "workers_dev": true,
+  "routes": [{ "pattern": "vibeweb100.com/*", "zone_name": "vibeweb100.com" }]
+}

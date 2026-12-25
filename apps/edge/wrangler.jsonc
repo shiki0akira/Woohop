@@ -1,0 +1,30 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "woohop-edge",
+  "main": "src/worker.js",
+  "compatibility_date": "2025-11-01",
+  /*
+   * 首頁＋阿瓦隆。沒有 run_worker_first：靜態檔案直接送出、不算 Worker 次數。
+   * 遊戲各自有更精確的 routes，不會進到這裡；切換與退回的步驟見 README.md。
+   */
+  "workers_dev": true,
+  "routes": [{ "pattern": "www.vibeweb100.com/*", "zone_name": "vibeweb100.com" }],
+  "assets": { "directory": "./dist", "binding": "ASSETS", "html_handling": "auto-trailing-slash", "not_found_handling": "none" },
+  "services": [
+    { "binding": "WOOHOP_FEEDBACK", "service": "woohop-feedback" },
+    { "binding": "WOOHOP_SNEAKY_ARTIST", "service": "woohop-sneaky-artist" },
+    { "binding": "WOOHOP_TRUTHS", "service": "woohop-truths" },
+    { "binding": "WOOHOP_GIFT", "service": "woohop-gift" },
+    { "binding": "WOOHOP_GIFT_STEAL", "service": "woohop-gift-steal" },
+    { "binding": "WOOHOP_ZHUYIN", "service": "woohop-zhuyin" },
+    { "binding": "WOOHOP_YEAREND", "service": "woohop-yearend" },
+    { "binding": "WOOHOP_RAFFLE", "service": "woohop-raffle" },
+    { "binding": "WOOHOP_LINEUP", "service": "woohop-lineup" },
+    { "binding": "WEB100_02_BUZZER_GAME", "service": "web100-02-buzzer-game" },
+    { "binding": "WEB100_03_PREFERENCE_MATCH", "service": "web100-03-preference-match" },
+    { "binding": "WEB100_04_HAPPY_BINGO", "service": "web100-04-happy-bingo" },
+    { "binding": "WOOHOP_WARMUP", "service": "woohop-warmup" },
+    { "binding": "HAPPINESS_SIMULATOR", "service": "happiness-simulator" }
+  ],
+  "observability": { "enabled": true, "head_sampling_rate": 0.1 }
+}

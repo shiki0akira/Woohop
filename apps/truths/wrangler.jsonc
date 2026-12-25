@@ -5,6 +5,13 @@
   "compatibility_date": "2025-11-01",
 
   // 跟搶答、偷渡畫家同一個做法：靜態頁跟 API 走同一個 Worker，`dist` 是 scripts/build.js 產生的，不進版控
+  // 正式網域直接送到這個 Worker，不經過首頁。有 routes 時 workers_dev 會預設關掉，
+  // 但房間 API 與 WebSocket 走 workers.dev，一定要留 true
+  "workers_dev": true,
+  "routes": [
+    { "pattern": "www.vibeweb100.com/truths", "zone_name": "vibeweb100.com" },
+    { "pattern": "www.vibeweb100.com/truths/*", "zone_name": "vibeweb100.com" }
+  ],
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",

@@ -5,7 +5,7 @@
   "description": "Woohop 交換禮物拍賣會：大家掃 QR code 加入房間，用自己的手機匿名出價，倒數 10 秒自動成交，同價就對決（Cloudflare Workers + Durable Objects）",
   "type": "module",
   "scripts": {
-    "build": "node scripts/build.js",
+    "build": "node scripts/build.js && node ../../scripts/cf-assets.mjs",
     "test": "node --test test/*.test.js",
     "dev": "npm run build && wrangler dev",
     "dev:lan": "npm run build && wrangler dev --ip 0.0.0.0",

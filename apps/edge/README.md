@@ -1,0 +1,16 @@
+# apps/edge：首頁＋阿瓦隆的 Cloudflare 版
+
+2026-12-25 因為 Vercel 免費額度（每月 100 萬次請求）快用完而做。`www.vibeweb100.com` 切過來之後，全站都由 Cloudflare 送出，靜態檔案免費、不限量。
+
+- `npm run deploy`：重建首頁與阿瓦隆、組成 `dist/`、部署。**切換後改首頁或阿瓦隆，push 不會自動上線，要跑這個。**
+- 轉址與代理規則的唯一來源仍是 `apps/homepage/vercel.json`，建置時轉成 `_redirects` 與 `src/rules.gen.json`。
+- 遊戲在各自的 `wrangler.jsonc` 有 `routes`，比這裡的 `/*` 精確，直接送到遊戲的 Worker。**加新的房間型遊戲、暖場遊戲都要加 routes，而且要留 `"workers_dev": true`**（房間 API 走 workers.dev）。
+- `apex/`：不帶 www 的網址轉到 www。
+- `npm run compare`：測試網址跟正式網站逐一比對（切換前用）。
+
+## 切換
+1. 部署 12 個遊戲 Worker（房間會斷線重連，挑離峰）、`apps/edge`、`apps/edge/apex`。
+2. Cloudflare → vibeweb100.com → DNS：`www` 和 `vibeweb100.com` 兩筆從「僅 DNS」（灰雲）改成「已代理」（橘雲）。MX、TXT 不動。
+
+## 退回
+把那兩筆改回「僅 DNS」，幾分鐘內就回到 Vercel。Vercel 專案先不要刪。

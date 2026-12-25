@@ -8,12 +8,53 @@
    * 這些遊戲都沒有房間、沒有後端，手機只在主持人手上。
    * `dist` 是 scripts/build.js 產生的（dist/bomb/、dist/bamboo/⋯），不進版控。
    */
+  // 正式網域直接送到這個 Worker，不經過首頁。有 routes 時 workers_dev 會預設關掉，
+  // 但房間 API 與 WebSocket 走 workers.dev，一定要留 true
+  "workers_dev": true,
+  "routes": [
+    { "pattern": "www.vibeweb100.com/bamboo", "zone_name": "vibeweb100.com" },
+    { "pattern": "www.vibeweb100.com/bamboo/*", "zone_name": "vibeweb100.com" },
+    { "pattern": "www.vibeweb100.com/bomb", "zone_name": "vibeweb100.com" },
+    { "pattern": "www.vibeweb100.com/bomb/*", "zone_name": "vibeweb100.com" },
+    { "pattern": "www.vibeweb100.com/charades", "zone_name": "vibeweb100.com" },
+    { "pattern": "www.vibeweb100.com/charades/*", "zone_name": "vibeweb100.com" },
+    { "pattern": "www.vibeweb100.com/charades-relay", "zone_name": "vibeweb100.com" },
+    { "pattern": "www.vibeweb100.com/charades-relay/*", "zone_name": "vibeweb100.com" },
+    { "pattern": "www.vibeweb100.com/cup", "zone_name": "vibeweb100.com" },
+    { "pattern": "www.vibeweb100.com/cup/*", "zone_name": "vibeweb100.com" },
+    { "pattern": "www.vibeweb100.com/drawing-relay", "zone_name": "vibeweb100.com" },
+    { "pattern": "www.vibeweb100.com/drawing-relay/*", "zone_name": "vibeweb100.com" },
+    { "pattern": "www.vibeweb100.com/in-sync", "zone_name": "vibeweb100.com" },
+    { "pattern": "www.vibeweb100.com/in-sync/*", "zone_name": "vibeweb100.com" },
+    { "pattern": "www.vibeweb100.com/majority", "zone_name": "vibeweb100.com" },
+    { "pattern": "www.vibeweb100.com/majority/*", "zone_name": "vibeweb100.com" },
+    { "pattern": "www.vibeweb100.com/never", "zone_name": "vibeweb100.com" },
+    { "pattern": "www.vibeweb100.com/never/*", "zone_name": "vibeweb100.com" },
+    { "pattern": "www.vibeweb100.com/orchard", "zone_name": "vibeweb100.com" },
+    { "pattern": "www.vibeweb100.com/orchard/*", "zone_name": "vibeweb100.com" },
+    { "pattern": "www.vibeweb100.com/password", "zone_name": "vibeweb100.com" },
+    { "pattern": "www.vibeweb100.com/password/*", "zone_name": "vibeweb100.com" },
+    { "pattern": "www.vibeweb100.com/reverse", "zone_name": "vibeweb100.com" },
+    { "pattern": "www.vibeweb100.com/reverse/*", "zone_name": "vibeweb100.com" },
+    { "pattern": "www.vibeweb100.com/roulette", "zone_name": "vibeweb100.com" },
+    { "pattern": "www.vibeweb100.com/roulette/*", "zone_name": "vibeweb100.com" },
+    { "pattern": "www.vibeweb100.com/seconds", "zone_name": "vibeweb100.com" },
+    { "pattern": "www.vibeweb100.com/seconds/*", "zone_name": "vibeweb100.com" },
+    { "pattern": "www.vibeweb100.com/stairs", "zone_name": "vibeweb100.com" },
+    { "pattern": "www.vibeweb100.com/stairs/*", "zone_name": "vibeweb100.com" },
+    { "pattern": "www.vibeweb100.com/statue", "zone_name": "vibeweb100.com" },
+    { "pattern": "www.vibeweb100.com/statue/*", "zone_name": "vibeweb100.com" },
+    { "pattern": "www.vibeweb100.com/undercover", "zone_name": "vibeweb100.com" },
+    { "pattern": "www.vibeweb100.com/undercover/*", "zone_name": "vibeweb100.com" },
+    { "pattern": "www.vibeweb100.com/werewolf", "zone_name": "vibeweb100.com" },
+    { "pattern": "www.vibeweb100.com/werewolf/*", "zone_name": "vibeweb100.com" }
+  ],
   "assets": {
     "directory": "./dist",
     // /bamboo/ → dist/bamboo/index.html（語言轉址頁）、/bamboo/zh-TW/ → dist/bamboo/zh-TW/index.html
     "html_handling": "auto-trailing-slash",
     // 找不到回真 404，不回 index.html（ARCHITECTURE.md 3.1：整個網域只有首頁那張 404）
-    "not_found_handling": "none"
+    "not_found_handling": "404-page"
   },
 
   "observability": { "enabled": true }
