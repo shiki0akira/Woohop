@@ -2,9 +2,9 @@ export default {
   htmlLang: 'fr',
   ogLocale: 'fr_FR',
 
-  seoTitle: 'Imite le son : le jeu d’imitation de bruits avec un score',
+  seoTitle: 'Imite le son – jeu d’imitation de bruits gratuit, avec score',
   seoDesc:
-    'Écoute un son, imite-le avec la bouche et le téléphone te note sur 100 : chat, chèvre, sirène, cri délirant… Tout le monde imite le même son, puis on réécoute ensemble. Vous pouvez aussi enregistrer vos propres bruits. Un seul téléphone, 1 à 8 joueurs, sans téléchargement ni inscription.',
+    'Imite un chat, une chèvre ou une sirène avec la bouche et obtiens un score sur 100. Jeu d’imitation de sons gratuit, en ligne, dans le navigateur : sans application ni inscription. En solo, ou de 2 à 8 avec un seul téléphone.',
   rulesSeoTitle: 'Imite le son : règles du jeu et calcul du score',
   rulesSeoDesc: 'Les règles du jeu d’imitation de bruits : nombre de joueurs, enregistrement, calcul du score, conseils pour marquer plus de points et un petit texte à lire à voix haute.',
 
@@ -155,6 +155,29 @@ export default {
     catfight: 'Bagarre de chats', hiss: 'Chat qui crache', boing: 'Boing !',
     fail: 'Trombone triste', drama: 'Tin tin tiiin !', crow: 'Corbeau', chicken: 'Poulet en plastique', villain: 'Rire de méchant', babu: 'Klaxon de clown',
   },
+
+  // 給搜尋的人看的介紹：放在開場的開始鍵下面、玩法頁（2026-12-28 照 GSC 的搜尋字寫）
+  aboutHeading: '« Imite le son », c’est quoi ?',
+  aboutText: [
+    'Tu écoutes un son, tu l’imites avec la bouche, et le téléphone compare la hauteur, le rythme, le timbre et la durée pour te donner un score de 0 à 100. Les deux sons sont dessinés l’un sur l’autre : tu vois tout de suite où tu as décroché.',
+    'Le jeu s’ouvre dans le navigateur, sans application ni inscription. Seul, tu tentes de battre ton record ; de 2 à 8, on se passe un téléphone en soirée, en famille, en colo ou pour briser la glace.',
+  ],
+  soundsHeading: 'Les sons à imiter',
+  soundsText: 'Il y a {n} sons, tirés au hasard :',
+  groupAnimals: 'Cris d’animaux',
+  groupThings: 'Véhicules et machines',
+  groupFunny: 'Bruits rigolos',
+  faqHeading: 'Questions fréquentes',
+  faq: [
+    ['C’est gratuit ? Il faut une application ?', 'C’est gratuit, sans téléchargement ni compte. Ouvre le jeu dans le navigateur d’un téléphone, d’une tablette ou d’un ordinateur avec micro, puis autorise le micro.'],
+    ['Peut-on jouer seul ?', 'Oui. Choisis 1 joueur : ton score s’affiche juste après l’enregistrement. Recommence autant que tu veux pour faire mieux, ou envoie ton imitation à un ami pour le défier.'],
+    ['Mes enregistrements sont-ils envoyés en ligne ?', 'Non. L’enregistrement et le calcul du score se font sur ton téléphone. Rien n’en sort, sauf si tu choisis de partager.'],
+    ['Comment avoir un meilleur score ?', 'Repère d’abord quand le son monte ou descend, puis les pauses, et enfin la durée. Peu importe si ta voix est grave ou aiguë : seul le mouvement compte.'],
+    ['Peut-on utiliser nos propres sons ?', 'Oui. De 2 à 6, choisissez « Les joueurs » : chacun enregistre un son que les autres imitent.'],
+  ],
+  ideasHeading: 'Idées de bruits à imiter',
+  ideasText: 'Vous proposez vos propres sons et vous séchez ? Essayez ceux-ci :',
+  otherGameLink: 'Essaie aussi le Défi à l’envers : imiter une voix passée à l’envers →',
 
   rulesTitle: 'Comment jouer à « Imite le son »',
   rulesIntro: 'Un jeu d’imitation de bruits avec un seul téléphone : tout le monde entend le même son et l’imite avec la bouche. Le téléphone note le rythme, la hauteur, le timbre et la durée.',

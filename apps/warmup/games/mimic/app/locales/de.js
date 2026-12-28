@@ -2,9 +2,9 @@ export default {
   htmlLang: 'de',
   ogLocale: 'de_DE',
 
-  seoTitle: 'Geräusche nachmachen – das Spiel mit Punkten vom Handy',
+  seoTitle: 'Geräusche nachmachen – kostenloses Online-Spiel mit Punkten',
   seoDesc:
-    'Geräusch anhören, mit dem Mund nachmachen und Punkte bekommen: Katze, Ziege, Sirene oder verrückter Schrei. Alle machen dasselbe Geräusch nach, dann hört ihr alles zusammen an. Oder nehmt eigene Geräusche auf. Ein Handy, 1–8 Personen, ohne Download und Anmeldung.',
+    'Katze, Ziege oder Sirene mit dem Mund nachmachen, und das Handy gibt Punkte von 0 bis 100. Kostenloses Partyspiel direkt im Browser, ohne App und Anmeldung. Allein auf Rekordjagd oder mit 2–8 Personen an einem Handy.',
   rulesSeoTitle: 'Geräusche nachmachen: Spielregeln und Punkte',
   rulesSeoDesc: 'So geht das Geräusche-Nachmach-Spiel: Personenzahl, Aufnahme, wie die Punkte entstehen, Tipps für mehr Punkte und ein kurzer Text zum Vorlesen.',
 
@@ -155,6 +155,29 @@ export default {
     catfight: 'Katzenstreit', hiss: 'Fauchende Katze', boing: 'Boing!',
     fail: 'Traurige Posaune', drama: 'Dun dun duuun!', crow: 'Krähe', chicken: 'Gummihuhn', villain: 'Böses Lachen', babu: 'Clownshupe',
   },
+
+  // 給搜尋的人看的介紹：放在開場的開始鍵下面、玩法頁（2026-12-28 照 GSC 的搜尋字寫）
+  aboutHeading: 'Was ist „Geräusche nachmachen“?',
+  aboutText: [
+    'Du hörst ein Geräusch, machst es mit dem Mund nach, und das Handy vergleicht Tonhöhe, Rhythmus, Klang und Länge. Dafür gibt es 0 bis 100 Punkte. Original und Nachahmung liegen als Linien übereinander, so siehst du genau, wo du danebenlagst.',
+    'Das Spiel läuft im Browser, ohne App und ohne Anmeldung. Allein jagst du deinen Rekord, zu zweit bis zu acht gebt ihr ein Handy herum: auf der Party, beim Spieleabend, im Zeltlager oder als Auflockerung in der Gruppe.',
+  ],
+  soundsHeading: 'Diese Geräusche könnt ihr nachmachen',
+  soundsText: '{n} Geräusche stehen zur Auswahl, gezogen wird zufällig:',
+  groupAnimals: 'Tiergeräusche',
+  groupThings: 'Fahrzeuge und Geräte',
+  groupFunny: 'Lustige Geräusche',
+  faqHeading: 'Häufige Fragen',
+  faq: [
+    ['Kostet das etwas? Brauche ich eine App?', 'Nein, das Spiel ist kostenlos und braucht weder Download noch Konto. Einfach auf Handy, Tablet oder Computer mit Mikrofon im Browser öffnen und den Zugriff auf das Mikrofon erlauben.'],
+    ['Kann ich allein spielen?', 'Ja. Stell die Personenzahl auf 1, dann siehst du deine Punkte sofort nach der Aufnahme. Versuch es, so oft du willst, oder fordere Freunde mit deiner Aufnahme heraus.'],
+    ['Werden meine Aufnahmen hochgeladen?', 'Nein. Aufnahme und Bewertung laufen nur auf deinem Handy. Weitergegeben wird nur, was du selbst teilst.'],
+    ['Wie bekomme ich mehr Punkte?', 'Achte zuerst darauf, wo das Geräusch höher oder tiefer wird, dann auf die Pausen und zum Schluss auf die Länge. Wie hoch deine Stimme ist, spielt keine Rolle.'],
+    ['Können wir eigene Geräusche nehmen?', 'Ja. Mit 2–6 Personen wählt ihr „Ihr selbst“: Jede Person nimmt ein Geräusch auf, das die anderen nachmachen.'],
+  ],
+  ideasHeading: 'Ideen: Welche Geräusche kann man nachmachen?',
+  ideasText: 'Für eigene Aufnahmen, wenn euch nichts einfällt:',
+  otherGameLink: 'Auch lustig: die Rückwärts-Challenge mit rückwärts abgespielter Stimme →',
 
   rulesTitle: 'So geht „Geräusche nachmachen“',
   rulesIntro: 'Ein Partyspiel mit einem Handy: Alle hören dasselbe Geräusch und machen es mit dem Mund nach. Das Handy bewertet Rhythmus, Tonhöhe, Klang und Länge.',

@@ -16,6 +16,7 @@ export default {
   navRules: 'Regeln',
   gameBack: 'Zurück',
   rulesLinkText: 'Alle Regeln →',
+  mimicLinkText: 'Lieber ohne Rückwärts, dafür mit Punkten? „Geräusche nachmachen“ spielen →',
 
   heroTitle: 'Rückwärts-Challenge: rückwärts abspielen, nachsprechen, wieder umdrehen',
   heroDesc: 'Nimm einen Satz auf, und das Handy spielt ihn rückwärts ab – klingt wie eine Alien-Sprache. Sprich das Kauderwelsch nach, dreh es wieder um und finde heraus, wer den Satz zuerst errät!',

@@ -2,9 +2,9 @@ export default {
   htmlLang: 'en',
   ogLocale: 'en_US',
 
-  seoTitle: 'Sound Mimic Challenge – Copy the Sound, Get a Score',
+  seoTitle: 'Sound Mimic Challenge – Free Voice Imitation Game With Scores',
   seoDesc:
-    'Hear a sound, copy it with your mouth and your phone scores you out of 100. Cats, goats, sirens, silly screams: everyone copies the same sound, then you listen back together. Or record your own sounds to stump your friends. One phone, 1–8 players, no download, no sign-up.',
+    'Copy a cat, a goat or a siren with your voice and get a score out of 100. A free online sound imitation game that runs in your browser: no app, no sign-up. Play solo for a high score, or pass one phone around with 2–8 friends.',
   rulesSeoTitle: 'How to Play the Sound Mimic Challenge: Rules and Scoring',
   rulesSeoDesc: 'How the sound imitation game works: number of players, recording, how the score is worked out, how to score higher, and a short intro the host can read aloud.',
 
@@ -155,6 +155,29 @@ export default {
     catfight: 'Cat fight', hiss: 'Hissing cat', boing: 'Boing!',
     fail: 'Sad trombone', drama: 'Dun dun duuun!', crow: 'Crow', chicken: 'Rubber chicken', villain: 'Evil laugh', babu: 'Clown horn',
   },
+
+  // 給搜尋的人看的介紹：放在開場的開始鍵下面、玩法頁（2026-12-28 照 GSC 的搜尋字寫）
+  aboutHeading: 'What is the Sound Mimic Challenge?',
+  aboutText: [
+    'Listen to a sound, copy it with your mouth, and your phone compares pitch, rhythm, tone and length to give you a score from 0 to 100. Both sounds are drawn as lines on top of each other, so you can see exactly where you slipped.',
+    'It runs in your phone’s browser, with no app and no sign-up. Play alone and chase a high score, or pass one phone around with 2–8 people at a party, on a road trip, in class or as an icebreaker.',
+  ],
+  soundsHeading: 'Sounds you can imitate',
+  soundsText: 'There are {n} sounds, drawn at random:',
+  groupAnimals: 'Animal sounds',
+  groupThings: 'Vehicles and machines',
+  groupFunny: 'Funny sound effects',
+  faqHeading: 'FAQ',
+  faq: [
+    ['Is it free? Do I need an app?', 'It’s free, with no download and no account. Open it in the browser on a phone, tablet or computer with a microphone, and allow microphone access when asked.'],
+    ['Can I play alone?', 'Yes. Set players to 1 and you’ll see your score right after recording. Keep trying to beat your best, or send your take to a friend as a challenge.'],
+    ['Are my recordings uploaded?', 'No. Recording and scoring both happen on your phone. Nothing leaves it unless you tap share yourself.'],
+    ['How do I get a higher score?', 'Listen for where the sound goes up or down, copy the pauses, then match the length. It doesn’t matter how high or low your own voice is: only the movement counts.'],
+    ['Can we use our own sounds?', 'Yes. With 2–6 people, choose “The players”: each person records one sound for the others to copy.'],
+  ],
+  ideasHeading: 'Ideas for sounds to imitate',
+  ideasText: 'Making your own sounds and out of ideas? Start with these:',
+  otherGameLink: 'Try the Reverse Audio Challenge: copy a voice played backwards →',
 
   rulesTitle: 'How to play the Sound Mimic Challenge',
   rulesIntro: 'A sound imitation game for one phone: everyone hears the same sound and copies it with their mouth. The phone scores rhythm, pitch, tone and length to find the best mimic.',

@@ -16,6 +16,7 @@ export default {
   navRules: 'Rules',
   gameBack: 'Back',
   rulesLinkText: 'Full rules →',
+  mimicLinkText: 'Just want to copy sounds and get a score? Play the Sound Mimic Challenge →',
 
   heroTitle: 'Reverse Audio Challenge: play it backwards, copy it, flip it back',
   heroDesc: 'Record a line and the phone plays it in reverse — it sounds like an alien language. Copy the gibberish, flip it back, and see who guesses the original first!',

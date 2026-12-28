@@ -16,6 +16,7 @@ export default {
   navRules: '玩法',
   gameBack: '返回',
   rulesLinkText: '完整玩法 →',
+  mimicLinkText: '只想比谁学得像？来玩声音模仿大赛，手机打分 →',
 
   heroTitle: '倒放挑战：把声音倒过来，学着念再倒回来',
   heroDesc: '出题的人录一句话，手机倒过来播，听起来像外星语。大家学着念那串怪声，再倒回来听，看谁最先猜出原本说的是什么！',

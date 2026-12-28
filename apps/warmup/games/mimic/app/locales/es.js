@@ -2,9 +2,9 @@ export default {
   htmlLang: 'es',
   ogLocale: 'es_ES',
 
-  seoTitle: 'Imita el sonido: el juego de imitar sonidos con puntuación',
+  seoTitle: 'Imita el sonido – juego de imitar sonidos gratis, con puntos',
   seoDesc:
-    'Escucha un sonido, imítalo con la boca y el móvil te puntúa sobre 100: gatos, cabras, sirenas, gritos locos… Todos imitáis el mismo sonido y luego lo escucháis juntos. También podéis grabar vuestros propios sonidos. Un solo móvil, de 1 a 8 jugadores, sin descargas ni registro.',
+    'Imita con la voz un gato, una cabra o una sirena y consigue una puntuación sobre 100. Juego de imitar sonidos gratis y online, en el navegador: sin descargar nada ni registrarte. En solitario o de 2 a 8 personas con un solo móvil.',
   rulesSeoTitle: 'Imita el sonido: cómo se juega, reglas y puntuación',
   rulesSeoDesc: 'Cómo se juega a imitar sonidos: número de jugadores, grabación, cómo se calcula la puntuación, trucos para sacar más nota y un texto para leer en voz alta.',
 
@@ -155,6 +155,29 @@ export default {
     catfight: 'Pelea de gatos', hiss: 'Gato bufando', boing: '¡Boing!',
     fail: 'Trombón triste', drama: '¡Chan, chan, chaaan!', crow: 'Cuervo', chicken: 'Pollo de goma', villain: 'Risa malvada', babu: 'Bocina de payaso',
   },
+
+  // 給搜尋的人看的介紹：放在開場的開始鍵下面、玩法頁（2026-12-28 照 GSC 的搜尋字寫）
+  aboutHeading: '¿Qué es «Imita el sonido»?',
+  aboutText: [
+    'Escuchas un sonido, lo imitas con la boca y el móvil compara el tono, el ritmo, el timbre y la duración para darte de 0 a 100 puntos. Los dos sonidos se dibujan uno encima del otro, así que ves enseguida dónde te has desviado.',
+    'Se juega en el navegador, sin descargar ninguna app ni registrarse. Puedes intentar superar tu récord en solitario o pasar un solo móvil entre 2 y 8 personas: en fiestas, reuniones familiares, campamentos o para romper el hielo.',
+  ],
+  soundsHeading: 'Sonidos para imitar',
+  soundsText: 'Hay {n} sonidos y salen al azar:',
+  groupAnimals: 'Sonidos de animales',
+  groupThings: 'Vehículos y máquinas',
+  groupFunny: 'Efectos graciosos',
+  faqHeading: 'Preguntas frecuentes',
+  faq: [
+    ['¿Es gratis? ¿Hay que descargar algo?', 'Es gratis, sin descargas ni cuenta. Ábrelo en el navegador de un móvil, una tableta o un ordenador con micrófono y permite el uso del micrófono.'],
+    ['¿Se puede jugar en solitario?', 'Sí. Pon 1 jugador y verás tu puntuación nada más grabar. Repite las veces que quieras para mejorar, o manda tu grabación a un amigo para retarlo.'],
+    ['¿Se suben mis grabaciones?', 'No. La grabación y la puntuación se hacen en tu móvil. Nada sale de ahí a menos que tú lo compartas.'],
+    ['¿Cómo saco más puntos?', 'Fíjate primero en dónde sube y baja el sonido, luego en las pausas y por último en la duración. Da igual si tu voz es grave o aguda: solo cuenta el movimiento.'],
+    ['¿Podemos usar nuestros propios sonidos?', 'Sí. De 2 a 6 personas, elegid «Los jugadores»: cada uno graba un sonido y los demás lo imitan.'],
+  ],
+  ideasHeading: 'Ideas de sonidos para imitar',
+  ideasText: '¿Ponéis vosotros los sonidos y no se os ocurre nada? Empezad por estos:',
+  otherGameLink: 'Prueba también el Reto al revés: imita una voz al revés →',
 
   rulesTitle: 'Cómo se juega a «Imita el sonido»',
   rulesIntro: 'Un juego de imitar sonidos con un solo móvil: todos oyen el mismo sonido y lo imitan con la boca. El móvil puntúa el ritmo, el tono, el timbre y la duración.',

@@ -16,6 +16,7 @@ export default {
   navRules: 'Reglas',
   gameBack: 'Volver',
   rulesLinkText: 'Todas las reglas →',
+  mimicLinkText: '¿Prefieres imitar sonidos y ver tu puntuación? Juega a «Imita el sonido» →',
 
   heroTitle: 'Reto al revés: al revés, imita y dale la vuelta',
   heroDesc: 'Graba una frase y el móvil la pone al revés: parece un idioma extraterrestre. Imita ese galimatías, dale la vuelta y a ver quién adivina primero la frase original.',

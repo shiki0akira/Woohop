@@ -16,6 +16,7 @@ export default {
   navRules: 'Règles',
   gameBack: 'Retour',
   rulesLinkText: 'Toutes les règles →',
+  mimicLinkText: 'Envie d’imiter des sons et d’avoir un score ? Joue à « Imite le son » →',
 
   heroTitle: 'Défi à l’envers : on passe à l’envers, on imite, on remet à l’endroit',
   heroDesc: 'Enregistre une phrase et le téléphone la joue à l’envers – on dirait une langue extraterrestre. Imite ce charabia, remets-le à l’endroit, et voyons qui devine la phrase en premier !',

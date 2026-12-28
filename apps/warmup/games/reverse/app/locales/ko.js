@@ -16,6 +16,7 @@ export default {
   navRules: '하는 법',
   gameBack: '뒤로',
   rulesLinkText: '자세한 규칙 →',
+  mimicLinkText: '따라 하고 점수까지 받고 싶다면 「소리 따라하기 게임」 →',
 
   heroTitle: '역재생 챌린지: 거꾸로 틀고, 따라 하고, 다시 뒤집기',
   heroDesc: '한마디 녹음하면 휴대폰이 거꾸로 틀어 줘요. 외계어 같죠? 그 소리를 따라 해서 다시 뒤집으면 원래 말이 들려요. 누가 제일 먼저 맞힐까요?',

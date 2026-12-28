@@ -11,9 +11,13 @@ export const CONTENT_UPDATED = '2026-12-28';
 export const APP_FILES = ['sounds.js', 'score.js', 'stage.js'];
 
 // 每個語言長度要一樣的清單
-export const LIST_KEYS = ['ruleCards', 'ruleCardsOwn', 'words', 'rulesFacts', 'rulesHowSteps', 'rulesLeadSteps', 'rulesScoreSteps'];
+export const LIST_KEYS = ['ruleCards', 'ruleCardsOwn', 'words', 'rulesFacts', 'rulesHowSteps', 'rulesLeadSteps', 'rulesScoreSteps', 'aboutText'];
 
-export const RAW_TOKENS = ['rulesScoreList', 'rulesCreditsList'];
+export const RAW_TOKENS = ['rulesScoreList', 'rulesCreditsList', 'aboutHtml', 'soundsListHtml', 'faqHtml', 'ideasListHtml'];
+
+// 開場下面「可以學哪些聲音」的分組；沒列到的算搞笑音效
+const ANIMALS = ['cat', 'kitten', 'happycat', 'eggcat', 'catfight', 'hiss', 'goat', 'cow', 'rooster', 'duck', 'frog', 'owl', 'cuckoo', 'crow', 'donkey', 'mosquito'];
+const THINGS = ['ambulance', 'police', 'train', 'trainhorn', 'motorbike', 'elise', 'maiden', 'microwave', 'alarm', 'spring', 'falling', 'door'];
 
 // CC BY 的聲音一定要標出處（SOUNDS.md 有全部的來源）：[檔案, 原名, 作者, Freesound 編號]
 const CREDITS = [
@@ -35,8 +39,20 @@ export function gameBar() {
   return { musicLabel: '' };
 }
 
-export function tokens({ strings, escapeHtml }) {
+export function tokens({ lang, strings, escapeHtml }) {
+  const ids = globalThis.MimicSounds.LIST.filter(({ langs }) => !langs || langs.includes(lang)).map(({ id }) => id);
+  const chips = (names) => `<ul class="chips">${names.map((n) => `<li>${escapeHtml(n)}</li>`).join('')}</ul>`;
+  const group = (label, list) => `<h3>${escapeHtml(label)}</h3>${chips(list.map((id) => strings.sounds[id]))}`;
   return {
+    aboutHtml: strings.aboutText.map((p) => `<p>${escapeHtml(p)}</p>`).join('\n            '),
+    soundsIntro: strings.soundsText.replace('{n}', ids.length),
+    soundsListHtml: [
+      group(strings.groupAnimals, ANIMALS.filter((id) => ids.includes(id))),
+      group(strings.groupThings, THINGS.filter((id) => ids.includes(id))),
+      group(strings.groupFunny, ids.filter((id) => !ANIMALS.includes(id) && !THINGS.includes(id))),
+    ].join('\n            '),
+    faqHtml: strings.faq.map(([q, a]) => `<details><summary>${escapeHtml(q)}</summary><p>${escapeHtml(a)}</p></details>`).join('\n              '),
+    ideasListHtml: chips([...strings.ideas.hot, ...strings.ideas.more]),
     rulesScoreList: strings.rulesScoreSteps.map((s) => `<li>${escapeHtml(s)}</li>`).join('\n          '),
     rulesCreditsList: CREDITS.map(([id, title, author, no]) => `<li>${escapeHtml(strings.sounds[id])} – <a href="https://freesound.org/s/${no}/" target="_blank" rel="noopener">${escapeHtml(title)}</a> · ${escapeHtml(author)} · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></li>`).join('\n          '),
   };
