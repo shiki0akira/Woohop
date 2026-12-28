@@ -68,6 +68,8 @@ export default {
   musicOff: '♪ 音楽：オフ',
   musicHint: '画面をタップすると音楽が流れます',
   next_wait: '少々お待ちください…',
+  autoPause: '一時停止', // 自動往下的時候停住／繼續
+  autoResume: '再開',
   next_start: 'スタート！',
   next_how: '遊び方を見る',
   next_gifts: '今日の景品を見る',

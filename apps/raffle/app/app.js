@@ -1013,12 +1013,24 @@
     return got + 1 < r.counts[r.tier] ? T.next_after : T.next_tier;
   }
 
+  var nextAt = 0;
+  function paintNextCount() {
+    var n = nextAt ? Math.ceil((nextAt - Date.now()) / 1000) : 0;
+    el['next-count'].textContent = n > 0 ? n : '';
+  }
+  setInterval(paintNextCount, 250);
+
   function renderNextButton(s) {
     var step = nextStep(s);
     el['next-text'].textContent = step.text;
     el['next'].disabled = !!step.off;
     el['redraw'].hidden = !(s.event && s.event.stage === 'show' && s.event.kind === 'raffle' && s.event.shown); // 名字公布了才能重抽
-    el['host-bar'].classList.toggle('is-cta', !!step.cta);
+    // 自動往下：按鈕後面跟著倒數，不用催主持人按（老闆 12/28）；暫停的時候才亮起來
+    nextAt = s.autoLeft != null ? Date.now() + s.autoLeft : 0;
+    paintNextCount();
+    el['pause'].hidden = !nextAt && !s.paused; // 固定秒數的畫面停不住，就不放這顆
+    el['pause'].textContent = s.paused ? T.autoResume : T.autoPause;
+    el['host-bar'].classList.toggle('is-cta', !!step.cta && !nextAt);
     el['host-bar'].classList.toggle('is-words', !step.off); // 按得下去就寫出下一步是什麼（老闆 12/23）
     // 結束後右下角按鈕不用了，左上角放「回首頁」（照賓果大亂鬥）
     var over = s.phase === 'done';
@@ -2327,6 +2339,10 @@ var over = won || s.raffle.winners.length + 1 >= s.raffle.slots;
       requestWakeLock();
     });
     el['next'].addEventListener('click', goNext);
+    el['pause'].addEventListener('click', function () {
+      this.blur(); // 不然接著按空白鍵會變成再按一次這顆
+      send({ t: 'pause', on: !lastState.paused });
+    });
     el['side-toggle'].addEventListener('click', function () {
       sideOpen = !sideOpen;
       peopleWas = null;
@@ -2335,7 +2351,19 @@ var over = won || s.raffle.winners.length + 1 >= s.raffle.slots;
     });
     el['redraw'].addEventListener('click', function () {
       var p = lastState && lastState.raffle && playerById(lastState.raffle.current);
-      if (p) askConfirm(t('redrawTitle', { name: p.nickname }), T.redrawDesc, T.redrawOk, function () { send({ t: 'redraw' }); });
+      if (!p) return;
+      // 問的時候先停住，不然會自動抽下一位；取消就繼續
+      var was = lastState.paused;
+      send({ t: 'pause', on: true });
+      // 有的內建瀏覽器不會發 close，所以按鈕和 Esc 也各接一次
+      var dialog = el['confirm-dialog'], ends = ['click', 'cancel', 'close'];
+      var resume = function (e) {
+        if (e.type === 'click' && (!e.target.closest('button') || e.target.id === 'confirm-ok')) return;
+        ends.forEach(function (x) { dialog.removeEventListener(x, resume); });
+        if (!was) send({ t: 'pause', on: false });
+      };
+      ends.forEach(function (x) { dialog.addEventListener(x, resume); });
+      askConfirm(t('redrawTitle', { name: p.nickname }), T.redrawDesc, T.redrawOk, function () { send({ t: 'redraw', paused: was }); });
     });
     // 大螢幕：空白鍵、Enter 也可以按下一步（在輸入框裡打字時不算）
     document.addEventListener('keydown', function (e) {

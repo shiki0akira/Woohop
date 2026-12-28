@@ -1141,3 +1141,7 @@ body.ye-hostmode.ye-claiming .host-bar { z-index: 28; } body.ye-claiming .music-
 .ye-pass { display: inline-flex; align-items: center; gap: 12px; animation: ye-drop .5s cubic-bezier(.2, 1.5, .4, 1) both; }
 .ye-pass > i { font: 700 clamp(26px, 4.4vh, 44px)/1 Fredoka, system-ui, sans-serif; color: #5b8def; }
 body.ye-hostmode .ye-ringswap .ye-who b { font-size: clamp(20px, 3vh, 30px); }
+/* 自動往下（老闆 12/28）：下一步後面跟著倒數，旁邊一顆可以先停住 */
+.ps-screen .host-bar .bar-pause:not([hidden]) { width: auto; padding: 6px 18px; font-size: 17px; font-weight: 900; white-space: nowrap; }
+.bar-count { min-width: 1.2em; font-style: normal; font-weight: 900; font-variant-numeric: tabular-nums; text-align: center; }
+.bar-count:empty { display: none; }

@@ -113,6 +113,8 @@ export default {
   next_first: 'Erste Kugel ziehen',
   next_ball: 'Kugel {n} ziehen',
   next_wait: 'Einen Moment…',
+  autoPause: 'Pause', // 自動往下的時候停住／繼續
+  autoResume: 'Fortsetzen',
   next_start: 'Los!',
   backHome: 'Zur Startseite',
   drawingShort: 'Ziehung',

@@ -113,6 +113,8 @@ export default {
   next_first: '첫 번째 공 뽑기',
   next_ball: '{n}번째 공 뽑기',
   next_wait: '잠시만요…',
+  autoPause: '일시정지', // 自動往下的時候停住／繼續
+  autoResume: '계속',
   next_start: '시작!',
   backHome: '처음으로',
   drawingShort: '추첨 중',

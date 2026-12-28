@@ -86,7 +86,7 @@ export default {
     { "h2": "Tipps für einen reibungslosen Ablauf" },
     {
       "ul": [
-        "**Das Spiel läuft von allein weiter**: Nach dem Start folgen Regeln, Preise, Karten und Kugeln automatisch, zwischen zwei Kugeln liegen 5 Sekunden. Nur bei einem Bingo hält es an und wartet: erst gratulieren, dann weiterdrücken. Soll es schneller gehen, drück die Leertaste oder den Knopf unten rechts.",
+        "**Das Spiel läuft von allein weiter**: Nach dem Start folgen Regeln, Preise, Karten und Kugeln automatisch, zwischen zwei Kugeln liegen 5 Sekunden. Bei einem Bingo wird der Gewinner ein paar Sekunden gezeigt, dann geht es weiter. Brauchst du mehr Zeit, drück unten rechts auf „Pause“; soll es schneller gehen, drück die Leertaste oder den Knopf daneben.",
         "**Minispiele musst du nicht erklären**: Vor jedem zeigt eine kurze Animation auf dem großen Bildschirm, wie es geht. Du feuerst einfach alle an.",
         "**Kein Streit bei Gleichstand**: Haben mehrere mit derselben Kugel Bingo und geht es darum, wer welchen Preis bekommt, entscheidet sofort ein Minispiel."
       ]

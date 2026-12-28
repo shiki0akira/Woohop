@@ -32,3 +32,28 @@ test('很多人同時加入：更新併在一起送，自己馬上看到，最�
   assert.ok(host.states.length < 20, '大螢幕收到 ' + host.states.length + ' 次');
   for (const s of sockets) assert.equal(s.states.at(-1).state.players.length, 40);
 });
+
+test('主持人不用按：停的那幾步有倒數，暫停就停住、繼續再重新數', async () => {
+  const host = new Socket();
+  const sockets = [host];
+  const ctx = { getWebSockets: () => sockets, storage: { get: async () => undefined, put: async () => {}, setAlarm: async () => {} } };
+  const room = new RaffleRoom(ctx, {});
+  await room.fetch(new Request('https://room/create', { method: 'POST', body: JSON.stringify({ code: 'TEST', hostId: 'host', lang: 'zh-TW', count: 0 }) }));
+  const say = (s, m) => room.webSocketMessage(s, JSON.stringify(m));
+  await say(host, { t: 'hello', clientId: 'host' });
+  for (const id of ['a', 'b', 'c']) {
+    const s = new Socket();
+    sockets.push(s);
+    await say(s, { t: 'hello', clientId: id, nickname: id });
+  }
+  await say(host, { t: 'startGame' }); // 單純抽獎：直接看獎品
+  assert.ok(room.room.holdAt > Date.now());
+  await say(host, { t: 'pause', on: true });
+  assert.equal(room.room.holdAt, 0);
+  await room.alarm();
+  assert.equal(room.room.event.stage, 'gifts');
+  await say(host, { t: 'pause', on: false });
+  room.room.holdAt = Date.now();
+  await room.alarm();
+  assert.equal(room.room.event.stage, 'drop');
+});

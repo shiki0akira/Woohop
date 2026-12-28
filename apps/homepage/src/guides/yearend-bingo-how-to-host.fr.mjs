@@ -86,7 +86,7 @@ export default {
     { "h2": "Quelques astuces d’animation" },
     {
       "ul": [
-        "**Le jeu avance tout seul** : une fois la partie lancée, les règles, les lots, les cartons et les boules s’enchaînent, avec 5 secondes entre deux boules. Quand quelqu’un fait bingo, il s’arrête et vous attend : félicitez la personne, puis passez à la suite. Pour aller plus vite, appuyez sur la barre d’espace ou sur le bouton en bas à droite.",
+        "**Le jeu avance tout seul** : une fois la partie lancée, les règles, les lots, les cartons et les boules s’enchaînent, avec 5 secondes entre deux boules. Quand quelqu’un fait bingo, le gagnant s’affiche quelques secondes, puis le jeu continue. Pour prendre votre temps, appuyez sur « Pause » en bas à droite ; pour aller plus vite, appuyez sur la barre d’espace ou sur le bouton d’à côté.",
         "**Pas besoin d’expliquer les mini-jeux** : avant chacun, une petite animation sur le grand écran montre comment jouer. Vous n’avez qu’à encourager la salle.",
         "**Pas de dispute en cas d’égalité** : si plusieurs personnes font bingo sur la même boule et que cela change qui gagne quoi, un mini-jeu les départage tout de suite."
       ]

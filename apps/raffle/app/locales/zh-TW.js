@@ -81,6 +81,8 @@ export default {
 
   // ---------- 右下角的下一步 ----------
   next_wait: '請稍等…',
+  autoPause: '暫停', // 自動往下的時候停住／繼續
+  autoResume: '繼續',
   next_start: '開始！',
   next_how: '看怎麼玩',
   next_gifts: '看今天的獎品',

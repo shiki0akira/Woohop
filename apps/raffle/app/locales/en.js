@@ -68,6 +68,8 @@ export default {
   musicOff: '♪ Music: off',
   musicHint: 'Tap the screen to start the music',
   next_wait: 'One moment…',
+  autoPause: 'Pause', // 自動往下的時候停住／繼續
+  autoResume: 'Resume',
   next_start: 'Go!',
   next_how: 'How it works',
   next_gifts: 'See the prizes',

@@ -113,6 +113,8 @@ export default {
   next_first: '1球目を引く',
   next_ball: '{n}球目を引く',
   next_wait: '少々お待ちください…',
+  autoPause: '一時停止', // 自動往下的時候停住／繼續
+  autoResume: '再開',
   next_start: 'スタート！',
   backHome: 'トップに戻る',
   drawingShort: '抽選中',

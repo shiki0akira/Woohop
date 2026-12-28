@@ -68,6 +68,8 @@ export default {
   musicOff: '♪ 音乐：关',
   musicHint: '点一下画面开始放音乐',
   next_wait: '请稍等…',
+  autoPause: '暂停', // 自動往下的時候停住／繼續
+  autoResume: '继续',
   next_start: '开始！',
   next_how: '看怎么玩',
   next_gifts: '看今天的奖品',

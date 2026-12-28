@@ -113,6 +113,8 @@ export default {
   next_first: 'Draw the first ball',
   next_ball: 'Draw ball {n}',
   next_wait: 'One moment…',
+  autoPause: 'Pause', // 自動往下的時候停住／繼續
+  autoResume: 'Resume',
   next_start: 'Go!',
   backHome: 'Back to home',
   drawingShort: 'Drawing',

@@ -68,6 +68,8 @@ export default {
   musicOff: '♪ Musik: aus',
   musicHint: 'Tippe auf den Bildschirm, um die Musik zu starten',
   next_wait: 'Einen Moment…',
+  autoPause: 'Pause', // 自動往下的時候停住／繼續
+  autoResume: 'Fortsetzen',
   next_start: 'Los!',
   next_how: 'So geht’s',
   next_gifts: 'Preise zeigen',

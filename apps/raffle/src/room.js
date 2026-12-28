@@ -23,7 +23,11 @@ const DROP_MS = 25000; // 丟券：時間到沒丟的系統幫丟
 const DROP_END_MS = 1200; // 都丟完了：最後一張飛進箱子（1.1 秒）就直接往下，不等倒數（老闆 12/23）
 const SHAKE_MS = 1800; // 原本 3.5 秒，太久（老闆 12/23）
 const INTRO_MS = { raffle: 20400, podium: 16400 }; // 布幕 3.8 秒＋介紹（每步 4 秒）＋0.6 秒，演完自動往下
-const RANK_MS = 10000; // 目前排名停多久，主持人可以提早按
+// 等主持人按的那幾步，多久自動往下：[大螢幕沒說演完時的保底, 演完之後再停多久]
+const HOLD_MS = {
+  gifts: [15000, 4000], result: [10000, 4500], rank: [12000, 7000], count: [9000, 9000], prize: [6500, 6500],
+  draw: [3500, 3500], show: [14000, 7000], podium: [5000, 5000],
+};
 const MERGE_MS = 250; // 同一步裡的更新併在一起送：人多一起作答時，不用每個人交一次就把整份名單送給全部手機
 
 export class RaffleRoom {
@@ -45,12 +49,28 @@ export class RaffleRoom {
 
   async saveRoom({ touch = false } = {}) {
     if (touch) this.room.lastActive = Date.now();
+    // 主持人不用一直按（老闆 12/28）：畫面演完停一下就自動往下；暫停中就等主持人按
+    const wait = this.room.paused ? null : this.holdOf(this.room);
+    if (!wait) Object.assign(this.room, { holdAt: 0, holdKey: '' });
+    else if (this.room.holdKey !== wait.key) Object.assign(this.room, { holdAt: Date.now() + wait.ms, holdKey: wait.key });
     await this.ctx.storage.put('room', this.room);
     const times = [(this.room.lastActive || Date.now()) + IDLE_MS];
     const ev = this.room.event;
     if (ev && ev.at) times.push(ev.at);
+    if (this.room.holdAt) times.push(this.room.holdAt);
     if (ev && ev.kind === 'game' && miniTickAt(ev)) times.push(miniTickAt(ev));
     await this.ctx.storage.setAlarm(Math.min(...times));
+  }
+
+  // 現在這一步要停多久才自動往下；不是「等主持人按」的那幾步就回傳 null
+  holdOf(room) {
+    const ev = room.event;
+    if (!ev || room.phase === 'done' || ev.at) return null;
+    const name = ev.kind === 'raffle' || ev.kind === 'intro' || (ev.kind === 'game' && ev.stage === 'result') ? ev.stage : ev.kind;
+    const ms = HOLD_MS[name];
+    if (!ms || (ev.kind === 'game' && ev.stage !== 'result')) return null;
+    const shown = ev.shownKey === eventKey(ev); // 大螢幕演完會說一聲，從那時候開始算；一直沒說就用保底的
+    return { key: `${eventKey(ev)}|${shown}`, ms: shown ? ms[1] : ms[0] };
   }
 
   async commit(room) {
@@ -148,14 +168,18 @@ export class RaffleRoom {
       case 'next':
         // 帶著按的時候那一步的編號：連點兩下不會跳掉一步
         if (room.event && msg.key !== eventKey(room.event)) return;
+        room.paused = false; // 停住之後按下一步＝忙完了，後面照樣自動
         return this.handleNext(room);
       case 'shown':
         // 大螢幕公布完了，手機才可以說結果（老闆 12/23：手機不能搶先）
         if (!room.event || msg.key !== eventKey(room.event)) return;
         room.event.shownKey = msg.key;
         return this.commit(room);
+      case 'pause': // 頒獎、等人上台的時候停住，不自動往下
+        room.paused = !!msg.on;
+        return this.commit(room);
       case 'redraw':
-        return this.handleRedraw(room);
+        return this.handleRedraw(room, msg);
       case 'kick':
         return this.handleKick(ws, room, msg);
       case 'close':
@@ -257,9 +281,9 @@ export class RaffleRoom {
       if (ev.stage === 'ready' || ev.stage === 'teams') return this.advance(room);
       if (ev.stage !== 'result') return;
       if (room.index + 1 < room.games.length) {
-        this.setEvent(room, { kind: 'rank', stage: 'rank', at: Date.now() + RANK_MS, gain: ev.points });
+        this.setEvent(room, { kind: 'rank', stage: 'rank', at: null, gain: ev.points });
       } else if (room.settings.ending === 'raffle') {
-        // 最後一關也先公布名次再換摸彩券（老闆 12/23），不倒數，主持人自己按。照名次頒獎的不行，會先破梗
+        // 最後一關也先公布名次再換摸彩券（老闆 12/23）。照名次頒獎的不行，會先破梗
         this.setEvent(room, { kind: 'rank', stage: 'rank', at: null, gain: ev.points });
       } else {
         room.phase = 'podium';
@@ -409,8 +433,9 @@ export class RaffleRoom {
   }
 
   // 抽到的人不在場：同一個獎重抽，他不會再被抽到
-  async handleRedraw(room) {
+  async handleRedraw(room, msg) {
     if (room.event?.kind !== 'raffle' || room.event.stage !== 'show') return;
+    room.paused = !!msg.paused; // 跳出「不在嗎？」的時候大螢幕會先停住，重抽就恢復原本的
     room.raffle.absent.push(room.raffle.current);
     room.raffle.current = null;
     await this.shake(room);
@@ -483,6 +508,7 @@ export class RaffleRoom {
         return this.commit(room);
       }
     }
+    if (ev && room.holdAt && room.holdAt <= now + 50 && !room.paused) return this.handleNext(room);
     if ((room.lastActive || 0) + IDLE_MS <= now) {
       for (const socket of this.ctx.getWebSockets()) {
         try {
@@ -599,6 +625,8 @@ function publicState(room, online) {
       current: room.event?.stage === 'show' ? r.current : null,
     },
     event: null,
+    paused: !!room.paused,
+    autoLeft: room.holdAt ? Math.max(0, room.holdAt - Date.now()) : null, // 還有多久自動往下
   };
   const ev = room.event;
   if (!ev) return state;

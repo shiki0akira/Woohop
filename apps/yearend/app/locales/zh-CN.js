@@ -113,6 +113,8 @@ export default {
   next_first: '摇第一个球',
   next_ball: '摇第 {n} 个球',
   next_wait: '请稍等…',
+  autoPause: '暂停', // 自動往下的時候停住／繼續
+  autoResume: '继续',
   next_start: '开始！',
   backHome: '回到首页',
   drawingShort: '摇号中',

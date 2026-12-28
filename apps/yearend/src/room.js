@@ -39,6 +39,9 @@ const DEALT_MS = 3000; // 卡都發好了：停 3 秒自動開第一球（老闆
 const PICKED_MS = 3000; // 小遊戲贏家都選好了：停一下就開下一球（老闆 12/23，原本等滿 30 秒）
 const PICKED_NEAR_MS = 5200; // app.js 的 NEAR_WAIT＋NEAR_MS 再多一點
 const MINI_HOLD_MS = 30000; // 小遊戲結算畫面停 30 秒才自動開下一球（老闆 12/10），主持人可以先按
+const NO_WIN_MS = 8000; // 小遊戲沒有人贏：沒有格子要選，結果看完就開下一球，不用等 30 秒（老闆 12/28）
+// 等主持人按的那幾步，多久自動往下：[大螢幕沒說演完時的保底, 演完之後再停多久]
+const HOLD_MS = { bingo: [6000, 6000], special: [7000, 7000], boss: [20000, 20000], duel: [12000, 5000] };
 const AUTO_MS = 5000; // 沒事的時候每 5 秒自動開下一球（老闆 12/10：10 改 8；12/12：8 改 5），號碼板上下一格畫倒數圈；app.js 的 AUTO_DRAW_MS 要一致
 const MERGE_MS = 250; // 同一步裡的更新併在一起送：人多一起作答時，不用每個人交一次就把整份名單送給全部手機
 
@@ -61,6 +64,10 @@ export class YearendRoom {
 
   async saveRoom({ touch = false } = {}) {
     if (touch) this.room.lastActive = Date.now();
+    // 主持人不用一直按（老闆 12/28）：畫面演完停一下就自動往下；暫停中就等主持人按
+    const wait = this.room.paused ? null : this.holdOf(this.room);
+    if (!wait) Object.assign(this.room, { holdAt: 0, holdKey: '' });
+    else if (this.room.holdKey !== wait.key) Object.assign(this.room, { holdAt: Date.now() + wait.ms, holdKey: wait.key });
     // 自動開球的時間要先算好再存（不然 DO 重新載入後讀到 0，倒數到 0 也不會開）
     if (this.autoReady(this.room)) {
       if (!this.room.autoAt) this.room.autoAt = Date.now() + AUTO_MS;
@@ -70,6 +77,7 @@ export class YearendRoom {
     if (this.room.event && this.room.event.at) times.push(this.room.event.at);
     if (this.room.event && this.room.event.kind === 'mini' && miniTickAt(this.room.event)) times.push(miniTickAt(this.room.event));
     if (this.room.autoAt) times.push(this.room.autoAt);
+    if (this.room.holdAt) times.push(this.room.holdAt);
     if (this.room.phase === 'done' && this.room.game.awardAt) times.push(this.room.game.awardAt);
     await this.ctx.storage.setAlarm(Math.min(...times));
   }
@@ -170,6 +178,7 @@ export class YearendRoom {
       case 'next':
         // 帶著按的時候那一步的編號：連點兩下、剛好自動往下時不會跳掉一步
         if (msg.key != null && msg.key !== stepKey(room)) return;
+        room.paused = false; // 停住之後按下一步＝忙完了，後面照樣自動
         return this.withUndo(room, () => this.handleNext(room));
       case 'back':
         return this.handleBack(room);
@@ -178,6 +187,10 @@ export class YearendRoom {
         if (!room.event || msg.key !== stepKey(room)) return;
         room.event.shownKey = msg.key;
         await this.saveRoom();
+        return this.broadcast(room);
+      case 'pause': // 停住，不自動往下
+        room.paused = !!msg.on;
+        await this.saveRoom({ touch: true });
         return this.broadcast(room);
       case 'boss':
         return this.handleBoss(room, msg);
@@ -327,9 +340,19 @@ export class YearendRoom {
   // 自動開球：已經開過第一球、畫面上沒有事件、沒人能賓果、下一步不是小遊戲（小遊戲等主持人按，特殊球照樣當驚喜掉出來）
   autoReady(room) {
     const g = room.game;
-    if (room.phase !== 'play' || room.event || !g || !g.dealt || !g.balls || !g.bag.length) return false;
-    if (g.claims.length) return false; // 下一顆是小遊戲也照樣自動開（老闆 12/10：不然會像卡住）
+    // 下一顆是小遊戲也照樣自動開（老闆 12/10：不然會像卡住）；有人喊賓果也一樣，停一下就公布（老闆 12/28）
+    if (room.paused || room.phase !== 'play' || room.event || !g || !g.dealt || !g.balls) return false;
     return !this.canCall(room);
+  }
+
+  // 現在這個事件要停多久才自動往下；不是「等主持人按」的那幾步就回傳 null
+  holdOf(room) {
+    const ev = room.event;
+    if (!ev || room.phase !== 'play' || ev.at) return null;
+    const name = ev.kind === 'bingo' ? 'bingo' : ev.stage === 'boss' ? 'boss' : ev.kind === 'special' && ev.stage === 'show' ? 'special' : ev.duel && ev.stage === 'result' ? 'duel' : '';
+    if (!name) return null;
+    const shown = ev.shownKey === stepKey(room); // 大螢幕演完會說一聲，從那時候開始算；一直沒說就用保底的
+    return { key: `${stepKey(room)}|${shown}`, ms: HOLD_MS[name][shown ? 1 : 0] };
   }
 
   async handleBack(room) {
@@ -349,6 +372,8 @@ export class YearendRoom {
     if (snap.event && snap.event.kind === 'intro') Object.assign(snap.event, { from: Date.now() - 3800, at: Date.now() + INTRO_MS[snap.settings.mode] - 3800 });
     snap.undoCount = list.length;
     snap.autoAt = 0;
+    snap.holdKey = '';
+    snap.paused = !!room.paused;
     // 編號不能倒退：不然退回後的新事件跟剛剛那個同號，手機以為同一場、按鈕按了沒反應（老闆 12/10）
     snap.seq = Math.max(snap.seq || 0, room.seq || 0) + 1;
     if (snap.event) snap.event.seq = snap.seq;
@@ -716,7 +741,7 @@ export class YearendRoom {
     if (ev.stage === 'result') {
       Object.assign(ev, rankOf(ev, ev.players.filter((id) => room.players[id])));
       ev.winners = ev.duel ? [] : ev.ranking.slice(0, ev.n);
-      if (!ev.duel && !ev.winners.length) ev.at = now + MINI_HOLD_MS; // 沒人贏：結算停 30 秒
+      if (!ev.duel && !ev.winners.length) ev.at = now + NO_WIN_MS;
       // 有贏家就直接在結果這頁選格子，不用主持人再按一次（老闆 12/09）
       if (ev.winners.length) return this.startPick(room, ev, ev.winners);
     }
@@ -844,6 +869,7 @@ export class YearendRoom {
     const ev = room.event;
     if (room.phase === 'done' && room.game.awardAt && room.game.awardAt <= now + 50) return this.award(room);
     if (!ev && room.autoAt && room.autoAt <= now + 50 && this.autoReady(room)) return this.withUndo(room, () => this.handleNext(room));
+    if (ev && room.holdAt && room.holdAt <= now + 50 && !room.paused) return this.withUndo(room, () => this.handleNext(room));
     // 傳燈：有人一直沒按，自動傳給下一個
     if (ev && ev.kind === 'mini' && tickMini(ev, now)) {
       await this.saveRoom();
@@ -1002,6 +1028,8 @@ function publicState(room, online, host) {
     }),
     game: null,
     event: null,
+    paused: !!room.paused,
+    holdLeft: room.holdAt ? Math.max(0, room.holdAt - Date.now()) : null, // 還有多久自動往下
   };
   if (!g) return state;
   const special = room.settings.mode === 'special';

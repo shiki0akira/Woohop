@@ -658,3 +658,7 @@ body.rf-hostmode .sl-people { padding-bottom: 56px; } /* 右下角的開始鍵�
 .rf-team:has(.rf-teamplace) { padding-top: 2.6vh; }
 .rf-pevent .rf-ourteam { color: var(--tc); }
 .rf-react { flex: none; color: #55555f; font-size: .82em; font-weight: 700; white-space: nowrap; }
+/* 自動往下（老闆 12/28）：下一步後面跟著倒數，旁邊一顆可以先停住 */
+.ps-screen .host-bar .bar-pause:not([hidden]) { width: auto; padding: 6px 18px; font-size: 17px; font-weight: 900; white-space: nowrap; }
+.bar-count { min-width: 1.2em; font-style: normal; font-weight: 900; font-variant-numeric: tabular-nums; text-align: center; }
+.bar-count:empty { display: none; }

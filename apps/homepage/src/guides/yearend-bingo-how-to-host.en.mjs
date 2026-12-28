@@ -86,7 +86,7 @@ export default {
     { "h2": "Tips for running it smoothly" },
     {
       "ul": [
-        "**The game moves along by itself**: once you press start, the rules, the prizes, the cards and the balls all follow automatically, with 5 seconds between balls. When someone gets bingo it stops and waits, so congratulate them first, then press next. To go faster, press the space bar or the button at the bottom right.",
+        "**The game moves along by itself**: once you press start, the rules, the prizes, the cards and the balls all follow automatically, with 5 seconds between balls. When someone gets bingo, it shows who won for a few seconds and then carries on. Need more time? Press Pause at the bottom right. To go faster, press the space bar or the button next to Pause.",
         "**No need to explain the mini-games**: a short animation on the big screen shows how each one works before it starts. You just cheer people on.",
         "**No arguments over a tie**: if several people get bingo on the same ball and it affects who wins what, a mini-game decides it on the spot."
       ]

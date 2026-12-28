@@ -114,6 +114,8 @@ export default {
   next_first: '開第一球',
   next_ball: '開第 {n} 球',
   next_wait: '請稍等…',
+  autoPause: '暫停', // 自動往下的時候停住／繼續
+  autoResume: '繼續',
   next_start: '開始！',
   backHome: '回首頁',
   drawingShort: '開球中',

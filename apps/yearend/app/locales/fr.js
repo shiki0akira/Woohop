@@ -113,6 +113,8 @@ export default {
   next_first: 'Tirer la première boule',
   next_ball: 'Tirer la boule {n}',
   next_wait: 'Un instant…',
+  autoPause: 'Pause', // 自動往下的時候停住／繼續
+  autoResume: 'Reprendre',
   next_start: 'C’est parti !',
   backHome: 'Retour à l’accueil',
   drawingShort: 'Tirage',

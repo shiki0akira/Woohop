@@ -95,7 +95,7 @@
       'join-title', 'avatar-picker', 'nickname', 'enter-room', 'nickname-error',
       'player-list', 'card-lines', 'bar-back', 'qr-box', 'host-room-code', 'copy-link', 'start-game', 'start-need', 'side-toggle', 'stage-head', 'near-row', 'near-dim',
       'ball-view', 'machine', 'big-ball', 'big-ball-n', 'ball-no', 'upcoming', 'board', 'event', 'claims', 'result',
-      'host-bar', 'next', 'next-text',
+      'host-bar', 'next', 'next-text', 'next-count', 'pause',
       'prize-rows', 'prize-add', 'mode-seg', 'lines-seg', 'settings-time',
       'create-prize-rows', 'create-prize-add', 'create-mode', 'create-lines', 'create-time', 'sl-settings', 'sl-title', 'sl-grid',
       'settings-dialog', 'settings-done', 'screen-music', 'music-hint',
@@ -1297,12 +1297,26 @@
     return { text: g.balls ? t('next_ball', { n: g.balls + 1 }) : T.next_first };
   }
 
+  var nextAt = 0;
+  function paintNextCount() {
+    var n = nextAt ? Math.ceil((nextAt - Date.now()) / 1000) : 0;
+    el['next-count'].textContent = n > 0 ? n : '';
+  }
+  setInterval(paintNextCount, 250);
+
   function renderNextButton(s) {
     var step = nextStep(s);
     el['next-text'].textContent = step.text;
     el['next'].disabled = !!step.off;
     el['bar-back'].hidden = !s.canBack || s.phase === 'lobby';
-    el['host-bar'].classList.toggle('is-cta', !!step.cta);
+    // 自動往下：按鈕後面跟著倒數，不用催主持人按（老闆 12/28）；暫停的時候才亮起來
+    var left = s.holdLeft != null ? s.holdLeft : s.game && s.game.autoLeft;
+    nextAt = left != null ? Date.now() + left : 0;
+    paintNextCount();
+    // 固定秒數的畫面停不住，就不放這顆；開球中留著，不然每一球都會閃一下
+    el['pause'].hidden = s.phase !== 'play' || !(nextAt || s.paused || !s.event || s.event.kind === 'draw');
+    el['pause'].textContent = s.paused ? T.autoResume : T.autoPause;
+    el['host-bar'].classList.toggle('is-cta', !!step.cta && !nextAt);
     el['host-bar'].classList.toggle('is-words', !step.off); // 按得下去就寫出下一步是什麼（老闆 12/23）
     // 頒獎結束：右下角按鈕不用了，左上角放「回首頁」（老闆 12/10）
     var over = s.phase === 'done' && s.game && s.game.reveal >= s.game.award.steps;
@@ -2629,6 +2643,10 @@
     });
     el['bar-back'].addEventListener('click', function () { send({ t: 'back' }); });
     el['next'].addEventListener('click', goNext);
+    el['pause'].addEventListener('click', function () {
+      this.blur(); // 不然接著按空白鍵會變成再按一次這顆
+      send({ t: 'pause', on: !lastState.paused });
+    });
     el['side-toggle'].addEventListener('click', function () {
       sideOpen = !sideOpen;
       this.blur(); // 不然接著按空白鍵會變成再按一次這顆

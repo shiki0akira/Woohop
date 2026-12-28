@@ -68,6 +68,8 @@ export default {
   musicOff: '♪ 음악: 꺼짐',
   musicHint: '화면을 누르면 음악이 나와요',
   next_wait: '잠시만요…',
+  autoPause: '일시정지', // 自動往下的時候停住／繼續
+  autoResume: '계속',
   next_start: '시작!',
   next_how: '게임 방법 보기',
   next_gifts: '오늘의 경품 보기',

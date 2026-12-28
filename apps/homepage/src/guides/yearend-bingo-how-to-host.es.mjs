@@ -86,7 +86,7 @@ export default {
     { "h2": "Trucos para que todo fluya" },
     {
       "ul": [
-        "**El juego avanza solo**: después de empezar, las reglas, los premios, los cartones y las bolas van saliendo uno tras otro, con 5 segundos entre bola y bola. Solo se para cuando alguien canta bingo: felicítale y luego pulsa siguiente. Si quieres ir más rápido, pulsa la barra espaciadora o el botón de abajo a la derecha.",
+        "**El juego avanza solo**: después de empezar, las reglas, los premios, los cartones y las bolas van saliendo uno tras otro, con 5 segundos entre bola y bola. Cuando alguien canta bingo, se anuncia unos segundos y la partida sigue. Si necesitas más tiempo, pulsa «Pausar», abajo a la derecha; para ir más rápido, pulsa la barra espaciadora o el botón de al lado.",
         "**No hace falta explicar los minijuegos**: antes de cada uno, una animación en la pantalla grande enseña cómo se juega. Tú solo tienes que animar.",
         "**Sin discusiones por un empate**: si varias personas cantan bingo con la misma bola y eso cambia quién se lleva qué, un minijuego lo decide en el momento."
       ]

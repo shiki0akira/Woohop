@@ -113,6 +113,8 @@ export default {
   next_first: 'Sacar la primera bola',
   next_ball: 'Sacar la bola {n}',
   next_wait: 'Un momento…',
+  autoPause: 'Pausar', // 自動往下的時候停住／繼續
+  autoResume: 'Reanudar',
   next_start: '¡Vamos!',
   backHome: 'Volver al inicio',
   drawingShort: 'Sacando',
