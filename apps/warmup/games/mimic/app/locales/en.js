@@ -2,11 +2,11 @@ export default {
   htmlLang: 'en',
   ogLocale: 'en_US',
 
-  seoTitle: 'Sound Mimic Challenge – Free Voice Imitation Game With Scores',
+  seoTitle: 'Mimic Sound Game – Free Online Voice Imitation With Scores',
   seoDesc:
-    'Copy a cat, a goat or a siren with your voice and get a score out of 100. A free online sound imitation game that runs in your browser: no app, no sign-up. Play solo for a high score, or pass one phone around with 2–8 friends.',
-  rulesSeoTitle: 'How to Play the Sound Mimic Challenge: Rules and Scoring',
-  rulesSeoDesc: 'How the sound imitation game works: number of players, recording, how the score is worked out, how to score higher, and a short intro the host can read aloud.',
+    'A free mimic sound game you play in your browser: hear a cat, a goat or a siren, copy the sound with your voice and get a score out of 100. No app, no sign-up. Play solo or pass one phone around with 2–8 friends.',
+  rulesSeoTitle: 'Funny & Easy Sounds to Imitate + Voice Mimic Game Rules',
+  rulesSeoDesc: 'Animal sounds, funny sounds and easy sounds to imitate, plus how to play the voice mimic game: players, recording, how the score works and how to score higher.',
 
   navTitle: 'Sound Mimic Challenge',
   navRules: 'Rules',
@@ -90,6 +90,7 @@ export default {
       'An angry turkey', 'Dial-up internet', 'A phone about to die', 'Train doors closing', 'The last slurp of a milkshake', 'Dad’s sneeze',
       'Mom calling you for dinner', 'A teacher clearing their throat', 'A car that won’t start', 'A furious chihuahua', 'A zombie walking up', 'An alien saying hello',
       'Eating something way too spicy', 'Stepping on a LEGO brick', 'A hungry dinosaur', 'A baby who wants milk', 'A squeaky shopping cart', 'An ice cream truck',
+      'A train station announcement', 'A flight attendant’s safety talk', 'A sports commentator at the big goal', 'A ghost in a haunted house', 'A church bell', 'Fireworks going off', 'Crickets at night', 'Dad just waking up', 'A TV shopping host', 'A robot introducing itself', 'Someone holding in a sneeze', 'Opening a can of soda',
     ],
   },
   ownSound: 'the sound by {who}',
@@ -156,17 +157,17 @@ export default {
     fail: 'Sad trombone', drama: 'Dun dun duuun!', crow: 'Crow', chicken: 'Rubber chicken', villain: 'Evil laugh', babu: 'Clown horn',
   },
 
-  // 給搜尋的人看的介紹：放在開場的開始鍵下面、玩法頁（2026-12-28 照 GSC 的搜尋字寫）
+  // 給搜尋的人看的介紹：放在玩法頁（2026-12-28 照 GSC 的搜尋字寫）
   aboutHeading: 'What is the Sound Mimic Challenge?',
   aboutText: [
     'Listen to a sound, copy it with your mouth, and your phone compares pitch, rhythm, tone and length to give you a score from 0 to 100. Both sounds are drawn as lines on top of each other, so you can see exactly where you slipped.',
-    'It runs in your phone’s browser, with no app and no sign-up. Play alone and chase a high score, or pass one phone around with 2–8 people at a party, on a road trip, in class or as an icebreaker.',
+    'This voice mimic game runs in your phone’s browser, with no app and no sign-up. Play alone and chase a high score, or pass one phone around with 2–8 people at a party, on a road trip, in class or as an icebreaker.',
   ],
-  soundsHeading: 'Sounds you can imitate',
+  soundsHeading: 'Sounds to imitate in the game',
   soundsText: 'There are {n} sounds, drawn at random:',
-  groupAnimals: 'Animal sounds',
+  groupAnimals: 'Animal sounds to imitate',
   groupThings: 'Vehicles and machines',
-  groupFunny: 'Funny sound effects',
+  groupFunny: 'Funny sounds to imitate',
   faqHeading: 'FAQ',
   faq: [
     ['Is it free? Do I need an app?', 'It’s free, with no download and no account. Open it in the browser on a phone, tablet or computer with a microphone, and allow microphone access when asked.'],
@@ -174,8 +175,9 @@ export default {
     ['Are my recordings uploaded?', 'No. Recording and scoring both happen on your phone. Nothing leaves it unless you tap share yourself.'],
     ['How do I get a higher score?', 'Listen for where the sound goes up or down, copy the pauses, then match the length. It doesn’t matter how high or low your own voice is: only the movement counts.'],
     ['Can we use our own sounds?', 'Yes. With 2–6 people, choose “The players”: each person records one sound for the others to copy.'],
+    ['Can I play with friends who aren’t here?', 'There’s no live online match yet. Play alone, send your recording and score to a friend, and they can copy the same sound to try and beat you.'],
   ],
-  ideasHeading: 'Ideas for sounds to imitate',
+  ideasHeading: 'More funny and easy sounds to imitate',
   ideasText: 'Making your own sounds and out of ideas? Start with these:',
   otherGameLink: 'Try the Reverse Audio Challenge: copy a voice played backwards →',
 

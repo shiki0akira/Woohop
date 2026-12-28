@@ -46,11 +46,30 @@
         </ul>
       </section>
 
+      <!-- 給搜尋的人看的：介紹、聲音清單、點子、常見問題（2026-12-28 老闆：長內容放玩法頁，遊戲頁保持乾淨） -->
+      <section class="panel prose">
+        <h2>{{aboutHeading}}</h2>
+        {{aboutHtml}}
+      </section>
+
+      <section class="panel prose">
+        <h2>{{soundsHeading}}</h2>
+        <p>{{soundsIntro}}</p>
+        {{soundsListHtml}}
+      </section>
+
       <!-- 玩家出題的點子，跟遊戲裡「給我點子」同一份 -->
       <section class="panel prose">
         <h2>{{ideasHeading}}</h2>
         <p>{{ideasText}}</p>
         {{ideasListHtml}}
+      </section>
+
+      <section class="rules-faq">
+        <h2>{{faqHeading}}</h2>
+        <div class="faq">
+          {{faqHtml}}
+        </div>
       </section>
 
       <section class="panel prose">
@@ -61,6 +80,7 @@
         </ul>
       </section>
 
+      <p class="rules-link"><a class="link" href="/reverse/{{lang}}/">{{otherGameLink}}</a></p>
       <p class="rules-back"><a class="btn btn-lg btn-solid" href="{{base}}/{{lang}}/">{{rulesBack}}</a></p>
     </main>
 

@@ -2,11 +2,11 @@ export default {
   htmlLang: 'es',
   ogLocale: 'es_ES',
 
-  seoTitle: 'Imita el sonido – juego de imitar sonidos gratis, con puntos',
+  seoTitle: 'Juego de imitar sonidos gratis y online – Imita el sonido',
   seoDesc:
-    'Imita con la voz un gato, una cabra o una sirena y consigue una puntuación sobre 100. Juego de imitar sonidos gratis y online, en el navegador: sin descargar nada ni registrarte. En solitario o de 2 a 8 personas con un solo móvil.',
-  rulesSeoTitle: 'Imita el sonido: cómo se juega, reglas y puntuación',
-  rulesSeoDesc: 'Cómo se juega a imitar sonidos: número de jugadores, grabación, cómo se calcula la puntuación, trucos para sacar más nota y un texto para leer en voz alta.',
+    'Juego de imitar sonidos gratis y online: imita con la voz un gato, una cabra o una sirena y consigue una puntuación sobre 100. En el navegador, sin descargar nada. En solitario o con amigos, de 2 a 8 personas con un solo celular o móvil.',
+  rulesSeoTitle: 'Juego de imitar sonidos: reglas, puntos y sonidos fáciles',
+  rulesSeoDesc: 'Cómo se juega a imitar sonidos con amigos: reglas, puntuación y trucos, además de una lista de sonidos de animales y ruidos graciosos fáciles de imitar con la boca.',
 
   navTitle: 'Imita el sonido',
   navRules: 'Reglas',
@@ -90,6 +90,7 @@ export default {
       '«¡El afiladoooor!»', 'Un pavo enfadado', 'Un módem antiguo', 'Un móvil sin batería', 'Las puertas del metro al cerrarse', 'El último sorbo con pajita',
       'El estornudo del abuelo', 'Mamá llamando a comer', 'El profe aclarándose la garganta', 'Un coche que no arranca', 'Un chihuahua furioso', 'Un zombi acercándose',
       'Un extraterrestre saludando', 'Comer algo demasiado picante', 'Pisar una pieza de Lego', 'Un dinosaurio con hambre', 'Un bebé que quiere el biberón', 'Una cafetera',
+      'Un anuncio en la estación', 'Un vendedor en el mercado', 'Un fantasma en una casa encantada', 'Las campanas de una iglesia', 'Fuegos artificiales', 'Las cigarras en verano', 'Papá recién levantado', 'Una presentadora de teletienda', 'Un robot que se presenta', 'Alguien aguantándose un estornudo', 'Una lata de refresco al abrirse', 'Un locutor de lotería cantando el premio',
     ],
   },
   ownSound: 'El sonido de {who}',
@@ -156,15 +157,15 @@ export default {
     fail: 'Trombón triste', drama: '¡Chan, chan, chaaan!', crow: 'Cuervo', chicken: 'Pollo de goma', villain: 'Risa malvada', babu: 'Bocina de payaso',
   },
 
-  // 給搜尋的人看的介紹：放在開場的開始鍵下面、玩法頁（2026-12-28 照 GSC 的搜尋字寫）
+  // 給搜尋的人看的介紹：放在玩法頁（2026-12-28 照 GSC 的搜尋字寫）
   aboutHeading: '¿Qué es «Imita el sonido»?',
   aboutText: [
     'Escuchas un sonido, lo imitas con la boca y el móvil compara el tono, el ritmo, el timbre y la duración para darte de 0 a 100 puntos. Los dos sonidos se dibujan uno encima del otro, así que ves enseguida dónde te has desviado.',
-    'Se juega en el navegador, sin descargar ninguna app ni registrarse. Puedes intentar superar tu récord en solitario o pasar un solo móvil entre 2 y 8 personas: en fiestas, reuniones familiares, campamentos o para romper el hielo.',
+    'Este juego de imitar sonidos se juega en el navegador, sin descargar ninguna app ni registrarse. Puedes intentar superar tu récord en solitario o pasar un solo móvil entre 2 y 8 personas: en fiestas, reuniones familiares, campamentos o para romper el hielo.',
   ],
   soundsHeading: 'Sonidos para imitar',
   soundsText: 'Hay {n} sonidos y salen al azar:',
-  groupAnimals: 'Sonidos de animales',
+  groupAnimals: 'Sonidos de animales para imitar',
   groupThings: 'Vehículos y máquinas',
   groupFunny: 'Efectos graciosos',
   faqHeading: 'Preguntas frecuentes',
@@ -174,8 +175,9 @@ export default {
     ['¿Se suben mis grabaciones?', 'No. La grabación y la puntuación se hacen en tu móvil. Nada sale de ahí a menos que tú lo compartas.'],
     ['¿Cómo saco más puntos?', 'Fíjate primero en dónde sube y baja el sonido, luego en las pausas y por último en la duración. Da igual si tu voz es grave o aguda: solo cuenta el movimiento.'],
     ['¿Podemos usar nuestros propios sonidos?', 'Sí. De 2 a 6 personas, elegid «Los jugadores»: cada uno graba un sonido y los demás lo imitan.'],
+    ['¿Puedo jugar con amigos que están lejos?', 'Todavía no hay partidas online en directo. Juega en solitario y manda tu grabación y tus puntos: tu amigo podrá imitar el mismo sonido e intentar superarte.'],
   ],
-  ideasHeading: 'Ideas de sonidos para imitar',
+  ideasHeading: 'Más sonidos fáciles y graciosos para imitar',
   ideasText: '¿Ponéis vosotros los sonidos y no se os ocurre nada? Empezad por estos:',
   otherGameLink: 'Prueba también el Reto al revés: imita una voz al revés →',
 

@@ -11,11 +11,11 @@ export const CONTENT_UPDATED = '2026-12-28';
 export const APP_FILES = ['sounds.js', 'score.js', 'stage.js'];
 
 // 每個語言長度要一樣的清單
-export const LIST_KEYS = ['ruleCards', 'ruleCardsOwn', 'words', 'rulesFacts', 'rulesHowSteps', 'rulesLeadSteps', 'rulesScoreSteps', 'aboutText'];
+export const LIST_KEYS = ['ruleCards', 'ruleCardsOwn', 'words', 'rulesFacts', 'rulesHowSteps', 'rulesLeadSteps', 'rulesScoreSteps', 'aboutText', 'faq'];
 
 export const RAW_TOKENS = ['rulesScoreList', 'rulesCreditsList', 'aboutHtml', 'soundsListHtml', 'faqHtml', 'ideasListHtml'];
 
-// 開場下面「可以學哪些聲音」的分組；沒列到的算搞笑音效
+// 玩法頁「可以學哪些聲音」的分組；沒列到的算搞笑音效
 const ANIMALS = ['cat', 'kitten', 'happycat', 'eggcat', 'catfight', 'hiss', 'goat', 'cow', 'rooster', 'duck', 'frog', 'owl', 'cuckoo', 'crow', 'donkey', 'mosquito'];
 const THINGS = ['ambulance', 'police', 'train', 'trainhorn', 'motorbike', 'elise', 'maiden', 'microwave', 'alarm', 'spring', 'falling', 'door'];
 

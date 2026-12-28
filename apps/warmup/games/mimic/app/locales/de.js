@@ -2,11 +2,11 @@ export default {
   htmlLang: 'de',
   ogLocale: 'de_DE',
 
-  seoTitle: 'Geräusche nachmachen – kostenloses Online-Spiel mit Punkten',
+  seoTitle: 'Geräusche nachmachen: Spiel online, kostenlos und mit Punkten',
   seoDesc:
     'Katze, Ziege oder Sirene mit dem Mund nachmachen, und das Handy gibt Punkte von 0 bis 100. Kostenloses Partyspiel direkt im Browser, ohne App und Anmeldung. Allein auf Rekordjagd oder mit 2–8 Personen an einem Handy.',
-  rulesSeoTitle: 'Geräusche nachmachen: Spielregeln und Punkte',
-  rulesSeoDesc: 'So geht das Geräusche-Nachmach-Spiel: Personenzahl, Aufnahme, wie die Punkte entstehen, Tipps für mehr Punkte und ein kurzer Text zum Vorlesen.',
+  rulesSeoTitle: 'Geräusche nachmachen: Ideen, Spielregeln und Punkte',
+  rulesSeoDesc: 'Ideen für Geräusche zum Nachmachen, von lustigen Tiergeräuschen bis zur Sirene, dazu die Spielregeln: für Kinder und Erwachsene, allein oder als Challenge mit bis zu 8 Personen.',
 
   navTitle: 'Geräusche nachmachen',
   navRules: 'Regeln',
@@ -90,6 +90,7 @@ export default {
       'Ein wütender Truthahn', 'Ein altes Modem', 'Ein Handy mit leerem Akku', 'Bahntüren, die schließen', 'Der letzte Schluck durch den Strohhalm', 'Opas Niesen',
       'Mama ruft zum Essen', 'Die Lehrkraft räuspert sich', 'Ein Auto springt nicht an', 'Ein wütender Chihuahua', 'Ein Zombie kommt näher', 'Ein Alien sagt Hallo',
       'Etwas viel zu Scharfes essen', 'Auf einen Legostein treten', 'Ein hungriger Dinosaurier', 'Ein Baby will Milch', 'Eine Kaffeemaschine', 'Ein Laubbläser',
+      'Eine Durchsage am Bahnhof', 'Ein Marktschreier', 'Ein Fußballkommentator beim Tor', 'Ein Gespenst im Spukhaus', 'Kirchenglocken', 'Feuerwerk', 'Grillen in der Nacht', 'Papa direkt nach dem Aufwachen', 'Eine Moderatorin im Shoppingkanal', 'Ein Roboter stellt sich vor', 'Jemand unterdrückt ein Niesen', 'Eine Sprudelflasche öffnen',
     ],
   },
   ownSound: 'Geräusch von {who}',
@@ -156,7 +157,7 @@ export default {
     fail: 'Traurige Posaune', drama: 'Dun dun duuun!', crow: 'Krähe', chicken: 'Gummihuhn', villain: 'Böses Lachen', babu: 'Clownshupe',
   },
 
-  // 給搜尋的人看的介紹：放在開場的開始鍵下面、玩法頁（2026-12-28 照 GSC 的搜尋字寫）
+  // 給搜尋的人看的介紹：放在玩法頁（2026-12-28 照 GSC 的搜尋字寫）
   aboutHeading: 'Was ist „Geräusche nachmachen“?',
   aboutText: [
     'Du hörst ein Geräusch, machst es mit dem Mund nach, und das Handy vergleicht Tonhöhe, Rhythmus, Klang und Länge. Dafür gibt es 0 bis 100 Punkte. Original und Nachahmung liegen als Linien übereinander, so siehst du genau, wo du danebenlagst.',
@@ -164,7 +165,7 @@ export default {
   ],
   soundsHeading: 'Diese Geräusche könnt ihr nachmachen',
   soundsText: '{n} Geräusche stehen zur Auswahl, gezogen wird zufällig:',
-  groupAnimals: 'Tiergeräusche',
+  groupAnimals: 'Tiergeräusche nachmachen',
   groupThings: 'Fahrzeuge und Geräte',
   groupFunny: 'Lustige Geräusche',
   faqHeading: 'Häufige Fragen',
@@ -174,8 +175,9 @@ export default {
     ['Werden meine Aufnahmen hochgeladen?', 'Nein. Aufnahme und Bewertung laufen nur auf deinem Handy. Weitergegeben wird nur, was du selbst teilst.'],
     ['Wie bekomme ich mehr Punkte?', 'Achte zuerst darauf, wo das Geräusch höher oder tiefer wird, dann auf die Pausen und zum Schluss auf die Länge. Wie hoch deine Stimme ist, spielt keine Rolle.'],
     ['Können wir eigene Geräusche nehmen?', 'Ja. Mit 2–6 Personen wählt ihr „Ihr selbst“: Jede Person nimmt ein Geräusch auf, das die anderen nachmachen.'],
+    ['Können wir auch aus der Ferne gegeneinander spielen?', 'Ein gemeinsames Online-Spiel gibt es noch nicht. Du kannst aber allein spielen und Aufnahme und Punkte verschicken: Deine Freunde machen dann dasselbe Geräusch nach.'],
   ],
-  ideasHeading: 'Ideen: Welche Geräusche kann man nachmachen?',
+  ideasHeading: 'Geräusche nachmachen: Ideen für eigene Aufnahmen',
   ideasText: 'Für eigene Aufnahmen, wenn euch nichts einfällt:',
   otherGameLink: 'Auch lustig: die Rückwärts-Challenge mit rückwärts abgespielter Stimme →',
 

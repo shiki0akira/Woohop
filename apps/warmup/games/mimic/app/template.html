@@ -63,26 +63,6 @@
 
         <button class="btn btn-lg btn-solid btn-block btn-start" id="start" type="button">{{startButton}}</button>
         <p class="rules-link" id="rules-link"><a class="link" href="{{base}}/{{lang}}/rules/">{{rulesLinkText}}</a></p>
-
-        <!-- 給搜尋進來的人看的介紹。放在開始鍵下面，想直接玩的人不會被擋到 -->
-        <div class="about">
-          <section class="panel prose">
-            <h2>{{aboutHeading}}</h2>
-            {{aboutHtml}}
-          </section>
-          <section class="panel prose">
-            <h2>{{soundsHeading}}</h2>
-            <p>{{soundsIntro}}</p>
-            {{soundsListHtml}}
-          </section>
-          <section>
-            <h2>{{faqHeading}}</h2>
-            <div class="faq">
-              {{faqHtml}}
-            </div>
-          </section>
-          <p class="rules-link"><a class="link" href="/reverse/{{lang}}/">{{otherGameLink}}</a></p>
-        </div>
       </div>
 
       <!-- 第 2 步：說明規則（一個人玩跳過） -->

@@ -2,11 +2,11 @@ export default {
   htmlLang: 'fr',
   ogLocale: 'fr_FR',
 
-  seoTitle: 'Imite le son – jeu d’imitation de bruits gratuit, avec score',
+  seoTitle: 'Imite le son – jeu d’imitation de voix et de bruits gratuit',
   seoDesc:
-    'Imite un chat, une chèvre ou une sirène avec la bouche et obtiens un score sur 100. Jeu d’imitation de sons gratuit, en ligne, dans le navigateur : sans application ni inscription. En solo, ou de 2 à 8 avec un seul téléphone.',
-  rulesSeoTitle: 'Imite le son : règles du jeu et calcul du score',
-  rulesSeoDesc: 'Les règles du jeu d’imitation de bruits : nombre de joueurs, enregistrement, calcul du score, conseils pour marquer plus de points et un petit texte à lire à voix haute.',
+    'Jeu de voix gratuit en ligne : imite un chat, une chèvre ou une sirène avec la bouche et obtiens un score sur 100. Dans le navigateur, sans application ni inscription. En solo, ou de 2 à 8 avec un seul téléphone.',
+  rulesSeoTitle: 'Jeu d’imitation de bruits : règles, score et idées de sons',
+  rulesSeoDesc: 'Comment jouer à imiter des bruits et des cris d’animaux : règles, calcul du score, conseils, et une liste d’idées de sons à imiter en soirée, en famille ou avec des enfants.',
 
   navTitle: 'Imite le son',
   navRules: 'Règles',
@@ -90,6 +90,7 @@ export default {
       'Une dinde en colère', 'Un vieux modem', 'Un téléphone presque déchargé', 'Les portes du métro qui se ferment', 'La dernière gorgée à la paille', 'Papi qui éternue',
       'Maman qui appelle à table', 'Un prof qui se racle la gorge', 'Une voiture qui ne démarre pas', 'Un chihuahua furieux', 'Un zombie qui approche', 'Un extraterrestre qui dit bonjour',
       'Manger un piment trop fort', 'Marcher sur un Lego', 'Un dinosaure affamé', 'Un bébé qui veut son biberon', 'Un scooter débridé', 'Une machine à café',
+      'Une annonce en gare', 'Un vendeur au marché', 'Un commentateur sportif au moment du but', 'Un fantôme dans une maison hantée', 'Les cloches d’une église', 'Un feu d’artifice', 'Les cigales en été', 'Papa au réveil', 'Une présentatrice de téléachat', 'Un robot qui se présente', 'Quelqu’un qui retient un éternuement', 'Une canette qu’on ouvre',
     ],
   },
   ownSound: 'Le son de {who}',
@@ -156,15 +157,15 @@ export default {
     fail: 'Trombone triste', drama: 'Tin tin tiiin !', crow: 'Corbeau', chicken: 'Poulet en plastique', villain: 'Rire de méchant', babu: 'Klaxon de clown',
   },
 
-  // 給搜尋的人看的介紹：放在開場的開始鍵下面、玩法頁（2026-12-28 照 GSC 的搜尋字寫）
+  // 給搜尋的人看的介紹：放在玩法頁（2026-12-28 照 GSC 的搜尋字寫）
   aboutHeading: '« Imite le son », c’est quoi ?',
   aboutText: [
     'Tu écoutes un son, tu l’imites avec la bouche, et le téléphone compare la hauteur, le rythme, le timbre et la durée pour te donner un score de 0 à 100. Les deux sons sont dessinés l’un sur l’autre : tu vois tout de suite où tu as décroché.',
-    'Le jeu s’ouvre dans le navigateur, sans application ni inscription. Seul, tu tentes de battre ton record ; de 2 à 8, on se passe un téléphone en soirée, en famille, en colo ou pour briser la glace.',
+    'Ce jeu d’imitation s’ouvre dans le navigateur, sans application ni inscription. Seul, tu tentes de battre ton record ; de 2 à 8, on se passe un téléphone en soirée, en famille, en colo ou pour briser la glace.',
   ],
   soundsHeading: 'Les sons à imiter',
   soundsText: 'Il y a {n} sons, tirés au hasard :',
-  groupAnimals: 'Cris d’animaux',
+  groupAnimals: 'Imiter les bruits des animaux',
   groupThings: 'Véhicules et machines',
   groupFunny: 'Bruits rigolos',
   faqHeading: 'Questions fréquentes',
@@ -174,6 +175,7 @@ export default {
     ['Mes enregistrements sont-ils envoyés en ligne ?', 'Non. L’enregistrement et le calcul du score se font sur ton téléphone. Rien n’en sort, sauf si tu choisis de partager.'],
     ['Comment avoir un meilleur score ?', 'Repère d’abord quand le son monte ou descend, puis les pauses, et enfin la durée. Peu importe si ta voix est grave ou aiguë : seul le mouvement compte.'],
     ['Peut-on utiliser nos propres sons ?', 'Oui. De 2 à 6, choisissez « Les joueurs » : chacun enregistre un son que les autres imitent.'],
+    ['Peut-on jouer à distance avec des amis ?', 'Il n’y a pas encore de partie en ligne en direct. Joue en solo, envoie ton enregistrement et ton score : ton ami pourra imiter le même son et essayer de te battre.'],
   ],
   ideasHeading: 'Idées de bruits à imiter',
   ideasText: 'Vous proposez vos propres sons et vous séchez ? Essayez ceux-ci :',
