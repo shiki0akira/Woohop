@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="{{htmlLang}}">
+  <head>
+    {{head}}
+    {{jsonLd}}
+  </head>
+
+  <body class="mimic-app woohop-game" data-screen="setup" data-game-mode="browse">
+    {{header}}
+
+    <main id="main" class="mimic-main game-main">
+      <!-- 第 1 步：開場 -->
+      <div class="view" id="view-setup">
+        <div class="page-head">
+          <nav class="crumbs" aria-label="breadcrumb">
+            <a href="/{{lang}}/">{{crumbHome}}</a><span>›</span><a href="/{{lang}}/games/">{{crumbGames}}</a><span>›</span><span>{{navTitle}}</span>
+          </nav>
+          <h1>{{heroTitleHtml}}</h1>
+          <p>{{heroDesc}}</p>
+        </div>
+
+        <!-- 朋友傳來的挑戰（網址 ?s=聲音&p=分數） -->
+        <section class="panel challenge" id="challenge" hidden>
+          <p id="challenge-text"></p>
+          <button class="btn btn-lg btn-solid btn-block" id="challenge-go" type="button">{{challengeButton}}</button>
+        </section>
+
+        <div class="lead-slot"></div>
+
+        <section class="panel setup-panel" id="setup-panel">
+          <span class="field-label">{{playersLabel}}</span>
+          <div class="stepper">
+            <button type="button" id="players-less" aria-label="{{playersLess}}">−</button>
+            <output id="players-value" aria-live="polite"></output>
+            <button type="button" id="players-more" aria-label="{{playersMore}}">+</button>
+          </div>
+          <p class="hint" id="solo-hint" hidden>{{soloHint}}</p>
+          <div id="by-field">
+            <span class="field-label field-label-gap">{{byLabel}}</span>
+            <div class="seg seg-2" role="radiogroup" aria-label="{{byLabel}}">
+              <label class="seg-item"><input type="radio" name="by" value="phone">{{byPhone}}</label>
+              <label class="seg-item"><input type="radio" name="by" value="players">{{byPlayers}}</label>
+            </div>
+            <p class="hint" id="by-hint" aria-live="polite"></p>
+          </div>
+          <div id="rounds-field">
+            <span class="field-label field-label-gap">{{roundsLabel}}</span>
+            <div class="seg seg-3" role="radiogroup" aria-label="{{roundsLabel}}">
+              <label class="seg-item"><input type="radio" name="rounds" value="1">{{rounds1}}</label>
+              <label class="seg-item"><input type="radio" name="rounds" value="3">{{rounds3}}</label>
+              <label class="seg-item"><input type="radio" name="rounds" value="5">{{rounds5}}</label>
+            </div>
+          </div>
+          <div id="names-field">
+            <button class="link adv-toggle" id="names-toggle" type="button" aria-expanded="false" aria-controls="names-panel">{{namesLabel}}</button>
+            <div class="adv-panel" id="names-panel" hidden>
+              <p class="hint">{{namesHint}}</p>
+              <ol class="name-list" id="name-list"></ol>
+            </div>
+          </div>
+          <p class="hint mic-hint">{{micHint}}</p>
+        </section>
+
+        <button class="btn btn-lg btn-solid btn-block btn-start" id="start" type="button">{{startButton}}</button>
+        <p class="rules-link" id="rules-link"><a class="link" href="{{base}}/{{lang}}/rules/">{{rulesLinkText}}</a></p>
+      </div>
+
+      <!-- 第 2 步：說明規則（一個人玩跳過） -->
+      <div class="view" id="view-rules" hidden>
+        <div class="lead-slot"></div>
+        <ol class="rule-cards" id="rule-cards"></ol>
+        <button class="btn btn-lg btn-solid btn-block btn-start" id="rules-next" type="button">{{rulesNext}}</button>
+      </div>
+
+      <!--
+        第 3 步：玩。手機在大家手上傳，不放步驟頭。哪段露哪些區塊由 CSS 看 data-phase：
+        （玩家出題先有 make 錄題目）→ listen 一起聽 → turn 輪流錄 → show 原音和大家的模仿連播（畫線）→ score 公布分數
+      -->
+      <div class="view" id="view-play" data-phase="listen" hidden>
+        <p class="round-no" id="round-no"></p>
+
+        <section class="panel sound-card in-listen in-turn">
+          <svg class="sound-art" id="sound-art" viewBox="0 0 160 124" aria-hidden="true"></svg>
+          <h2 class="sound-name" id="sound-name"></h2>
+          <p class="hint in-listen" id="listen-hint"></p>
+          <button class="btn btn-secondary" id="hear" type="button"><svg aria-hidden="true"><use href="#i-play"/></svg><span></span></button>
+        </section>
+        <button class="btn btn-lg btn-solid btn-block in-listen" id="go" type="button"></button>
+
+        <section class="panel turn-card in-turn in-make">
+          <p class="turn-who" id="turn-who" aria-live="polite"></p>
+          <p class="hint" id="turn-hint"></p>
+          <!-- 玩家出題：不知道錄什麼就抽一個 -->
+          <div class="idea-box" id="idea-box" hidden>
+            <p class="idea" id="idea" aria-live="polite" hidden></p>
+            <button class="btn btn-secondary" id="idea-draw" type="button"><span></span></button>
+          </div>
+          <div id="rec-root"></div>
+          <p class="turn-msg" id="turn-msg" aria-live="polite"></p>
+          <!-- 玩家出題：錄好先自己聽 -->
+          <button class="btn btn-secondary btn-block" id="own-play" type="button" hidden><svg aria-hidden="true"><use href="#i-play"/></svg><span>{{makePlay}}</span></button>
+        </section>
+        <button class="btn btn-lg btn-block g-mint in-turn in-make" id="pass" type="button" hidden></button>
+        <button class="btn btn-lg btn-secondary btn-block in-turn" id="redo" type="button" hidden>{{redoButton}}</button>
+
+        <section class="panel stage-card in-show in-score">
+          <p class="stage-say" id="stage-say" aria-live="polite"></p>
+          <p class="stage-label" id="stage-label">{{stageLabel}}</p>
+          <canvas class="stage-canvas" id="stage" role="img" aria-label="{{stageAlt}}"></canvas>
+          <div class="stage-key" aria-hidden="true">
+            <span><i class="k-orig"></i>{{keyOriginal}}</span>
+            <span id="key-solo"><span><i class="k-hit"></i>{{keyHit}}</span><span><i class="k-miss"></i>{{keyMiss}}</span></span>
+            <span id="key-players"></span>
+          </div>
+          <div class="solo-score" id="solo-score" hidden>
+            <p class="big" id="solo-num"></p>
+            <p class="word" id="solo-word" aria-live="polite"></p>
+          </div>
+          <!-- 四項分數：一個人玩是自己的，多人是點到的那個人 -->
+          <div class="parts" id="parts" hidden></div>
+          <p class="hint" id="solo-best"></p>
+        </section>
+        <button class="btn btn-lg btn-secondary btn-block in-show" id="skip" type="button">{{skipButton}}</button>
+
+        <section class="panel in-score" id="score-panel">
+          <h2>{{scoreTitle}}</h2>
+          <ol class="score-list" id="score-list"></ol>
+          <p class="hint" id="replay-hint">{{replayHint}}</p>
+        </section>
+        <div class="score-actions in-score" id="score-actions">
+          <button class="btn btn-lg btn-solid btn-block" id="next" type="button"></button>
+          <button class="btn btn-lg btn-secondary btn-block" id="other" type="button">{{otherSound}}</button>
+          <button class="btn btn-lg btn-secondary btn-block" id="share" type="button"><svg aria-hidden="true"><use href="#i-share"/></svg><span></span></button>
+          <p class="hint" id="share-msg" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <!-- 第 4 步：總成績、最低分的人接受懲罰 -->
+      <div class="view" id="view-end" hidden>
+        <div class="lead-slot"></div>
+        <section class="panel end-card">
+          <div class="podium" id="podium"></div>
+          <ol class="score-list" id="end-list"></ol>
+        </section>
+        <section class="panel penalty-card" id="penalty-card">
+          <p class="loser" id="loser"></p>
+          <div id="slot-root"></div>
+        </section>
+        <button class="btn btn-lg btn-solid btn-block" id="again" type="button">{{againButton}}</button>
+      </div>
+    </main>
+
+    <dialog class="modal" id="leave-modal">
+      <div class="m-body">
+        <h2>{{leaveTitle}}</h2>
+        <p>{{leaveDesc}}</p>
+      </div>
+      <div class="m-actions">
+        <button class="btn btn-secondary" id="leave-cancel" type="button">{{leaveCancel}}</button>
+        <button class="btn btn-danger" id="leave-confirm" type="button">{{leaveConfirm}}</button>
+      </div>
+    </dialog>
+
+    {{footer}}
+
+    <script>
+      window.MIMIC = {
+        lang: '{{lang}}',
+        base: '{{base}}',
+        T: {{stringsJson}},
+        slot: {{slotJson}},
+      };
+    </script>
+    <script src="{{base}}/sounds.js?v={{assetVersion}}"></script>
+    <script src="{{base}}/score.js?v={{assetVersion}}"></script>
+    <script src="{{base}}/stage.js?v={{assetVersion}}"></script>
+    <script src="{{base}}/header.js?v={{assetVersion}}"></script>
+    <script src="{{base}}/app.js?v={{assetVersion}}"></script>
+  </body>
+</html>

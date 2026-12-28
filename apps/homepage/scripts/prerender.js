@@ -136,7 +136,7 @@ ${extra.map((f) => `    <script src="/assets/${f}${v}"></script>`).join('\n')}`;
 
 /* ---------- 遊戲清單（靜態版，給爬蟲與沒開 JS 的人；JS 會換成有插圖、能篩選的版本） ---------- */
 
-const GAME_KEYS = ['match', 'bingo', 'bomb', 'buzzer', 'bamboo', 'stairs', 'orchard', 'reverse', 'statue', 'charades', 'charades-relay', 'drawing-relay', 'sneaky-artist', 'truths', 'cup', 'seconds', 'never', 'password', 'lineup', 'roulette', 'undercover', 'majority', 'in-sync', 'gift-auction', 'gift-zhuyin', 'gift-steal', 'yearend-bingo', 'yearend-raffle', 'avalon', 'werewolf'];
+const GAME_KEYS = ['match', 'bingo', 'bomb', 'buzzer', 'bamboo', 'stairs', 'orchard', 'reverse', 'statue', 'charades', 'charades-relay', 'drawing-relay', 'sneaky-artist', 'truths', 'cup', 'seconds', 'never', 'password', 'lineup', 'roulette', 'undercover', 'majority', 'in-sync', 'mimic', 'gift-auction', 'gift-zhuyin', 'gift-steal', 'yearend-bingo', 'yearend-raffle', 'avalon', 'werewolf'];
 // 這個語言真的玩得到的遊戲（竹筍目前只有 zh-TW，見 locales.mjs 的 GAME_LANGS）
 const gameKeysFor = (lang) => GAME_KEYS.filter((k) => gameInLang(k, lang));
 function staticGames(s, lang, keys = gameKeysFor(lang)) {

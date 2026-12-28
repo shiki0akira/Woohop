@@ -122,7 +122,10 @@ async function buildGame(id, partials, cleanOwn) {
    * 靜態資源帶上版本號（app.js?v=xxxx）。部署完瀏覽器（尤其是行動裝置與內嵌
    * WebView）常常還是拿舊的，得手動強制重整才會更新。網址變了就一定是新的請求。
    */
+  // 程式拆成好幾個檔的遊戲：build.mjs 的 APP_FILES 列出 app/ 底下其他要複製的檔，一起算進版本號
+  const appFiles = game.APP_FILES || [];
   const assetVersion = createHash('sha256')
+    .update((await Promise.all(appFiles.map((f) => readFile(join(app, f))))).join(''))
     .update(await readFile(join(app, 'app.js')))
     .update(await readFile(join(app, 'app.css')))
     .update(await readFile(join(shared, 'header.js')))
@@ -172,6 +175,7 @@ async function buildGame(id, partials, cleanOwn) {
   console.log(`  ${BASE_PATH}/ （語言轉址）`);
 
   await cp(join(app, 'app.js'), join(outBase, 'app.js'));
+  for (const f of appFiles) await cp(join(app, f), join(outBase, f));
   await cp(join(shared, 'header.js'), join(outBase, 'header.js'));
   await cp(join(app, 'app.css'), join(outBase, 'app.css'));
   await mkdir(join(outBase, 'woohop'), { recursive: true });

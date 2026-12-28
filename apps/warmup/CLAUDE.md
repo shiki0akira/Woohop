@@ -22,6 +22,7 @@
 | 多數決 | `games/majority` | `/majority/{lang}/` |
 | 狼人殺主持人助手（桌遊助手） | `games/werewolf` | `/werewolf/{lang}/` |
 | 默契大考驗 | `games/in-sync` | `/in-sync/{lang}/` |
+| 聲音模仿大賽 | `games/mimic` | `/mimic/{lang}/` |
 
 房間型的搶答、喜好二選一、幸福賓果（有 Durable Object）不在這裡，各自獨立。
 

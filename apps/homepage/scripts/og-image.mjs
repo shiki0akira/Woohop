@@ -309,6 +309,16 @@ const TARGETS = {
       scripts: [], art: 'window.Woohop.art[\'in-sync\']()', viewBox: '0 0 160 128', artWidth: 500,
     };
   },
+  // 聲音模仿大賽（apps/warmup/games/mimic/app/strings.js 的 LANGS）
+  mimic: async () => {
+    const { STRINGS: Mm, LANGS: MML } = await import(pathToFileURL(path.join(ROOT, '..', 'warmup', 'games', 'mimic', 'app', 'strings.js')).href);
+    return {
+      out: path.join(ROOT, '..', 'warmup', 'games', 'mimic', 'public', 'og'),
+      langs: MML,
+      title: (lang) => splitTitle(Mm[lang].heroTitle),
+      scripts: [], art: 'window.Woohop.art.mimic()', viewBox: '0 0 160 128', artWidth: 500,
+    };
+  },
   // 狼人殺主持人助手（apps/warmup/games/werewolf/app/strings.js 的 LANGS）
   werewolf: async () => {
     const { STRINGS: Ww, LANGS: WWL } = await import(pathToFileURL(path.join(ROOT, '..', 'warmup', 'games', 'werewolf', 'app', 'strings.js')).href);

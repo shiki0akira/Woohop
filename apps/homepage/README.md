@@ -43,6 +43,7 @@ Woohop 系列小遊戲/小工具的入口首頁，純 HTML/CSS/JS，不用框架
 | 多數決 | [www.vibeweb100.com/majority](https://www.vibeweb100.com/majority/zh-TW/) | `apps/warmup/games/majority` | 已上線（2026-12-17，8 語） |
 | 狼人殺主持人助手 | [www.vibeweb100.com/werewolf](https://www.vibeweb100.com/werewolf/zh-TW/) | `apps/warmup/games/werewolf` | 已上線（2026-12-15，8 語） |
 | 默契大考驗 | [www.vibeweb100.com/in-sync](https://www.vibeweb100.com/in-sync/zh-TW/) | `apps/warmup/games/in-sync` | 已上線（2026-12-21，8 語） |
+| 聲音模仿大賽 | [www.vibeweb100.com/mimic](https://www.vibeweb100.com/mimic/zh-TW/) | `apps/warmup/games/mimic` | 已上線（2026-12-28，8 語） |
 | web100_06_HappinessSimulator | [www.vibeweb100.com/happiness](https://www.vibeweb100.com/happiness/zh-TW/) | [GitHub](https://github.com/shiki0akira/web100_06_HappinessSimulator)（獨立） | 已上線 |
 
 ## 架構說明

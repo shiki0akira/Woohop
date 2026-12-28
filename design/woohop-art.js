@@ -328,6 +328,23 @@
       <rect x="20" y="34" width="32" height="28" rx="8" fill="#fff" ${K}/><text x="36" y="49" text-anchor="middle" dominant-baseline="middle" font-size="17" font-weight="900" fill="#22222c" font-family="Fredoka, Nunito, sans-serif">2</text>
       <rect x="68" y="34" width="32" height="28" rx="8" fill="#fff" ${K}/><text x="84" y="49" text-anchor="middle" dominant-baseline="middle" font-size="17" font-weight="900" fill="#22222c" font-family="Fredoka, Nunito, sans-serif">2</text>
       <rect x="118" y="56" width="28" height="24" rx="7" fill="#fff" ${K}/><text x="132" y="69" text-anchor="middle" dominant-baseline="middle" font-size="15" font-weight="900" fill="#22222c" font-family="Fredoka, Nunito, sans-serif">1</text>`,
+    // 聲音模仿大賽（2026-12-28）：綠色角色戴著貓耳髮箍、對著麥克風學貓叫，上面兩條聲音線幾乎疊在一起（原聲和學的）。
+    // 跟倒放猜猜看（錄音機）分得開：主體是在學的人，不是機器
+    mimic: () => `
+      ${ground}${plus(16, 78, '#F3A4FB')}${ring(148, 60, '#FF9419', 4)}${dot(20, 104, '#7489E6', 4)}
+      <path d="M22 30q10-22 20 0t20 0 20 0 20 0 20 0 18-4" fill="none" ${K}/>
+      <path d="M22 36q10-20 20-2t20 3 20-1 20 2 20-2 18-5" fill="none" stroke="#EE7B6A" stroke-width="4.5" stroke-linecap="round"/>
+      ${body('<path d="M44 74L42 48L64 60Z"/>', '#FFC628', '', false)}
+      ${body('<path d="M96 74L98 48L76 60Z"/>', '#FFC628', '', false)}
+      ${body('<circle cx="70" cy="87" r="30"/>', '#4FB59A', '<path d="M86 52h26v70H80q22-32 6-70z" fill="#3a9a81"/>')}
+      <path d="M44 73Q70 48 96 73" fill="none" ${K}/>
+      ${makeFace('happy', 66, 84, 1.8)}
+      <g transform="rotate(-38 112 92)">
+        ${body('<path d="M104 98h16l-3 24a5 5 0 0 1-10 0z"/>', '#7489E6', '', false)}
+        ${body('<path d="M98 88a14 14 0 0 1 28 0z"/>', '#F3A4FB', '', false)}
+        <path d="M107 87v-11M117 87v-11M101 81h22" stroke="#22222c" stroke-width="2.4" stroke-linecap="round"/>
+        ${body('<rect x="96" y="88" width="32" height="10" rx="4"/>', '#FFC628', '', false)}
+      </g>`,
     // 默契大考驗（2026-12-21）：藍、珊瑚兩個角色同時開口，頭上的對話框冒出一模一樣的黃星星。
     // 跟多數決（三個人舉號碼牌）分得開：只有兩個人、對話框裡是同一顆星。左藍右珊瑚跟遊戲裡「左邊這位／右邊這位」同色
     'in-sync': () => {

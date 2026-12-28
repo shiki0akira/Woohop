@@ -865,6 +865,18 @@
       "destination": "https://woohop-warmup.shiki0akira.workers.dev/undercover/sitemap.xml"
     },
     {
+      "source": "/mimic-sitemap.xml",
+      "destination": "https://woohop-warmup.shiki0akira.workers.dev/mimic/sitemap.xml"
+    },
+    {
+      "source": "/mimic/:file(sounds.js|score.js|stage.js)",
+      "destination": "https://woohop-warmup.shiki0akira.workers.dev/mimic/:file"
+    },
+    {
+      "source": "/mimic/sounds/:file([a-z0-9]+\\.mp3)",
+      "destination": "https://woohop-warmup.shiki0akira.workers.dev/mimic/sounds/:file"
+    },
+    {
       "source": "/werewolf-sitemap.xml",
       "destination": "https://woohop-warmup.shiki0akira.workers.dev/werewolf/sitemap.xml"
     },
@@ -881,39 +893,39 @@
       "destination": "https://woohop-warmup.shiki0akira.workers.dev/reverse/vendor/:file"
     },
     {
-      "source": "/:game(bomb|bamboo|stairs|orchard|reverse|statue|charades|charades-relay|drawing-relay|cup|seconds|never|password|roulette|undercover|majority|in-sync|werewolf)",
+      "source": "/:game(bomb|bamboo|stairs|orchard|reverse|statue|charades|charades-relay|drawing-relay|cup|seconds|never|password|roulette|undercover|majority|in-sync|mimic|werewolf)",
       "destination": "https://woohop-warmup.shiki0akira.workers.dev/:game"
     },
     {
-      "source": "/:game(bomb|bamboo|stairs|orchard|reverse|statue|charades|charades-relay|drawing-relay|cup|seconds|never|password|roulette|undercover|majority|in-sync|werewolf)/",
+      "source": "/:game(bomb|bamboo|stairs|orchard|reverse|statue|charades|charades-relay|drawing-relay|cup|seconds|never|password|roulette|undercover|majority|in-sync|mimic|werewolf)/",
       "destination": "https://woohop-warmup.shiki0akira.workers.dev/:game/"
     },
     {
-      "source": "/:game(bomb|bamboo|stairs|orchard|reverse|statue|charades|charades-relay|drawing-relay|cup|seconds|never|password|roulette|undercover|majority|in-sync|werewolf)/:lang(zh-TW|en|de|fr|ja|ko|es|zh-CN)",
+      "source": "/:game(bomb|bamboo|stairs|orchard|reverse|statue|charades|charades-relay|drawing-relay|cup|seconds|never|password|roulette|undercover|majority|in-sync|mimic|werewolf)/:lang(zh-TW|en|de|fr|ja|ko|es|zh-CN)",
       "destination": "https://woohop-warmup.shiki0akira.workers.dev/:game/:lang"
     },
     {
-      "source": "/:game(bomb|bamboo|stairs|orchard|reverse|statue|charades|charades-relay|drawing-relay|cup|seconds|never|password|roulette|undercover|majority|in-sync|werewolf)/:lang(zh-TW|en|de|fr|ja|ko|es|zh-CN)/",
+      "source": "/:game(bomb|bamboo|stairs|orchard|reverse|statue|charades|charades-relay|drawing-relay|cup|seconds|never|password|roulette|undercover|majority|in-sync|mimic|werewolf)/:lang(zh-TW|en|de|fr|ja|ko|es|zh-CN)/",
       "destination": "https://woohop-warmup.shiki0akira.workers.dev/:game/:lang/"
     },
     {
-      "source": "/:game(bomb|bamboo|stairs|orchard|reverse|statue|charades|charades-relay|drawing-relay|cup|seconds|never|password|roulette|undercover|majority|in-sync|werewolf)/:lang(zh-TW|en|de|fr|ja|ko|es|zh-CN)/:page(rules)",
+      "source": "/:game(bomb|bamboo|stairs|orchard|reverse|statue|charades|charades-relay|drawing-relay|cup|seconds|never|password|roulette|undercover|majority|in-sync|mimic|werewolf)/:lang(zh-TW|en|de|fr|ja|ko|es|zh-CN)/:page(rules)",
       "destination": "https://woohop-warmup.shiki0akira.workers.dev/:game/:lang/:page"
     },
     {
-      "source": "/:game(bomb|bamboo|stairs|orchard|reverse|statue|charades|charades-relay|drawing-relay|cup|seconds|never|password|roulette|undercover|majority|in-sync|werewolf)/:lang(zh-TW|en|de|fr|ja|ko|es|zh-CN)/:page(rules)/",
+      "source": "/:game(bomb|bamboo|stairs|orchard|reverse|statue|charades|charades-relay|drawing-relay|cup|seconds|never|password|roulette|undercover|majority|in-sync|mimic|werewolf)/:lang(zh-TW|en|de|fr|ja|ko|es|zh-CN)/:page(rules)/",
       "destination": "https://woohop-warmup.shiki0akira.workers.dev/:game/:lang/:page/"
     },
     {
-      "source": "/:game(bomb|bamboo|stairs|orchard|reverse|statue|charades|charades-relay|drawing-relay|cup|seconds|never|password|roulette|undercover|majority|in-sync|werewolf)/:file(app.css|app.js|header.js|favicon.svg|apple-touch-icon.png|sitemap.xml)",
+      "source": "/:game(bomb|bamboo|stairs|orchard|reverse|statue|charades|charades-relay|drawing-relay|cup|seconds|never|password|roulette|undercover|majority|in-sync|mimic|werewolf)/:file(app.css|app.js|header.js|favicon.svg|apple-touch-icon.png|sitemap.xml)",
       "destination": "https://woohop-warmup.shiki0akira.workers.dev/:game/:file"
     },
     {
-      "source": "/:game(bomb|bamboo|stairs|orchard|reverse|statue|charades|charades-relay|drawing-relay|cup|seconds|never|password|roulette|undercover|majority|in-sync|werewolf)/woohop/:file(woohop.css|site.css|game.css|forfeits.css|woohop-art.js|site.js|game.js|forfeits.js)",
+      "source": "/:game(bomb|bamboo|stairs|orchard|reverse|statue|charades|charades-relay|drawing-relay|cup|seconds|never|password|roulette|undercover|majority|in-sync|mimic|werewolf)/woohop/:file(woohop.css|site.css|game.css|forfeits.css|woohop-art.js|site.js|game.js|forfeits.js)",
       "destination": "https://woohop-warmup.shiki0akira.workers.dev/:game/woohop/:file"
     },
     {
-      "source": "/:game(bomb|bamboo|stairs|orchard|reverse|statue|charades|charades-relay|drawing-relay|cup|seconds|never|password|roulette|undercover|majority|in-sync|werewolf)/og/:file([a-zA-Z-]+\\.png)",
+      "source": "/:game(bomb|bamboo|stairs|orchard|reverse|statue|charades|charades-relay|drawing-relay|cup|seconds|never|password|roulette|undercover|majority|in-sync|mimic|werewolf)/og/:file([a-zA-Z-]+\\.png)",
       "destination": "https://woohop-warmup.shiki0akira.workers.dev/:game/og/:file"
     },
     {

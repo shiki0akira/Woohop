@@ -28,6 +28,8 @@
     { "pattern": "www.vibeweb100.com/in-sync/*", "zone_name": "vibeweb100.com" },
     { "pattern": "www.vibeweb100.com/majority", "zone_name": "vibeweb100.com" },
     { "pattern": "www.vibeweb100.com/majority/*", "zone_name": "vibeweb100.com" },
+    { "pattern": "www.vibeweb100.com/mimic", "zone_name": "vibeweb100.com" },
+    { "pattern": "www.vibeweb100.com/mimic/*", "zone_name": "vibeweb100.com" },
     { "pattern": "www.vibeweb100.com/never", "zone_name": "vibeweb100.com" },
     { "pattern": "www.vibeweb100.com/never/*", "zone_name": "vibeweb100.com" },
     { "pattern": "www.vibeweb100.com/orchard", "zone_name": "vibeweb100.com" },
