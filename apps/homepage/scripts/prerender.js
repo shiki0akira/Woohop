@@ -83,6 +83,7 @@ function head(s, lang, page, title, desc, jsonLd, css = [], opts = {}) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#f4f4f6" />
     ${THEME_HEAD}
+    <meta name="google-adsense-account" content="ca-pub-7964755440751319" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <title>${esc(title)}</title>
@@ -1218,7 +1219,7 @@ writeFileSync(path.join(OUT, 'index.html'), homePage(DEFAULT_LANG));
 writeFileSync(path.join(OUT, 'sitemap.xml'), buildSitemap());
 
 // 靜態檔。design-tokens.css 是舊配色檔：monorepo 裡已沒人用，但外部舊頁面可能用絕對網址連它，先照樣輸出
-for (const file of ['robots.txt', 'design-tokens.css', 'favicon.svg', 'apple-touch-icon.png', '404.html']) {
+for (const file of ['robots.txt', 'ads.txt', 'design-tokens.css', 'favicon.svg', 'apple-touch-icon.png', '404.html']) {
   if (existsSync(file)) copyFileSync(file, path.join(OUT, file));
 }
 // 分享縮圖：og/{lang}.png 是用 scripts/og-image.mjs 在本機產生後 commit 進來的（建置環境沒有瀏覽器）
