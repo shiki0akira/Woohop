@@ -14,6 +14,9 @@ export const FEEDBACK_TYPES = ['recommend', 'idea', 'collab', 'other'];
 const GA_OPTOUT = 'https://tools.google.com/dlpage/gaoptout';
 const GOOGLE_PARTNERS = 'https://policies.google.com/technologies/partner-sites';
 
+const GOOGLE_ADS_SETTINGS = 'https://adssettings.google.com';
+const ABOUT_ADS = 'https://www.aboutads.info';
+
 export const ABOUT = {
   'zh-TW': {
     seoTitle: '關於我們｜Woohop 免費團康破冰遊戲',
@@ -64,7 +67,7 @@ export const ABOUT = {
       seoTitle: '隱私權政策｜Woohop',
       seoDesc: 'Woohop 如何處理你的資料：不用註冊、不收集個人資料；使用 Google Analytics 匿名統計，房間資料 3 小時沒有動作就刪除。',
       h1: '隱私權政策',
-      updated: '最後更新：2026 年 12 月 7 日',
+      updated: '最後更新：2026 年 12 月 28 日',
       lead: 'Woohop（www.vibeweb100.com）是免費的團康與破冰遊戲網站。這一頁說明我們會接觸到哪些資料、怎麼使用，以及你可以怎麼做。',
       sections: [
         ['目前不用註冊', [
@@ -91,10 +94,13 @@ export const ABOUT = {
           'Google Analytics 會在你的瀏覽器設定 Cookie。想知道 Google 怎麼處理這些資料，請看[Google 的說明](' + GOOGLE_PARTNERS + ')；不想被統計，可以安裝 [Google Analytics 停用外掛程式](' + GA_OPTOUT + ')。',
         ]],
         ['主機與其他服務', [
-          '網站和遊戲伺服器由 Vercel 與 Cloudflare 提供，字型來自 Google Fonts。這些服務為了安全與維運，會留下一般的連線紀錄（例如 IP 位址、瀏覽器類型），我們不會用這些資料辨識你是誰。',
+          '網站和遊戲伺服器由 Cloudflare 提供，字型來自 Google Fonts。這些服務為了安全與維運，會留下一般的連線紀錄（例如 IP 位址、瀏覽器類型），我們不會用這些資料辨識你是誰。',
         ]],
         ['廣告', [
-          '目前網站上沒有廣告。如果未來加入廣告（例如 Google AdSense），會先更新這一頁，說明廣告商會使用哪些 Cookie 以及你可以怎麼選擇。',
+          'Woohop 免費給大家玩，我們準備用 Google AdSense 放廣告來支付網站的開銷。**目前還沒有開始顯示廣告**，下面說明開始之後會怎麼運作。',
+          '包括 Google 在內的第三方廣告商會使用 Cookie，依照你之前造訪這個網站或其他網站的紀錄放送廣告。Google 使用廣告 Cookie，讓它和合作夥伴可以根據你造訪這個網站和其他網站的情形，向你顯示廣告。過程中，這些廣告商可能會取得你的 IP 位址、瀏覽器與裝置資訊，以及你看過的頁面。',
+          '**你可以關掉個人化廣告**：到 [Google 廣告設定](' + GOOGLE_ADS_SETTINGS + ')調整，或到 [aboutads.info](' + ABOUT_ADS + ') 停用其他廣告商的個人化廣告。關掉之後還是會看到廣告，只是不會依照你的瀏覽紀錄挑選。',
+          '你在遊戲裡輸入的暱稱、題目和作答，以及你留給我們的 Email，我們都不會提供給廣告商。如果你在歐洲經濟區、英國或瑞士，廣告開始顯示前會先詢問你是否同意使用廣告 Cookie。想了解更多，請看 [Google 怎麼使用合作網站的資料](' + GOOGLE_PARTNERS + ')。',
         ]],
         ['兒童', [
           '各年齡的團體都可以使用 Woohop，我們不會刻意收集任何人的個人資料。如果孩子透過表單留下了 Email 或其他資料，家長可以寫信請我們刪除。',
@@ -158,7 +164,7 @@ export const ABOUT = {
       seoTitle: 'Privacy policy | Woohop',
       seoDesc: 'How Woohop handles your data: no sign-up and no personal data collected. Anonymous Google Analytics stats; game rooms are deleted after 3 hours of inactivity.',
       h1: 'Privacy policy',
-      updated: 'Last updated: December 7, 2026',
+      updated: 'Last updated: December 28, 2026',
       lead: 'Woohop (www.vibeweb100.com) is a free website of group games and icebreakers. This page explains what data we come across, how we use it, and the choices you have.',
       sections: [
         ['No sign-up for now', [
@@ -185,10 +191,13 @@ export const ABOUT = {
           'Google Analytics sets cookies in your browser. To learn how Google uses this data, see [Google’s explanation](' + GOOGLE_PARTNERS + '). To opt out, you can install the [Google Analytics opt-out browser add-on](' + GA_OPTOUT + ').',
         ]],
         ['Hosting and other services', [
-          'The website and game servers are provided by Vercel and Cloudflare, and fonts are loaded from Google Fonts. For security and operations these services keep ordinary connection logs (such as IP address and browser type); we don’t use them to identify you.',
+          'The website and game servers are provided by Cloudflare, and fonts are loaded from Google Fonts. For security and operations these services keep ordinary connection logs (such as IP address and browser type); we don’t use them to identify you.',
         ]],
         ['Advertising', [
-          'There are currently no ads on this site. If we add advertising in the future (for example Google AdSense), we will update this page first to explain which cookies advertisers use and what choices you have.',
+          'Woohop is free to play, and we plan to use Google AdSense ads to help cover the cost of running the site. **We are not showing ads yet**; here is how it will work once we do.',
+          'Third-party vendors, including Google, use cookies to serve ads based on your previous visits to this website or other websites. Google’s use of advertising cookies enables it and its partners to serve ads to you based on your visits to this site and other sites on the internet. In the process, these vendors may receive your IP address, information about your browser and device, and the pages you viewed.',
+          '**You can turn off personalized ads** in [Google’s Ads Settings](' + GOOGLE_ADS_SETTINGS + '), or opt out of other vendors’ personalized ads at [aboutads.info](' + ABOUT_ADS + '). You will still see ads, but they won’t be chosen based on your browsing.',
+          'We don’t give advertisers the nicknames, prompts, or answers you enter in games, or any email address you leave with us. If you are in the European Economic Area, the UK, or Switzerland, we will ask for your consent to advertising cookies before ads start to appear. To learn more, see [how Google uses data from partner sites](' + GOOGLE_PARTNERS + ').',
         ]],
         ['Children', [
           'Groups of all ages can use Woohop, and we don’t knowingly collect personal data from anyone. If a child has left an email address or other details through the form, a parent can email us to have it deleted.',
@@ -252,7 +261,7 @@ export const ABOUT = {
       seoTitle: 'Datenschutzerklärung | Woohop',
       seoDesc: 'Wie Woohop mit deinen Daten umgeht: keine Anmeldung, keine personenbezogenen Daten. Anonyme Statistik mit Google Analytics; Spielräume werden nach 3 Stunden Inaktivität gelöscht.',
       h1: 'Datenschutzerklärung',
-      updated: 'Zuletzt aktualisiert: 7. Dezember 2026',
+      updated: 'Zuletzt aktualisiert: 28. Dezember 2026',
       lead: 'Woohop (www.vibeweb100.com) ist eine kostenlose Website mit Gruppenspielen und Eisbrechern. Hier erklären wir, mit welchen Daten wir in Berührung kommen, wie wir sie nutzen und welche Möglichkeiten du hast.',
       sections: [
         ['Derzeit keine Anmeldung', [
@@ -279,10 +288,13 @@ export const ABOUT = {
           'Google Analytics setzt Cookies in deinem Browser. Wie Google diese Daten nutzt, erfährst du in [Googles Erklärung](' + GOOGLE_PARTNERS + '). Zum Widerspruch kannst du das [Browser-Add-on zur Deaktivierung von Google Analytics](' + GA_OPTOUT + ') installieren.',
         ]],
         ['Hosting und weitere Dienste', [
-          'Website und Spielserver werden von Vercel und Cloudflare bereitgestellt, Schriften von Google Fonts geladen. Aus Sicherheits- und Betriebsgründen speichern diese Dienste übliche Verbindungsdaten (z. B. IP-Adresse und Browsertyp); wir nutzen sie nicht, um dich zu identifizieren.',
+          'Website und Spielserver werden von Cloudflare bereitgestellt, Schriften von Google Fonts geladen. Aus Sicherheits- und Betriebsgründen speichern diese Dienste übliche Verbindungsdaten (z. B. IP-Adresse und Browsertyp); wir nutzen sie nicht, um dich zu identifizieren.',
         ]],
         ['Werbung', [
-          'Derzeit gibt es auf dieser Seite keine Werbung. Falls wir künftig Werbung einbinden (z. B. Google AdSense), aktualisieren wir diese Seite vorher und erklären, welche Cookies Werbepartner nutzen und welche Wahlmöglichkeiten du hast.',
+          'Woohop ist kostenlos. Um die Kosten der Website zu decken, möchten wir Werbung über Google AdSense einbinden. **Derzeit wird noch keine Werbung angezeigt**; hier erklären wir, wie es dann funktioniert.',
+          'Drittanbieter, einschließlich Google, verwenden Cookies, um Anzeigen auf Grundlage deiner früheren Besuche auf dieser oder anderen Websites zu schalten. Mithilfe von Werbe-Cookies können Google und seine Partner dir Anzeigen auf Grundlage deiner Besuche auf dieser und anderen Websites im Internet zeigen. Dabei können diese Anbieter deine IP-Adresse, Angaben zu Browser und Gerät sowie die aufgerufenen Seiten erhalten.',
+          '**Du kannst personalisierte Werbung deaktivieren**: in den [Google-Werbeeinstellungen](' + GOOGLE_ADS_SETTINGS + ') oder für andere Anbieter auf [aboutads.info](' + ABOUT_ADS + '). Du siehst dann weiterhin Werbung, sie wird aber nicht mehr anhand deines Surfverhaltens ausgewählt.',
+          'Spitznamen, Aufgaben und Antworten, die du in Spielen eingibst, sowie E-Mail-Adressen, die du uns hinterlässt, geben wir nicht an Werbeanbieter weiter. Im Europäischen Wirtschaftsraum, im Vereinigten Königreich und in der Schweiz fragen wir dich nach deiner Einwilligung in Werbe-Cookies, bevor Werbung erscheint. Mehr dazu: [Wie Google Daten von Partner-Websites verwendet](' + GOOGLE_PARTNERS + ').',
         ]],
         ['Kinder', [
           'Gruppen jeden Alters können Woohop nutzen, und wir erheben wissentlich von niemandem personenbezogene Daten. Hat ein Kind über das Formular eine E-Mail-Adresse oder andere Angaben hinterlassen, können Eltern uns schreiben, damit wir sie löschen.',
@@ -346,7 +358,7 @@ export const ABOUT = {
       seoTitle: 'Politique de confidentialité | Woohop',
       seoDesc: 'Comment Woohop traite vos données : pas d’inscription ni de données personnelles. Statistiques anonymes avec Google Analytics ; les salles de jeu sont supprimées après 3 heures d’inactivité.',
       h1: 'Politique de confidentialité',
-      updated: 'Dernière mise à jour : 7 décembre 2026',
+      updated: 'Dernière mise à jour : 28 décembre 2026',
       lead: 'Woohop (www.vibeweb100.com) est un site gratuit de jeux de groupe et de brise-glace. Cette page explique quelles données nous rencontrons, comment nous les utilisons et quels choix vous avez.',
       sections: [
         ['Pas d’inscription pour l’instant', [
@@ -373,10 +385,13 @@ export const ABOUT = {
           'Google Analytics dépose des cookies dans votre navigateur. Pour savoir comment Google utilise ces données, consultez [les explications de Google](' + GOOGLE_PARTNERS + '). Pour vous y opposer, vous pouvez installer le [module de désactivation de Google Analytics](' + GA_OPTOUT + ').',
         ]],
         ['Hébergement et autres services', [
-          'Le site et les serveurs de jeu sont fournis par Vercel et Cloudflare, et les polices sont chargées depuis Google Fonts. Pour des raisons de sécurité et d’exploitation, ces services conservent des journaux de connexion classiques (adresse IP, type de navigateur…) ; nous ne les utilisons pas pour vous identifier.',
+          'Le site et les serveurs de jeu sont fournis par Cloudflare, et les polices sont chargées depuis Google Fonts. Pour des raisons de sécurité et d’exploitation, ces services conservent des journaux de connexion classiques (adresse IP, type de navigateur…) ; nous ne les utilisons pas pour vous identifier.',
         ]],
         ['Publicité', [
-          'Il n’y a actuellement aucune publicité sur ce site. Si nous en ajoutons à l’avenir (par exemple Google AdSense), nous mettrons d’abord cette page à jour pour expliquer quels cookies les annonceurs utilisent et quels choix vous avez.',
+          'Woohop est gratuit, et nous prévoyons d’afficher des publicités Google AdSense pour couvrir les frais du site. **Aucune publicité n’est affichée pour le moment** ; voici comment cela fonctionnera ensuite.',
+          'Des fournisseurs tiers, dont Google, utilisent des cookies pour diffuser des annonces en fonction de vos visites précédentes sur ce site ou sur d’autres sites. Grâce aux cookies publicitaires, Google et ses partenaires peuvent vous présenter des annonces en fonction de vos visites sur ce site et sur d’autres sites Internet. Ces fournisseurs peuvent alors recevoir votre adresse IP, des informations sur votre navigateur et votre appareil, ainsi que les pages consultées.',
+          '**Vous pouvez désactiver les annonces personnalisées** dans les [paramètres des annonces Google](' + GOOGLE_ADS_SETTINGS + '), ou sur [aboutads.info](' + ABOUT_ADS + ') pour les autres fournisseurs. Vous verrez toujours des publicités, mais elles ne seront plus choisies selon votre navigation.',
+          'Nous ne transmettons aux annonceurs ni les pseudos, sujets et réponses que vous saisissez dans les jeux, ni l’adresse e-mail que vous nous laissez. Si vous vous trouvez dans l’Espace économique européen, au Royaume-Uni ou en Suisse, nous vous demanderons votre consentement aux cookies publicitaires avant l’affichage des publicités. Pour en savoir plus : [comment Google utilise les données des sites partenaires](' + GOOGLE_PARTNERS + ').',
         ]],
         ['Enfants', [
           'Des groupes de tous âges peuvent utiliser Woohop, et nous ne collectons sciemment de données personnelles auprès de personne. Si un enfant a laissé une adresse e-mail ou d’autres informations via le formulaire, un parent peut nous écrire pour les faire supprimer.',
@@ -440,7 +455,7 @@ export const ABOUT = {
       seoTitle: 'プライバシーポリシー｜Woohop',
       seoDesc: 'Woohopでのデータの取り扱いについて。登録不要で個人情報は集めません。Google Analyticsで匿名の統計をとり、ゲームのルームは3時間操作がないと削除されます。',
       h1: 'プライバシーポリシー',
-      updated: '最終更新日：2026年12月7日',
+      updated: '最終更新日：2026年12月28日',
       lead: 'Woohop（www.vibeweb100.com）は、無料のレクリエーション・アイスブレイクゲームのサイトです。このページでは、私たちが扱うデータ、その使い道、あなたが選べることを説明します。',
       sections: [
         ['現在、登録は不要です', [
@@ -467,10 +482,13 @@ export const ABOUT = {
           'Google Analytics はブラウザにCookieを設定します。Googleによるデータの使われ方は[Googleの説明](' + GOOGLE_PARTNERS + ')をご覧ください。計測を止めたい場合は、[Google アナリティクス オプトアウト アドオン](' + GA_OPTOUT + ')を使えます。',
         ]],
         ['ホスティングとそのほかのサービス', [
-          'サイトとゲームのサーバーは Vercel と Cloudflare、フォントは Google Fonts から提供されています。これらのサービスは、セキュリティと運用のために一般的な接続記録（IPアドレス、ブラウザの種類など）を残しますが、私たちがそれを使ってあなたを特定することはありません。',
+          'サイトとゲームのサーバーは Cloudflare、フォントは Google Fonts から提供されています。これらのサービスは、セキュリティと運用のために一般的な接続記録（IPアドレス、ブラウザの種類など）を残しますが、私たちがそれを使ってあなたを特定することはありません。',
         ]],
         ['広告', [
-          '現在、このサイトに広告はありません。今後広告（たとえば Google AdSense）を導入する場合は、先にこのページを更新し、広告事業者が使うCookieとあなたが選べることを説明します。',
+          'Woohopは無料で遊べます。サイトの運営費をまかなうため、Google AdSense の広告を導入する予定です。**現在はまだ広告を表示していません**。ここでは、表示を始めたあとの仕組みを説明します。',
+          'Google を含む第三者配信事業者は、Cookieを使って、あなたが過去にこのサイトやほかのサイトにアクセスした際の情報にもとづいて広告を配信します。Google が広告Cookieを使うことにより、Google とそのパートナーは、このサイトやほかのサイトへのアクセス情報にもとづいた広告を表示できます。その際、これらの事業者がIPアドレス、ブラウザや端末の情報、閲覧したページの情報を取得することがあります。',
+          '**パーソナライズ広告はオフにできます**。[Google の広告設定](' + GOOGLE_ADS_SETTINGS + ')で変更するか、[aboutads.info](' + ABOUT_ADS + ')でほかの事業者のパーソナライズ広告を無効にしてください。オフにしても広告は表示されますが、閲覧履歴にもとづいて選ばれることはなくなります。',
+          'ゲームで入力したニックネーム、お題、回答や、あなたが残したメールアドレスを、私たちが広告事業者に渡すことはありません。欧州経済領域、英国、スイスからアクセスしている場合は、広告の表示を始める前に、広告Cookieの使用に同意するかどうかをおたずねします。くわしくは [Google によるパートナーサイトのデータの使い方](' + GOOGLE_PARTNERS + ')をご覧ください。',
         ]],
         ['お子さまについて', [
           'Woohopはあらゆる年代のグループで使えますが、私たちが意図して個人情報を集めることはありません。お子さまがフォームでメールアドレスなどを送ってしまった場合は、保護者の方からご連絡いただければ削除します。',
@@ -534,7 +552,7 @@ export const ABOUT = {
       seoTitle: '개인정보 처리방침 | Woohop',
       seoDesc: 'Woohop의 데이터 처리 방식: 가입이 없고 개인정보를 수집하지 않습니다. Google Analytics로 익명 통계를 내며, 게임 방은 3시간 동안 활동이 없으면 삭제됩니다.',
       h1: '개인정보 처리방침',
-      updated: '최종 업데이트: 2026년 12월 7일',
+      updated: '최종 업데이트: 2026년 12월 28일',
       lead: 'Woohop(www.vibeweb100.com)은 무료 레크리에이션·아이스브레이킹 게임 사이트입니다. 이 페이지에서는 저희가 다루는 데이터와 그 사용 방법, 그리고 여러분이 선택할 수 있는 것을 설명합니다.',
       sections: [
         ['현재 가입 불필요', [
@@ -561,10 +579,13 @@ export const ABOUT = {
           'Google Analytics는 브라우저에 쿠키를 설정합니다. Google이 이 데이터를 어떻게 쓰는지는 [Google의 설명](' + GOOGLE_PARTNERS + ')에서 볼 수 있고, 수집을 원하지 않으면 [Google 애널리틱스 차단 브라우저 부가기능](' + GA_OPTOUT + ')을 설치하면 됩니다.',
         ]],
         ['호스팅과 기타 서비스', [
-          '사이트와 게임 서버는 Vercel과 Cloudflare가, 글꼴은 Google Fonts가 제공합니다. 이 서비스들은 보안과 운영을 위해 일반적인 접속 기록(IP 주소, 브라우저 종류 등)을 남기며, 저희는 이를 여러분을 식별하는 데 쓰지 않습니다.',
+          '사이트와 게임 서버는 Cloudflare가, 글꼴은 Google Fonts가 제공합니다. 이 서비스들은 보안과 운영을 위해 일반적인 접속 기록(IP 주소, 브라우저 종류 등)을 남기며, 저희는 이를 여러분을 식별하는 데 쓰지 않습니다.',
         ]],
         ['광고', [
-          '현재 이 사이트에는 광고가 없습니다. 앞으로 광고(예: Google AdSense)를 넣게 되면 먼저 이 페이지를 업데이트해, 광고 업체가 쓰는 쿠키와 여러분이 선택할 수 있는 것을 설명하겠습니다.',
+          'Woohop은 무료로 즐길 수 있으며, 사이트 운영비를 마련하기 위해 Google AdSense 광고를 넣을 예정입니다. **아직은 광고를 표시하지 않습니다.** 아래는 광고를 시작한 뒤의 운영 방식입니다.',
+          'Google을 포함한 제3자 광고 업체는 쿠키를 사용해, 여러분이 이전에 이 사이트나 다른 사이트를 방문한 기록을 바탕으로 광고를 게재합니다. Google은 광고 쿠키를 사용하여 Google과 파트너가 이 사이트 및 다른 사이트 방문 기록에 따라 광고를 보여 줄 수 있게 합니다. 이 과정에서 광고 업체가 IP 주소, 브라우저와 기기 정보, 방문한 페이지 정보를 받을 수 있습니다.',
+          '**맞춤 광고는 끌 수 있습니다.** [Google 광고 설정](' + GOOGLE_ADS_SETTINGS + ')에서 변경하거나, [aboutads.info](' + ABOUT_ADS + ')에서 다른 업체의 맞춤 광고를 끌 수 있습니다. 꺼도 광고는 보이지만, 방문 기록을 바탕으로 고르지는 않습니다.',
+          '게임에서 입력한 닉네임, 문제, 답변과 저희에게 남긴 이메일은 광고 업체에 제공하지 않습니다. 유럽 경제 지역, 영국, 스위스에서 접속하는 경우, 광고를 표시하기 전에 광고 쿠키 사용에 동의하는지 먼저 묻겠습니다. 자세한 내용은 [Google이 파트너 사이트의 데이터를 사용하는 방법](' + GOOGLE_PARTNERS + ')을 확인하세요.',
         ]],
         ['어린이', [
           'Woohop은 모든 연령의 그룹이 쓸 수 있으며, 저희는 누구의 개인정보도 의도적으로 수집하지 않습니다. 아이가 양식을 통해 이메일 등을 남겼다면 보호자께서 연락 주시면 삭제하겠습니다.',
@@ -628,7 +649,7 @@ export const ABOUT = {
       seoTitle: 'Política de privacidad | Woohop',
       seoDesc: 'Cómo trata Woohop tus datos: sin registro y sin datos personales. Estadísticas anónimas con Google Analytics; las salas de juego se borran tras 3 horas de inactividad.',
       h1: 'Política de privacidad',
-      updated: 'Última actualización: 7 de diciembre de 2026',
+      updated: 'Última actualización: 28 de diciembre de 2026',
       lead: 'Woohop (www.vibeweb100.com) es un sitio gratuito de juegos grupales y rompehielos. Esta página explica con qué datos tratamos, cómo los usamos y qué opciones tienes.',
       sections: [
         ['Por ahora, sin registro', [
@@ -655,10 +676,13 @@ export const ABOUT = {
           'Google Analytics instala cookies en tu navegador. Para saber cómo usa Google estos datos, consulta [la explicación de Google](' + GOOGLE_PARTNERS + '). Si no quieres que se te cuente, puedes instalar el [complemento de inhabilitación de Google Analytics](' + GA_OPTOUT + ').',
         ]],
         ['Alojamiento y otros servicios', [
-          'El sitio y los servidores de juego los proporcionan Vercel y Cloudflare, y las fuentes se cargan desde Google Fonts. Por seguridad y operación, estos servicios guardan registros de conexión habituales (como la dirección IP y el tipo de navegador); no los usamos para identificarte.',
+          'El sitio y los servidores de juego los proporciona Cloudflare, y las fuentes se cargan desde Google Fonts. Por seguridad y operación, estos servicios guardan registros de conexión habituales (como la dirección IP y el tipo de navegador); no los usamos para identificarte.',
         ]],
         ['Publicidad', [
-          'Actualmente no hay anuncios en este sitio. Si en el futuro añadimos publicidad (por ejemplo, Google AdSense), primero actualizaremos esta página para explicar qué cookies usan los anunciantes y qué opciones tienes.',
+          'Woohop es gratis y tenemos previsto mostrar anuncios de Google AdSense para cubrir los gastos del sitio. **Todavía no mostramos anuncios**; así funcionará cuando empecemos.',
+          'Los proveedores externos, incluido Google, usan cookies para publicar anuncios según tus visitas anteriores a este sitio web o a otros. Gracias a las cookies de publicidad, Google y sus socios pueden mostrarte anuncios según tus visitas a este sitio y a otros sitios de Internet. En el proceso, estos proveedores pueden recibir tu dirección IP, información sobre tu navegador y dispositivo, y las páginas que has visto.',
+          '**Puedes desactivar los anuncios personalizados** en la [configuración de anuncios de Google](' + GOOGLE_ADS_SETTINGS + '), o en [aboutads.info](' + ABOUT_ADS + ') para otros proveedores. Seguirás viendo anuncios, pero no se elegirán según tu navegación.',
+          'No compartimos con los anunciantes los apodos, temas ni respuestas que escribes en los juegos, ni el correo electrónico que nos dejes. Si estás en el Espacio Económico Europeo, el Reino Unido o Suiza, te pediremos tu consentimiento para las cookies de publicidad antes de empezar a mostrar anuncios. Más información: [cómo usa Google los datos de los sitios asociados](' + GOOGLE_PARTNERS + ').',
         ]],
         ['Menores', [
           'Grupos de todas las edades pueden usar Woohop, y no recopilamos a sabiendas datos personales de nadie. Si un menor dejó un email u otros datos en el formulario, su madre, padre o tutor puede escribirnos para que los borremos.',
@@ -722,7 +746,7 @@ export const ABOUT = {
       seoTitle: '隐私政策｜Woohop',
       seoDesc: 'Woohop 如何处理你的数据：无需注册、不收集个人信息；使用 Google Analytics 匿名统计，房间 3 小时无操作即删除。',
       h1: '隐私政策',
-      updated: '最后更新：2026 年 12 月 7 日',
+      updated: '最后更新：2026 年 12 月 28 日',
       lead: 'Woohop（www.vibeweb100.com）是免费的团建与破冰游戏网站。本页说明我们会接触到哪些数据、如何使用，以及你可以怎么做。',
       sections: [
         ['目前无需注册', [
@@ -749,10 +773,13 @@ export const ABOUT = {
           'Google Analytics 会在你的浏览器中设置 Cookie。想了解 Google 如何处理这些数据，请看[Google 的说明](' + GOOGLE_PARTNERS + ')；不想被统计，可以安装 [Google Analytics 停用插件](' + GA_OPTOUT + ')。',
         ]],
         ['托管与其他服务', [
-          '网站和游戏服务器由 Vercel 与 Cloudflare 提供，字体来自 Google Fonts。这些服务出于安全和运维需要，会留下一般的访问日志（例如 IP 地址、浏览器类型），我们不会用这些数据识别你的身份。',
+          '网站和游戏服务器由 Cloudflare 提供，字体来自 Google Fonts。这些服务出于安全和运维需要，会留下一般的访问日志（例如 IP 地址、浏览器类型），我们不会用这些数据识别你的身份。',
         ]],
         ['广告', [
-          '目前网站上没有广告。如果将来加入广告（例如 Google AdSense），会先更新本页，说明广告商会使用哪些 Cookie 以及你可以如何选择。',
+          'Woohop 免费给大家玩，我们准备用 Google AdSense 投放广告来支付网站的开销。**目前还没有开始显示广告**，下面说明开始之后会怎么运作。',
+          '包括 Google 在内的第三方广告商会使用 Cookie，根据你之前访问本网站或其他网站的记录投放广告。Google 使用广告 Cookie，让它和合作伙伴可以根据你访问本网站和其他网站的情况，向你展示广告。在此过程中，这些广告商可能会获取你的 IP 地址、浏览器与设备信息，以及你浏览过的页面。',
+          '**你可以关闭个性化广告**：到 [Google 广告设置](' + GOOGLE_ADS_SETTINGS + ')调整，或到 [aboutads.info](' + ABOUT_ADS + ') 停用其他广告商的个性化广告。关闭之后还是会看到广告，只是不会根据你的浏览记录挑选。',
+          '你在游戏里输入的昵称、题目和答案，以及你留给我们的邮箱，我们都不会提供给广告商。如果你在欧洲经济区、英国或瑞士，广告开始显示前会先询问你是否同意使用广告 Cookie。想了解更多，请看 [Google 如何使用合作网站的数据](' + GOOGLE_PARTNERS + ')。',
         ]],
         ['儿童', [
           '各年龄段的团体都可以使用 Woohop，我们不会有意收集任何人的个人信息。如果孩子通过表单留下了邮箱或其他信息，家长可以发邮件请我们删除。',
