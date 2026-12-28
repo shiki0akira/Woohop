@@ -5,11 +5,12 @@
  *   node scripts/ga-ranking.mjs            # 只看
  *   node scripts/ga-ranking.mjs --write    # 改寫 site.js 的 RANK（之後要換 prerender.js 的 ASSET_VERSION、commit、push）
  *
- * 熱門分：近 28 天在 www 按下開始的主持人數（各遊戲的 *_game_started；例外：阿瓦隆是 avalon_game_start、交換禮物拍賣會 gift-auction 是 gift_game_started）
+ * 熱門分：近 28 天在 www 按下開始的主持人數（各遊戲的 *_game_started；例外寫在 EVENT_EXCEPTIONS，新的房間型遊戲上線要記得對）
  *         ÷ 上線天數（最多 28、最少 7：剛上線的不會因為一兩天的數字衝第一），再除以最高的那個、開根號（倒放領先太多，不壓會全擠在 0）
  *         不用頁面瀏覽數：房間型一個主持人帶 5 個玩家進來，會灌水
  * 新上線分：上線當天 1，之後每天少 1/14，滿 14 天歸零（上線日期是 site.js GAMES 的 added；沒填的是改版前就有的，當作很久）
  * 總分 = 0.7 × 熱門分 + 0.3 × 新上線分
+ * 最後套季節調整（尾牙往前、交換禮物過季放最後），見下面的「季節調整」
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { createSign } from 'node:crypto';
@@ -29,7 +30,7 @@ const WINDOW = 28;
 // 遊戲清單與上線日期：直接讀 site.js 的 GAMES（{ key: 'xxx', ... added: 'YYYY-MM-DD' }）
 const site = readFileSync(SITE, 'utf8');
 const games = [...site.matchAll(/\{ key: '([a-z-]+)',[^\n]*/g)].map((m) => ({ key: m[1], added: (m[0].match(/added: '(\d{4}-\d{2}-\d{2})'/) || [])[1] || null }));
-const EVENT_EXCEPTIONS = { avalon: 'avalon_game_start', 'gift-auction': 'gift_game_started' };
+const EVENT_EXCEPTIONS = { avalon: 'avalon_game_start', 'gift-auction': 'gift_game_started', 'gift-steal': 'giftsteal_game_started', 'gift-zhuyin': 'zhuyin_drawn', 'yearend-raffle': 'raffle_game_started' };
 const eventOf = (key) => EVENT_EXCEPTIONS[key] || `${key.replace(/-/g, '_')}_game_started`;
 
 const key = JSON.parse(readFileSync(KEY_PATH, 'utf8'));
@@ -74,6 +75,14 @@ for (const r of rows) {
 }
 // 同分：主持人多的先、再來是比較新的
 rows.sort((a, b) => b.score - a.score || b.hosts - a.hosts || (b.added || '').localeCompare(a.added || ''));
+
+// 季節調整（老闆 2026-12-28 定）：公式算完再套，不看分數
+//   尾牙兩款：12/28～春酒結束（3/7）固定在第 3、4 名，過了就照公式
+//   交換禮物三款：11/15～12/26 才照公式排，其他時間放最後
+const md = today.toISOString().slice(5, 10);
+const pull = (keys) => keys.map((k) => rows.splice(rows.findIndex((r) => r.key === k), 1)[0]);
+if (md < '11-15' || md > '12-26') rows.push(...pull(rows.filter((r) => r.key.startsWith('gift-')).map((r) => r.key)));
+if (md >= '12-28' || md <= '03-07') rows.splice(2, 0, ...pull(['yearend-raffle', 'yearend-bingo']));
 
 console.log(`近 ${WINDOW} 天（到今天）的加權排名`);
 console.log('名次 | 遊戲 | 開局主持人 | 上線天數 | 熱門分 | 新上線分 | 總分');
