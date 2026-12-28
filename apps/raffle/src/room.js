@@ -24,6 +24,7 @@ const DROP_END_MS = 1200; // 都丟完了：最後一張飛進箱子（1.1 秒�
 const SHAKE_MS = 1800; // 原本 3.5 秒，太久（老闆 12/23）
 const INTRO_MS = { raffle: 20400, podium: 16400 }; // 布幕 3.8 秒＋介紹（每步 4 秒）＋0.6 秒，演完自動往下
 const RANK_MS = 10000; // 目前排名停多久，主持人可以提早按
+const MERGE_MS = 250; // 同一步裡的更新併在一起送：人多一起作答時，不用每個人交一次就把整份名單送給全部手機
 
 export class RaffleRoom {
   constructor(ctx, env) {
@@ -31,6 +32,10 @@ export class RaffleRoom {
     this.env = env;
     this.room = null;
     this.liveTimer = null;
+    this.mergeTimer = null;
+    this.sentKey = '';
+    this.sentAt = 0;
+    this.changes = 0;
   }
 
   async loadRoom() {
@@ -102,6 +107,13 @@ export class RaffleRoom {
   }
 
   async webSocketMessage(ws, raw) {
+    const before = this.changes;
+    await this.handleMessage(ws, raw);
+    // 別人的畫面晚一點點沒關係，自己按的要馬上有反應
+    if (this.mergeTimer && this.changes !== before) this.sendState(this.room, ws);
+  }
+
+  async handleMessage(ws, raw) {
     let msg;
     try {
       msg = JSON.parse(raw);
@@ -497,14 +509,34 @@ export class RaffleRoom {
     return online;
   }
 
+  // 換到下一步馬上送；同一步裡最多每 MERGE_MS 送一次，最後一次一定會送到
   broadcast(room) {
-    const state = publicState(room, this.onlineIds());
-    for (const socket of this.ctx.getWebSockets()) {
+    this.changes += 1;
+    const wait = `${room.phase}|${room.event ? eventKey(room.event) : ''}` === this.sentKey ? this.sentAt + MERGE_MS - Date.now() : 0;
+    if (wait <= 0) return this.sendState(room);
+    if (this.mergeTimer) return;
+    this.mergeTimer = setTimeout(() => {
+      this.mergeTimer = null;
+      if (this.room) this.sendState(this.room);
+    }, wait);
+  }
+
+  // only：只送給這一條連線
+  sendState(room, only) {
+    if (!room) return;
+    if (!only) {
+      clearTimeout(this.mergeTimer);
+      this.mergeTimer = null;
+      this.sentKey = `${room.phase}|${room.event ? eventKey(room.event) : ''}`;
+      this.sentAt = Date.now();
+    }
+    const state = JSON.stringify(publicState(room, this.onlineIds())); // 大家都一樣的部分只轉一次字串
+    for (const socket of only ? [only] : this.ctx.getWebSockets()) {
       const who = socket.deserializeAttachment();
       if (!who) continue;
-      const host = who.clientId === room.hostId;
+      const you = who.clientId === room.hostId ? hostState(room) : privateState(room, who.clientId);
       try {
-        socket.send(JSON.stringify({ t: 'state', state, you: host ? hostState(room) : privateState(room, who.clientId) }));
+        socket.send(`{"t":"state","state":${state},"you":${JSON.stringify(you)}}`);
       } catch {
         /* 正在關閉 */
       }
