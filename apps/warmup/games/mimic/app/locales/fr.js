@@ -54,7 +54,7 @@ export default {
   byTooMany: 'Les sons des joueurs, c’est pour {n} personnes maximum : au-delà, on attend trop.',
   namesLabel: 'Prénoms (facultatif)',
   namesHint: 'Laissez vide pour garder les numéros.',
-  micHint: 'Utilise le micro. Les enregistrements restent sur ce téléphone et ne sont jamais envoyés en ligne.',
+  micHint: 'Utilise le micro. Les enregistrements faits ici restent sur ce téléphone et ne sont jamais envoyés en ligne.',
   challengeText: 'Un ami a imité « {name} » et obtenu {p}. À toi !',
   challengeButton: 'Relever le défi',
 
@@ -85,7 +85,7 @@ export default {
   ideaButton: 'Pas d’idée ? Aide-moi',
   ideaAgain: 'Une autre idée',
   ideas: {
-    hot: ['« Six-seven ! »', '« Quoi ? Feur ! »', '« Wesh ! »', 'Un « Nooon ! » très dramatique'],
+    hot: ['« J’ai un gros glaçon sur la tête : CANICULE ! »', '« Yummy ! »', '« Six-seven ! »', '« Quoi ? Feur ! »'],
     more: [
       'Une dinde en colère', 'Un vieux modem', 'Un téléphone presque déchargé', 'Les portes du métro qui se ferment', 'La dernière gorgée à la paille', 'Papi qui éternue',
       'Maman qui appelle à table', 'Un prof qui se racle la gorge', 'Une voiture qui ne démarre pas', 'Un chihuahua furieux', 'Un zombie qui approche', 'Un extraterrestre qui dit bonjour',
@@ -172,10 +172,10 @@ export default {
   faq: [
     ['C’est gratuit ? Il faut une application ?', 'C’est gratuit, sans téléchargement ni compte. Ouvre le jeu dans le navigateur d’un téléphone, d’une tablette ou d’un ordinateur avec micro, puis autorise le micro.'],
     ['Peut-on jouer seul ?', 'Oui. Choisis 1 joueur : ton score s’affiche juste après l’enregistrement. Recommence autant que tu veux pour faire mieux, ou envoie ton imitation à un ami pour le défier.'],
-    ['Mes enregistrements sont-ils envoyés en ligne ?', 'Non. L’enregistrement et le calcul du score se font sur ton téléphone. Rien n’en sort, sauf si tu choisis de partager.'],
+    ['Mes enregistrements sont-ils envoyés en ligne ?', 'Pas dans le jeu normal : l’enregistrement et le calcul du score se font sur ton téléphone. Seul « Envoie un son à tes amis » met quelque chose en ligne : le son proposé, son image et les imitations que tu acceptes de faire écouter. Seules les personnes qui ont le lien y ont accès, et tout est supprimé automatiquement au bout de 30 jours.'],
     ['Comment avoir un meilleur score ?', 'Repère d’abord quand le son monte ou descend, puis les pauses, et enfin la durée. Peu importe si ta voix est grave ou aiguë : seul le mouvement compte.'],
-    ['Peut-on utiliser nos propres sons ?', 'Oui. De 2 à 6, choisissez « Les joueurs » : chacun enregistre un son que les autres imitent.'],
-    ['Peut-on jouer à distance avec des amis ?', 'Il n’y a pas encore de partie en ligne en direct. Joue en solo, envoie ton enregistrement et ton score : ton ami pourra imiter le même son et essayer de te battre.'],
+    ['Peut-on utiliser nos propres sons ?', 'Oui. Si vous êtes ensemble, de 2 à 6, choisissez « Les joueurs » : chacun enregistre un son que les autres imitent. Pour des amis à distance, utilise « Envoie un son à tes amis » : enregistre un son ou choisis jusqu’à 5 secondes dans un audio ou une vidéo, ajoute une image si tu veux, puis partage le lien.'],
+    ['Peut-on jouer à distance avec des amis ?', 'Oui. Avec « Envoie un son à tes amis », enregistre un son et partage le lien dans le groupe. Chacun l’imite sur son téléphone, les scores s’affichent dans un même classement et vous pouvez écouter les imitations des autres.'],
   ],
   ideasHeading: 'Idées de bruits à imiter',
   ideasText: 'Vous proposez vos propres sons et vous séchez ? Essayez ceux-ci :',

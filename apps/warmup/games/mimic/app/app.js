@@ -37,6 +37,9 @@
   var $ = function (id) { return document.getElementById(id); };
   var views = { setup: $('view-setup'), rules: $('view-rules'), play: $('view-play'), end: $('view-end') };
 
+  if ($('view-ask')) { views.ask = $('view-ask'); views.link = $('view-link'); }
+  var Link = null; // 出題傳給朋友（link.js），這個語言有文案才有
+
   function fill(s, v) {
     return String(s).replace(/\{(\w+)\}/g, function (m, k) { return k in v ? v[k] : m; });
   }
@@ -158,13 +161,15 @@
   }
 
   // own：玩家出題，每個人出一題，出題的人那一題不用學
-  function startGame(solo, sound, friend, own) {
+  // link：朋友傳來的題目（link.js），流程跟一個人玩一樣，多了暱稱和排行榜
+  function startGame(solo, sound, friend, own, link) {
+    if (Link && !link) Link.clear();
     gameNumber += 1;
-    game = { solo: solo, own: Boolean(own), rounds: own ? prep.players : prep.rounds, round: 0, sound: null, order: [], turn: 0, takes: [], totals: [], best: {}, friend: friend };
+    game = { solo: solo, own: Boolean(own), rounds: own ? prep.players : prep.rounds, round: 0, sound: null, order: [], turn: 0, takes: [], totals: [], best: {}, friend: friend, link: link || null };
     for (var i = 0; i < (solo ? 1 : prep.players); i += 1) game.totals.push(0);
     showScreen('play');
     startRound(sound);
-    track('mimic_game_started', { game_number: gameNumber, players: game.totals.length, mode: solo ? 'solo' : own ? 'own' : 'one', rounds: solo ? 0 : game.rounds, from_challenge: friend == null ? 'no' : 'yes' });
+    track('mimic_game_started', { game_number: gameNumber, players: game.totals.length, mode: link ? 'link' : solo ? 'solo' : own ? 'own' : 'one', rounds: solo ? 0 : game.rounds, from_challenge: friend == null ? 'no' : 'yes' });
   }
 
   function startRound(sound) {
@@ -184,11 +189,18 @@
     startListen();
   }
 
-  function soundName() { return game.own ? fill(T.ownSound, { who: who(game.sound.maker) }) : T.sounds[game.sound.id]; }
+  function soundName() { return game.link ? game.link.title : game.own ? fill(T.ownSound, { who: who(game.sound.maker) }) : T.sounds[game.sound.id]; }
 
   function startListen() {
     $('sound-name').textContent = soundName();
-    $('sound-art').innerHTML = game.own ? makerArt(COLORS[game.sound.maker]) : (ART[game.sound.id] || ART.any)();
+    $('sound-art').innerHTML = game.link ? recArt() : game.own ? makerArt(COLORS[game.sound.maker]) : (ART[game.sound.id] || ART.any)();
+    // 朋友的題目有放圖片：換掉小人插圖；圖片載不到就照樣用插圖
+    var pic = $('sound-pic');
+    var showPic = function (on) { pic.hidden = !on; $('sound-art').style.display = on ? 'none' : ''; };
+    showPic(false);
+    pic.onload = function () { showPic(true); };
+    pic.onerror = function () { showPic(false); };
+    if (game.link && game.link.pic) { pic.alt = game.link.picAlt; pic.src = game.link.pic; } else pic.removeAttribute('src');
     $('listen-hint').textContent = game.solo ? T.listenHintSolo : T.listenHint;
     $('go').textContent = game.solo ? T.goSolo : fill(T.goFirst, { who: who(game.order[0]) });
     $('go').hidden = true; // 聽過一次才出現
@@ -201,21 +213,30 @@
 
   // 不知道錄什麼就抽一個點子：紅的梗先出，抽完才輪到其他的。只有文字，聲音由玩家自己學，不會有版權問題
   var ideas = [];
-  function drawIdea() {
+  function nextIdea() {
     if (!ideas.length) {
       [T.ideas.more, T.ideas.hot].forEach(function (list) {
         ideas = ideas.concat(list.map(function (s) { return [Math.random(), s]; }).sort(function (a, b) { return a[0] - b[0]; }).map(function (p) { return p[1]; }));
       });
     }
-    $('idea').textContent = ideas.pop();
-    $('idea').hidden = false;
-    label($('idea-draw'), T.ideaAgain);
     track('mimic_idea_drawn', { game_number: gameNumber });
+    return ideas.pop();
+  }
+  // 整條是一顆按鈕：先問要不要點子，按了就換成點子，再按換下一個（老闆 12/29：框和按鈕分開很突兀）
+  function resetIdea(chip) {
+    label(chip, T.ideaButton);
+    chip.classList.remove('has-idea');
+    chip.removeAttribute('aria-label');
+  }
+  function drawIdea() {
+    var idea = nextIdea();
+    label(this, idea);
+    this.classList.add('has-idea');
+    this.setAttribute('aria-label', idea + ' ' + T.ideaAgain);
   }
   function showIdeas(on) {
-    $('idea-box').hidden = !on;
-    $('idea').hidden = true;
-    label($('idea-draw'), T.ideaButton);
+    $('idea-draw').hidden = !on;
+    resetIdea($('idea-draw'));
   }
 
   function startMake(maker) {
@@ -273,7 +294,8 @@
   $('rec-root').addEventListener('click', function () {
     hush();
     $('turn-msg').textContent = '';
-    if (phase !== 'make') return;
+    if (game && game.link) { game.takes = []; Link.recording(); }
+    else if (phase !== 'make') return;
     $('own-play').hidden = true; // 出題的人在重錄：新的錄好才能用
     $('pass').hidden = true;
   }, true);
@@ -286,7 +308,7 @@
     rec.reset();
     $('rec-root').hidden = false;
     $('turn-who').textContent = game.solo ? T.turnTitleSolo : fill(T.turnTitle, { who: who(me) });
-    $('turn-hint').textContent = fill(T.turnHint, { name: soundName() });
+    $('turn-hint').textContent = game.link ? game.link.hint : fill(T.turnHint, { name: soundName() });
     $('turn-hint').hidden = false;
     $('turn-msg').textContent = '';
     $('own-play').hidden = true;
@@ -308,6 +330,11 @@
       return;
     }
     game.takes[me] = { player: me, buf: buf, r: r, points: r.total };
+    if (game.link) {
+      $('turn-msg').textContent = T.recorded;
+      Link.recorded(game.takes[me]);
+      return;
+    }
     if (game.solo) {
       startShow();
       return;
@@ -490,7 +517,7 @@
     $('stage-say').textContent = T.scoring;
     var finish = function () {
       stopShow();
-      $('stage-say').textContent = T.sounds[id];
+      $('stage-say').textContent = soundName();
       $('solo-num').textContent = take.points;
       $('solo-word').textContent = wordFor(take.points);
       pop($('solo-num'));
@@ -503,11 +530,12 @@
         : fill(T.bestLine, { n: game.best[id] });
       picked = take;
       $('score-panel').hidden = true;
-      $('other').hidden = false;
+      $('other').hidden = Boolean(game.link);
+      $('share').hidden = Boolean(game.link); // 朋友的題目用 link.js 自己的分享（傳題目連結，不傳聲音檔）
       label($('next'), T.tryAgain);
       label($('share'), T.shareSolo);
       $('share-msg').textContent = '';
-      $('score-actions').hidden = false;
+      $('score-actions').hidden = Boolean(game.link); // 朋友的題目按鈕在 link.html
       setPhase('score');
       track('mimic_round_ended', { game_number: gameNumber, sound: id, players: 1, best_points: take.points });
     };
@@ -563,6 +591,7 @@
       });
       $('replay-hint').hidden = false;
       $('other').hidden = true;
+      $('share').hidden = false;
       label($('next'), game.round + 1 >= game.rounds ? T.totalButton : game.own ? fill(T.nextMaker, { who: who(game.round + 1) }) : T.nextRound);
       $('score-actions').hidden = false;
       select(rows[0]);
@@ -622,6 +651,10 @@
   function wavFor(take) {
     var parts = [[take.buf, take.r.mine]];
     if (!game.own) parts.unshift([refs[game.sound.id], take.r.ref]);
+    return wavOf(parts);
+  }
+  // 幾段聲音 [[AudioBuffer, { from, sec }]] 接成一個 wav。格式要跟 apps/mimic-share/src/rules.js 的 isOurWav 一致
+  function wavOf(parts) {
     var gap = Math.floor(WAV_RATE * 0.4);
     var pieces = parts.map(function (p) {
       var d = p[0].getChannelData(0);
@@ -918,6 +951,12 @@
   var mini = function (x, y, r, color, face) { return W.body('<circle cx="' + x + '" cy="' + y + '" r="' + r + '"/>', color) + W.makeFace(face, x, y + 1, r / 19); };
   // 玩家出題：出題的人（他的顏色）張嘴出聲
   var makerArt = function (color) { return W.ground + W.burst(26, 30, '#FFC628') + mini(80, 74, 36, color, 'wow') + waves(124, 74, 1) + waves(36, 74, -1); };
+  // 出題傳給朋友的插圖（開場小圖、沒放圖片的題目、限動圖）：麥克風＋錄音紅點，一看就知道要錄音（老闆 12/29）
+  var recArt = function () {
+    return line('M48 54v6a32 32 0 0 0 64 0v-6') + line('M80 92v18') + line('M60 111h40') +
+      W.body('<rect x="60" y="12" width="40" height="66" rx="20"/>', '#7489E6') + line('M68 36h24M68 50h24') +
+      waves(122, 48, 1) + waves(38, 48, -1) + '<circle cx="136" cy="18" r="9" fill="#EE7B6A" ' + W.K + '/>';
+  };
   var RULE_ART = [
     // 1. 一起聽：三個人圍著聽
     function () { return W.ground + W.burst(80, 24, '#FFC628') + line('M60 46q20-14 40 0') + mini(36, 86, 21, '#aebcf3', 'smile') + mini(80, 84, 22, '#fbbff5', 'wow') + mini(124, 86, 21, '#ffc27a', 'smile'); },
@@ -937,6 +976,7 @@
 
   // ---------- 畫面切換與返回鍵（照 02／03 的 history 處理） ----------
 
+  // 出題（ask）、打開題目（link）不是主持人帶的步驟，沒有步驟頭
   var STEPS = ['setup', 'rules', 'play', 'end'];
 
   function showScreen(next) {
@@ -948,21 +988,27 @@
     if (title) title.tabIndex = next === 'setup' ? 0 : -1;
     var own = prep.by === 'players';
     if (next === 'rules') Leader.ruleCards($('rule-cards'), own ? T.ruleCardsOwn : T.ruleCards, own ? [function () { return makerArt('#fbbff5'); }, RULE_ART[1], RULE_ART[2]] : RULE_ART);
-    if (next !== 'play') {
+    if (T.lead[next]) {
       Leader.lead(views[next].querySelector('.lead-slot'), { index: STEPS.indexOf(next), total: STEPS.length, title: T.lead[next][0], say: own && next === 'rules' ? T.leadOwnRules : T.lead[next][1] });
     }
+    if (Link && next === 'setup') Link.past();
     window.scrollTo(0, 0);
     if (typeof window.trackPageView === 'function') window.trackPageView(BASE + '/' + LANG + '/' + next);
   }
 
   function pushGameState() { history.pushState({ mimic: 'game' }, ''); }
 
-  function backToSetup() {
+  function leaveGame() {
     stopShow();
     hush();
     phase = 'listen'; // 錄到一半離開：錄音停下來才會叫 onRecorded，這時已經不是 turn，不會被收進去
     rec.reset();
     game = null;
+    picked = null;
+  }
+  function backToSetup() {
+    leaveGame();
+    if (Link) Link.clear();
     showScreen('setup');
   }
 
@@ -979,6 +1025,7 @@
     }
     // 已經有人錄過就先確認；一個人玩沒有要保留的成績，直接回
     var busy = screen === 'play' && !game.solo && (game.round > 0 || game.takes.some(Boolean) || Boolean(game.own && refs.own) || rec.isRecording());
+    if (Link && Link.busy()) busy = true;
     if (busy) {
       if (fromPop) pushGameState();
       if (typeof modal.showModal === 'function') modal.showModal();
@@ -1061,7 +1108,7 @@
   }
   $('rules-next').addEventListener('click', startMatch);
   $('hear').addEventListener('click', hear);
-  $('go').addEventListener('click', function () { startTurn(); });
+  $('go').addEventListener('click', function () { if (!game.link || Link.named()) startTurn(); });
   $('redo').addEventListener('click', redo);
   $('pass').addEventListener('click', pass);
   $('idea-draw').addEventListener('click', drawIdea);
@@ -1104,5 +1151,19 @@
     });
   })();
 
-  showScreen('setup');
+  if (window.MIMIC.link) {
+    Link = window.MimicLink({
+      T: T, $: $, fill: fill, make: make, track: track, recArt: recArt, resetIdea: resetIdea, drawIdea: drawIdea,
+      audio: audio, hush: hush, playAt: playAt, wavOf: wavOf,
+      showScreen: showScreen, screen: function () { return screen; }, pushGameState: pushGameState, leaveGame: leaveGame,
+      busyRecording: function () { return rec.isRecording() || Boolean(Link && Link.isRecording()); },
+      show: startShow,
+      startLink: function (link, buf) {
+        refs.link = buf;
+        startGame(true, { id: 'link' }, null, false, link);
+      },
+      exit: function () { backToSetup(); history.back(); },
+    });
+  }
+  if (!Link || !Link.open()) showScreen('setup');
 })();

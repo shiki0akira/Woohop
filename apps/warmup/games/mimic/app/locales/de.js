@@ -54,7 +54,7 @@ export default {
   byTooMany: 'Eigene Geräusche gehen mit höchstens {n} Personen, sonst wartet ihr zu lange.',
   namesLabel: 'Namen (optional)',
   namesHint: 'Leer lassen, um Nummern zu verwenden.',
-  micHint: 'Benutzt das Mikrofon. Aufnahmen bleiben auf diesem Handy und werden nicht hochgeladen.',
+  micHint: 'Benutzt das Mikrofon. Diese Aufnahmen bleiben auf diesem Handy und werden nicht hochgeladen.',
   challengeText: '„{name}“ nachgemacht und {p} Punkte geholt. Jetzt bist du dran!',
   challengeButton: 'Herausforderung annehmen',
 
@@ -85,7 +85,7 @@ export default {
   ideaButton: 'Keine Idee? Vorschlag anzeigen',
   ideaAgain: 'Andere Idee',
   ideas: {
-    hot: ['„Six-seven!“', '„Digga!“', '„Das macht 3 Euro 50!“', 'Ein dramatisches „Neeein!“'],
+    hot: ['„Siiix-seveeen!“', '„Süper!“', '„Gute Käse!“', '„Digga!“'],
     more: [
       'Ein wütender Truthahn', 'Ein altes Modem', 'Ein Handy mit leerem Akku', 'Bahntüren, die schließen', 'Der letzte Schluck durch den Strohhalm', 'Opas Niesen',
       'Mama ruft zum Essen', 'Die Lehrkraft räuspert sich', 'Ein Auto springt nicht an', 'Ein wütender Chihuahua', 'Ein Zombie kommt näher', 'Ein Alien sagt Hallo',
@@ -172,10 +172,10 @@ export default {
   faq: [
     ['Kostet das etwas? Brauche ich eine App?', 'Nein, das Spiel ist kostenlos und braucht weder Download noch Konto. Einfach auf Handy, Tablet oder Computer mit Mikrofon im Browser öffnen und den Zugriff auf das Mikrofon erlauben.'],
     ['Kann ich allein spielen?', 'Ja. Stell die Personenzahl auf 1, dann siehst du deine Punkte sofort nach der Aufnahme. Versuch es, so oft du willst, oder fordere Freunde mit deiner Aufnahme heraus.'],
-    ['Werden meine Aufnahmen hochgeladen?', 'Nein. Aufnahme und Bewertung laufen nur auf deinem Handy. Weitergegeben wird nur, was du selbst teilst.'],
+    ['Werden meine Aufnahmen hochgeladen?', 'Beim normalen Spiel nicht: Aufnahme und Bewertung laufen nur auf deinem Handy. Nur bei „Freunden ein Geräusch schicken“ wird etwas hochgeladen: dein Geräusch, das Bild dazu und Aufnahmen, die du für alle freigibst. Nur wer den Link hat, kann es sehen, und nach 30 Tagen wird alles automatisch gelöscht.'],
     ['Wie bekomme ich mehr Punkte?', 'Achte zuerst darauf, wo das Geräusch höher oder tiefer wird, dann auf die Pausen und zum Schluss auf die Länge. Wie hoch deine Stimme ist, spielt keine Rolle.'],
-    ['Können wir eigene Geräusche nehmen?', 'Ja. Mit 2–6 Personen wählt ihr „Ihr selbst“: Jede Person nimmt ein Geräusch auf, das die anderen nachmachen.'],
-    ['Können wir auch aus der Ferne gegeneinander spielen?', 'Ein gemeinsames Online-Spiel gibt es noch nicht. Du kannst aber allein spielen und Aufnahme und Punkte verschicken: Deine Freunde machen dann dasselbe Geräusch nach.'],
+    ['Können wir eigene Geräusche nehmen?', 'Ja. Seid ihr zusammen, wählt ihr mit 2–6 Personen „Ihr selbst“: Jede Person nimmt ein Geräusch auf, das die anderen nachmachen. Für Freunde woanders gibt es „Freunden ein Geräusch schicken“: aufnehmen oder bis zu 5 Sekunden aus einer Audio- oder Videodatei wählen, auf Wunsch ein Bild dazu, Link verschicken.'],
+    ['Können wir auch aus der Ferne gegeneinander spielen?', 'Ja. Nimm mit „Freunden ein Geräusch schicken“ eins auf und schick den Link in die Gruppe. Alle machen es auf dem eigenen Handy nach, die Punkte landen in einer gemeinsamen Rangliste, und ihr könnt euch die Aufnahmen gegenseitig anhören.'],
   ],
   ideasHeading: 'Geräusche nachmachen: Ideen für eigene Aufnahmen',
   ideasText: 'Für eigene Aufnahmen, wenn euch nichts einfällt:',

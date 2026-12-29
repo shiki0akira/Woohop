@@ -2,18 +2,26 @@
  * 聲音模仿的建置設定。共用的流程在 ../../scripts/build.js，這裡只放這個遊戲不一樣的地方。
  */
 
+import { readFileSync } from 'node:fs';
 import './app/sounds.js';
+import { LINK } from './app/link-strings.js';
+
+// 出題傳給朋友的畫面（app/link.html）：切成幾段放進 template，沒有文案的語言整段不放
+const LINK_PARTS = Object.fromEntries(
+  readFileSync(new URL('./app/link.html', import.meta.url), 'utf8').replace(/\r\n/g, '\n').split(/<!-- @(\w+) -->\n/).slice(1)
+    .reduce((list, x, i, all) => (i % 2 ? list : [...list, [x, all[i + 1]]]), []),
+);
 
 // sitemap 的 lastmod：**內容真的有變才手動改**
-export const CONTENT_UPDATED = '2026-12-28';
+export const CONTENT_UPDATED = '2026-12-29';
 
 // app.js 以外要一起複製的程式
-export const APP_FILES = ['sounds.js', 'score.js', 'stage.js'];
+export const APP_FILES = ['sounds.js', 'score.js', 'stage.js', 'story.js', 'link.js'];
 
 // 每個語言長度要一樣的清單
 export const LIST_KEYS = ['ruleCards', 'ruleCardsOwn', 'words', 'rulesFacts', 'rulesHowSteps', 'rulesLeadSteps', 'rulesScoreSteps', 'aboutText', 'faq'];
 
-export const RAW_TOKENS = ['rulesScoreList', 'rulesCreditsList', 'aboutHtml', 'soundsListHtml', 'faqHtml', 'ideasListHtml'];
+export const RAW_TOKENS = ['rulesScoreList', 'rulesCreditsList', 'aboutHtml', 'soundsListHtml', 'faqHtml', 'ideasListHtml', 'linkJson', ...Object.keys(LINK_PARTS)];
 
 // 玩法頁「可以學哪些聲音」的分組；沒列到的算搞笑音效
 const ANIMALS = ['cat', 'kitten', 'happycat', 'eggcat', 'catfight', 'hiss', 'goat', 'cow', 'rooster', 'duck', 'frog', 'owl', 'cuckoo', 'crow', 'donkey', 'mosquito'];
@@ -27,6 +35,10 @@ const CREDITS = [
 ];
 
 export function check({ LANGS, STRINGS }) {
+  for (const [lang, s] of Object.entries(LINK)) {
+    const missing = Object.keys(LINK['zh-TW']).filter((k) => !s[k]);
+    if (missing.length) throw new Error(`${lang} 的 link-strings 少了：${missing.join(', ')}`);
+  }
   for (const lang of LANGS) {
     for (const { id, langs } of globalThis.MimicSounds.LIST) {
       if ((!langs || langs.includes(lang)) && !STRINGS[lang].sounds[id]) throw new Error(`${lang} 的 sounds 少了 ${id} 的名稱`);
@@ -39,11 +51,18 @@ export function gameBar() {
   return { musicLabel: '' };
 }
 
-export function tokens({ lang, strings, escapeHtml }) {
+export function tokens({ lang, strings, escapeHtml, toScriptJson }) {
+  const link = LINK[lang];
+  const linkPart = (html) => (link ? html.replace(/\{\{(\w+)\}\}/g, (all, k) => {
+    if (!link[k]) throw new Error(`link.html 用了 {{${k}}}，link-strings.js 沒有`);
+    return escapeHtml(link[k]);
+  }) : '');
   const ids = globalThis.MimicSounds.LIST.filter(({ langs }) => !langs || langs.includes(lang)).map(({ id }) => id);
   const chips = (names) => `<ul class="chips">${names.map((n) => `<li>${escapeHtml(n)}</li>`).join('')}</ul>`;
   const group = (label, list) => `<h3>${escapeHtml(label)}</h3>${chips(list.map((id) => strings.sounds[id]))}`;
   return {
+    linkJson: toScriptJson(link || null),
+    ...Object.fromEntries(Object.entries(LINK_PARTS).map(([k, html]) => [k, linkPart(html)])),
     aboutHtml: strings.aboutText.map((p) => `<p>${escapeHtml(p)}</p>`).join('\n            '),
     soundsIntro: strings.soundsText.replace('{n}', ids.length),
     soundsListHtml: [

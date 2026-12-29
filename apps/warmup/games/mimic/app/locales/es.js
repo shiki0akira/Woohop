@@ -54,7 +54,7 @@ export default {
   byTooMany: 'Los sonidos propios son para {n} personas como máximo; si sois más, la espera se hace larga.',
   namesLabel: 'Nombres (opcional)',
   namesHint: 'Si lo dejáis vacío, se usan números.',
-  micHint: 'Usa el micrófono. Las grabaciones se quedan en este móvil y no se suben a internet.',
+  micHint: 'Usa el micrófono. Las grabaciones de aquí se quedan en este móvil y no se suben a internet.',
   challengeText: 'Tu amigo imitó «{name}» y sacó {p}. ¡Te toca!',
   challengeButton: 'Aceptar el reto',
 
@@ -172,10 +172,10 @@ export default {
   faq: [
     ['¿Es gratis? ¿Hay que descargar algo?', 'Es gratis, sin descargas ni cuenta. Ábrelo en el navegador de un móvil, una tableta o un ordenador con micrófono y permite el uso del micrófono.'],
     ['¿Se puede jugar en solitario?', 'Sí. Pon 1 jugador y verás tu puntuación nada más grabar. Repite las veces que quieras para mejorar, o manda tu grabación a un amigo para retarlo.'],
-    ['¿Se suben mis grabaciones?', 'No. La grabación y la puntuación se hacen en tu móvil. Nada sale de ahí a menos que tú lo compartas.'],
+    ['¿Se suben mis grabaciones?', 'En el juego normal, no: la grabación y la puntuación se hacen en tu móvil. Solo se sube algo con «Manda un sonido a tus amigos»: el sonido del reto, su imagen y las imitaciones que aceptes compartir. Solo lo ve quien tenga el enlace, y se borra automáticamente a los 30 días.'],
     ['¿Cómo saco más puntos?', 'Fíjate primero en dónde sube y baja el sonido, luego en las pausas y por último en la duración. Da igual si tu voz es grave o aguda: solo cuenta el movimiento.'],
-    ['¿Podemos usar nuestros propios sonidos?', 'Sí. De 2 a 6 personas, elegid «Los jugadores»: cada uno graba un sonido y los demás lo imitan.'],
-    ['¿Puedo jugar con amigos que están lejos?', 'Todavía no hay partidas online en directo. Juega en solitario y manda tu grabación y tus puntos: tu amigo podrá imitar el mismo sonido e intentar superarte.'],
+    ['¿Podemos usar nuestros propios sonidos?', 'Sí. Si estáis juntos, de 2 a 6 personas, elegid «Los jugadores»: cada uno graba un sonido y los demás lo imitan. Para amigos que están lejos, usa «Manda un sonido a tus amigos»: grábalo o elige hasta 5 segundos de un audio o vídeo, añade una imagen si quieres y comparte el enlace.'],
+    ['¿Puedo jugar con amigos que están lejos?', 'Sí. Con «Manda un sonido a tus amigos», graba un sonido y pasa el enlace al grupo. Cada uno lo imita en su móvil, los puntos salen en la misma clasificación y podéis escuchar las imitaciones de los demás.'],
   ],
   ideasHeading: 'Más sonidos fáciles y graciosos para imitar',
   ideasText: '¿Ponéis vosotros los sonidos y no se os ocurre nada? Empezad por estos:',

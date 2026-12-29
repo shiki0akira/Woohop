@@ -67,7 +67,7 @@ export const ABOUT = {
       seoTitle: '隱私權政策｜Woohop',
       seoDesc: 'Woohop 如何處理你的資料：不用註冊、不收集個人資料；使用 Google Analytics 匿名統計，房間資料 3 小時沒有動作就刪除。',
       h1: '隱私權政策',
-      updated: '最後更新：2026 年 12 月 28 日',
+      updated: '最後更新：2026 年 12 月 29 日',
       lead: 'Woohop（www.vibeweb100.com）是免費的團康與破冰遊戲網站。這一頁說明我們會接觸到哪些資料、怎麼使用，以及你可以怎麼做。',
       sections: [
         ['目前不用註冊', [
@@ -75,7 +75,7 @@ export const ABOUT = {
         ]],
         ['你在遊戲裡輸入的內容', [
           '需要多支手機一起玩的房間型遊戲（例如{rooms}），會把你輸入的暱稱和作答暫存在我們的伺服器，讓同一個房間的人看得到。**房間 3 小時沒有任何動作就會整個刪除**，我們不會另外保存。',
-          '只用一支手機或不用手機的遊戲、以及桌遊小工具，都在你的裝置上執行，內容不會傳到伺服器。',
+          '只用一支手機或不用手機的遊戲、以及桌遊小工具，都在你的裝置上執行，內容不會傳到伺服器（聲音模仿大賽的「出題傳給朋友」例外，見下面的說明）。',
         ]],
         ['意見表單', [
           '你透過「聯絡我們」送出的內容，以及你自願留下的 Email，會寄到我們的信箱。只用來回覆你和改進網站，不會拿去行銷，也不會提供給其他人。',
@@ -85,6 +85,11 @@ export const ABOUT = {
           '你自願留下的 Email，用來寄你要準備的題目、最後的結果，以及主辦專用網址。信件由 Google（Gmail 與 Apps Script）寄出，Email 會另外記在我們的伺服器和 Google 試算表，活動刪除後也會保留；只有勾選「也願意收到 Woohop 新遊戲的消息」的人，才會收到新遊戲的通知。',
           '大家出的題目（想要的禮物和注音，**不含暱稱與 Email**）會匿名留下來，當作其他人想題目時的參考。',
           '想刪除你的 Email，請寫信到 {mail}。',
+        ]],
+        ['聲音模仿大賽的錄音與 Email', [
+          '一般玩法的錄音只在你的裝置上處理，不會上傳。只有使用「出題傳給朋友」時，會把下面這些存在我們的伺服器：你出的題目（錄音，或你從音檔、影片選的那 5 秒聲音）、你放的題目圖片或影片裡的一張畫面、暱稱、分數，以及你同意讓大家聽的模仿錄音。影片本身不會上傳，圖片上傳前會先在你的裝置縮小，並去掉拍攝地點等資訊。',
+          '有題目連結的人才看得到題目和排行榜，我們不會公開列出。**30 天後整題自動刪除**，出題的人也可以自己提前刪掉。題目有問題可以按頁面上的「檢舉這一題」。',
+          '你自願留下的 Email，用來把音檔寄給你自己。信件由 Google（Gmail 與 Apps Script）寄出，音檔會附在信裡；Email 會另外記在我們的 Google 試算表，題目刪除後也會保留。只有勾選「也願意收到 Woohop 新遊戲的消息」的人，才會收到新遊戲的通知。想刪除你的 Email，請寫信到 {mail}。',
         ]],
         ['瀏覽器儲存與 Cookie', [
           '我們用瀏覽器的本機儲存（localStorage）和一個名為 web100_lang 的 Cookie，記住你選的語言、深淺模式和遊戲設定。這些只存在你的裝置上，不會用來追蹤你。',
@@ -164,7 +169,7 @@ export const ABOUT = {
       seoTitle: 'Privacy policy | Woohop',
       seoDesc: 'How Woohop handles your data: no sign-up and no personal data collected. Anonymous Google Analytics stats; game rooms are deleted after 3 hours of inactivity.',
       h1: 'Privacy policy',
-      updated: 'Last updated: December 28, 2026',
+      updated: 'Last updated: December 29, 2026',
       lead: 'Woohop (www.vibeweb100.com) is a free website of group games and icebreakers. This page explains what data we come across, how we use it, and the choices you have.',
       sections: [
         ['No sign-up for now', [
@@ -172,7 +177,7 @@ export const ABOUT = {
         ]],
         ['What you type in games', [
           'Room games played on several phones (such as {rooms}) temporarily store the nicknames and answers you enter on our server so others in the same room can see them. **A room is deleted entirely after 3 hours without activity**, and we keep no other copy.',
-          'Games played on one phone or with no phone, and the board game tools, run on your device — nothing you enter is sent to a server.',
+          'Games played on one phone or with no phone, and the board game tools, run on your device — nothing you enter is sent to a server (except “Send friends a sound” in the Sound Mimic Challenge, explained below).',
         ]],
         ['Contact form', [
           'What you send through “Contact us”, and any email address you choose to leave, is delivered to our inbox. We use it only to reply to you and improve the site — never for marketing, and never shared with anyone else.',
@@ -182,6 +187,11 @@ export const ABOUT = {
           "If you choose to leave an email, we use it to send the clue you need to shop for, the final results, and the host link. Emails are sent through Google (Gmail and Apps Script). Your email is also recorded on our server and in a Google Sheet and is kept after the event is deleted; only people who tick “Also send me news about new Woohop games” get news about new games.",
           "Everyone’s wishes (the gift and its letter clue, **without nicknames or emails**) are kept anonymously as ideas for other players.",
           "To have your email deleted, write to {mail}.",
+        ]],
+        ['Sound Mimic Challenge: recordings and emails', [
+          'In the regular game, recordings are processed only on your device and never uploaded. Only when you use “Send friends a sound” do we store the following on our server: the sound you set (your recording, or the 5 seconds you picked from an audio or video file), its picture or one frame from the video, nicknames, scores, and any take you agree to let others hear. The video itself is never uploaded, and pictures are shrunk on your device first, which also removes details such as where they were taken.',
+          'Only people with the link can see a sound and its leaderboard; we don’t list them publicly. **Everything is deleted automatically after 30 days**, and the person who made it can delete it sooner. If something is wrong, use “Report this sound” on the page.',
+          'If you choose to leave an email, we use it to send the audio to you. Emails are sent through Google (Gmail and Apps Script) with the audio attached. Your email is also recorded in our Google Sheet and is kept after the sound is deleted; only people who tick “Also send me news about new Woohop games” get news about new games. To have your email deleted, write to {mail}.',
         ]],
         ['Browser storage and cookies', [
           'We use your browser’s local storage and one cookie named web100_lang to remember your language, light or dark mode, and game settings. These stay on your device and are not used to track you.',
@@ -261,7 +271,7 @@ export const ABOUT = {
       seoTitle: 'Datenschutzerklärung | Woohop',
       seoDesc: 'Wie Woohop mit deinen Daten umgeht: keine Anmeldung, keine personenbezogenen Daten. Anonyme Statistik mit Google Analytics; Spielräume werden nach 3 Stunden Inaktivität gelöscht.',
       h1: 'Datenschutzerklärung',
-      updated: 'Zuletzt aktualisiert: 28. Dezember 2026',
+      updated: 'Zuletzt aktualisiert: 29. Dezember 2026',
       lead: 'Woohop (www.vibeweb100.com) ist eine kostenlose Website mit Gruppenspielen und Eisbrechern. Hier erklären wir, mit welchen Daten wir in Berührung kommen, wie wir sie nutzen und welche Möglichkeiten du hast.',
       sections: [
         ['Derzeit keine Anmeldung', [
@@ -269,7 +279,7 @@ export const ABOUT = {
         ]],
         ['Was du in Spielen eingibst', [
           'Raumspiele, die auf mehreren Handys gespielt werden (z. B. {rooms}), speichern die eingegebenen Spitznamen und Antworten vorübergehend auf unserem Server, damit die anderen im Raum sie sehen. **Ein Raum wird nach 3 Stunden ohne Aktivität vollständig gelöscht**; wir behalten keine weitere Kopie.',
-          'Spiele mit einem oder ohne Handy sowie die Brettspiel-Tools laufen auf deinem Gerät – deine Eingaben werden nicht an einen Server gesendet.',
+          'Spiele mit einem oder ohne Handy sowie die Brettspiel-Tools laufen auf deinem Gerät – deine Eingaben werden nicht an einen Server gesendet (Ausnahme: „Freunden ein Geräusch schicken“ bei „Geräusche nachmachen“, siehe unten).',
         ]],
         ['Kontaktformular', [
           'Was du über „Kontakt“ sendest, und eine E-Mail-Adresse, die du freiwillig angibst, landen in unserem Postfach. Wir nutzen sie nur, um dir zu antworten und die Seite zu verbessern – nie für Werbung und ohne Weitergabe an andere.',
@@ -279,6 +289,11 @@ export const ABOUT = {
           "Wenn du freiwillig eine E-Mail-Adresse angibst, schicken wir dir damit deinen Hinweis zum Einkaufen, das Ergebnis und den Link für die Spielleitung. Die Mails werden über Google (Gmail und Apps Script) verschickt. Deine Adresse wird außerdem auf unserem Server und in einer Google-Tabelle gespeichert und bleibt auch nach dem Löschen der Runde erhalten; Neuigkeiten zu neuen Spielen bekommt nur, wer „Auch Neuigkeiten zu neuen Woohop-Spielen erhalten“ angehakt hat.",
           "Die Wünsche aller (Geschenk und Buchstaben-Hinweis, **ohne Spitznamen und E-Mail**) bewahren wir anonym als Ideen für andere auf.",
           "Möchtest du deine E-Mail-Adresse löschen lassen, schreib an {mail}.",
+        ]],
+        ['Geräusche nachmachen: Aufnahmen und E-Mail', [
+          'Beim normalen Spiel werden Aufnahmen nur auf deinem Gerät verarbeitet und nicht hochgeladen. Nur wenn du „Freunden ein Geräusch schicken“ nutzt, speichern wir auf unserem Server: das vorgegebene Geräusch (deine Aufnahme oder die 5 Sekunden, die du aus einer Audio- oder Videodatei gewählt hast), das Bild dazu oder ein Standbild aus dem Video, Spitznamen, Punkte und Aufnahmen, die du für alle freigibst. Das Video selbst wird nicht hochgeladen. Bilder werden vorher auf deinem Gerät verkleinert, dabei fallen Angaben wie der Aufnahmeort weg.',
+          'Nur wer den Link hat, sieht das Geräusch und die Rangliste; wir listen sie nirgends öffentlich auf. **Nach 30 Tagen wird alles automatisch gelöscht**, und wer das Geräusch vorgegeben hat, kann es auch früher löschen. Stimmt etwas nicht, nutze „Geräusch melden“ auf der Seite.',
+          'Wenn du freiwillig eine E-Mail-Adresse angibst, schicken wir dir damit deine Aufnahme. Die Mails werden über Google (Gmail und Apps Script) mit der Aufnahme im Anhang verschickt. Deine Adresse wird außerdem in unserer Google-Tabelle gespeichert und bleibt auch nach dem Löschen des Geräuschs erhalten; Neuigkeiten zu neuen Spielen bekommt nur, wer „Auch Neuigkeiten zu neuen Woohop-Spielen erhalten“ angehakt hat. Möchtest du deine E-Mail-Adresse löschen lassen, schreib an {mail}.',
         ]],
         ['Browserspeicher und Cookies', [
           'Wir nutzen den lokalen Speicher deines Browsers und ein Cookie namens web100_lang, um Sprache, hellen oder dunklen Modus und Spieleinstellungen zu speichern. Diese bleiben auf deinem Gerät und dienen nicht dazu, dich zu verfolgen.',
@@ -358,7 +373,7 @@ export const ABOUT = {
       seoTitle: 'Politique de confidentialité | Woohop',
       seoDesc: 'Comment Woohop traite vos données : pas d’inscription ni de données personnelles. Statistiques anonymes avec Google Analytics ; les salles de jeu sont supprimées après 3 heures d’inactivité.',
       h1: 'Politique de confidentialité',
-      updated: 'Dernière mise à jour : 28 décembre 2026',
+      updated: 'Dernière mise à jour : 29 décembre 2026',
       lead: 'Woohop (www.vibeweb100.com) est un site gratuit de jeux de groupe et de brise-glace. Cette page explique quelles données nous rencontrons, comment nous les utilisons et quels choix vous avez.',
       sections: [
         ['Pas d’inscription pour l’instant', [
@@ -366,7 +381,7 @@ export const ABOUT = {
         ]],
         ['Ce que vous saisissez dans les jeux', [
           'Les jeux en salle joués sur plusieurs téléphones (comme {rooms}) conservent temporairement sur notre serveur les pseudos et réponses saisis, pour que les autres joueurs de la salle puissent les voir. **Une salle est entièrement supprimée après 3 heures sans activité**, et nous n’en gardons aucune copie.',
-          'Les jeux à un seul téléphone ou sans téléphone, ainsi que les outils pour jeux de société, fonctionnent sur votre appareil : rien de ce que vous saisissez n’est envoyé à un serveur.',
+          'Les jeux à un seul téléphone ou sans téléphone, ainsi que les outils pour jeux de société, fonctionnent sur votre appareil : rien de ce que vous saisissez n’est envoyé à un serveur (sauf « Envoie un son à tes amis » dans Imite le son, expliqué plus bas).',
         ]],
         ['Formulaire de contact', [
           'Ce que vous envoyez via « Nous contacter », et l’adresse e-mail que vous choisissez éventuellement de laisser, arrivent dans notre boîte mail. Nous les utilisons uniquement pour vous répondre et améliorer le site : jamais à des fins marketing, et jamais transmis à des tiers.',
@@ -376,6 +391,11 @@ export const ABOUT = {
           "Si vous laissez volontairement un e-mail, nous l’utilisons pour vous envoyer l’indice du cadeau à acheter, les résultats et le lien de l’organisateur. Les e-mails sont envoyés via Google (Gmail et Apps Script). Votre adresse est aussi enregistrée sur notre serveur et dans une feuille Google Sheets, et elle est conservée après la suppression de la partie ; seules les personnes qui cochent « Recevoir aussi les nouveautés des jeux Woohop » reçoivent nos nouveautés.",
           "Les souhaits de chacun (le cadeau et ses initiales, **sans pseudo ni e-mail**) sont conservés anonymement comme idées pour d’autres joueurs.",
           "Pour faire supprimer votre e-mail, écrivez à {mail}.",
+        ]],
+        ['Imite le son : enregistrements et e-mail', [
+          'Dans le jeu normal, les enregistrements sont traités uniquement sur votre appareil et ne sont pas envoyés. Seulement si vous utilisez « Envoie un son à tes amis », nous conservons sur notre serveur : le son proposé (votre enregistrement ou les 5 secondes choisies dans un audio ou une vidéo), son image ou une image tirée de la vidéo, les pseudos, les scores et les imitations que vous acceptez de faire écouter. La vidéo elle-même n’est jamais envoyée. Les images sont d’abord réduites sur votre appareil, ce qui retire aussi des informations comme le lieu de la prise de vue.',
+          'Seules les personnes qui ont le lien voient le son et son classement ; nous ne les affichons dans aucune liste publique. **Tout est supprimé automatiquement au bout de 30 jours**, et la personne qui a créé le son peut le supprimer avant. En cas de problème, utilisez « Signaler ce son » sur la page.',
+          'Si vous laissez volontairement un e-mail, nous l’utilisons pour vous envoyer l’audio. Les e-mails sont envoyés via Google (Gmail et Apps Script), avec l’audio en pièce jointe. Votre adresse est aussi enregistrée dans notre feuille Google Sheets et conservée après la suppression du son ; seules les personnes qui cochent « Recevoir aussi les nouveautés des jeux Woohop » reçoivent nos nouveautés. Pour faire supprimer votre e-mail, écrivez à {mail}.',
         ]],
         ['Stockage du navigateur et cookies', [
           'Nous utilisons le stockage local de votre navigateur et un cookie nommé web100_lang pour mémoriser votre langue, le mode clair ou sombre et les réglages des jeux. Ils restent sur votre appareil et ne servent pas à vous suivre.',
@@ -455,7 +475,7 @@ export const ABOUT = {
       seoTitle: 'プライバシーポリシー｜Woohop',
       seoDesc: 'Woohopでのデータの取り扱いについて。登録不要で個人情報は集めません。Google Analyticsで匿名の統計をとり、ゲームのルームは3時間操作がないと削除されます。',
       h1: 'プライバシーポリシー',
-      updated: '最終更新日：2026年12月28日',
+      updated: '最終更新日：2026年12月29日',
       lead: 'Woohop（www.vibeweb100.com）は、無料のレクリエーション・アイスブレイクゲームのサイトです。このページでは、私たちが扱うデータ、その使い道、あなたが選べることを説明します。',
       sections: [
         ['現在、登録は不要です', [
@@ -463,7 +483,7 @@ export const ABOUT = {
         ]],
         ['ゲームで入力した内容', [
           '複数のスマホで遊ぶルーム型のゲーム（{rooms}など）では、入力したニックネームと回答を、同じルームの人に表示するためにサーバーに一時保存します。**ルームは3時間操作がないとまるごと削除され**、ほかに保存することはありません。',
-          '1台のスマホで遊ぶゲーム、スマホなしのゲーム、ボードゲームのツールはあなたの端末の中で動いていて、入力内容がサーバーに送られることはありません。',
+          '1台のスマホで遊ぶゲーム、スマホなしのゲーム、ボードゲームのツールはあなたの端末の中で動いていて、入力内容がサーバーに送られることはありません（声真似ゲームの「友だちに出題」は例外です。下の説明をご覧ください）。',
         ]],
         ['お問い合わせフォーム', [
           '「お問い合わせ」から送られた内容と、任意で入力されたメールアドレスは、私たちのメールボックスに届きます。返信とサイトの改善にだけ使い、宣伝に使ったり第三者に提供したりすることはありません。',
@@ -473,6 +493,11 @@ export const ABOUT = {
           "任意で入力したメールアドレスは、用意するプレゼントのお題、最後の結果、主催者用 URL を送るために使います。メールは Google（Gmail と Apps Script）から送信されます。メールアドレスは当サーバーと Google スプレッドシートにも記録され、イベント削除後も残ります。新しいゲームのお知らせは「Woohop の新しいゲームのお知らせも受け取る」にチェックした方にだけ送ります。",
           "みんなのお題（ほしいプレゼントと頭文字。**ニックネームとメールアドレスは含みません**）は、ほかの人がお題を考えるときの参考として匿名で保存します。",
           "メールアドレスの削除をご希望の場合は {mail} までご連絡ください。",
+        ]],
+        ['声真似ゲームの録音とメールアドレス', [
+          'ふつうに遊ぶ場合、録音はあなたの端末の中だけで処理し、アップロードしません。「友だちに出題」を使ったときだけ、お題の音（録音、または音声・動画から選んだ5秒）、お題の画像または動画の1コマ、ニックネーム、点数、みんなに聞かせることに同意した声真似の録音をサーバーに保存します。動画そのものはアップロードしません。画像はアップロード前に端末の中で縮小し、撮影場所などの情報を取り除きます。',
+          'お題とランキングを見られるのはリンクを知っている人だけで、私たちが一覧として公開することはありません。**30日後にお題ごと自動で削除**され、出題した人が先に削除することもできます。問題のあるお題は、ページの「このお題を通報」からお知らせください。',
+          '任意で入力したメールアドレスは、音声ファイルをあなた自身に送るために使います。メールは Google（Gmail と Apps Script）から音声ファイルを添付して送信されます。メールアドレスは Google スプレッドシートにも記録され、お題の削除後も残ります。新しいゲームのお知らせは「Woohop の新しいゲームのお知らせも受け取る」にチェックした方にだけ送ります。メールアドレスの削除を希望する場合は {mail} までご連絡ください。',
         ]],
         ['ブラウザの保存領域とCookie', [
           '言語、ライト／ダークモード、ゲームの設定を覚えておくために、ブラウザのローカルストレージと「web100_lang」という名前のCookieを使います。これらはあなたの端末の中だけにあり、あなたを追跡するためには使いません。',
@@ -552,7 +577,7 @@ export const ABOUT = {
       seoTitle: '개인정보 처리방침 | Woohop',
       seoDesc: 'Woohop의 데이터 처리 방식: 가입이 없고 개인정보를 수집하지 않습니다. Google Analytics로 익명 통계를 내며, 게임 방은 3시간 동안 활동이 없으면 삭제됩니다.',
       h1: '개인정보 처리방침',
-      updated: '최종 업데이트: 2026년 12월 28일',
+      updated: '최종 업데이트: 2026년 12월 29일',
       lead: 'Woohop(www.vibeweb100.com)은 무료 레크리에이션·아이스브레이킹 게임 사이트입니다. 이 페이지에서는 저희가 다루는 데이터와 그 사용 방법, 그리고 여러분이 선택할 수 있는 것을 설명합니다.',
       sections: [
         ['현재 가입 불필요', [
@@ -560,7 +585,7 @@ export const ABOUT = {
         ]],
         ['게임에서 입력한 내용', [
           '여러 휴대폰으로 하는 방 게임(예: {rooms})은 입력한 닉네임과 답을 같은 방 사람들에게 보여 주기 위해 서버에 잠시 저장합니다. **방은 3시간 동안 활동이 없으면 통째로 삭제되며**, 따로 보관하지 않습니다.',
-          '휴대폰 한 대로 하거나 휴대폰 없이 하는 게임, 보드게임 도구는 여러분의 기기 안에서 실행되며, 입력한 내용이 서버로 전송되지 않습니다.',
+          '휴대폰 한 대로 하거나 휴대폰 없이 하는 게임, 보드게임 도구는 여러분의 기기 안에서 실행되며, 입력한 내용이 서버로 전송되지 않습니다(소리 따라하기 게임의 「친구에게 문제 보내기」는 예외이며, 아래 설명을 참고하세요).',
         ]],
         ['문의 양식', [
           '「문의하기」로 보낸 내용과 선택해서 남긴 이메일은 저희 메일함으로 전달됩니다. 답장과 사이트 개선에만 쓰며, 마케팅에 쓰거나 다른 사람에게 제공하지 않습니다.',
@@ -570,6 +595,11 @@ export const ABOUT = {
           "직접 남긴 이메일은 준비할 선물 문제, 최종 결과, 주최자 전용 링크를 보내는 데 씁니다. 메일은 Google(Gmail과 Apps Script)을 통해 발송됩니다. 이메일은 저희 서버와 Google 스프레드시트에도 기록되며 이벤트가 삭제된 뒤에도 남습니다. 새 게임 소식은 「Woohop 새 게임 소식도 받을게요」에 체크한 분에게만 보냅니다.",
           "모두가 낸 문제(받고 싶은 선물과 초성, **닉네임과 이메일 제외**)는 다른 사람이 문제를 떠올릴 때 참고하도록 익명으로 보관합니다.",
           "이메일 삭제를 원하시면 {mail}로 연락해 주세요.",
+        ]],
+        ['소리 따라하기 게임의 녹음과 이메일', [
+          '일반 플레이의 녹음은 여러분의 기기 안에서만 처리되며 업로드되지 않습니다. 「친구에게 문제 보내기」를 쓸 때만 문제 소리(녹음 또는 오디오·동영상에서 고른 5초), 문제 그림이나 동영상의 한 장면, 닉네임, 점수, 그리고 모두에게 들려주는 데 동의한 녹음을 저희 서버에 저장합니다. 동영상 자체는 업로드되지 않으며, 그림은 업로드 전에 기기에서 크기를 줄이고 촬영 위치 등의 정보를 제거합니다.',
+          '문제와 순위는 링크를 아는 사람만 볼 수 있으며, 저희가 목록으로 공개하지 않습니다. **30일 뒤 문제 전체가 자동으로 삭제되며**, 문제를 낸 사람이 먼저 삭제할 수도 있습니다. 문제가 있는 내용은 페이지의 「이 문제 신고」로 알려 주세요.',
+          '선택해서 남긴 이메일은 음성 파일을 본인에게 보내는 데 씁니다. 메일은 Google(Gmail과 Apps Script)을 통해 음성 파일을 첨부해 발송됩니다. 이메일은 저희 Google 스프레드시트에도 기록되며 문제가 삭제된 뒤에도 남습니다. 새 게임 소식은 「Woohop 새 게임 소식도 받을게요」에 체크한 분에게만 보냅니다. 이메일 삭제를 원하면 {mail}로 연락해 주세요.',
         ]],
         ['브라우저 저장소와 쿠키', [
           '언어, 라이트/다크 모드, 게임 설정을 기억하기 위해 브라우저의 로컬 저장소와 web100_lang이라는 쿠키 하나를 사용합니다. 이 정보는 여러분의 기기에만 있으며 추적에 쓰이지 않습니다.',
@@ -649,7 +679,7 @@ export const ABOUT = {
       seoTitle: 'Política de privacidad | Woohop',
       seoDesc: 'Cómo trata Woohop tus datos: sin registro y sin datos personales. Estadísticas anónimas con Google Analytics; las salas de juego se borran tras 3 horas de inactividad.',
       h1: 'Política de privacidad',
-      updated: 'Última actualización: 28 de diciembre de 2026',
+      updated: 'Última actualización: 29 de diciembre de 2026',
       lead: 'Woohop (www.vibeweb100.com) es un sitio gratuito de juegos grupales y rompehielos. Esta página explica con qué datos tratamos, cómo los usamos y qué opciones tienes.',
       sections: [
         ['Por ahora, sin registro', [
@@ -657,7 +687,7 @@ export const ABOUT = {
         ]],
         ['Lo que escribes en los juegos', [
           'Los juegos de sala que se juegan con varios móviles (como {rooms}) guardan temporalmente en nuestro servidor los apodos y respuestas que introduces, para que los demás de la sala puedan verlos. **Una sala se borra por completo tras 3 horas sin actividad**, y no guardamos ninguna otra copia.',
-          'Los juegos con un solo móvil o sin móvil, y las herramientas para juegos de mesa, funcionan en tu dispositivo: nada de lo que escribes se envía a un servidor.',
+          'Los juegos con un solo móvil o sin móvil, y las herramientas para juegos de mesa, funcionan en tu dispositivo: nada de lo que escribes se envía a un servidor (salvo «Manda un sonido a tus amigos» en Imita el sonido, que se explica más abajo).',
         ]],
         ['Formulario de contacto', [
           'Lo que envías desde «Contacto», y el email que decidas dejar, llega a nuestro buzón. Solo lo usamos para responderte y mejorar el sitio: nunca para marketing ni lo compartimos con nadie.',
@@ -667,6 +697,11 @@ export const ABOUT = {
           "Si dejas un correo de forma voluntaria, lo usamos para enviarte la pista del regalo que tienes que comprar, los resultados y el enlace del anfitrión. Los correos se envían a través de Google (Gmail y Apps Script). Tu correo también queda registrado en nuestro servidor y en una hoja de Google Sheets, y se conserva después de borrar el evento; solo quien marque «Recibir también novedades de juegos de Woohop» recibe avisos de juegos nuevos.",
           "Los deseos de todos (el regalo y sus iniciales, **sin apodos ni correos**) se guardan de forma anónima como ideas para otras personas.",
           "Para borrar tu correo, escribe a {mail}.",
+        ]],
+        ['Imita el sonido: grabaciones y correo', [
+          'En el juego normal, las grabaciones se procesan solo en tu dispositivo y no se suben. Solo si usas «Manda un sonido a tus amigos» guardamos en nuestro servidor: el sonido del reto (tu grabación o los 5 segundos que elegiste de un audio o vídeo), su imagen o un fotograma del vídeo, los apodos, los puntos y las imitaciones que aceptes compartir. El vídeo en sí no se sube. Las imágenes se reducen antes en tu dispositivo, lo que también elimina datos como el lugar donde se hicieron.',
+          'Solo quien tenga el enlace puede ver el sonido y su clasificación; no los mostramos en ninguna lista pública. **Todo se borra automáticamente a los 30 días**, y quien creó el sonido puede borrarlo antes. Si algo no está bien, usa «Denunciar este sonido» en la página.',
+          'Si dejas un correo de forma voluntaria, lo usamos para enviarte el audio. Los correos se envían a través de Google (Gmail y Apps Script) con el audio adjunto. Tu correo también queda registrado en nuestra hoja de Google Sheets y se conserva después de borrar el sonido; solo quien marque «Recibir también novedades de juegos de Woohop» recibe avisos de juegos nuevos. Para borrar tu correo, escribe a {mail}.',
         ]],
         ['Almacenamiento del navegador y cookies', [
           'Usamos el almacenamiento local del navegador y una cookie llamada web100_lang para recordar tu idioma, el modo claro u oscuro y los ajustes de los juegos. Se quedan en tu dispositivo y no se usan para seguirte.',
@@ -746,7 +781,7 @@ export const ABOUT = {
       seoTitle: '隐私政策｜Woohop',
       seoDesc: 'Woohop 如何处理你的数据：无需注册、不收集个人信息；使用 Google Analytics 匿名统计，房间 3 小时无操作即删除。',
       h1: '隐私政策',
-      updated: '最后更新：2026 年 12 月 28 日',
+      updated: '最后更新：2026 年 12 月 29 日',
       lead: 'Woohop（www.vibeweb100.com）是免费的团建与破冰游戏网站。本页说明我们会接触到哪些数据、如何使用，以及你可以怎么做。',
       sections: [
         ['目前无需注册', [
@@ -754,7 +789,7 @@ export const ABOUT = {
         ]],
         ['你在游戏中输入的内容', [
           '需要多部手机一起玩的房间类游戏（例如{rooms}）会把你输入的昵称和答案暂存在我们的服务器上，让同一房间的人看到。**房间 3 小时没有任何操作就会整个删除**，我们不会另外保存。',
-          '只用一部手机或不用手机的游戏，以及桌游小工具，都在你的设备上运行，输入的内容不会发送到服务器。',
+          '只用一部手机或不用手机的游戏，以及桌游小工具，都在你的设备上运行，输入的内容不会发送到服务器（声音模仿大赛的“出题发给朋友”例外，见下面的说明）。',
         ]],
         ['意见表单', [
           '你通过“联系我们”提交的内容，以及你自愿留下的邮箱，会发送到我们的邮箱。只用于回复你和改进网站，不会用于营销，也不会提供给他人。',
@@ -764,6 +799,11 @@ export const ABOUT = {
           "你自愿留下的 Email，用来寄你要准备的题目、最后的结果，以及主办专用网址。邮件由 Google（Gmail 与 Apps Script）发出，Email 会另外记在我们的服务器和 Google 表格，活动删除后也会保留；只有勾选“也愿意收到 Woohop 新游戏的消息”的人，才会收到新游戏的通知。",
           "大家出的题目（想要的礼物和拼音首字母，**不含昵称与 Email**）会匿名留下来，当作其他人想题目时的参考。",
           "想删除你的 Email，请写信到 {mail}。",
+        ]],
+        ['声音模仿大赛的录音与 Email', [
+          '一般玩法的录音只在你的设备上处理，不会上传。只有使用“出题发给朋友”时，会把下面这些存在我们的服务器：你出的题目（录音，或你从音频、视频选的那 5 秒声音）、你放的题目图片或视频里的一张画面、昵称、分数，以及你同意让大家听的模仿录音。视频本身不会上传，图片上传前会先在你的设备缩小，并去掉拍摄地点等信息。',
+          '有题目链接的人才看得到题目和排行榜，我们不会公开列出。**30 天后整题自动删除**，出题的人也可以自己提前删掉。题目有问题可以点页面上的“举报这一题”。',
+          '你自愿留下的 Email，用来把音频寄给你自己。邮件由 Google（Gmail 与 Apps Script）发出，音频会附在邮件里；Email 会另外记在我们的 Google 表格，题目删除后也会保留。只有勾选“也愿意收到 Woohop 新游戏的消息”的人，才会收到新游戏的通知。想删除你的 Email，请写信到 {mail}。',
         ]],
         ['浏览器存储与 Cookie', [
           '我们使用浏览器的本地存储（localStorage）和一个名为 web100_lang 的 Cookie，记住你选择的语言、深浅模式和游戏设置。这些只保存在你的设备上，不会用来追踪你。',

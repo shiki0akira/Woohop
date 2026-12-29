@@ -4,6 +4,7 @@
  * Worker（apps/zhuyin/src/mail.js）POST JSON 到這個網頁應用程式：
  *   { key, type: 'collect', email, role, lang, marketing, game }   → 寫進「Email 名單」分頁（同一個 Email 只留一列）
  *   { key, type: 'mail', to, subject, html, priority }               → 有額度就馬上寄，沒額度排進「寄信佇列」
+ *   type: 'mail' 多帶 attachment: { name, mime, data（base64）}       → 聲音模仿寄音檔（apps/mimic-share）；沒額度回 quota，由 Worker 晚點再送
  *
  * 一般 Gmail 帳號一天最多寄 100 位收件人（MailApp 的額度）。超過的排隊，每小時 flush() 補寄，
  * priority 小的先寄（1 主辦網址、2 玩家專屬頁、3 結果信）。
@@ -100,6 +101,16 @@ function collect(b) {
 function mail(b) {
   const to = String(b.to || '').trim();
   if (!to || !b.subject || !b.html) return { ok: false, error: 'bad_mail' };
+  // 有附件的不排進試算表（儲存格放不下），沒額度就請 Worker 一小時後再送一次
+  if (b.attachment) {
+    if (pendingCount() > 0 || MailApp.getRemainingDailyQuota() <= 0) return { ok: false, error: 'quota' };
+    try {
+      send([to, String(b.subject), String(b.html)], b.attachment);
+      return { ok: true, status: 'sent', attached: true };
+    } catch (err) {
+      return { ok: false, error: String(err) };
+    }
+  }
   const row = [to, String(b.subject), String(b.html), Number(b.priority) || 3, 'pending', new Date(), '', ''];
   // 前面還有人在排隊就一起排，免得插隊；沒人排而且有額度就直接寄
   if (pendingCount() === 0 && MailApp.getRemainingDailyQuota() > 0) {
@@ -114,8 +125,10 @@ function mail(b) {
   return { ok: true, status: 'queued' };
 }
 
-function send(row) {
-  MailApp.sendEmail({ to: row[0], subject: row[1], htmlBody: row[2], name: SENDER_NAME, replyTo: REPLY_TO });
+function send(row, file) {
+  const message = { to: row[0], subject: row[1], htmlBody: row[2], name: SENDER_NAME, replyTo: REPLY_TO };
+  if (file) message.attachments = [Utilities.newBlob(Utilities.base64Decode(file.data), file.mime, file.name)];
+  MailApp.sendEmail(message);
 }
 
 function pendingCount() {

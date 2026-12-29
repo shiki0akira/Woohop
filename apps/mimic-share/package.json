@@ -1,0 +1,15 @@
+{
+  "name": "woohop-mimic-share",
+  "version": "1.0.0",
+  "private": true,
+  "description": "聲音模仿大賽「出題傳給朋友」的後端：題目錄音、排行榜、把音檔寄給自己（Cloudflare Workers + Durable Objects）",
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "dev:lan": "node ../warmup/scripts/build.js mimic && wrangler dev --config wrangler.dev.jsonc --ip 0.0.0.0",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.170.0"
+  }
+}

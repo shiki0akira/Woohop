@@ -677,6 +677,12 @@
   dialog.modal .m-body { padding: 28px 24px 8px; text-align: center; display: grid; gap: 8px; justify-items: center; }
   dialog.modal .m-body svg.illo { width: 96px; }
   dialog.modal h4 { margin: 0; font-size: 20px; }
+  /* 彈窗裡的捲軸：細、圓、沒有底色和箭頭，上下避開圓角。寫在共用樣式，新視窗不用自己補（老闆 2026-12-29） */
+  dialog::-webkit-scrollbar, dialog *::-webkit-scrollbar { width: 12px; height: 12px; }
+  dialog::-webkit-scrollbar-button, dialog *::-webkit-scrollbar-button { display: none; }
+  dialog::-webkit-scrollbar-track, dialog *::-webkit-scrollbar-track { margin: 14px 0; background: transparent; }
+  dialog::-webkit-scrollbar-thumb, dialog *::-webkit-scrollbar-thumb { border: 3px solid transparent; border-radius: 99px; background: var(--edge-strong) content-box; }
+  @supports not selector(::-webkit-scrollbar) { dialog, dialog * { scrollbar-width: thin; scrollbar-color: var(--edge-strong) transparent; } }
   dialog.modal p { margin: 0; color: var(--muted); }
   dialog.modal .m-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 20px 24px 24px; }
   dialog.sheet { margin: auto 0 0; width: 100%; max-width: 100%; border: 0; border-radius: var(--r-lg) var(--r-lg) 0 0; padding: 12px 20px 28px; box-shadow: 0 -10px 40px #0000002e; background: var(--surface); color: var(--ink); }

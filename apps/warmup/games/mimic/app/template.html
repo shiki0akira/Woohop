@@ -25,7 +25,7 @@
           <button class="btn btn-lg btn-solid btn-block" id="challenge-go" type="button">{{challengeButton}}</button>
         </section>
 
-        <div class="lead-slot"></div>
+{{linkTabs}}        <div class="lead-slot"></div>
 
         <section class="panel setup-panel" id="setup-panel">
           <span class="field-label">{{playersLabel}}</span>
@@ -62,7 +62,7 @@
         </section>
 
         <button class="btn btn-lg btn-solid btn-block btn-start" id="start" type="button">{{startButton}}</button>
-        <p class="rules-link" id="rules-link"><a class="link" href="{{base}}/{{lang}}/rules/">{{rulesLinkText}}</a></p>
+{{linkEntry}}        <p class="rules-link" id="rules-link"><a class="link" href="{{base}}/{{lang}}/rules/">{{rulesLinkText}}</a></p>
       </div>
 
       <!-- 第 2 步：說明規則（一個人玩跳過） -->
@@ -81,26 +81,24 @@
 
         <section class="panel sound-card in-listen in-turn">
           <svg class="sound-art" id="sound-art" viewBox="0 0 160 124" aria-hidden="true"></svg>
+          <img class="sound-pic" id="sound-pic" alt="" hidden>
           <h2 class="sound-name" id="sound-name"></h2>
           <p class="hint in-listen" id="listen-hint"></p>
           <button class="btn btn-secondary" id="hear" type="button"><svg aria-hidden="true"><use href="#i-play"/></svg><span></span></button>
         </section>
-        <button class="btn btn-lg btn-solid btn-block in-listen" id="go" type="button"></button>
-
+{{linkName}}        <button class="btn btn-lg btn-solid btn-block in-listen" id="go" type="button"></button>
+{{linkSeen}}
         <section class="panel turn-card in-turn in-make">
           <p class="turn-who" id="turn-who" aria-live="polite"></p>
           <p class="hint" id="turn-hint"></p>
           <!-- 玩家出題：不知道錄什麼就抽一個 -->
-          <div class="idea-box" id="idea-box" hidden>
-            <p class="idea" id="idea" aria-live="polite" hidden></p>
-            <button class="btn btn-secondary" id="idea-draw" type="button"><span></span></button>
-          </div>
+          <button class="idea-chip" id="idea-draw" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.200 1 2V16h5.200v-.2c0-.8.400-1.500 1-2A6 6 0 0 0 12 3z"/></svg><span aria-live="polite"></span><svg class="idea-next" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.500-3.500M4 4v4h4M4 13a8 8 0 0 0 14.500 3.500M20 20v-4h-4"/></svg></button>
           <div id="rec-root"></div>
           <p class="turn-msg" id="turn-msg" aria-live="polite"></p>
           <!-- 玩家出題：錄好先自己聽 -->
           <button class="btn btn-secondary btn-block" id="own-play" type="button" hidden><svg aria-hidden="true"><use href="#i-play"/></svg><span>{{makePlay}}</span></button>
         </section>
-        <button class="btn btn-lg btn-block g-mint in-turn in-make" id="pass" type="button" hidden></button>
+{{linkGo}}        <button class="btn btn-lg btn-block g-mint in-turn in-make" id="pass" type="button" hidden></button>
         <button class="btn btn-lg btn-secondary btn-block in-turn" id="redo" type="button" hidden>{{redoButton}}</button>
 
         <section class="panel stage-card in-show in-score">
@@ -127,14 +125,15 @@
           <ol class="score-list" id="score-list"></ol>
           <p class="hint" id="replay-hint">{{replayHint}}</p>
         </section>
-        <div class="score-actions in-score" id="score-actions">
+{{linkBoard}}        <div class="score-actions in-score" id="score-actions">
           <button class="btn btn-lg btn-solid btn-block" id="next" type="button"></button>
           <button class="btn btn-lg btn-secondary btn-block" id="other" type="button">{{otherSound}}</button>
           <button class="btn btn-lg btn-secondary btn-block" id="share" type="button"><svg aria-hidden="true"><use href="#i-share"/></svg><span></span></button>
           <p class="hint" id="share-msg" aria-live="polite"></p>
         </div>
-      </div>
+{{linkMore}}      </div>
 
+{{linkViews}}
       <!-- 第 4 步：總成績、最低分的人接受懲罰 -->
       <div class="view" id="view-end" hidden>
         <div class="lead-slot"></div>
@@ -160,7 +159,7 @@
         <button class="btn btn-danger" id="leave-confirm" type="button">{{leaveConfirm}}</button>
       </div>
     </dialog>
-
+{{linkModals}}
     {{footer}}
 
     <script>
@@ -169,11 +168,14 @@
         base: '{{base}}',
         T: {{stringsJson}},
         slot: {{slotJson}},
+        link: {{linkJson}},
       };
     </script>
     <script src="{{base}}/sounds.js?v={{assetVersion}}"></script>
     <script src="{{base}}/score.js?v={{assetVersion}}"></script>
     <script src="{{base}}/stage.js?v={{assetVersion}}"></script>
+    <script src="{{base}}/story.js?v={{assetVersion}}"></script>
+    <script src="{{base}}/link.js?v={{assetVersion}}"></script>
     <script src="{{base}}/header.js?v={{assetVersion}}"></script>
     <script src="{{base}}/app.js?v={{assetVersion}}"></script>
   </body>

@@ -1,0 +1,14 @@
+{
+  // 本機專用：頁面（../warmup/dist）和 API 放同一個網址，手機用 https 測麥克風才不會跨來源。不要拿這份部署
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "woohop-mimic-share-dev",
+  "main": "src/worker.js",
+  "compatibility_date": "2025-11-01", "vars": { "MAIL_OFF": "1" }, // 本機不寄信，只印 log
+  "assets": { "directory": "../warmup/dist", "binding": "ASSETS", "run_worker_first": ["/mimic/api/*"] },
+  "durable_objects": { "bindings": [{ "name": "QUESTION", "class_name": "MimicQuestion" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["MimicQuestion"] }],
+  "ratelimits": [
+    { "name": "LIMIT_NEW", "namespace_id": "1004", "simple": { "limit": 100, "period": 60 } },
+    { "name": "LIMIT_TAKE", "namespace_id": "1005", "simple": { "limit": 100, "period": 60 } }
+  ]
+}

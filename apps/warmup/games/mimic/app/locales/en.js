@@ -54,7 +54,7 @@ export default {
   byTooMany: 'Player-made sounds work for up to {n} people. With more, the wait gets long.',
   namesLabel: 'Player names (optional)',
   namesHint: 'Leave blank to use numbers.',
-  micHint: 'Uses your microphone. Recordings stay on this phone and are never uploaded.',
+  micHint: 'Uses your microphone. Recordings made here stay on this phone and are never uploaded.',
   challengeText: 'Your friend copied “{name}” and scored {p}. Your turn!',
   challengeButton: 'Take the challenge',
 
@@ -85,7 +85,7 @@ export default {
   ideaButton: 'Stuck? Give me an idea',
   ideaAgain: 'Another idea',
   ideas: {
-    hot: ['“Six-seveeen!”', '“Bruh.”', '“Heh-heh, boy!”', 'A very dramatic “Nooo!”'],
+    hot: ['“FAAAHHH!”', '“ROW! ROW!” like a Viking crew', '“Six-seveeen!”', 'A very dramatic “Nooo!”'],
     more: [
       'An angry turkey', 'Dial-up internet', 'A phone about to die', 'Train doors closing', 'The last slurp of a milkshake', 'Dad’s sneeze',
       'Mom calling you for dinner', 'A teacher clearing their throat', 'A car that won’t start', 'A furious chihuahua', 'A zombie walking up', 'An alien saying hello',
@@ -172,10 +172,10 @@ export default {
   faq: [
     ['Is it free? Do I need an app?', 'It’s free, with no download and no account. Open it in the browser on a phone, tablet or computer with a microphone, and allow microphone access when asked.'],
     ['Can I play alone?', 'Yes. Set players to 1 and you’ll see your score right after recording. Keep trying to beat your best, or send your take to a friend as a challenge.'],
-    ['Are my recordings uploaded?', 'No. Recording and scoring both happen on your phone. Nothing leaves it unless you tap share yourself.'],
+    ['Are my recordings uploaded?', 'Not in the regular game: recording and scoring both happen on your phone. Only “Send friends a sound” uploads anything: the sound you set, its picture, and any take you agree to let others hear. Only people with the link can see it, and it’s deleted automatically after 30 days.'],
     ['How do I get a higher score?', 'Listen for where the sound goes up or down, copy the pauses, then match the length. It doesn’t matter how high or low your own voice is: only the movement counts.'],
-    ['Can we use our own sounds?', 'Yes. With 2–6 people, choose “The players”: each person records one sound for the others to copy.'],
-    ['Can I play with friends who aren’t here?', 'There’s no live online match yet. Play alone, send your recording and score to a friend, and they can copy the same sound to try and beat you.'],
+    ['Can we use our own sounds?', 'Yes. If you’re together, choose “The players” with 2–6 people: each person records one sound for the others to copy. For friends elsewhere, use “Send friends a sound”: record it or pick up to 5 seconds from an audio or video file, add a picture if you like, and share the link.'],
+    ['Can I play with friends who aren’t here?', 'Yes. Use “Send friends a sound” to record one and drop the link in your group chat. Everyone copies it on their own phone, the scores go on one leaderboard, and you can listen to each other’s takes.'],
   ],
   ideasHeading: 'More funny and easy sounds to imitate',
   ideasText: 'Making your own sounds and out of ideas? Start with these:',
