@@ -23,7 +23,8 @@ export function cleanName(value) {
   return Array.from(name).slice(0, MAX_NAME).join('');
 }
 
-const EMAIL_RE = /^[^\s@<>,;"]+@[^\s@<>,;"]+\.[^\s@<>,;"]+$/;
+// @ 後面每一段都要有字：a@.com.tw 這種打錯的 Gmail 不收，會寄不出去
+const EMAIL_RE = /^[^\s@<>,;"]+@[^\s@<>,;".]+(\.[^\s@<>,;".]+)+$/;
 export function cleanEmail(value) {
   const email = String(value ?? '').trim().toLowerCase();
   return email.length <= 254 && EMAIL_RE.test(email) ? email : '';

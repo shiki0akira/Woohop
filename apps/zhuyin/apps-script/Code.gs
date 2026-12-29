@@ -18,6 +18,8 @@ const SENDER_NAME = 'Woohop';
 const REPLY_TO = 'woohop@vibeweb100.com';
 const EMAIL_SHEET = 'Email 名單';
 const QUEUE_SHEET = '寄信佇列';
+const EMAIL_RE = /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/; // @ 後面每一段都要有字，a@.com.tw 不收
+const GIVE_UP_DAYS = 3; // 一直寄不出去的信 3 天後放棄，免得永遠佔著排隊
 const KEEP_SENT_DAYS = 30; // 寄過的信 30 天後從佇列清掉（內文有活動連結，跟活動一起到期）
 
 // 安裝時手動執行一次：授權、建好兩個分頁、建每小時 flush 的排程
@@ -78,7 +80,7 @@ function queueSheet() {
 
 function collect(b) {
   const email = String(b.email || '').trim().toLowerCase();
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { ok: false, error: 'email_invalid' };
+  if (!EMAIL_RE.test(email)) return { ok: false, error: 'email_invalid' };
   const sh = emailSheet();
   const now = new Date();
   const found = sh.getRange('A:A').createTextFinder(email).matchEntireCell(true).findNext();
@@ -100,7 +102,7 @@ function collect(b) {
 
 function mail(b) {
   const to = String(b.to || '').trim();
-  if (!to || !b.subject || !b.html) return { ok: false, error: 'bad_mail' };
+  if (!EMAIL_RE.test(to) || !b.subject || !b.html) return { ok: false, error: 'bad_mail' };
   // 有附件的不排進試算表（儲存格放不下），沒額度就請 Worker 一小時後再送一次
   if (b.attachment) {
     if (pendingCount() > 0 || MailApp.getRemainingDailyQuota() <= 0) return { ok: false, error: 'quota' };
@@ -151,6 +153,12 @@ function flush() {
       .filter((x) => x.r[4] === 'pending')
       .sort((a, b) => a.r[3] - b.r[3] || a.r[5] - b.r[5]);
     for (const x of pending) {
+      // Email 打錯的寄不出去，直接標成失敗（2026-12-29 有一封卡了三天，附件信全部跟著等）
+      if (!EMAIL_RE.test(String(x.r[0]).trim())) {
+        x.r[4] = 'failed';
+        x.r[7] = x.r[7] || 'email_invalid';
+        continue;
+      }
       if (MailApp.getRemainingDailyQuota() <= 0) break;
       try {
         send(x.r);
@@ -159,13 +167,15 @@ function flush() {
         x.r[7] = '';
       } catch (err) {
         x.r[7] = String(err);
+        if (Date.now() - new Date(x.r[5]).getTime() > GIVE_UP_DAYS * 86400000) x.r[4] = 'failed';
       }
     }
     range.setValues(rows);
 
     const cutoff = Date.now() - KEEP_SENT_DAYS * 86400000;
     for (let i = rows.length - 1; i >= 0; i -= 1) {
-      if (rows[i][4] === 'sent' && new Date(rows[i][6]).getTime() < cutoff) sh.deleteRow(i + 2);
+      const done = rows[i][4] === 'sent' ? rows[i][6] : rows[i][4] === 'failed' ? rows[i][5] : null;
+      if (done && new Date(done).getTime() < cutoff) sh.deleteRow(i + 2);
     }
   } finally {
     lock.releaseLock();

@@ -17,6 +17,6 @@
 - 本機不要放 `.dev.vars` 的 `MAIL_URL`，不然測試會真的寄信。
 - 部署：先 `npm run deploy` 這裡，再部署 `apps/warmup`。第一次要設 `MAIL_URL`、`MAIL_KEY`（wrangler secret put）。
 
-2026-12-29 上線 8 語，Apps Script 同一天更新成支援附件的第 2 版。沒設 `MAIL_URL`／`MAIL_KEY` 時信會留著每小時再試（最多 72 次），設好就補寄；本機靠 `MAIL_OFF` 不寄。
+2026-12-29 上線 8 語，Apps Script 同一天更新成支援附件、打錯的 Email 不卡排隊的第 3 版（附件信遇到有人排隊就會等，所以排隊裡不能有永遠寄不出去的信）。沒設 `MAIL_URL`／`MAIL_KEY` 時信會留著每小時再試（最多 72 次），設好就補寄；本機靠 `MAIL_OFF` 不寄。
 
 正式站測 API：`node test/api.mjs https://www.vibeweb100.com`（會跳過寄信和檢舉、自己刪題）。

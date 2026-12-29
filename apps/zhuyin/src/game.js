@@ -11,7 +11,7 @@ export const MAX_PLAYERS = 40;
 export const MAX_NAME = 16;
 export const MAX_WANT = 30; // 歐語的字比較長
 export const KEEP_DAYS = 30; // 老闆 12/03：不填活動名稱、聚會日期，一律保存 30 天
-export const EMAIL_RE = /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,}$/;
+export const EMAIL_RE = /^[^\s@]{1,64}@(?=[^\s@]{1,190}$)([^\s@.]+\.)+[^\s@.]{2,}$/;
 
 export function cleanText(value, max) {
   return String(value ?? '').replace(/\s+/g, ' ').trim().slice(0, max);
