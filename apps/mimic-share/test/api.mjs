@@ -3,7 +3,7 @@
  * 不要對正式網站跑 mail 那段：會真的寄信。
  */
 const base = process.argv[2] || 'http://localhost:8806';
-const origin = 'http://localhost:8806';
+const origin = new URL(base).origin;
 let bad = 0;
 const ok = (name, pass, extra = '') => { if (!pass) bad += 1; console.log(pass ? '✔' : '✘', name, pass ? '' : extra); };
 function wav(sec, hz) {

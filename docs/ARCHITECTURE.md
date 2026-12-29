@@ -89,6 +89,7 @@ Woohop/
 │  ├─ lineup/     ← 數字默契排排站（房間型，接法同兩真一假；2026-11-20 上線）
 │  ├─ gift/       ← 交換禮物拍賣會（房間型＋主畫面，網址 /gift/auction/；2026-12-01 上線）
 │  ├─ zhuyin/     ← 注音猜禮物（活動前出題、聚會當天大螢幕揭曉，網址 /gift/zhuyin/；2026-12-07 上線 8 語：外語用拼音首字母、初聲、頭文字＋字數、字首＋空格）
+│  ├─ mimic-share/ ← 聲音模仿「出題傳給朋友」的後端（只有 /mimic/api/*，畫面在 warmup；2026-12-29 上線）
 │  ├─ gift-steal/ ← 禮物爭奪戰（交換禮物＋功能牌，網址 /gift/steal/；2026-12-11 上線 8 語：Steal the Gift／Räuberwichteln／Le Cadeau volé／プレゼント争奪戦…）
 │  ├─ yearend/    ← 賓果大亂鬥（尾牙特別企劃，網址 /yearend/bingo/；2026-12-10 先上 zh-TW、12-14 補齊 8 語）
 │  ├─ raffle/     ← 摸彩券作戰（尾牙特別企劃，網址 /yearend/raffle/；2026-12-23 上線 8 語）
@@ -193,7 +194,7 @@ Woohop/
 | majority（多數決） | 已上線（2026-12-17，8 語） | Cloudflare Workers | 主持人出題，3、2、1 大家同時用手指比選項，跟多數不一樣就坐下；先設人數、照人數給選項數，題目用共用選擇題題庫 choice-bank（十二類可選、預設全選）。程式在 apps/warmup/games/majority，路徑 /majority/ |
 | werewolf（狼人殺主持人助手） | 已上線（2026-12-15，8 語） | Cloudflare Workers | 桌遊助手：一支手機傳著按住看身分，主持人照 Edge 語音旁白（8 語各自配音）帶夜晚，點選誰被刀、救、毒、查，自動記錄、結束出回顧卡；6～12 人經典板子、可加狼王。程式在 apps/warmup/games/werewolf，路徑 /werewolf/ |
 | in-sync（默契大考驗） | 已上線（2026-12-21，8 語） | Cloudflare Workers | 兩人一組，主持人出題，3、2、1 同時說答案。兩種玩法：傳炸彈（不判定，爆在哪組哪組輸、拉霸）、限時挑戰（一組 60／90／120 秒算分、最後看排名）；各語言自己的題庫，傳炸彈混共用二選一題庫，路徑 /in-sync/ |
-| mimic（聲音模仿大賽） | 已上線（2026-12-28，8 語） | Cloudflare Workers | 一支手機，1～8 人聽同一個聲音、輪流用嘴巴學，手機在本機比節奏、音調、音色、長度打分（沒有高低音的聲音不比音調），錄音不上傳。手機出題（45 題，授權記在 `SOUNDS.md`）或玩家自己錄聲音出題；最低分拉霸或扭蛋機，路徑 /mimic/ |
+| mimic（聲音模仿大賽） | 已上線（2026-12-28，8 語） | Cloudflare Workers | 一支手機，1～8 人聽同一個聲音、輪流用嘴巴學，手機在本機比節奏、音調、音色、長度打分（沒有高低音的聲音不比音調），錄音不上傳。手機出題（45 題，授權記在 `SOUNDS.md`）或玩家自己錄聲音出題；最低分拉霸或扭蛋機，路徑 /mimic/。2026-12-29 加「出題傳給朋友」：錄音或上傳 5 秒內的聲音，朋友點連結就學、有排行榜、30 天自動刪；這部分的錄音會上傳，後端是 `apps/mimic-share`（Worker `woohop-mimic-share`，/mimic/api/*，一題一個 Durable Object） |
 | web100_06_HappinessSimulator | 已上線 | Cloudflare Workers | 幸福小組七關互動信息，路徑 /happiness/；**只有 zh-TW**。接法同搶答（網頁與 /happiness/api 走代理、WebSocket 直連）。首頁上跟其他作品一樣是一張卡片、同樣大小，但換成幸福模擬器自己的像素風（硬邊框、硬陰影、右上角兩條線），標籤是「互動信息分享」 |
 
 ### 搶答遊戲的特殊接法：網頁走代理、WebSocket 直連
