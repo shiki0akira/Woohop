@@ -937,11 +937,14 @@ window.MimicLink = function (api) {
   });
 
   return {
-    // 網址有 ?q=：直接打開那一題。回 false 就照平常的開場
+    // 網址有 ?q=：直接打開那一題。回 false 就照平常的開場（?tab=friends 停在「出題給朋友」，社群貼文用）
     open: function () {
       var params = new URLSearchParams(location.search);
       var code = (params.get('q') || '').toUpperCase();
-      if (!/^[A-Z0-9]{8}$/.test(code)) return false;
+      if (!/^[A-Z0-9]{8}$/.test(code)) {
+        if (params.get('tab') === 'friends') showTab('friends');
+        return false;
+      }
       var meta = document.querySelector('meta[name="robots"]') || document.head.appendChild(document.createElement('meta'));
       meta.name = 'robots';
       meta.content = 'noindex';
