@@ -7,7 +7,7 @@
  */
 
 import { YearendRoom } from './room.js';
-import { cleanMaxPlayers } from './game.js';
+import { cleanMaxPlayers, MAX_PLAYERS, BIG_MAX_PLAYERS } from './game.js';
 
 export { YearendRoom };
 
@@ -74,7 +74,10 @@ async function createRoom(request, env) {
   const hostId = typeof body.hostId === 'string' ? body.hostId.slice(0, 64) : '';
   if (!hostId) return json({ error: 'bad_request' }, 400);
   const lang = LANGS.includes(body.lang) ? body.lang : DEFAULT_LANG;
-  const maxPlayers = cleanMaxPlayers(body.maxPlayers); // 人數上限（2～40，老闆 12/21）
+  // 大房間的密碼放在 Worker 的 BIG_KEY（wrangler secret），沒設就是不開放
+  const big = !!body.big;
+  if (big && (!env.BIG_KEY || body.big !== env.BIG_KEY)) return json({ error: 'bad_big_key' }, 403);
+  const maxPlayers = cleanMaxPlayers(body.maxPlayers, big ? BIG_MAX_PLAYERS : MAX_PLAYERS); // 人數上限（2～40，老闆 12/21）
 
   for (let attempt = 0; attempt < MAX_CREATE_ATTEMPTS; attempt += 1) {
     const code = randomCode();
@@ -82,7 +85,7 @@ async function createRoom(request, env) {
     const created = await stub.fetch('https://room/create', {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ code, hostId, lang, maxPlayers, prizes: body.prizes, mode: body.mode, lines: body.lines, run: body.run }), // 獎品、玩法、連線條數開房前就能設（老闆 12/09）
+      body: JSON.stringify({ code, hostId, lang, maxPlayers, big, prizes: body.prizes, mode: body.mode, lines: body.lines, run: body.run }), // 獎品、玩法、連線條數開房前就能設（老闆 12/09）
     });
 
     if (created.ok) return json({ code });

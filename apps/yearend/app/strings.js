@@ -40,6 +40,9 @@ import oneKo from '../../minis/locales/one.ko.js';
 import oneEs from '../../minis/locales/one.es.js';
 import oneZhCN from '../../minis/locales/one.zh-CN.js';
 
+// 大房間才用到的文案
+import big from '../../minis/locales/big.js';
+
 export const LANGS = ['zh-TW', 'en', 'de', 'fr', 'ja', 'ko', 'es', 'zh-CN'];
 export const DEFAULT_LANG = 'zh-TW';
 
@@ -63,12 +66,12 @@ export const BASE_PATH = '/yearend/bingo';
 export const PROJECT_ID = 'yearend-bingo';
 
 export const STRINGS = {
-  'zh-TW': { ...moreZhTW, ...miniZhTW, ...oneZhTW, ...zhTW },
-  en: { ...moreEn, ...miniEn, ...oneEn, ...en },
-  de: { ...moreDe, ...miniDe, ...oneDe, ...de },
-  fr: { ...moreFr, ...miniFr, ...oneFr, ...fr },
-  ja: { ...moreJa, ...miniJa, ...oneJa, ...ja },
-  ko: { ...moreKo, ...miniKo, ...oneKo, ...ko },
-  es: { ...moreEs, ...miniEs, ...oneEs, ...es },
-  'zh-CN': { ...moreZhCN, ...miniZhCN, ...oneZhCN, ...zhCN },
+  'zh-TW': { ...big['zh-TW'], ...moreZhTW, ...miniZhTW, ...oneZhTW, ...zhTW },
+  en: { ...big.en, ...moreEn, ...miniEn, ...oneEn, ...en },
+  de: { ...big.de, ...moreDe, ...miniDe, ...oneDe, ...de },
+  fr: { ...big.fr, ...moreFr, ...miniFr, ...oneFr, ...fr },
+  ja: { ...big.ja, ...moreJa, ...miniJa, ...oneJa, ...ja },
+  ko: { ...big.ko, ...moreKo, ...miniKo, ...oneKo, ...ko },
+  es: { ...big.es, ...moreEs, ...miniEs, ...oneEs, ...es },
+  'zh-CN': { ...big['zh-CN'], ...moreZhCN, ...miniZhCN, ...oneZhCN, ...zhCN },
 };

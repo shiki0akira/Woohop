@@ -18,11 +18,11 @@
 import { prepareTry, almostNear } from './try.js';
 import {
   swapCount, passCards, awardPlan, awardShown, awardShowMs, awardHoldMs, awardOpenMs, NUMBERS, MIN_PLAYERS, MINI_EVERY, nextSpecialGap, MINIS, miniFits, DUEL_MINIS, SPECIALS,
-  shuffle, reshuffleCard, cleanMaxPlayers, cleanText, makeCard, hasLine, isNear, markedCount, lineCount, bestPick, canStamp,
-  winnersFor, cleanSettings, rescueTargets, nearBombCell, prizeSlots, needDuel,
+  MAX_PLAYERS, BIG_MAX_PLAYERS, shuffle, reshuffleCard, cleanMaxPlayers, cleanText, makeCard, hasLine, isNear, markedCount, lineCount, bestPick, canStamp,
+  winnersFor, cleanSettings, rescueTargets, nearBombCell, prizeSlots, needDuel, bingoComing,
 } from './game.js';
 // 小遊戲怎麼玩、怎麼收成績（各階段幾秒也在那裡）
-import { newMini, advanceMini, submitMini, tickMini, miniTickAt, miniAllIn, rankOf, miniPublic, miniHost, miniYou, relayPublic, tapsOf } from '../../minis/rules.js';
+import { newMini, advanceMini, submitMini, tickMini, miniTickAt, miniAllIn, rankOf, miniPublic, miniHost, miniYou, relayPublic, tapsOf, BIG_ROOM } from '../../minis/rules.js';
 
 const IDLE_MS = 3 * 60 * 60 * 1000; // 3 小時沒有人動作就清空房間
 const MAX_NICKNAME_LENGTH = 16;
@@ -41,8 +41,9 @@ const PICKED_NEAR_MS = 5200; // app.js 的 NEAR_WAIT＋NEAR_MS 再多一點
 const MINI_HOLD_MS = 30000; // 小遊戲結算畫面停 30 秒才自動開下一球（老闆 12/10），主持人可以先按
 const NO_WIN_MS = 8000; // 小遊戲沒有人贏：沒有格子要選，結果看完就開下一球，不用等 30 秒（老闆 12/28）
 // 等主持人按的那幾步，多久自動往下：[大螢幕沒說演完時的保底, 演完之後再停多久]
-const HOLD_MS = { bingo: [6000, 6000], special: [7000, 7000], boss: [20000, 20000], duel: [12000, 5000] };
+const HOLD_MS = { bingo: [6000, 6000], special: [7000, 7000], boss: [20000, 20000], duel: [12000, 5000], versus: [7000, 7000] };
 const AUTO_MS = 5000; // 沒事的時候每 5 秒自動開下一球（老闆 12/10：10 改 8；12/12：8 改 5），號碼板上下一格畫倒數圈；app.js 的 AUTO_DRAW_MS 要一致
+const BIG_MERGE_MS = 1000; // 大房間（超過 40 人）：併久一點，拔河也是（12/30 用 300 人實測）
 const MERGE_MS = 250; // 同一步裡的更新併在一起送：人多一起作答時，不用每個人交一次就把整份名單送給全部手機
 
 export class YearendRoom {
@@ -55,6 +56,11 @@ export class YearendRoom {
     this.sentKey = '';
     this.sentAt = 0;
     this.changes = 0;
+    this.online = null; // 在線名單，有人進出才重算
+  }
+
+  get big() {
+    return !!this.room && Object.keys(this.room.players).length > BIG_ROOM;
   }
 
   async loadRoom() {
@@ -92,12 +98,12 @@ export class YearendRoom {
 
   async handleCreate(request) {
     if (await this.loadRoom()) return jsonResponse({ error: 'room_exists' }, 409);
-    const { code, hostId, lang, maxPlayers, prizes, mode, lines, run } = await request.json();
+    const { code, hostId, lang, maxPlayers, big, prizes, mode, lines, run } = await request.json();
     this.room = {
       code,
       hostId,
       lang,
-      maxPlayers: cleanMaxPlayers(maxPlayers),
+      maxPlayers: cleanMaxPlayers(maxPlayers, big ? BIG_MAX_PLAYERS : MAX_PLAYERS),
       createdAt: Date.now(),
       lastActive: Date.now(),
       phase: 'lobby',
@@ -205,6 +211,7 @@ export class YearendRoom {
 
   // 斷線的那條連線這時候還在 getWebSockets() 裡，先清掉身分，才會馬上顯示離線
   forget(ws) {
+    this.online = null;
     try {
       ws.serializeAttachment(null);
     } catch {
@@ -230,6 +237,7 @@ export class YearendRoom {
     const clientId = typeof msg.clientId === 'string' ? msg.clientId.slice(0, 64) : '';
     if (!clientId) return this.sendError(ws, 'bad_client_id', true);
 
+    this.online = null;
     if (clientId === room.hostId) {
       ws.serializeAttachment({ clientId });
       ws.send(JSON.stringify({ t: 'welcome', you: { id: clientId, host: true } }));
@@ -349,7 +357,7 @@ export class YearendRoom {
   holdOf(room) {
     const ev = room.event;
     if (!ev || room.phase !== 'play' || ev.at) return null;
-    const name = ev.kind === 'bingo' ? 'bingo' : ev.stage === 'boss' ? 'boss' : ev.kind === 'special' && ev.stage === 'show' ? 'special' : ev.duel && ev.stage === 'result' ? 'duel' : '';
+    const name = ev.kind === 'bingo' || ev.kind === 'versus' ? ev.kind : ev.stage === 'boss' ? 'boss' : ev.kind === 'special' && ev.stage === 'show' ? 'special' : ev.duel && ev.stage === 'result' ? 'duel' : '';
     if (!name) return null;
     const shown = ev.shownKey === stepKey(room); // 大螢幕演完會說一聲，從那時候開始算；一直沒說就用保底的
     return { key: `${stepKey(room)}|${shown}`, ms: HOLD_MS[name][shown ? 1 : 0] };
@@ -423,6 +431,11 @@ export class YearendRoom {
           return this.broadcast(room);
         }
         if (ev.kind === 'bingo') return this.endEvent(room);
+        if (ev.kind === 'versus') { // 說明看完了：開始 PK；中間有人離開、不用比了就直接記名次
+          const ids = ev.ids.filter((id) => this.canWin(room, id));
+          if (ids.length && needDuel(room.game.slots, room.game.winners.length, ids.length)) return this.startMini(room, nextFrom(room.game, 'duelBag', DUEL_MINIS), ids, true);
+          return ids.length ? this.recordWinners(room, shuffle(ids)) : this.endEvent(room);
+        }
         if (ev.kind === 'mini' && ev.stage === 'result') {
           if (ev.duel) return this.recordWinners(room, ev.ranking.concat(ev.out));
           if (ev.winners.length) return this.startPick(room, ev, ev.winners);
@@ -444,7 +457,10 @@ export class YearendRoom {
     const claims = g.claims.filter((id) => this.canWin(room, id));
     g.claims = [];
     if (claims.length && needDuel(g.slots, g.winners.length, claims.length)) {
-      return this.startMini(room, nextFrom(g, 'duelBag', DUEL_MINIS), claims, true);
+      // 先說為什麼要 PK、誰要玩，不然其他人會以為是一般小遊戲、自己卻不能玩（老闆 12/30）
+      this.setEvent(room, { kind: 'versus', stage: 'show', ids: claims });
+      await this.saveRoom({ touch: true });
+      return this.broadcast(room);
     }
     if (claims.length) return this.recordWinners(room, shuffle(claims));
     if (g.queue.length) {
@@ -560,7 +576,7 @@ export class YearendRoom {
     const plan = awardPlan(g.winners);
     if ((g.told ?? g.reveal) < g.reveal) {
       g.told = g.reveal;
-      g.awardAt = g.reveal < plan.steps ? Date.now() + awardHoldMs(plan, g.reveal) : 0;
+      g.awardAt = g.reveal < plan.steps ? Date.now() + awardHoldMs(plan, g.winners, g.reveal) : 0;
     } else if (g.reveal < plan.steps) {
       g.told = g.reveal;
       g.reveal += 1;
@@ -778,8 +794,10 @@ export class YearendRoom {
       this.tugTimer = null;
       if (!this.room) return;
       await this.ctx.storage.put('room', this.room);
+      const ev = this.room?.event;
+      if (this.big && ev?.type === 'tug' && ev.stage === 'play') return this.sendAll({ t: 'mini', patch: { tug: miniPublic(ev).tug } }); // 大房間只送比分，不用每秒重送幾百人的名單
       this.broadcast(this.room);
-    }, TUG_BROADCAST_MS);
+    }, this.big ? BIG_MERGE_MS : TUG_BROADCAST_MS);
   }
 
   /* ---------- 玩家：蓋章、喊賓果 ---------- */
@@ -835,6 +853,7 @@ export class YearendRoom {
 
   // 走掉的人：拿過的獎留著（頒獎紀錄），卡、喊賓果、小遊戲名單拿掉
   removePlayer(room, id) {
+    this.online = null;
     delete room.players[id];
     const g = room.game;
     if (!g) return;
@@ -903,11 +922,13 @@ export class YearendRoom {
   /* ---------- 傳送 ---------- */
 
   onlineIds() {
+    if (this.online) return this.online;
     const online = new Set();
     for (const socket of this.ctx.getWebSockets()) {
       const who = socket.deserializeAttachment();
       if (who?.clientId) online.add(who.clientId);
     }
+    this.online = online;
     return online;
   }
 
@@ -928,7 +949,7 @@ export class YearendRoom {
   // 換到下一步馬上送；同一步裡最多每 MERGE_MS 送一次，最後一次一定會送到
   broadcast(room) {
     this.changes += 1;
-    const wait = stepKey(room) === this.sentKey ? this.sentAt + MERGE_MS - Date.now() : 0;
+    const wait = stepKey(room) === this.sentKey ? this.sentAt + (this.big ? BIG_MERGE_MS : MERGE_MS) - Date.now() : 0;
     if (wait <= 0) return this.sendState(room);
     if (this.mergeTimer) return;
     this.mergeTimer = setTimeout(() => {
@@ -1043,13 +1064,14 @@ function publicState(room, online, host) {
     nextMini: special ? MINI_EVERY - (g.balls % MINI_EVERY) : null,
     queue: g.queue,
     claims: g.claims,
+    coming: host && room.phase === 'play' && g.dealt ? bingoComing(g, need) : undefined,
     winners: g.winners.map((w) => ({
       id: w.id, place: w.place, tier: plan && awardShown(plan, w, openOf(g, host)) ? w.tier : null,
       nickname: room.players[w.id]?.nickname || '', avatar: room.players[w.id]?.avatar || '',
     })),
     slots: g.slots.length,
     reveal: openOf(g, host),
-    award: plan && { ...plan, auto: !!g.awardAt, openMs: g.openMs || 0, holdMs: awardHoldMs(plan, g.reveal), ago: g.doneAt ? Date.now() - g.doneAt : null },
+    award: plan && { ...plan, auto: !!g.awardAt, openMs: g.openMs || 0, holdMs: awardHoldMs(plan, g.winners, g.reveal), ago: g.doneAt ? Date.now() - g.doneAt : null },
     left: g.bag.length,
     autoLeft: room.autoAt ? Math.max(0, room.autoAt - Date.now()) : null,
   };
@@ -1060,6 +1082,7 @@ function publicState(room, online, host) {
   if (ev.kind === 'intro' || ev.kind === 'rules') e.ago = now - ev.from;
   if (ev.kind === 'special') e.info = ev.info;
   if (ev.kind === 'bingo') e.list = ev.list;
+  if (ev.kind === 'versus') e.ids = ev.ids;
   if (ev.stage === 'pick') {
     e.pickers = ev.pickers;
     e.picked = Object.keys(ev.picked);

@@ -21,7 +21,14 @@
   var CODE_RE = /^[A-Z0-9]{4}$/;
   var RECONNECT_MIN_MS = 500;
   var RECONNECT_MAX_MS = 8000;
-  var MAX_PLAYERS = 40;
+  // 專屬大房間（老闆 2026-12-30）：主持人用帶 ?big=密碼 的網址開房，上限 300 人；密碼對不對由伺服器看
+  var BIG_KEY = new URLSearchParams(location.search).get('big') || '';
+  var MAX_PLAYERS = BIG_KEY ? 300 : 40;
+  var BIG_ROOM = 40; // 超過這個人數：名單只列前幾名、不翻牌（跟 minis/rules.js 的 BIG_ROOM 一致）
+  // 每種名單最多列幾人：放得下就全列，超過才寫「還有 N 人」（老闆 12/30）
+  var TOP_ROWS = 12; // 手機
+  var MAX = { result: 40, tug: 10, faces: 60, cut: 20, teams: 100 }; // 大螢幕：結果、拔河每一隊、頭像名單、聽牌／賓果橫幅、隊伍名單（全場人數）
+  function isBig() { return !!lastState && lastState.players.length > BIG_ROOM; }
   var AUTO_BINGO_MS = 10000;
   var AUTO_DRAW_MS = 5000; // 自動開球的間隔，跟 src/room.js 的 AUTO_MS 一致（倒數圈的比例用）
   var autoBingoAt = 0;
@@ -38,7 +45,7 @@
   var me = null; // { id, host, nickname }
   var lastState = null;
   var you = null;
-  var maxPlayers = 30;
+  var maxPlayers = BIG_KEY ? MAX_PLAYERS : 30;
   var overMaxSeen = false;
   var pendingNickname = '';
   var currentView = null;
@@ -93,7 +100,7 @@
       'view-home', 'view-join', 'view-room', 'view-error',
       'max-stepper', 'max-players-out', 'over-max', 'over-max-link', 'create-room', 'create-error', 'join-code', 'join-room', 'join-error',
       'join-title', 'avatar-picker', 'nickname', 'enter-room', 'nickname-error',
-      'player-list', 'card-lines', 'bar-back', 'qr-box', 'host-room-code', 'copy-link', 'start-game', 'start-need', 'side-toggle', 'stage-head', 'near-row', 'near-dim',
+      'player-list', 'card-lines', 'bar-back', 'qr-box', 'host-room-code', 'copy-link', 'start-game', 'start-need', 'side-toggle', 'side-count', 'sl-all', 'stage-head', 'near-row', 'near-dim',
       'ball-view', 'machine', 'big-ball', 'big-ball-n', 'ball-no', 'upcoming', 'board', 'event', 'claims', 'result',
       'host-bar', 'next', 'next-text', 'next-count', 'pause',
       'prize-rows', 'prize-add', 'mode-seg', 'lines-seg', 'settings-time',
@@ -358,7 +365,8 @@
       var button = event.target.closest('button[data-step]');
       if (!button) return;
       var up = Number(button.dataset.step) > 0;
-      maxPlayers = up ? (maxPlayers < 5 ? 5 : Math.min(MAX_PLAYERS, maxPlayers + 5)) : (maxPlayers <= 5 ? 2 : maxPlayers - 5);
+      if (up ? maxPlayers >= 50 : maxPlayers > 50) maxPlayers = up ? Math.min(MAX_PLAYERS, maxPlayers + 50) : maxPlayers - 50; // 大房間 50 人一跳
+      else maxPlayers = up ? (maxPlayers < 5 ? 5 : Math.min(MAX_PLAYERS, maxPlayers + 5)) : (maxPlayers <= 5 ? 2 : maxPlayers - 5);
       el['max-players-out'].textContent = String(maxPlayers);
       syncStepper();
       // 碰到上限的人數（每次開頁只記一次）
@@ -371,6 +379,10 @@
       track('yearend_bingo_over_max_click', { max_players: MAX_PLAYERS });
     });
     syncStepper();
+    if (BIG_KEY) {
+      el['max-players-out'].textContent = String(maxPlayers);
+      el['max-stepper'].parentNode.querySelector('.hint').textContent = t('maxPlayersHintBig', { n: MAX_PLAYERS });
+    }
 
     // 玩法、連線條數、獎品（開房前）：上次設過的沿用
     var saved = null;
@@ -429,7 +441,7 @@
     var buttons = el['max-stepper'].querySelectorAll('button[data-step]');
     buttons[0].disabled = maxPlayers <= 2;
     buttons[1].disabled = maxPlayers >= MAX_PLAYERS;
-    el['over-max'].hidden = maxPlayers < MAX_PLAYERS;
+    el['over-max'].hidden = !!BIG_KEY || maxPlayers < MAX_PLAYERS;
   }
 
   function copyText(text) {
@@ -473,7 +485,7 @@
     fetch(API_ORIGIN + BASE + '/api/rooms', {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ hostId: clientId() + '-screen', lang: LANG, maxPlayers: maxPlayers, prizes: createPrizes, mode: createMode, lines: createLines }),
+      body: JSON.stringify({ hostId: clientId() + '-screen', lang: LANG, maxPlayers: maxPlayers, big: BIG_KEY || undefined, prizes: createPrizes, mode: createMode, lines: createLines }),
     })
       .then(function (res) {
         if (!res.ok) throw new Error('create_failed');
@@ -790,8 +802,11 @@
     if (!sideOpen) return;
     var rank = function (p) { return p.place ? 0 : p.claimed ? 1 : p.near ? 2 : 3; };
     var all = s.players.slice().sort(function (a, b) { return rank(a) - rank(b) || (a.place || 0) - (b.place || 0) || b.marked - a.marked; });
-    var list = all.slice(0, Math.max(5, Math.floor((window.innerHeight - (all.length > 10 ? 200 : 160)) / Math.max(48, window.innerHeight * 0.064))));
+    el['side-count'].textContent = t('teamCount', { n: s.players.length });
     var ul = el['player-list'];
+    var top = ul.scrollTop;
+    ul.classList.toggle('is-scroll', isBig()); // 大房間：全部列出來，自己滾
+    var list = isBig() ? all : all.slice(0, Math.max(5, Math.floor((window.innerHeight - (all.length > 10 ? 200 : 160)) / Math.max(48, window.innerHeight * 0.064))));
     ul.replaceChildren();
     ul.style.setProperty('--rows', list.length);
     var more = ul.parentNode.querySelector('.sp-more') || ul.parentNode.appendChild(node('p', 'sp-more'));
@@ -803,6 +818,7 @@
       li.append(node('span', 'sp-tag' + (p.place ? ' is-place' : p.claimed ? ' is-claim' : p.near ? ' is-near' : ''), p.place || p.claimed ? T.bingoChip : p.near ? T.nearTag : t('markedTag', { n: p.marked })));
       ul.append(li);
     });
+    ul.scrollTop = top;
   }
 
   function anyOf(list) { return list[Math.floor(Math.random() * list.length)]; }
@@ -875,14 +891,24 @@
     renderPrizeEditor(s);
   }
 
+  // 大房間只留最新加入的 60 人（老闆 12/30）：新來的跳進最早那個人的位子，其他人不動；要找人、移除人就按「看全部的人」自己滾
+  var LOBBY_NEW = 60;
+  var lobbyAll = false;
   function renderLobbyPeople(s) {
-    var n = s.players.length;
+    var crowd = s.players.length > LOBBY_NEW;
+    var people = crowd && !lobbyAll ? s.players.slice(-LOBBY_NEW) : s.players;
+    var n = people.length;
     var grid = el['sl-grid'];
-    var size = WoohopParty.fitAvatar(grid, n, 44);
+    grid.classList.toggle('is-scroll', crowd && lobbyAll);
+    el['sl-title'].classList.toggle('is-huge', crowd);
+    el['sl-all'].hidden = !crowd;
+    el['sl-all'].textContent = lobbyAll ? T.lobbyNew : t('lobbyAll', { n: s.players.length });
+    var size = crowd && lobbyAll ? 64 : WoohopParty.fitAvatar(grid, n, 44);
     grid.style.setProperty('--av', size + 'px');
     var keep = {};
-    s.players.forEach(function (p, i) {
-      keep[p.id] = true;
+    people.forEach(function (p) { keep[p.id] = true; });
+    var gone = crowd && !lobbyAll ? Array.prototype.filter.call(grid.children, function (li) { return !keep[li.dataset.id]; }) : [];
+    people.forEach(function (p, i) {
       var li = grid.querySelector('li[data-id="' + p.id + '"]');
       if (!li) {
         li = node('li', 'sl-person' + (slSeen[p.id] ? '' : ' is-new'));
@@ -899,7 +925,8 @@
           });
         });
         li.append(face, node('span', 'sl-name', p.nickname), kick);
-        grid.append(li);
+        if (gone.length) gone.shift().replaceWith(li);
+        else grid.append(li);
         if (!slSeen[p.id] && Object.keys(slSeen).length) popSound();
         slSeen[p.id] = true;
       }
@@ -1078,7 +1105,8 @@
    * 秀到一半換到下一個畫面（特殊球、小遊戲）照樣演完，不要被切掉（老闆 12/23 遇到：選完格子聽牌，下一顆是特殊球就沒出現）。
    */
   var NEAR_MS = 3800, NEAR_WAIT = 900, NEAR_OUT = 400;
-  var nearKnown = null, nearQueue = [], nearAt = 0, nearUntil = 0, nearTimers = [];
+  var nearKnown = null, nearQueue = [], nearAt = 0, nearUntil = 0, nearTimers = [], nearShown = [];
+  var comingBall = -1, comingUntil = 0;
   function renderNear(s) {
     var ev = s.event;
     var now = s.players.filter(function (p) { return p.near && !p.claimed; }).map(function (p) { return p.id; });
@@ -1094,13 +1122,22 @@
       nearKnown[id] = true;
       nearQueue.push(id);
     });
-    if (s.game.claims.length) return clearNear(); // 有人賓果：讓給賓果
-    var fits = !ev || ev.kind === 'draw' || (ev.kind === 'special' && ev.stage === 'spin') || (ev.kind === 'mini' && ev.stage === 'pick' && !ev.duel);
+    // 有人賓果：先演賓果，聽牌的留到賓果看完再演；演到一半被打斷的也排回去（老闆 12/30）
+    if (s.game.claims.length) {
+      if (Date.now() < nearUntil) nearQueue = nearShown.filter(function (id) { return now.indexOf(id) >= 0 && nearQueue.indexOf(id) < 0; }).concat(nearQueue);
+      return clearNear();
+    }
+    if (comingBall !== s.game.called.length) { comingBall = s.game.called.length; comingUntil = Date.now() + 12000; }
+    var fits = !ev || ev.kind === 'draw' || (ev.kind === 'special' && ev.stage === 'spin') || (ev.kind === 'mini' && ev.stage === 'pick' && !ev.duel && ev.shown); // 小遊戲要等結果演完（少數決開票中不能搶先，老闆 12/30）
     if (!fits) { // 正在演的演完，還沒演的留到下一個畫面
       nearAt = 0;
       return;
     }
     if (!nearQueue.length) return;
+    if (s.game.coming && Date.now() >= nearUntil && Date.now() < comingUntil) { // 這一球有人要賓果、還沒按：先等他（最多 12 秒）
+      nearAt = 0;
+      return nearLater(comingUntil - Date.now() + 50);
+    }
     if (Date.now() < nearUntil - NEAR_OUT - 1200) return addNear(); // 橫幅還開著：多一格
     if (Date.now() < nearUntil) return nearLater(nearUntil - Date.now() + 50); // 正要收：收完再開下一次
     if (!nearAt) nearAt = Date.now() + NEAR_WAIT;
@@ -1117,6 +1154,7 @@
   }
   function showNear() {
     clearNear();
+    nearShown = [];
     nearUntil = Date.now() + NEAR_MS;
     var cut = node('div', 'ye-cut is-mono'); // 聽牌黑白、賓果彩色（老闆 12/23）
     cut.append(node('b', 'ye-cut-text', T.nearShout), node('div', 'ye-cut-people'));
@@ -1127,13 +1165,14 @@
     nearTimers.push(setTimeout(function () { cut.classList.add('is-out'); el['near-dim'].classList.remove('is-on'); }, NEAR_MS - NEAR_OUT));
     nearTimers.push(setTimeout(function () { clearNear(); render(); }, NEAR_MS));
   }
-  // 一人一格。人越多格子越窄、頭像越小；超過 10 個人最後一格寫「+幾」
+  // 一人一格。人越多格子越窄、頭像越小；超過 10 個人排兩排，超過 20 個人最後寫「+幾」
   function addNear() {
     var row = el['near-row'].querySelector('.ye-cut-people');
     var had = Number(row.getAttribute('data-n')) || 0;
     nearQueue.splice(0).forEach(function (id, i) {
+      nearShown.push(id);
       had += 1;
-      if (had > 10) return;
+      if (had > MAX.cut) return;
       var cell = node('div', 'ye-cut-cell c' + (had - 1) % 5);
       cell.style.setProperty('--d', (row.getAttribute('data-n') ? 0 : 0.32) + i * 0.09 + 's');
       cell.append(who(id, 48));
@@ -1141,9 +1180,16 @@
     });
     row.setAttribute('data-n', had);
     row.className = 'ye-cut-people' + (had > 6 ? ' is-many' + (had > 8 ? ' is-crowd' : '') : had > 3 ? ' is-some' : '');
+    cutRows(row, had);
     var more = row.querySelector('.ye-cut-more');
     if (more) more.remove();
-    if (had > 10) row.append(node('b', 'ye-cut-more', '+' + (had - 10)));
+    if (had > MAX.cut) row.append(node('b', 'ye-cut-more', '+' + (had - MAX.cut)));
+  }
+  // 超過 10 個人排成兩排
+  function cutRows(row, had) {
+    row.classList.toggle('is-two', had > 10);
+    row.classList.toggle('has-more', had > MAX.cut);
+    row.style.setProperty('--c', Math.ceil(Math.min(had, MAX.cut) / 2));
   }
   function nearSound() {
     sfx(function (at) {
@@ -1236,7 +1282,7 @@
       if (claimIds.indexOf(id) >= 0) return;
       claimIds.push(id);
       var n = claimIds.length;
-      if (n > 10) return;
+      if (n > MAX.cut) return;
       var cell = node('div', 'ye-cut-cell c' + (n - 1) % 5);
       cell.setAttribute('data-id', id);
       cell.style.setProperty('--d', (first ? 0.3 + n * 0.1 : 0) + 's');
@@ -1245,9 +1291,10 @@
     });
     var had = claimIds.length;
     row.className = 'ye-cut-people' + (had > 6 ? ' is-many' : had > 3 ? ' is-some' : had > 1 ? ' is-few' : '');
+    cutRows(row, had);
     var more = row.querySelector('.ye-cut-more');
     if (more) more.remove();
-    if (had > 10) row.append(node('b', 'ye-cut-more', '+' + (had - 10)));
+    if (had > MAX.cut) row.append(node('b', 'ye-cut-more', '+' + (had - MAX.cut)));
     (list || []).forEach(function (a) {
       var cell = row.querySelector('[data-id="' + CSS.escape(a.id) + '"]');
       if (!cell || cell.querySelector('.ye-claim-place')) return;
@@ -1281,6 +1328,7 @@
       if (ev.stage === 'teams') return { text: T.next_how };
       if (ev.kind === 'deal') return ev.stage === 'show' ? { text: T.next_first } : { text: T.dealPhone, off: true };
       if (ev.kind === 'draw') return { text: T.drawing, off: true };
+      if (ev.kind === 'versus') return { text: T.next_versus };
       if (ev.kind === 'bingo') return { text: g.winners.length >= g.slots ? T.next_settle : T.next_continue };
       if (ev.kind === 'special' && ev.stage === 'show') return { text: T.next_continue };
       if (ev.stage === 'boss') return { text: T.next_boss };
@@ -1308,13 +1356,16 @@
     var step = nextStep(s);
     el['next-text'].textContent = step.text;
     el['next'].disabled = !!step.off;
+    if (s.phase !== 'lobby') el['sl-all'].hidden = true; // 看全部的人只在大廳
     el['bar-back'].hidden = !s.canBack || s.phase === 'lobby';
     // 自動往下：按鈕後面跟著倒數，不用催主持人按（老闆 12/28）；暫停的時候才亮起來
     var left = s.holdLeft != null ? s.holdLeft : s.game && s.game.autoLeft;
     nextAt = left != null ? Date.now() + left : 0;
+    var auto = nextAt;
+    if (s.event && s.event.stage === 'teams') nextAt = deadline; // 分隊名單：時間到自動看說明，按鈕上也倒數（老闆 12/30）
     paintNextCount();
     // 固定秒數的畫面停不住，就不放這顆；開球中留著，不然每一球都會閃一下
-    el['pause'].hidden = s.phase !== 'play' || !(nextAt || s.paused || !s.event || s.event.kind === 'draw');
+    el['pause'].hidden = s.phase !== 'play' || !(auto || s.paused || !s.event || s.event.kind === 'draw');
     el['pause'].textContent = s.paused ? T.autoResume : T.autoPause;
     el['host-bar'].classList.toggle('is-cta', !!step.cta && !nextAt);
     el['host-bar'].classList.toggle('is-words', !step.off); // 按得下去就寫出下一步是什麼（老闆 12/23）
@@ -1367,6 +1418,7 @@
     else if (ev.kind === 'deal') hostDeal(box, ev, s);
     else if (ev.kind === 'bingo') { /* 大螢幕在 renderClaims 的橫幅上貼名次，不另開一頁（老闆 12/23） */ }
     else if (ev.kind === 'special') hostSpecial(box, ev, s);
+    else if (ev.kind === 'versus') hostVersus(box, ev);
     else hostMini(box, ev, s);
     paintHead(box);
   }
@@ -1524,13 +1576,27 @@
     var list = ev.list;
     // 一人一行：「頭像 暱稱 賓果了！」＋名次，同時好幾個人賓果就往下排（老闆 12/10：名字不要重複出現）
     var ul = node('ul', 'ev-awards ev-bingo-list' + (list.length > 3 ? ' is-many' : ''));
-    list.forEach(function (a, i) {
+    if (me) list = list.slice().sort(function (a, b) { return (b.id === me.id) - (a.id === me.id); }); // 自己排最前面，不會被截掉
+    list.slice(0, TOP_ROWS).forEach(function (a, i) {
       var li = node('li', 'ev-award');
       li.style.animationDelay = i * 0.35 + 's';
       li.append(node('span', 'ev-prize', a.place ? t('bingoPlace', { n: a.place }) : T.bingoNoPrize), who(a.id, list.length > 3 ? 56 : 88));
       ul.append(li);
     });
+    if (list.length > TOP_ROWS) ul.append(node('li', 'ye-more', t('miniMoreRows', { n: list.length - TOP_ROWS })));
     box.append(ul, node('h2', 'ev-title ev-bingo-title', T.bingoShout), node('p', 'ev-sub', T.bingoKeep));
+  }
+
+  // 同時賓果要 PK 之前（老闆 12/30）：先說誰賓果了、為什麼要比，手機分「你要玩」「你不用玩」
+  function hostVersus(box, ev) {
+    var row = someWho(node('div', 'ev-duelers ye-versus'), ev.ids, ev.ids.length > 6 ? 56 : 88, MAX.faces);
+    box.append(node('h2', 'ev-title', t('versusTitle', { n: ev.ids.length })), row, node('p', 'ye-ask', T.versusWhy), node('p', 'ev-sub', T.versusOthers));
+    fanfare();
+  }
+  function playerVersus(box, ev) {
+    var mine = ev.ids.indexOf(me.id) >= 0;
+    box.append(node('p', 'ev-chip', t('versusTitle', { n: ev.ids.length })), node('p', 'ev-big-line', mine ? T.versusYou : T.versusWatch), node('p', 'hint', mine ? T.versusWhy : T.versusKeep));
+    if (mine && navigator.vibrate) navigator.vibrate([60, 40, 60]);
   }
 
   function hostSpecial(box, ev, s, phone) {
@@ -1559,19 +1625,15 @@
         if (!phone) box.append(ring); // 手機放名單會把卡片擠下去，只說自己拿到誰的
       }
     }
-    if (ev.type === 'shuffle' && ev.stage !== 'spin') box.append(node('p', 'ev-result', T.shuffleDone));
+    if (ev.type === 'shuffle' && ev.stage !== 'spin') box.append(node('p', 'ev-result', phone ? T.shufflePhone : T.shuffleDone));
     if (ev.type === 'rescue' && info.ids) {
       box.append(node('p', 'ev-result', T.rescueWho));
-      var saved = node('div', 'ev-duelers');
-      info.ids.forEach(function (id) { saved.append(who(id, 48)); });
-      box.append(saved);
+      box.append(someWho(node('div', 'ev-duelers'), info.ids, 48, phone ? TOP_ROWS : MAX.faces));
     }
     if (ev.type === 'nearbomb') {
       box.append(node('p', 'ev-result', info.none ? T.nearbombNone : t('nearbombHit', { n: info.hits.length })));
       if (info.hits) {
-        var hit = node('div', 'ev-duelers');
-        info.hits.forEach(function (h) { hit.append(who(h.id, 48)); });
-        box.append(hit);
+        box.append(someWho(node('div', 'ev-duelers'), info.hits.map(function (h) { return h.id; }), 48, phone ? TOP_ROWS : MAX.faces));
       }
     }
     if (ev.stage === 'boss' && !phone) {
@@ -1677,7 +1739,7 @@
           var c = got.length;
           people.classList.toggle('is-chips', c > 6);
           people.classList.toggle('is-crowd', c > 12);
-          var gap = Math.min(350, 3000 / c); // game.js 的 awardGap 要一致
+          var gap = Math.min(350, 2000 / c); // game.js 的 awardGap 要一致
           got.forEach(function (w, i) {
             var cell = person(w, c > 12 ? 30 : c > 6 ? 36 : 44);
             cell.prepend(node('i', '', String(w.place)));
@@ -1703,10 +1765,10 @@
     // 台下的人：名次接在得獎的人後面，寫蓋了幾格（老闆 12/10）
     if (restList.length) {
       if (hasLines) podium.style.setProperty('margin-top', getComputedStyle(podium).marginTop, 'important'); // 下面多了排名，頒獎台不要跟著往上跳
-      var ol = node('ol', 'rs-rest' + (open ? ' is-still' : ''));
+      var ol = node('ol', 'rs-rest' + (open ? ' is-still' : '') + (restList.length > 60 ? ' is-dense' : ''));
       restList.slice(0, 500).forEach(function (r) {
         var row = node('li', 'rs-rest-row');
-        row.append(node('span', 'rs-rest-place', String(r.rank)), who(r.p.id, 40), node('span', 'rs-rest-n', t('markedTag', { n: r.p.marked })));
+        row.append(node('span', 'rs-rest-place', String(r.rank)), who(r.p.id, restList.length > 60 ? 28 : 40), node('span', 'rs-rest-n', t('markedTag', { n: r.p.marked })));
         ol.append(row);
       });
       box.append(node('p', 'rs-rest-title', T.resultRestTitle), ol);
@@ -1722,20 +1784,20 @@
     };
     var next = open < plan.steps ? spot(open + 1) : 0;
     if (!open) {
-      var wait = (plan.openMs || 0) - (plan.ago || 0) - AWARD_ROLL_MS - 400;
+      var rollMs = Math.max(6000, (plan.openMs || 0) - 5200); // 人越多滾越久，game.js 的 awardOpenMs 決定
+      var wait = (plan.openMs || 0) - (plan.ago || 0) - rollMs - 400;
       box.scrollTop = wait > 0 ? box.scrollHeight : next;
-      awardScroll = setTimeout(rollTo, Math.max(0, wait), box, next, AWARD_ROLL_MS);
+      awardScroll = setTimeout(rollTo, Math.max(0, wait), box, next, rollMs);
     } else {
       var here = spot(open);
       box.scrollTop = firstPaint ? here : was; // 每次整塊重畫，先回到剛剛的位置
       if (newLine) box.scrollTop = Math.max(box.scrollTop, Math.min(max, y(newLine) + newLine.offsetHeight - room)); // 人多、這一排變高了：讓它整排看得到
       next = Math.min(next, box.scrollTop); // 只往上滾，不往下退
       var count = newLine ? newLine.querySelectorAll('.rs-who').length : 1;
-      var shown = 1100 + (count - 1) * Math.min(350, 3000 / count); // game.js 的 awardShowMs 要一致
+      var shown = 1100 + (count - 1) * Math.min(350, 2000 / count); // game.js 的 awardShowMs 要一致
       awardScroll = setTimeout(rollTo, shown, box, next, Math.max(800, plan.holdMs - 300));
     }
   }
-  var AWARD_ROLL_MS = 6000;
   // 慢慢滾：瀏覽器內建的平滑捲動太快，像用跳的
   function rollTo(box, to, ms) {
     var from = box.scrollTop, start = 0;
@@ -1830,8 +1892,14 @@
   }
 
   // 小遊戲的說明：一次演一步，上面小字寫贏了可以拿什麼
+  // 答對、選對的人可能很多：先說清楚最後是比快還是抽的（老闆 12/30）
+  var QUIZ = ['joker', 'count', 'spot', 'math'];
+  function winNote(ev) {
+    if (ev.duel) return T.duelRule;
+    return t(ev.type === 'minority' ? 'noteMinority' : QUIZ.indexOf(ev.type) >= 0 ? 'noteQuiz' : 'miniWinners', { n: ev.n });
+  }
   function readySteps(ev) {
-    return minis.steps(Object.assign({}, ev, { note: ev.duel ? T.duelRule : t('miniWinners', { n: ev.n }) }));
+    return minis.steps(Object.assign({}, ev, { list: ev.type === 'tug' && Math.max.apply(null, Object.values(ev.teams || { a: 0 })) > 1 ? T.steps_tugBig : null, note: winNote(ev) }));
   }
 
   // 分隊的（拔河）說明之前：先看每一隊有誰
@@ -1843,11 +1911,32 @@
     });
     return out;
   }
+  // 名單太長：只列前幾個，後面寫還有幾人
+  function someWho(box, ids, size, most) {
+    var max = Math.max(most || TOP_ROWS, 1);
+    if (ids.length > 16) box.classList.add(ids.length > 36 ? 'is-crowd' : 'is-many');
+    ids.slice(0, max).forEach(function (id) { box.append(who(id, size)); });
+    if (ids.length > max) box.append(node('span', 'ye-more', t('miniMoreRows', { n: ids.length - max })));
+    return box;
+  }
+  // 大房間分隊：大螢幕只看有哪幾隊、每隊幾人（拔河兩隊一組對上），自己是哪一隊看手機
+  function stageTeamsBig(box, teams, ev) {
+    var board = node('div', 'ye-bigteams' + (ev.type === 'tug' ? ' is-versus' : ''));
+    teams.forEach(function (ids, k) {
+      var card = node('section', 'ye-bigteam team' + k);
+      card.append(node('b', '', T['team' + k]), node('span', '', t('teamCount', { n: ids.length })));
+      board.append(card);
+      if (ev.type === 'tug' && k % 2 === 0) board.append(node('i', 'ye-vs', 'VS'));
+    });
+    box.append(node('p', 'ev-chip', minis.title(ev.type)), node('h2', 'ye-ask', T.teamsPhone), board);
+  }
   function stageTeams(box, ev) {
     var teams = teamsOf(ev);
+    if (ev.players.length > MAX.teams) return stageTeamsBig(box, teams, ev);
+    var crowd = ev.players.length > BIG_ROOM;
     var most = Math.max.apply(null, teams.map(function (x) { return x.length; }));
-    var inner = teams.length === 2 && most > 7 ? 2 : 1;
-    var board = node('div', 'ye-teams is-list');
+    var inner = (teams.length === 2 && most > 7) || most > 10 ? 2 : 1;
+    var board = node('div', 'ye-teams is-list' + (crowd ? ' is-crowd' : '') + (ev.type === 'tug' && teams.length > 2 ? ' is-pairs' : ''));
     board.style.setProperty('--teams', teams.length);
     board.style.setProperty('--inner', inner);
     board.style.setProperty('--rows', Math.ceil(most / inner));
@@ -1868,6 +1957,7 @@
       ids.forEach(function (id, i) {
         var li = row(id);
         ol.append(li);
+        if (crowd) return; // 人多就不翻牌
         var blank = row(id);
         blank.classList.add('is-blank');
         flap(li, [blank, row(anyOf(ev.players)), row(anyOf(ev.players))], 300 + i * Math.min(140, 1400 / most) + k * 70);
@@ -1880,9 +1970,7 @@
     if (ev.stage === 'spin') {
       box.append(node('p', 'ev-chip', ev.duel ? T.duelSpin : T.miniSpin));
       if (ev.duel) {
-        var people = node('div', 'ev-duelers');
-        ev.players.forEach(function (id) { people.append(who(id, 40)); });
-        box.append(people);
+        box.append(someWho(node('div', 'ev-duelers'), ev.players, 40, MAX.faces));
       }
       box.append(miniSlot(ev.type));
       return;
@@ -1965,7 +2053,7 @@
   function resultRow(ev, r, place, size) {
     var li = node('li', 'ev-rank-row' + (place && r.out ? ' is-out' : ''));
     li.style.animation = 'none';
-    var score = !place ? '' : r.out ? (r.score == null ? T.miniNoAnswer : outText(ev.type, r.score)) : scoreText(ev.type, r.score);
+    var score = !place ? '' : r.out ? (r.score == null ? T.miniNoAnswer : outText(ev.type, r.score)) : ev.type === 'minority' && !r.win ? T.notDrawn : scoreText(ev.type, r.score);
     li.append(node('span', 'ev-place', place), who(r.id, size), node('span', 'ev-score', score));
     return li;
   }
@@ -1975,6 +2063,10 @@
     blank.classList.add('is-blank');
     flap(li, [blank, resultRow(ev, anyOf(list), '', size), resultRow(ev, anyOf(list), '', size)], delay);
   }
+  function popRow(li, delay) {
+    li.classList.add('is-wait');
+    setTimeout(function () { li.classList.remove('is-wait'); if (li.isConnected) flapSound(); }, delay);
+  }
   function hostMiniResult(box, ev, s) {
     if (ev.type === 'minority' && ev.votes && minorityReveal(box, ev)) return;
     var first = rankShownSeq !== ev.seq; // 同一場只演一次
@@ -1982,26 +2074,33 @@
     var list = ev.ranking.map(function (r, i) { return { id: r.id, score: r.score, win: !ev.duel && i < ev.n }; })
       .concat((ev.out || []).map(function (r) { return { id: r.id, score: r.score, out: true }; }))
       .filter(function (r) { return s.players.some(function (p) { return p.id === r.id; }); });
-    var n = list.length;
+    var total = list.length;
     var wins = list.filter(function (r) { return r.win; }).length;
     var team = ev.teams && ev.ranking.length;
     if (first) setTimeout(function () { send({ t: 'shown', key: s.key }); }, team ? TEAM_RESULT_MS + (teamsOf(ev).length > 2 ? 900 : 0) : RESULT_MS);
-    if (team) teamResult(box, ev, list, first);
+    // 得獎的一定全部列出來（最多 38 人），後面照名次補到 40 人，剩下的看自己的手機（老闆 12/30）
+    if (total > MAX.result && !team) list = list.slice(0, MAX.result);
+    var n = list.length;
+    if (team && total > BIG_ROOM) bigTeamResult(box, ev, list, first);
+    else if (team) teamResult(box, ev, list, first);
     else {
-      box.append(node('h2', 'ye-ask', ev.duel ? T.duelRule : wins ? t('miniWinners', { n: wins }) : T.miniNoWinner));
+      box.append(node('h2', 'ye-ask', ev.duel ? (ev.ranking.length ? T.duelRule : T.duelNobody) : !wins ? T.miniNoWinner : ev.type === 'minority' && ev.ranking.length > wins ? t('minorityDrawn', { m: ev.ranking.length, n: wins }) : t('miniWinners', { n: wins })));
+      if (ev.duel && ev.ranking.length && ev.out.length > 1) box.append(node('p', 'ev-sub', T.duelOutRandom)); // 沒過關的人名次是抽的，要講（老闆 12/30）
       if (ev.type === 'math') box.append(node('p', 'ev-sub', ev.text + ' = ' + ev.options[ev.answer]));
       if (ev.type === 'chicken' && ev.fuse) box.append(node('p', 'ev-sub', T.chickenBoom + '　' + t('chickenFuse', { s: (ev.fuse / 1000).toFixed(2) })));
-      var ol = node('ol', 'ev-rank' + (n > (ev.type === 'minority' ? 3 : 5) ? ' is-many' : '') + (n > 12 ? ' is-3' : '') + (n > 24 ? ' is-4' : ''));
+      var ol = node('ol', 'ev-rank' + (n > (ev.type === 'minority' ? 3 : 5) ? ' is-many' : '') + (n > 12 ? ' is-3' : '') + (n > 24 ? ' is-4' : '') + (total > BIG_ROOM ? ' is-wide' : ''));
       ol.style.setProperty('--rows', Math.ceil(n / (n > 24 ? 4 : 3)));
       box.append(ol);
       var gap = Math.min(160, 1500 / n); // 不管幾個人，都在差不多的時間內翻完
       var size = n > 24 ? 22 : n > 12 ? 28 : 36;
       list.forEach(function (r, i) {
-        var li = resultRow(ev, r, r.out ? '—' : String(i + 1), size);
+        var li = resultRow(ev, r, r.out || (ev.type === 'minority' && !r.win) ? '—' : String(i + 1), size);
         if (r.win) li.classList.add('is-win');
         ol.append(li);
-        if (first) flipIn(li, ev, r, list, size, 200 + (n - 1 - i) * gap);
+        if (first && total > BIG_ROOM && n > 24) popRow(li, 200 + (n - 1 - i) * gap); // 大房間翻牌會卡，直接一個一個亮出來
+        else if (first) flipIn(li, ev, r, list, size, 200 + (n - 1 - i) * gap);
       });
+      if (total > n) box.append(node('p', 'ye-morewin', t('miniMoreRows', { n: total - n })));
     }
     // 選格子跟看結果同一頁：左上角寫幾個人選好了＋倒數，時間到自動開下一球
     if (ev.stage === 'pick') hostPickStatus(box, ev);
@@ -2012,12 +2111,92 @@
     }
   }
 
+  // 傳燈、同拍的個人成績，越小越好
+  function ownOf(ev) { return ev.type === 'relay' ? ev.react : ev.hits; }
+  function teamScore(ev, r) {
+    var own = ownOf(ev);
+    if (ev.type === 'tug') return scoreText('tug', r.score || 0);
+    if (own[r.id] == null || (ev.type === 'relay' && own[r.id] >= 2500)) return T.syncMissed; // 傳燈平均 2.5 秒＝每次都是系統幫傳
+    if (ev.type === 'sync' && Math.abs(own[r.id]) < 5) return T.syncPerfect; // 不要寫「晚了 0.00 秒」
+    return ev.type === 'relay' ? t('scoreMath', { n: (own[r.id] / 1000).toFixed(2) }) : t(own[r.id] < 0 ? 'syncEarly' : 'syncLate', { s: (Math.abs(own[r.id]) / 1000).toFixed(2) });
+  }
+  function teamRow(ev, say) {
+    return function (r, place) {
+      var li = node('li', 'ev-rank-row');
+      li.style.animation = 'none';
+      li.append(node('span', 'ev-place', place), who(r.id, 28), node('span', 'ev-score', place ? say(r) : ''));
+      return li;
+    };
+  }
+
+  /*
+   * 大房間的分隊結果（老闆 12/30）：贏的隊各列前 3 名、寫還有幾人也能選；輸的隊只寫隊名和成績。
+   * 拔河上下對齊是同一場；傳燈、同拍只有一隊贏，那隊列前 6 名。
+   */
+  function bigTeamResult(box, ev, list, first) {
+    var tug = ev.type === 'tug';
+    var place = {};
+    ev.ranking.forEach(function (r, i) { place[r.id] = i; });
+    var teams = teamsOf(ev).map(function (ids, id) {
+      var own = ownOf(ev);
+      var light = ev.lights && ev.lights[id];
+      return {
+        id: id,
+        wins: list.filter(function (r) { return r.win && ev.teams[r.id] === id; }).sort(function (a, b) { return place[a.id] - place[b.id]; }),
+        note: tug ? t('teamTaps', { n: ev.tug[id] }) : light && light.done != null ? t('relayDoneIn', { s: (light.done / 1000).toFixed(1) }) : light ? light.n + ' / ' + ev.goal : '',
+        rank: light ? (light.done != null ? light.done : 1e9 - light.n) : tug ? 0 : ids.reduce(function (n, x) { return n + (own[x] == null ? 500 : Math.min(500, Math.abs(own[x]))); }, 0) / Math.max(1, ids.length),
+      };
+    });
+    var won = teams.filter(function (x) { return x.wins.length; });
+    if (!tug) teams.sort(function (a, b) { return b.wins.length - a.wins.length || a.rank - b.rank; });
+    box.append(node('h2', 'ye-ask ye-teamwin' + (won.length === 1 ? ' team' + won[0].id : ''), won.length === 1 ? t('teamWin', { team: T['team' + won[0].id] }) : t('teamsWin', { n: won.length })),
+      node('p', 'ev-sub', t('miniWinners', { n: list.filter(function (r) { return r.win; }).length })));
+    var row = teamRow(ev, function (r) { return teamScore(ev, r); });
+    var card = function (x, k, rows) {
+      var part = node('section', 'ye-team team' + x.id + (x.wins.length ? ' is-won' : ' is-lost'));
+      var head = node('p', 'ye-teamhead');
+      head.append(node('b', '', (x.wins.length ? '🏆 ' : tug ? '' : t('relayPlace', { n: k + 1 }) + ' ') + T['team' + x.id]), node('span', '', x.note));
+      part.append(head);
+      if (!x.wins.length) return part;
+      var shown = Math.min(rows, x.wins.length);
+      var ol = node('ol', 'ev-rank' + (shown > 21 ? ' is-5' : shown > 12 ? ' is-4' : '') + (tug && teams.some(function (z) { return z.wins.length > 6; }) ? ' is-tight' : ''));
+      var step = Math.min(350, 2100 / shown);
+      part.append(ol);
+      x.wins.slice(0, rows).forEach(function (r, i) {
+        var li = row(r, String(i + 1));
+        li.classList.add('is-win');
+        ol.append(li);
+        if (!first) return;
+        if (shown > 12) return popRow(li, 900 + (shown - 1 - i) * step);
+        var blank = row(r, '');
+        blank.classList.add('is-blank');
+        setTimeout(function () { if (li.isConnected) flap(li, [blank, row(anyOf(x.wins), ''), row(anyOf(x.wins), '')], 0); }, 900 + (shown - 1 - i) * step);
+        li.classList.add('is-wait');
+        setTimeout(function () { li.classList.remove('is-wait'); }, 900 + (shown - 1 - i) * step);
+      });
+      if (x.wins.length > rows) part.append(node('p', 'ye-morewin', t('moreWinners', { n: x.wins.length - rows })));
+      return part;
+    };
+    var board = node('div', 'ye-bigresult' + (tug ? ' is-tug' : ''));
+    if (tug) {
+      board.style.setProperty('--n', teams.length / 2);
+      for (var k = 0; k < teams.length; k += 2) {
+        var pair = teams[k].wins.length ? [teams[k], teams[k + 1]] : [teams[k + 1], teams[k]];
+        var col = node('div', 'ye-match');
+        col.append(card(pair[0], 0, MAX.tug), card(pair[1], 1, 0));
+        board.append(col);
+      }
+    } else teams.forEach(function (x, k) { board.append(card(x, k, MAX.result)); });
+    box.append(board);
+    if (first) fanfare();
+  }
+
   /*
    * 分隊的（拔河、傳燈、同拍）：先公布哪隊贏，再一隊一區照成績排，贏的隊在最前面；贏的隊裡最前面幾個標黃。
    * 拔河看點幾下、傳燈看平均多快按、同拍看差多少；沒按的排最後
    */
   function teamResult(box, ev, list, first) {
-    var own = ev.type === 'relay' ? ev.react : ev.hits; // 傳燈、同拍的個人成績，越小越好
+    var own = ownOf(ev);
     var worth = function (r) { return ev.type === 'tug' ? -(r.score || 0) : own[r.id] == null ? 1e9 : Math.abs(own[r.id]); };
     var teams = teamsOf(ev).map(function (ids, id) {
       var rows = list.filter(function (r) { return ev.teams[r.id] === id; }).sort(function (a, b) { return worth(a) - worth(b); });
@@ -2035,18 +2214,8 @@
     board.style.setProperty('--inner', inner);
     board.style.setProperty('--rows', Math.ceil(most / inner));
     box.append(node('h2', 'ye-ask ye-teamwin team' + win, t('teamWin', { team: T['team' + win] })), node('p', 'ev-sub', t('miniWinners', { n: list.filter(function (r) { return r.win; }).length })), board);
-    var say = function (r) {
-      if (ev.type === 'tug') return scoreText('tug', r.score || 0);
-      if (own[r.id] == null || (ev.type === 'relay' && own[r.id] >= 2500)) return T.syncMissed; // 傳燈平均 2.5 秒＝每次都是系統幫傳
-      if (ev.type === 'sync' && Math.abs(own[r.id]) < 5) return T.syncPerfect; // 不要寫「晚了 0.00 秒」
-      return ev.type === 'relay' ? t('scoreMath', { n: (own[r.id] / 1000).toFixed(2) }) : t(own[r.id] < 0 ? 'syncEarly' : 'syncLate', { s: (Math.abs(own[r.id]) / 1000).toFixed(2) });
-    };
-    var row = function (r, place) {
-      var li = node('li', 'ev-rank-row');
-      li.style.animation = 'none';
-      li.append(node('span', 'ev-place', place), who(r.id, 28), node('span', 'ev-score', place ? say(r) : ''));
-      return li;
-    };
+    var say = function (r) { return teamScore(ev, r); };
+    var row = teamRow(ev, say);
     var step = teams.length > 2 ? 800 : 1500;
     teams.forEach(function (x, k) {
       var part = node('section', 'ye-team team' + x.id);
@@ -2178,6 +2347,29 @@
     if (s.phase === 'done' && g.reveal > 0) won.append(phoneStandings(s));
   }
 
+  /*
+   * 洗牌球、交換球：手機上換掉的格子要看得出來（老闆 12/30：不然很像都沒動）——號碼翻個幾下才停，停了發亮一陣子
+   */
+  function rollCell(b, col) {
+    var n = b.querySelector('.n');
+    b.classList.remove('is-new');
+    var done = function () {
+      clearInterval(b.roll);
+      b.roll = 0;
+      n.textContent = String(b.to);
+      b.classList.remove('is-rolling');
+      b.classList.add('is-new');
+      setTimeout(function () { b.classList.remove('is-new'); }, 4000);
+    };
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return done();
+    b.classList.add('is-rolling');
+    var left = 8 + Math.floor(Math.random() * 10);
+    b.roll = setInterval(function () {
+      left -= 1;
+      if (left <= 0) return done();
+      n.textContent = String(col * 15 + 1 + Math.floor(Math.random() * 15));
+    }, 90);
+  }
   function renderCard(s) {
     var grid = el['grid'];
     var card = you && you.card;
@@ -2198,11 +2390,16 @@
         grid.append(b);
       }
     }
+    var mixed = s.event && s.event.kind === 'special' && (s.event.type === 'shuffle' || s.event.type === 'swap');
+    var rolled = 0;
     var callable = 0;
     Array.prototype.forEach.call(grid.children, function (b, i) {
       var n = card.nums[i];
       var m = card.marks[i];
-      b.querySelector('.n').textContent = String(n);
+      var was = b.to;
+      b.to = n;
+      if (mixed && was != null && was !== n && !b.roll) { rolled += 1; rollCell(b, i % 5); }
+      else if (!b.roll) b.querySelector('.n').textContent = String(n);
       var can = m === 0 && !!called[n] && !you.place && s.phase === 'play';
       if (can) callable += 1;
       b.classList.toggle('is-marked', m === 1);
@@ -2211,6 +2408,10 @@
       b.classList.toggle('is-pickable', picking && m !== 1);
       b.setAttribute('aria-label', n + (m === 1 ? ' ✔' : m === -1 ? ' ' + T.bombedTag : ''));
     });
+    if (rolled) {
+      if (navigator.vibrate) navigator.vibrate([40, 40, 40, 40, 80]);
+      setTimeout(function () { el['card'].scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }, 60); // 卡片在下面看不到的話捲過去
+    }
     var near = lastState.players.filter(function (p) { return p.id === me.id; })[0];
     var isNear = !!(near && near.near);
     el['card'].classList.toggle('is-near', isNear && !you.place);
@@ -2282,6 +2483,7 @@
     if (ev.kind === 'rules') return box.append(node('p', 'ev-chip', T.rulesSpecialsTitle), node('p', 'ev-big-line', T.phoneWatch));
     if (ev.kind === 'deal') return hostDeal(box, ev, s, true);
     if (ev.kind === 'bingo') return hostBingo(box, ev);
+    if (ev.kind === 'versus') return playerVersus(box, ev);
     if (ev.kind === 'special') return playerSpecial(box, ev, s);
     return playerMini(box, ev);
   }
@@ -2309,22 +2511,36 @@
     else box.append(node('p', 'hint', T.pickWait));
   }
 
+  function chickenLine(v, fuse) {
+    var sec = function (ms) { return (ms / 1000).toFixed(2); };
+    if (v < 0) return T.chickenNotHeld;
+    if (v < fuse) return t('chickenReleased', { s: sec(v) });
+    if (v >= 60000) return T.chickenYouBurnt + ' ' + t('chickenFuse', { s: sec(fuse) }); // 到最後都沒放
+    return T.chickenYouBurnt + ' ' + t('chickenLate', { s: sec(v), f: sec(fuse) });
+  }
+
+  // 這場沒他的事：同時賓果的 PK 要講清楚，不是壞掉（老闆 12/30）
+  function notPlaying(box, ev) {
+    if (!ev.duel) return box.append(node('p', 'hint', T.miniNotIn));
+    box.append(node('p', 'ev-big-line', T.versusWatch), node('p', 'hint', T.versusKeep));
+  }
+
   function playerMini(box, ev, tell) {
     var inIt = !!(you && you.mini);
     if (ev.stage === 'spin') {
       box.append(node('p', 'ev-chip', ev.duel ? T.duelSpin : T.miniSpin));
-      if (!inIt) box.append(node('p', 'hint', ev.duel ? T.miniWatch : T.miniNotIn));
+      if (!inIt) notPlaying(box, ev);
       return;
     }
     box.append(node('p', 'ev-chip', minis.title(ev.type)));
     if (!inIt) {
-      box.append(node('p', 'hint', ev.duel ? T.miniWatch : T.miniNotIn));
+      notPlaying(box, ev);
       return;
     }
     if (ev.stage === 'teams') {
       var team = ev.teams[me.id];
       var mates = node('div', 'ye-mates');
-      ev.players.forEach(function (id) { if (id !== me.id && ev.teams[id] === team) mates.append(who(id, 28)); });
+      someWho(mates, ev.players.filter(function (id) { return id !== me.id && ev.teams[id] === team; }), 28);
       box.append(minis.teamLine({ team: team }));
       if (mates.children.length) box.append(node('p', 'ev-line', T.teamMates), mates);
       return;
@@ -2345,8 +2561,10 @@
       var winner = ev.duel ? false : ev.winners && ev.winners.indexOf(me.id) >= 0;
       // 抽數字：沒按的人時間到系統幫抽，手機上公布抽到幾號（老闆 12/10）
       if (ev.type === 'draw' && you.mini.score != null) box.append(node('p', 'ev-line', t(you.mini.auto ? 'drawAuto' : 'drawYours', { n: you.mini.score })));
+      if (ev.type === 'chicken' && you.mini.score != null) box.append(node('p', 'ev-line', chickenLine(you.mini.score, ev.fuse))); // 沒贏也要知道自己撐了幾秒（老闆 12/30）
       if (ev.duel) box.append(node('p', 'ev-big-line', mine >= 0 ? '#' + (mine + 1) : T.miniOut));
-      else box.append(node('p', 'ev-big-line', winner ? T.miniYouWin : T.miniYouLose));
+      if (ev.duel && mine < 0 && ev.out.length > 1) box.append(node('p', 'hint', ev.ranking.length ? T.duelOutRandom : T.duelNobody));
+      else box.append(node('p', 'ev-big-line', winner ? T.miniYouWin : mine >= 0 && ev.type === 'minority' ? T.youNotDrawn : mine >= 0 && QUIZ.indexOf(ev.type) >= 0 ? T.youTooSlow : T.miniYouLose));
       if (winner && ev.stage === 'result') box.append(node('p', 'hint', T.miniPickSoon));
       if (ev.stage === 'pick') playerPick(box);
       return;
@@ -2646,6 +2864,12 @@
     el['pause'].addEventListener('click', function () {
       this.blur(); // 不然接著按空白鍵會變成再按一次這顆
       send({ t: 'pause', on: !lastState.paused });
+    });
+    el['sl-all'].addEventListener('click', function () {
+      lobbyAll = !lobbyAll;
+      this.blur();
+      el['sl-grid'].replaceChildren(); // 照加入的順序重排
+      renderLobbyPeople(lastState);
     });
     el['side-toggle'].addEventListener('click', function () {
       sideOpen = !sideOpen;

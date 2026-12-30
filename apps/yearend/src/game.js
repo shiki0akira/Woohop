@@ -16,6 +16,7 @@ export const NUMBERS = 75;
 export const SIZE = 5;
 export const MIN_PLAYERS = 2;
 export const MAX_PLAYERS = 40; // 房間人數上限（老闆 12/21 從 50 改成 40）
+export const BIG_MAX_PLAYERS = 300; // 專屬大房間（老闆 2026-12-30）：開房網址帶對 ?big=密碼 才能超過 40 人
 export const DEFAULT_MAX_PLAYERS = 30;
 export const MINI_EVERY = 5; // 每 5 顆號碼球一場小遊戲
 // 特殊球：隔 6～8 顆號碼球隨機掉一顆，不預告（老闆 12/09：不要讓大家知道幾球會有）
@@ -54,10 +55,10 @@ export const LINES = (() => {
   return lines;
 })();
 
-export function cleanMaxPlayers(value) {
+export function cleanMaxPlayers(value, most = MAX_PLAYERS) {
   const n = Number(value);
   if (!Number.isInteger(n)) return DEFAULT_MAX_PLAYERS;
-  return Math.min(MAX_PLAYERS, Math.max(MIN_PLAYERS, n));
+  return Math.min(most, Math.max(MIN_PLAYERS, n));
 }
 
 export function cleanText(value, max) {
@@ -108,6 +109,18 @@ export function hasLine(marks, need = 1) {
 
 export function lineCount(marks) {
   return LINES.filter((line) => line.every((i) => marks[i] === 1)).length;
+}
+
+// 這一球開出來會賓果、但還沒喊的人（蓋好了沒按、或還沒蓋）：大螢幕先等賓果，再演聽牌（老闆 12/30）
+export function bingoComing(g, need = 1) {
+  const all = new Set(g.called);
+  const before = new Set(g.called.slice(0, -1));
+  const stamped = (card, nums) => card.marks.map((m, i) => (m === 0 && nums.has(card.nums[i]) ? 1 : m));
+  return Object.keys(g.cards).some((id) => {
+    if (g.winners.some((w) => w.id === id) || g.claims.includes(id)) return false;
+    const card = g.cards[id];
+    return hasLine(card.marks, need) || (hasLine(stamped(card, all), need) && !hasLine(stamped(card, before), need));
+  });
 }
 
 // 聽牌：再蓋一格（還能用號碼蓋的格子）就達到規定條數
@@ -242,19 +255,17 @@ export function awardShown(plan, w, open) {
   return open >= (w.place > 3 ? plan.lines.length - plan.lines.indexOf(w.tier) : plan.steps - (w.place - 1));
 }
 
-// 布幕 3.8 秒＋先看一下；有人沒得獎就先公布他們的排名（老闆 12/23），布幕拉開停 1 秒就慢慢往上滾（6 秒）到第一個要揭曉的獎
-export const awardOpenMs = (rest) => (rest ? 11200 : 6000);
-// 同一排好幾個人：一個一個跳出來，最多 3 秒內跳完
-export const awardGap = (count) => Math.min(350, 3000 / Math.max(1, count));
+// 布幕 3.8 秒＋先看一下；有人沒得獎就先公布他們的排名（老闆 12/23），布幕拉開停 1 秒就慢慢往上滾到第一個要揭曉的獎。
+// 滾多久看人數：每個名字在畫面上留 4 秒左右，最少 6 秒、最多 18 秒（老闆 12/30：200 人時太快）
+export const awardOpenMs = (rest) => (rest ? 5200 + Math.min(18000, Math.max(6000, rest * 60)) : 6000);
+// 同一排好幾個人：一個一個跳出來，最多 2 秒內跳完
+export const awardGap = (count) => Math.min(350, 2000 / Math.max(1, count));
 // 第 open 步在大螢幕上演多久；演完手機才跟著公布
 export function awardShowMs(plan, winners, open) {
   const tier = plan.lines[plan.lines.length - open];
   const count = tier == null ? 1 : winners.filter((w) => w.place > 3 && w.tier === tier).length;
   return 1100 + (count - 1) * awardGap(count);
 }
-// 演完再停多久才揭曉下一個（大螢幕趁這時候慢慢往上滾到下一個）：頭獎前、從一排一排的獎滾回頒獎台時停久一點。
-// 獎只有一兩排的一個畫面就放得下、不用滾，停短一點
-export const awardHoldMs = (plan, open) => {
-  if (plan.lines.length > 2 && open <= plan.lines.length) return open === plan.lines.length ? 4300 : 3000;
-  return open === plan.steps - 1 ? 2800 : 1900;
-};
+// 每個獎公布的間隔都一樣（老闆 12/30）：從這個獎開始公布，到下一個獎開始公布，固定 AWARD_EVERY_MS；大螢幕趁剩下的時間滾到下一個
+export const AWARD_EVERY_MS = 5500;
+export const awardHoldMs = (plan, winners, open) => AWARD_EVERY_MS - awardShowMs(plan, winners, open);

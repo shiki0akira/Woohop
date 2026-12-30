@@ -106,7 +106,7 @@
         <div class="ye-screen" data-host data-show="play done">
           <div class="ye-left">
             <aside class="ye-side ps-side">
-              <h2>{{screenPlayersTitle}}</h2>
+              <h2>{{screenPlayersTitle}} <span class="ye-sidecount" id="side-count"></span></h2>
               <ul class="sp-list" id="player-list"></ul>
             </aside>
             <!-- 玩家名單平常收起來，要看再打開（老闆 12/23，跟摸彩券作戰同一套） -->
@@ -143,6 +143,7 @@
         <div class="host-bar" id="host-bar" data-host data-show="lobby play done">
           <p class="ps-bar-note" id="start-need" hidden></p>
           <button class="btn btn-secondary bar-back" id="bar-back" type="button" hidden><svg class="bar-arrow" aria-hidden="true"><use href="#i-back"/></svg><span class="bar-text"><b>{{barBack}}</b></span></button>
+          <button class="btn btn-secondary bar-pause" id="sl-all" type="button" hidden></button>
           <button class="btn btn-secondary bar-pause" id="pause" type="button" hidden></button>
           <button class="btn btn-solid bar-next" id="next" type="button"><span class="bar-text"><b id="next-text"></b></span><i class="bar-count" id="next-count" aria-hidden="true"></i><svg class="bar-arrow is-next" aria-hidden="true"><use href="#i-back"/></svg></button>
         </div>

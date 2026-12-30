@@ -1145,3 +1145,56 @@ body.ye-hostmode .ye-ringswap .ye-who b { font-size: clamp(20px, 3vh, 30px); }
 .ps-screen .host-bar .bar-pause:not([hidden]) { width: auto; padding: 6px 18px; font-size: 17px; font-weight: 900; white-space: nowrap; }
 .bar-count { min-width: 1.2em; font-style: normal; font-weight: 900; font-variant-numeric: tabular-nums; text-align: center; }
 .bar-count:empty { display: none; }
+
+/* ================= 大房間（超過 40 人，老闆 2026-12-30） ================= */
+.sl-title.is-huge { font-size: clamp(36px, 7.4vh, 76px); line-height: 1.1; }
+body.ye-hostmode .sl-people:has(> .is-scroll) { padding-bottom: 80px; } /* 滾動名單停在右下角按鈕上面 */
+.ps-screen .sl-grid.is-scroll { overflow-y: auto; align-content: start; padding-top: 14px; }
+.ps-screen .ps-side .sp-list.is-scroll { flex: 1 1 auto; overflow-y: auto; grid-auto-rows: 52px; padding-right: 10px; }
+.is-scroll::-webkit-scrollbar { width: 12px; } .is-scroll::-webkit-scrollbar-button { display: none; } .is-scroll::-webkit-scrollbar-track { background: transparent; }
+.is-scroll::-webkit-scrollbar-thumb { border: 3px solid transparent; border-radius: 99px; background: #22222c66 content-box; }
+@supports not selector(::-webkit-scrollbar) { .is-scroll { scrollbar-width: thin; scrollbar-color: #22222c66 transparent; } }
+.ye-more, .ye-morewin { font-weight: 800; color: var(--muted, #55555f); } .ye-morewin { margin: 0; text-align: center; font-size: clamp(16px, 2.6vh, 26px); }
+.ye-bigteams { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.4vh 20px; width: 100%; margin: auto 0; }
+.ye-bigteams.is-versus { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); width: min(100%, 1100px); }
+.ye-bigteam { display: flex; align-items: baseline; justify-content: center; gap: 18px; padding: 2.4vh 20px; background: var(--tl); border: 4px solid #22222c; border-radius: 22px; }
+.ye-bigteam b { font-size: clamp(28px, 5.6vh, 58px); font-weight: 900; color: var(--tc); white-space: nowrap; } .ye-bigteam span { font-size: clamp(18px, 3vh, 30px); font-weight: 800; color: #55555f; white-space: nowrap; }
+.ye-vs { align-self: center; font-style: normal; font-weight: 900; font-size: clamp(22px, 4vh, 42px); color: #22222c; }
+#event.ye-event:has(> .ye-bigresult) { padding-bottom: 70px; }
+.ye-bigresult { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; width: 100%; margin: auto 0; }
+.ye-bigresult.is-tug { grid-template-columns: repeat(var(--n), minmax(0, 1fr)); }
+.ye-match { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.ye-bigresult .ye-team { max-height: none; } .ye-bigresult .ye-teamhead { flex-wrap: wrap; gap: 2px 12px; }
+.ye-bigresult .ye-team.is-lost { opacity: .72; justify-content: center; } .ye-bigresult .ye-team.is-lost .ye-teamhead { font-size: clamp(17px, 2.7vh, 26px); }
+.ye-bigresult .ev-rank { flex: none; grid-template: none; gap: 1vh; } .ye-bigresult .ev-rank-row { padding: .8vh 12px; font-size: clamp(17px, 2.8vh, 27px); }
+.ye-bigresult .ye-who b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ev-rank-row.is-wait > * { visibility: hidden; }
+.ye-bigresult:not(.is-tug) .is-won { grid-column: 1 / -1; } .ye-bigresult:not(.is-tug) .is-won .ev-rank { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ye-sidecount { margin-left: 6px; font-size: .8em; color: #55555f; }
+.ev-rank.is-3.is-wide { width: min(100%, 1560px); }
+.ye-versus { gap: 2vh 32px; max-width: 1300px; font-size: clamp(22px, 4vh, 40px); font-weight: 800; }
+/* 洗牌球、交換球：換掉的號碼翻動，停下來發亮（老闆 12/30） */
+.ye-cell.is-rolling { animation: ye-roll .18s linear infinite; }
+.ye-cell.is-new { background: #ffe08a; color: #22222c; border-color: var(--ye-gold); animation: ye-new .45s cubic-bezier(.2, 1.5, .4, 1); }
+@keyframes ye-roll { 50% { transform: rotateX(70deg); } }
+@keyframes ye-new { 0% { transform: scale(.7); } 60% { transform: scale(1.12); } }
+/* 名單盡量全列（老闆 12/30）：橫幅超過 10 人排兩排、頭像名單人多縮小、分隊結果多欄 */
+.ye-cut-people.is-two { display: grid; grid-template-columns: repeat(var(--c), minmax(0, 1fr)); grid-template-rows: 1fr 1fr; }
+.ye-cut-people.is-two.has-more { grid-template-columns: repeat(var(--c), minmax(0, 1fr)) auto; }
+.ye-cut-people.is-two::after { display: none; } .ye-cut-people.is-two .ye-cut-cell { margin-right: 0; padding-right: 0; border-bottom: 4px solid #22222c; }
+.ye-cut-people.is-two .ye-cut-more { grid-column: -2 / -1; grid-row: 1 / 3; }
+.is-bingo .ye-cut-people.is-two { --av: 8.5vh; } .is-bingo .ye-cut-people.is-two .ye-who { gap: .5vh; }
+.ev-duelers.is-many { gap: 10px 18px; font-size: clamp(18px, 2.8vh, 28px); max-width: 1500px; } .ev-duelers.is-many svg.avatar { width: 4.6vh; height: 4.6vh; }
+.ev-duelers.is-crowd { gap: 8px 16px; font-size: clamp(16px, 2.3vh, 24px); max-width: 1600px; } .ev-duelers.is-crowd svg.avatar { width: 3.6vh; height: 3.6vh; }
+.ye-bigresult .ev-rank.is-4 { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; } .ye-bigresult .ev-rank.is-5 { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; }
+.ye-bigresult .ev-rank:is(.is-4, .is-5, .is-tight) { gap: .5vh 8px; } .ye-bigresult .ev-rank:is(.is-4, .is-5, .is-tight) .ev-rank-row { gap: 6px; padding: .2vh 10px; font-size: clamp(14px, 2.2vh, 22px); }
+.ye-bigresult .ev-rank:is(.is-4, .is-5, .is-tight) svg.avatar { width: 3.2vh; height: 3.2vh; }
+.ye-teams.is-crowd .ev-rank { gap: 3px 6px; } .ye-teams.is-crowd .ev-rank-row { padding: 0 6px; justify-content: flex-start; font-size: clamp(13px, 2.1vh, 20px); } .ye-teams.is-crowd svg.avatar { width: 3vh; height: 3vh; }
+.ye-teams.is-crowd .ye-who { overflow: hidden; } .ye-teams.is-crowd .ye-who b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ye-teams.is-pairs .ye-team { position: relative; } .ye-teams.is-pairs .ye-team:nth-child(odd)::after { content: 'VS'; position: absolute; z-index: 2; top: 50%; right: -9px; transform: translate(50%, -50%); padding: 2px 8px; border: 3px solid #22222c; border-radius: 10px; background: #ffc628; color: #22222c; font-weight: 900; }
+.ye-result .rs-rest.is-dense { width: min(94vw, 1700px); max-width: none; gap: 8px; } .rs-rest.is-dense .rs-rest-row { padding: 3px 10px 3px 4px; gap: 6px; border-radius: 12px; box-shadow: 0 2px 0 #22222c; animation: none; }
+.rs-rest.is-dense svg.avatar { width: 32px !important; height: 32px !important; }
+.rs-rest.is-dense .ye-who b { font-size: clamp(16px, 2.4vh, 24px); } .rs-rest.is-dense .rs-rest-place { font-size: clamp(15px, 2.2vh, 20px); min-width: 0; padding-left: 4px; }
+.ye-cut:has(.is-two) .ye-cut-text { padding-right: 2.5vw; font-size: min(8.5vh, 5.2vw); } .is-mono .ye-cut-people.is-two .ye-who b { padding: .1em .3em; border-width: 2px; }
+.ye-cut-people.is-two { margin-right: 4vw; } .ye-cut-people.is-two .ye-cut-more { padding: 0 2.5vw 0 2vw; }
+.is-bingo .ye-cut-people.is-two .ye-who b { padding: 0 2px; font-size: 2.2vh; } .is-bingo .ye-cut-people.is-two .ye-claim-place { font-size: 2vh; }

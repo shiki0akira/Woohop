@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { STEP_MS, newMini, advanceMini, submitMini, tickMini, miniTickAt, miniAllIn, miniPublic, miniHost, miniYou, rankOf, jokerRound, countRound, spotRound, STICKERS, SCENES, COUNT_SCENES, mathQuestion, COLORS, colorMatch, SYNC_LEAD } from '../rules.js';
+import { STEP_MS, newMini, advanceMini, submitMini, tickMini, miniTickAt, miniAllIn, miniPublic, miniHost, miniYou, rankOf, jokerRound, countRound, spotRound, STICKERS, SCENES, COUNT_SCENES, mathQuestion, COLORS, colorMatch, SYNC_LEAD, rankMini } from '../rules.js';
 
 const TYPES = ['joker', 'count', 'spot', 'math', 'color', 'tap', 'react', 'seconds', 'chicken', 'tug', 'relay', 'sync', 'minority', 'draw'];
 const ids = (n) => Array.from({ length: n }, (_, i) => `p${i}`);
@@ -303,4 +303,50 @@ test('狂點：途中送的下數只給大螢幕跳 +1，不算成績；最後�
   assert.equal(miniAllIn(ev, ids(3)), false);
   assert.equal(submitMini(ev, 'p0', { v: 42 }), 'saved');
   assert.equal(ev.scores.p0, 42);
+});
+
+/* ---------- 大房間（超過 40 人，老闆 2026-12-30） ---------- */
+
+const crowd = (n) => Array.from({ length: n }, (_, i) => 'b' + i);
+const toPlay = (type, n) => {
+  const ev = newMini(type, crowd(n), { now: 0, rounds: 1, showTeams: true });
+  while (ev.stage !== 'play') advanceMini(ev, 0);
+  return ev;
+};
+const teamsIn = (ev) => new Set(Object.values(ev.extra.teams)).size;
+
+test('大房間：40 人以內照舊，41～100 人 4 隊，更多 8 隊', () => {
+  assert.deepEqual([40, 41, 100, 101, 300].map((n) => teamsIn(toPlay('tug', n))), [2, 4, 4, 8, 8]);
+  assert.deepEqual([40, 41, 300].map((n) => teamsIn(toPlay('relay', n))), [4, 4, 8]);
+  assert.equal(toPlay('relay', 40).extra.goal, 20); // 每隊 10 人、一人兩次
+  assert.equal(toPlay('relay', 300).extra.goal, 38); // 一人一次
+  assert.equal(toPlay('relay', 300).ms, 60000);
+  assert.equal(toPlay('relay', 40).ms, 45000);
+});
+
+test('大房間拔河：四場各自比，贏的四隊輪流取點最多的人', () => {
+  const ev = toPlay('tug', 300);
+  for (const id of ev.players) submitMini(ev, id, { n: 1 + (Number(id.slice(1)) % 30) });
+  ev.stage = 'result';
+  const sums = miniPublic(ev).tug;
+  assert.equal(sums.length, 8);
+  const top = rankOf(ev, ev.players).ranking.slice(0, 38);
+  const got = Array(8).fill(0);
+  for (const id of top) got[ev.extra.teams[id]] += 1;
+  for (let k = 0; k < 8; k += 2) {
+    assert.deepEqual([got[k], got[k + 1]].map(Boolean).sort(), [false, true], '一場只有一隊贏');
+    if (sums[k] !== sums[k + 1]) assert.ok(got[sums[k] > sums[k + 1] ? k : k + 1] >= 9);
+  }
+});
+
+test('PK 沒人過關：全部的人都還在名單裡，順序是抽的', () => {
+  const ids = ['a', 'b', 'c', 'd'];
+  const firsts = new Set();
+  for (let i = 0; i < 200; i += 1) {
+    const r = rankMini('chicken', ids, { a: 9000, b: 9000 }, { fuse: 5000 });
+    assert.deepEqual(r.ranking, []);
+    assert.deepEqual([...r.out].sort(), ids);
+    firsts.add(r.out[0]);
+  }
+  assert.equal(firsts.size, 4);
 });

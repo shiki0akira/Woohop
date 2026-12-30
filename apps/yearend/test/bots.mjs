@@ -42,7 +42,7 @@ async function playMini(ev, you, id, i, send, now) {
   }
   if (ev.type === 'tap') {
     let v = 0;
-    for (const end = Date.now() + 9400; Date.now() < end; await wait(300, 420)) {
+    for (const end = Date.now() + 9400; Date.now() < end; await wait(...(ev.players.length > 40 ? [900, 1100] : [300, 420]))) {
       const n = 1 + Math.floor(Math.random() * 3);
       v += n;
       go({ n }); // 途中：大螢幕跳 +1
@@ -60,7 +60,7 @@ async function playMini(ev, you, id, i, send, now) {
   }
   while (ev.type === 'tug' && now().type === 'tug' && now().stage === 'play') {
     go({ n: 1 + Math.floor(Math.random() * 4) });
-    await wait(350, 500);
+    await wait(...(ev.players.length > 40 ? [900, 1100] : [350, 500])); // 大房間的手機每秒送一次
   }
 }
 
@@ -108,6 +108,7 @@ export function startBots(origin, code, count) {
       const ev = msg.state.event;
       const at = ev ? `${ev.seq}|${ev.stage}` : '';
       if (!ev || at === seen) return;
+      if (ev.kind === 'mini' && ev.stage === 'pick' && !ev.shown) return; // 跟真的手機一樣：大螢幕公布完才能選
       seen = at;
       if (you && you.pick === 'todo') {
         await wait(2000, 7000);

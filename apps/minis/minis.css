@@ -384,3 +384,18 @@
 .mg-drapeface { position: relative; display: grid; place-items: center; width: 26vh; height: 26vh; background: #fff6e8; border: 4px solid #22222c; border-radius: 50%; box-shadow: 0 7px 0 #22222c; font-size: 13vh; line-height: 1; animation: mg-pop .45s cubic-bezier(.2, 1.5, .4, 1) both; transition: opacity .15s, scale .2s; }
 .mg-drapeface .mg-stk { width: 17vh; height: 17vh; }
 .mg-drape.is-open .mg-drapeface { opacity: 0; scale: .7; }
+
+/* ---------- 大房間（超過 40 人，老闆 2026-12-30）：最多 8 隊、4 場拔河 ---------- */
+.team4 { --tc: #7d56c2; --tl: #ebe2fa; } .team5 { --tc: #3a3a46; --tl: #e4e4ea; } .team6 { --tc: #d9488f; --tl: #fde0ee; } .team7 { --tc: #8a5a34; --tl: #f0e2d4; }
+.mg-ropes { display: grid; justify-items: center; width: 100%; }
+.mg-ropes.is-multi { gap: 2.4vh; }
+.mg-ropes.is-multi .mg-pull { width: min(100%, 1320px); font-size: clamp(20px, 3.8vh, 40px); }
+.mg-ropes.is-multi .mg-pull b { flex: none; width: 7.2em; } .mg-ropes.is-multi .mg-pull b:first-child { text-align: right; } .mg-ropes.is-multi .mg-pull b:last-child { text-align: left; }
+.mg-ropes.is-multi .mg-rope { height: 2.6vh; margin: 3.2vh 10px; }
+.mg-ropes.is-multi .mg-rope::after { top: -2.4vh; bottom: -2.4vh; }
+.mg-ropes.is-multi .mg-knot { width: 6vh; height: 6vh; }
+.mg-lanes.is-crowd { gap: .9vh; }
+.mg-lanes.is-crowd .mg-lane { grid-template-columns: 6em 1fr 9em; padding: .5vh 18px; border-radius: 16px; font-size: clamp(16px, 2.4vh, 24px); }
+.mg-lanes.is-crowd .mg-bar { height: 3.2vh; } .mg-lanes.is-crowd .mg-lamp { font-size: 4.6vh; }
+.mg-lanes.is-crowd .mg-holder svg.avatar { width: 4vh; height: 4vh; }
+:root[data-theme="dark"] .mg-phone .mg-pull :is(.team2, .team3, .team4, .team5, .team6, .team7) { color: #fff; }

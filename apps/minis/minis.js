@@ -112,8 +112,10 @@
       if (!m.fresh || m.sent || !ev || ev.type !== 'tap' || ev.stage !== 'play') return;
       post({ n: m.fresh });
       m.fresh = 0;
-      tapTimer = setTimeout(sendTaps, 300);
+      tapTimer = setTimeout(sendTaps, isBig(ev) ? 1000 : 300);
     }
+    // 大房間（跟 rules.js 的 BIG_ROOM 一致）
+    function isBig(ev) { return ev.players.length > 40; }
     function flush(ev) {
       if (ev.type === 'tap' && !m.sent) {
         m.sent = true;
@@ -135,7 +137,7 @@
       if (st.host || !st.you || !st.you.in) return;
       if (ev.type === 'tug' && ev.stage === 'play') {
         ticks += 1;
-        if (ticks % 2 === 0 && m.buf) {
+        if (ticks % (isBig(ev) ? 5 : 2) === 0 && m.buf) { // 大房間每秒送一次，幾百支手機一起送伺服器才跟得上
           post({ n: Math.min(m.buf, 40) });
           m.buf = Math.max(0, m.buf - 40);
         }
@@ -358,13 +360,16 @@
         box.append(ask(ev.stage === 'hold' ? t('chickenTake', { item: T['chickenItem' + fireOf(ev)] }) : T.chickenHold), fireNode(ev));
         if (ev.stage === 'hold') counter(box, true);
       },
-      tug: function (box) {
-        box.append(ropeNode());
+      tug: function (box, ev) {
+        // 大房間好幾場同時拉，一場一條繩子
+        var ropes = node('div', 'mg-ropes' + (ev.tug.length > 2 ? ' is-multi' : ''));
+        for (var k = 0; k < ev.tug.length; k += 2) ropes.append(ropeNode(k));
+        box.append(ropes);
         counter(box, true);
       },
       relay: function (box, ev) {
         box.append(ask(T.relayTitle));
-        var lanes = node('div', 'mg-lanes');
+        var lanes = node('div', 'mg-lanes' + (ev.lights.length > 4 ? ' is-crowd' : ''));
         ev.lights.forEach(function (l, i) {
           var lane = node('div', 'mg-lane team' + i);
           var bar = node('div', 'mg-bar');
@@ -566,21 +571,27 @@
 
     /* ---------- 拔河、傳燈 ---------- */
 
-    function ropeNode() {
+    function ropeNode(first) { // first：左邊那隊是第幾隊，右邊是下一隊
       var wrap = node('div', 'mg-pull');
+      wrap.setAttribute('data-team', first);
       var rope = node('div', 'mg-rope');
       rope.append(node('span', 'mg-knot'));
-      wrap.append(node('b', 'team0'), rope, node('b', 'team1'));
+      wrap.append(node('b', 'team' + first), rope, node('b', 'team' + (first + 1)));
       return wrap;
     }
     function paintRope(box, sums) {
-      var wrap = box.querySelector('.mg-pull');
-      if (!wrap || !sums) return;
-      var total = sums[0] + sums[1];
-      wrap.querySelector('.mg-knot').style.left = 50 + (total ? (sums[1] - sums[0]) / total : 0) * 45 + '%';
-      wrap.children[0].textContent = T.tugTeam0 + ' ' + sums[0];
-      wrap.children[2].textContent = sums[1] + ' ' + T.tugTeam1;
+      if (!sums) return;
+      box.querySelectorAll('.mg-pull').forEach(function (wrap) {
+        var k = Number(wrap.getAttribute('data-team'));
+        var a = sums[k], b = sums[k + 1];
+        // 大房間一隊幾十人，比數很接近，繩結放大 4 倍才看得出誰贏
+        var pull = (a + b ? (b - a) / (a + b) : 0) * (sums.length > 2 ? 4 : 1);
+        wrap.querySelector('.mg-knot').style.left = 50 + Math.max(-1, Math.min(1, pull)) * 45 + '%';
+        wrap.children[0].textContent = tugName(k) + ' ' + a;
+        wrap.children[2].textContent = b + ' ' + tugName(k + 1);
+      });
     }
+    function tugName(team) { return T['tugTeam' + team] || T['team' + team]; }
     function paintLanes(box, ev) {
       var place = ev.lights.filter(function (l) { return l.done != null; }).sort(function (a, b) { return a.done - b.done; });
       box.querySelectorAll('.mg-lane').forEach(function (lane, i) {
@@ -984,7 +995,7 @@
         box.append(count);
       },
       tug: function (box, ev, you) {
-        add(box, node('p', 'mg-teamband team' + you.team, t('tugYourTeam', { team: you.team === 0 ? T.tugTeam0 : T.tugTeam1 })), ropeNode());
+        add(box, node('p', 'mg-teamband team' + you.team, t('tugYourTeam', { team: tugName(you.team) })), ropeNode(you.team - you.team % 2));
         timer(box);
         var pulls = 0;
         dome(box, 'team' + you.team, function () { m.buf += 1; pulls += 1; return pulls; });

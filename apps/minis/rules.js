@@ -33,6 +33,8 @@ export const STEP_MS = {
   draw: [2800, 3000, 3000],
 };
 const readyMs = (ev) => (ev.showSteps && STEP_MS[ev.type] ? STEP_MS[ev.type].reduce((a, b) => a + b, 0) : READY_MS);
+export const TEAM_NAMES_MAX = 100; // 超過就不列名字、只寫幾隊幾人（賓果 app.js 的 MAX.teams 一致），不用停那麼久
+export const TEAMS_BIG_MS = 6000;
 export const TEAMS_MS = 9000; // 分組名單：說明之前先看隊員是誰（showTeams 才有，老闆 12/23）
 export const GRACE_MS = 1500; // 時間到之後多等一下，讓手機把成績送上來
 export const REVEAL_MS = 4500; // 公布答案，自動下一回合
@@ -223,6 +225,13 @@ export function makeTeams(players, count, rand = Math.random) {
   return Object.fromEntries(shuffle(players, rand).map((id, i) => [id, i % count]));
 }
 const teamCount = (n) => (n >= 24 ? 4 : n >= 12 ? 3 : 2);
+/*
+ * 大房間（超過 40 人，老闆 2026-12-30）：隊伍多一點，每隊才不會幾十上百人。41～100 人 4 隊、更多 8 隊。
+ * 拔河兩隊一場同時拉（0 對 1、2 對 3…），每場贏的隊各取點最多的前幾名；傳燈一個人只傳一次。
+ */
+export const BIG_ROOM = 40;
+const bigTeams = (n) => (n > 100 ? 8 : 4);
+const RELAY_BIG_MS = 60000;
 const teamList = (teams) => Object.entries(teams).reduce((out, [id, team]) => { (out[team] = out[team] || []).push(id); return out; }, []);
 
 /* ---------- 拍顏色 ---------- */
@@ -284,11 +293,16 @@ export function advanceMini(ev, now = Date.now(), rand = Math.random) {
   switch (ev.stage) {
     case 'spin':
       // 分隊先分好，說明那頁手機就看得到自己是哪一隊
-      if (ev.type === 'tug') ev.extra.teams = makeTeams(ev.players, 2, rand);
-      if (ev.type === 'relay' || ev.type === 'sync') ev.extra.teams = makeTeams(ev.players, teamCount(ev.players.length), rand);
+      {
+        const n = ev.players.length;
+        const big = n > BIG_ROOM;
+        if (ev.type === 'tug') ev.extra.teams = makeTeams(ev.players, big ? bigTeams(n) : 2, rand);
+        if (ev.type === 'relay') ev.extra.teams = makeTeams(ev.players, big ? bigTeams(n) : teamCount(n), rand);
+        if (ev.type === 'sync') ev.extra.teams = makeTeams(ev.players, teamCount(n), rand);
+      }
       if (ev.type === 'minority') ev.extra.q = Math.floor(rand() * 1000);
       if (ev.type === 'draw') ev.extra.pool = shuffle(Array.from({ length: 999 }, (_, i) => i + 1), rand);
-      return ev.showTeams && ev.extra.teams ? go('teams', TEAMS_MS) : go('ready', readyMs(ev));
+      return ev.showTeams && ev.extra.teams ? go('teams', ev.players.length > TEAM_NAMES_MAX ? TEAMS_BIG_MS : TEAMS_MS) : go('ready', readyMs(ev));
     case 'teams':
       return go('ready', readyMs(ev));
     case 'ready':
@@ -374,12 +388,13 @@ function startRound(ev, go, now, rand) {
       return go('play', ev.targets ? ev.extra.target * 1000 + SECONDS_EXTRA_MS : PLAY_MS.seconds);
     case 'relay': {
       const lists = teamList(ev.extra.teams);
-      ev.extra.goal = Math.max(8, 2 * Math.max(...lists.map((l) => l.length)));
+      const big = ev.players.length > BIG_ROOM;
+      ev.extra.goal = Math.max(8, (big ? 1 : 2) * Math.max(...lists.map((l) => l.length)));
       ev.extra.missed = {};
       ev.extra.react = {}; // 每個人每次「燈亮到按下去」花幾毫秒
       ev.extra.lights = lists.map((l) => ({ n: 0, queue: shuffle(l, rand), holder: null, since: now, done: null }));
       ev.extra.lights.forEach((light, team) => nextHolder(ev, team, now, rand));
-      return go('play', PLAY_MS.relay);
+      return go('play', big ? RELAY_BIG_MS : PLAY_MS.relay);
     }
     default:
       return go('play', PLAY_MS[ev.type]);
@@ -546,12 +561,11 @@ export function roundPoints(ev) {
       return by((s) => { const m = colorMatch(extra.color.hex, s.hex); return s.palette ? Math.min(m, PALETTE_CAP) : m; });
     case 'tug': { // 贏的隊 60 分起，其他照自己點多少；平手兩隊都算贏
       const sums = tugSums(ev);
-      const best = Math.max(...sums);
-      return by((n, id) => (n ? (sums[extra.teams[id]] === best ? 60 : 0) + (40 * n) / most : 0));
+      return by((n, id) => (n ? (sums[extra.teams[id]] >= sums[extra.teams[id] ^ 1] ? 60 : 0) + (40 * n) / most : 0));
     }
     case 'relay': { // 六成看隊伍（第一隊 60、42、30、24；時間到沒傳完的看傳了多少）、四成看自己按得多快：全場最快的 40 分（老闆 12/23）
       const order = extra.lights.map((l, team) => ({ team, ...l })).filter((l) => l.done != null).sort((a, b) => a.done - b.done).map((l) => l.team);
-      const team = extra.lights.map((l, i) => (order.includes(i) ? [100, 70, 50, 40][order.indexOf(i)] : Math.round((35 * l.n) / extra.goal)));
+      const team = extra.lights.map((l, i) => (order.includes(i) ? ([100, 70, 50, 40][order.indexOf(i)] ?? 38) : Math.round((35 * l.n) / extra.goal)));
       const avg = relayReact(ev);
       const best = Math.min(...Object.keys(avg).filter((id) => extra.pressed?.[id]).map((id) => avg[id]));
       // 燈有亮到他、但一次都沒按的 0 分
@@ -570,7 +584,11 @@ export function roundPoints(ev) {
 const syncOffset = (ev, id) => Math.round(ev.scores[id] - (SYNC_LEAD + (SYNC_HIT - 1) * ev.extra.p));
 // 傳燈：每個人平均幾毫秒按下去
 const relayReact = (ev) => Object.fromEntries(Object.entries(ev.extra.react || {}).map(([id, l]) => [id, Math.max(1, Math.round(l.reduce((a, b) => a + b, 0) / l.length))]));
-const tugSums = (ev) => [0, 1].map((t) => ev.players.filter((id) => ev.extra.teams && ev.extra.teams[id] === t).reduce((s, id) => s + (ev.scores[id] || 0), 0));
+function tugSums(ev) {
+  const sums = Array(Math.max(2, ...Object.values(ev.extra.teams || {}).map((t) => t + 1))).fill(0);
+  for (const id of ev.players) if (ev.extra.teams && ev.extra.teams[id] != null) sums[ev.extra.teams[id]] += ev.scores[id] || 0;
+  return sums;
+}
 
 /* ---------- 排名次（贏家拿獎的遊戲用，像賓果） ---------- */
 
@@ -607,11 +625,16 @@ export function rankMini(type, players, scores, extra = {}, rand = Math.random) 
       ranking = shuffle(side, rand);
       break;
     }
-    case 'tug': { // 贏的那隊，隊上照自己點的次數排
+    case 'tug': { // 贏的那隊，隊上照自己點的次數排。同時好幾場的話，各場贏的隊輪流取：每隊第 1 名、每隊第 2 名……
       const team = extra.teams || {};
       const sum = (t) => ids.filter((id) => team[id] === t).reduce((s, id) => s + (scores[id] || 0), 0);
-      const win = sum(0) === sum(1) ? (rand() < 0.5 ? 0 : 1) : sum(0) > sum(1) ? 0 : 1;
-      ranking = sortBy(ids.filter((id) => team[id] === win), (id) => -(scores[id] || 0));
+      const lists = [];
+      for (let t = 0; t <= Math.max(1, ...ids.map((id) => team[id] ?? 0)); t += 2) {
+        const [a, b] = [sum(t), sum(t + 1)];
+        const win = a === b ? (rand() < 0.5 ? t : t + 1) : a > b ? t : t + 1;
+        lists.push(sortBy(ids.filter((id) => team[id] === win), (id) => -(scores[id] || 0)));
+      }
+      for (let i = 0; i < Math.max(...lists.map((l) => l.length)); i += 1) for (const l of lists) if (l[i] != null) ranking.push(l[i]);
       break;
     }
     case 'relay': // 先傳完的隊贏（時間到都沒傳完就看誰傳得多），隊裡照自己平均多快按，都沒按過的不算

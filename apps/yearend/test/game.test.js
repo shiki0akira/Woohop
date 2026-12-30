@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { swapCount, passCards, makeCard, hasLine, isNear, bestPick, canStamp, winnersFor, prizeSlots, cleanPrizes, cleanSettings, needDuel, lineCount, rankMini, mathQuestion, LINES, columnOf, rescueTargets, nearBombCell, reshuffleCard, miniFits, awardPlan, awardShown, awardShowMs } from '../src/game.js';
+import { swapCount, passCards, makeCard, hasLine, isNear, bestPick, canStamp, winnersFor, prizeSlots, cleanPrizes, cleanSettings, needDuel, lineCount, rankMini, mathQuestion, LINES, columnOf, rescueTargets, nearBombCell, reshuffleCard, miniFits, awardPlan, awardShown, awardShowMs, awardHoldMs, awardOpenMs } from '../src/game.js';
 
 test('賓果卡：25 個不重複號碼、每一欄在自己的範圍、由上到下變大', () => {
   for (let k = 0; k < 50; k += 1) {
@@ -166,6 +166,14 @@ test('頒獎：前三位一人一步、第四位以後一個獎一步，從最�
   const shown = (open) => winners.filter((w) => awardShown(plan, w, open)).map((w) => w.place);
   assert.deepEqual([0, 1, 2, 3, 4, 5, 6].map(shown), [[], [7], [5, 6, 7], [4, 5, 6, 7], [3, 4, 5, 6, 7], [2, 3, 4, 5, 6, 7], [1, 2, 3, 4, 5, 6, 7]]);
   assert.ok(awardShowMs(plan, winners, 2) > awardShowMs(plan, winners, 1));
+  // 每個獎的間隔都一樣，人再多也留 2 秒以上看名字；沒得獎的名單人越多滾越久
+  const crowd = tiers.concat(Array(40).fill(3)).map((tier, i) => ({ id: `p${i}`, place: i + 1, tier }));
+  const p2 = awardPlan(crowd);
+  for (let k = 1; k <= p2.steps; k += 1) {
+    assert.equal(awardShowMs(p2, crowd, k) + awardHoldMs(p2, crowd, k), 5500);
+    assert.ok(awardHoldMs(p2, crowd, k) >= 2000);
+  }
+  assert.ok(awardOpenMs(200) > awardOpenMs(40));
   assert.deepEqual(awardPlan(winners.slice(0, 2)), { top: [0, 1], lines: [], steps: 2 });
   assert.equal(awardPlan([]).steps, 0);
 });
