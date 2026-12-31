@@ -4,8 +4,8 @@
   "main": "src/worker.js",
   "compatibility_date": "2025-11-01",
   /*
-   * 首頁＋阿瓦隆。沒有 run_worker_first：靜態檔案直接送出、不算 Worker 次數。
-   * 遊戲各自有更精確的 routes，不會進到這裡；切換與退回的步驟見 README.md。
+   * 首頁。沒有 run_worker_first：靜態檔案直接送出、不算 Worker 次數。
+   * 遊戲（含阿瓦隆）各自有更精確的 routes，不會進到這裡；切換與退回的步驟見 README.md。
    */
   "workers_dev": true,
   "routes": [{ "pattern": "www.vibeweb100.com/*", "zone_name": "vibeweb100.com" }],

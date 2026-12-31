@@ -1,0 +1,18 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "woohop-avalon",
+  "compatibility_date": "2025-11-01",
+  /*
+   * 阿瓦隆自己一個 Worker（2026-12-31 從 apps/edge 拆出來，以前跟首頁一起部署）。
+   * 只有靜態資源、沒有 main：不算 Worker 次數。dist-cf 由 scripts/cf-build.mjs 產生，不進版控。
+   */
+  "workers_dev": true,
+  // 比首頁的 /* 精確，直接送到這裡
+  "routes": [
+    { "pattern": "www.vibeweb100.com/avalon", "zone_name": "vibeweb100.com" },
+    { "pattern": "www.vibeweb100.com/avalon/*", "zone_name": "vibeweb100.com" },
+    { "pattern": "www.vibeweb100.com/avalon-sitemap.xml", "zone_name": "vibeweb100.com" }
+  ],
+  "assets": { "directory": "./dist-cf", "html_handling": "auto-trailing-slash", "not_found_handling": "404-page" },
+  "observability": { "enabled": true, "head_sampling_rate": 0.1 }
+}

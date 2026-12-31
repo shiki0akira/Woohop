@@ -6,7 +6,9 @@
   "scripts": {
     "dev": "vite",
     "build": "node scripts/generate-sitemap.js && vite build && node scripts/postbuild.js && node scripts/prerender.js",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "build:cf": "node scripts/cf-build.mjs",
+    "deploy": "npm run build:cf && wrangler deploy"
   },
   "dependencies": {
     "i18next": "^23.12.2",
@@ -20,6 +22,7 @@
     "autoprefixer": "^10.4.20",
     "postcss": "^8.4.47",
     "tailwindcss": "^3.4.13",
-    "vite": "^5.4.8"
+    "vite": "^5.4.8",
+    "wrangler": "^4.177.0"
   }
 }

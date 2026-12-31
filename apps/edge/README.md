@@ -1,8 +1,9 @@
-# apps/edge：首頁＋阿瓦隆的 Cloudflare 版
+# apps/edge：首頁的 Cloudflare 版
 
 2026-12-25 因為 Vercel 免費額度（每月 100 萬次請求）快用完而做。`www.vibeweb100.com` 切過來之後，全站都由 Cloudflare 送出，靜態檔案免費、不限量。
 
-- `npm run deploy`：重建首頁與阿瓦隆、組成 `dist/`、部署。**改首頁或阿瓦隆，push 不會自動上線，要跑這個。**
+- `npm run deploy`：重建首頁、組成 `dist/`、部署。**改首頁，push 不會自動上線，要跑這個。**
+- **阿瓦隆 2026-12-31 拆成自己的 Worker `woohop-avalon`**：改阿瓦隆在 `apps/avalon` 跑 `npm run deploy`，首頁上線不會再動到它。跟其他遊戲一樣，改了共用的樣式、插圖、頁尾文字，阿瓦隆要自己重新部署才會跟上。
 - 轉址與代理規則的唯一來源仍是 `apps/homepage/vercel.json`，建置時轉成 `_redirects` 與 `src/rules.gen.json`。
 - 遊戲在各自的 `wrangler.jsonc` 有 `routes`，比這裡的 `/*` 精確，直接送到遊戲的 Worker。**加新的房間型遊戲、暖場遊戲都要加 routes，而且要留 `"workers_dev": true`**（房間 API 走 workers.dev）。
 - `apex/`：不帶 www 的網址轉到 www。

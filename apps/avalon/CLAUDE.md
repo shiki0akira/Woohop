@@ -26,9 +26,10 @@
 
 ## 部署
 
-- Vercel 專案，綁 `web100-01-avalon-voice.vercel.app`
+- **上線：在這個資料夾跑 `npm run deploy`**。2026-12-31 起是自己的 Worker `woohop-avalon`（只有靜態檔案，`wrangler.jsonc` 的 `routes` 直接接 `www.vibeweb100.com/avalon/*`），跟首頁分開部署；push 不會更新正式站
+- `scripts/cf-build.mjs` 產生 `dist-cf/` 和轉址；改了全站共用的樣式、插圖、文字，這裡要重新部署才會跟上
+- Vercel 專案 `web100-01-avalon-voice.vercel.app` 只當備援，下面的 `vercel.json` 也是備援用
 - `vercel.json` 用正規表示式 `:lang(zh-TW|en|...)` 限定語言代碼，不要改回一條條列舉語言（維護成本太高）
-- 目前透過 `web100_00_Homepage` 的 `vercel.json` rewrite 暫時代理接到正式網域 `www.vibeweb100.com/avalon/*`，之後會改由 Cloudflare Worker 接管
 
 ## SEO / GA4 現況
 

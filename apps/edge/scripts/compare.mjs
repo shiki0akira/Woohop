@@ -16,7 +16,8 @@ const sample = (src, n) => src
   }).replace(/:path[*+]|:file\*/g, 'x1');
 const paths = new Set(['/', '/nope', '/zh-TW/nope', '/zh-TW/nope/', '/xx/', '/zh-TW/?a=1', '/zh-TW?a=1', '/zh-TW/combo/?utm_source=x', '/robots.txt', '/sitemap.xml', '/avalon-sitemap.xml', '/404', '/avalon/zh-TW/nope', '/bomb/nope', '/bomb/zh-TW/nope', '/avalon/zh-TW/game?room=1']);
 [...v.redirects.filter((r) => !r.has), ...v.rewrites].forEach((r) => { for (let n = 0; n < (/\((?!\[)[^)]*\|/.test(r.source) ? 2 : 1); n++) if (!/\/api\//.test(r.source)) paths.add(sample(r.source, n * 3 + 1)); });
-for (const l of ['zh-TW', 'zh-CN', 'en', 'ja', 'ko', 'de', 'fr', 'es']) for (const p of ['', 'games/', 'tools/', 'tools/forfeits/', 'lucky-draw/', 'gift-exchange/', 'guides/', 'about/']) paths.add(`/${l}/${p}`), paths.add(`/avalon/${l}`), paths.add(`/avalon/${l}/rules`);
+for (const l of ['zh-TW', 'zh-CN', 'en', 'ja', 'ko', 'de', 'fr', 'es']) for (const p of ['', 'games/', 'tools/', 'tools/forfeits/', 'lucky-draw/', 'gift-exchange/', 'guides/', 'about/']) paths.add(`/${l}/${p}`);
+for (const p of [...paths]) if (/^\/avalon/.test(p)) paths.delete(p); // 阿瓦隆是自己的 Worker（apps/avalon）
 const get = async (base, p) => {
   const r = await fetch(base + p, { redirect: 'manual' });
   const body = Buffer.from(await r.arrayBuffer());
