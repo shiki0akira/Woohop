@@ -245,10 +245,10 @@ function jsonLd(s, lang, page, title, desc) {
 const faqItems = (faq) => (Array.isArray(faq) ? faq.map(([q, a]) => ({ q, a: [a] })) : []);
 // **重點** 轉成 <strong>。先跳脫再轉換：跳脫過的文字不可能再有 < >，加進去的 <strong> 是唯一的標籤
 const rich = (p) => esc(p).replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
-const plain = (p) => p.replace(/\*\*/g, '');
-function faqHtml(items) {
+const plain = (p) => p.replace(/\*\*/g, '').replace(/\[([^\]]+)\]\([^)\s]+\)/g, '$1');
+function faqHtml(items, fmt = rich) {
   return items
-    .map((it, i) => `<details name="faq"${i === 0 ? ' open' : ''}><summary>${esc(it.q)}</summary>${it.a.map((p) => `<p>${rich(p)}</p>`).join('')}</details>`)
+    .map((it, i) => `<details name="faq"${i === 0 ? ' open' : ''}><summary>${esc(it.q)}</summary>${it.a.map((p) => `<p>${fmt(p)}</p>`).join('')}</details>`)
     .join('');
 }
 
@@ -332,10 +332,10 @@ function homePage(lang) {
 
         <section id="specials">
           <div class="section-head">
-            <div><span class="kicker">${esc(s.specialsKicker)}</span><h2>${esc(s.specialsTitle)}</h2></div>
+            <div><span class="kicker">${esc(s.navSpecials)}</span><h2>${esc(s.specialsTitle)}</h2></div>
             <a class="link" href="${local(lang, 'specials')}">${esc(s.specialsMore)}</a>
           </div>
-          ${specialsFeature(s, lang, 'gift-auction')}
+          ${luckyFeature(s, lang)}
         </section>
 
         <section id="finder">
@@ -487,6 +487,25 @@ function specialsFeature(s, lang, key, headTag = 'h3') {
           </a>`;
 }
 
+// 首頁主打「互動抽獎」（2026-12-31 老闆：聖誕過了，改推互動抽獎）：版型同上，連到抽獎專頁而不是單一遊戲
+function luckyFeature(s, lang) {
+  const t = s.specialsLucky, lucky = LUCKY[lang];
+  const badges = [lucky.trust[0], s.specialsBadgesYearend[1], lucky.trust[1]];
+  return `<a class="feature coral feature-link is-main" href="${luckyPath(lang)}" data-special="lucky-draw">
+            <div class="art-box" data-art="yearend-raffle"></div>
+            <div class="feature-body">
+              <h3>${esc(lucky.crumb)}</h3>
+              <p>${esc(t.desc)}</p>
+              <div class="feature-modes"><ul>${t.modes.map(([b, d]) => `<li><b>${esc(b)}</b><span>${esc(d)}</span></li>`).join('')}</ul></div>
+              <div class="feature-foot">
+                <div class="row">${badges.map((b) => `<span class="badge b-new">${esc(b)}</span>`).join('')}</div>
+                <span class="btn btn-lg g-coral">${esc(t.cta)}</span>
+              </div>
+            </div>
+            <svg class="w-row" viewBox="0 0 354 48" aria-hidden="true" data-w-row="#EE7B6A"></svg>
+          </a>`;
+}
+
 function specialsPage(lang) {
   const s = STRINGS[lang];
   const title = s.specialsSeoTitle, desc = s.specialsSeoDesc;
@@ -617,7 +636,7 @@ function articleBlock(s, lang, ui, b, i, a) {
     }).join('');
     return `<figure class="guide-fig"><div class="guide-fig-row">${imgs}</div>${b.caption ? `<figcaption>${inline(b.caption, lang)}</figcaption>` : ''}</figure>`;
   }
-  if (b.faq) return `<div class="faq">${faqHtml(faqItems(b.faq))}</div>`;
+  if (b.faq) return `<div class="faq">${faqHtml(faqItems(b.faq), (p) => inline(p, lang))}</div>`;
   if (b.guide) {
     // 另一篇文章的連結卡（2026-12-02 老闆：拍賣會怎麼帶 ↔ 天使與惡魔互連），該語言沒有那篇就不出
     const g = articleBySlug(b.guide), gt = g && g.langs[lang];

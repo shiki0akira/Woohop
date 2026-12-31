@@ -703,7 +703,7 @@
   /* 主打大卡的按鈕：日文、法文、西文的字長，限制寬度讓它斷成兩行，不擠壓中間的說明（老闆 12/01） */
   .feature.coral .feature-foot .btn { height: auto; min-height: var(--h); max-width: 280px; padding: 10px 28px; white-space: normal; text-wrap: balance; word-break: auto-phrase; text-align: center; line-height: 1.35; }
   /* 聖誕大卡的按鈕改實心紅底白字（老闆 12/02：原本的淺色按鈕不明顯） */
-  .feature.is-xmas .feature-foot .btn { --face: #d9473a; --text: #fff; font-size: 20px; padding: 14px 32px; }
+  .feature.is-xmas .feature-foot .btn, .feature.is-main .feature-foot .btn { --face: #d9473a; --text: #fff; font-size: 20px; padding: 14px 32px; }
 
   /* 第二張聖誕卡（注音猜禮物）：聖誕綠底、綠按鈕、上緣聖誕球比三角旗長 */
   .feature.mint .feature-foot .btn { height: auto; min-height: var(--h); max-width: 280px; padding: 10px 28px; white-space: normal; text-wrap: balance; word-break: auto-phrase; text-align: center; line-height: 1.35; }

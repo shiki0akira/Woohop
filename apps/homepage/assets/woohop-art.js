@@ -962,6 +962,25 @@
         gift(286, 48, 62, '#FFC628', '#EE7B6A') + gift(342, 38, 42, '#7489E6', '#FFC628') + gift(388, 28, 28, '#F3A4FB', '#fff') +
         W.burst(310, 22, '#FFC628') + W.plus(36, 30, '#EE7B6A') + W.ring(400, 46, '#4FB59A') + W.dot(354, 34, '#EE7B6A', 4);
     },
+    // 過年家庭遊戲：中間晚輩拿著手機，左邊阿嬤（白髮髮髻）正在講話、右邊阿公和小孩跟著學，上面掛兩個燈籠（2026-12-31）
+    'new-year-family-games': function () {
+      var lantern = function (x, y) {
+        return line('M' + x + ' 0V' + (y - 15)) + body('<ellipse cx="' + x + '" cy="' + y + '" rx="19" ry="15"/>', '#EE7B6A', '', false) +
+          '<path d="M' + (x - 7) + ' ' + (y - 13) + 'q-5 13 0 26M' + (x + 7) + ' ' + (y - 13) + 'q5 13 0 26" fill="none" stroke="#d4685a" stroke-width="2.5"/>' +
+          '<rect x="' + (x - 8) + '" y="' + (y - 18) + '" width="16" height="6" rx="2" fill="#FFC628"/><rect x="' + (x - 8) + '" y="' + (y + 12) + '" width="16" height="6" rx="2" fill="#FFC628"/>' +
+          line('M' + x + ' ' + (y + 18) + 'v9');
+      };
+      var phone = body('<rect x="194" y="34" width="52" height="84" rx="11"/>', '#3D54B6') + '<rect x="201" y="45" width="38" height="60" rx="5" fill="#fff"/>' +
+        '<path d="M207 78v-6M213 84V66M220 92V56M227 84V66M233 78v-6" fill="none" stroke="#4FB59A" stroke-width="4" stroke-linecap="round"/>';
+      var granny = body('<circle cx="92" cy="44" r="10"/>', '#e4e4ea', '', false) + person(92, 76, 19, '#F3A4FB', 'grin', '') +
+        body('<path d="M73 74q0 -20 19 -20t19 20q-8 -10 -19 -10t-19 10z"/>', '#e4e4ea', '', false);
+      var grandpa = person(318, 76, 19, '#7489E6', 'happy', '') +
+        body('<path d="M299 73q0 -19 19 -19t19 19z"/>', '#9a6b3f', '', false) + line('M294 73h40');
+      var talk = '<path d="M126 70q8 8 0 18M138 62q14 16 0 34M150 54q20 24 0 50" fill="none" stroke="#FFC628" stroke-width="4.5" stroke-linecap="round"/>';
+      var back = '<path d="M284 70q-8 8 0 18M272 62q-14 16 0 34" fill="none" stroke="#7489E6" stroke-width="4.5" stroke-linecap="round"/>';
+      return line('M14 118h412') + lantern(34, 34) + lantern(406, 34) + granny + talk + phone + back + grandpa + person(374, 94, 14, '#4FB59A', 'tongue', '') +
+        W.burst(164, 24, '#FFC628') + W.plus(270, 26, '#4FB59A') + W.ring(142, 34, '#F3A4FB');
+    },
     'yearend-party-games': function () {
       var cells = '';
       for (var r = 0; r < 3; r++) for (var c = 0; c < 4; c++) {
