@@ -32,6 +32,7 @@ import { ABOUT, FEEDBACK_TYPES } from '../src/about-strings.mjs';
 import { TERMS } from '../src/terms-strings.mjs';
 import { LUCKY } from '../src/lucky-draw.mjs';
 import { GIFT } from '../src/gift-exchange.mjs';
+import { adSlot } from '../src/ads.mjs';
 import { MINI_ART } from '../src/lucky-minis-art.mjs';
 import { ARTICLES, articleBySlug, GUIDE_UI } from '../src/guides.mjs';
 
@@ -658,6 +659,8 @@ function articlePage(a, lang) {
   const faq = t.blocks.filter((b) => b.faq).flatMap((b) => faqItems(b.faq));
   const games = t.blocks.filter((b) => b.game).map((b) => b.game);
   const toc = t.blocks.map((b, i) => [b, i]).filter(([b]) => b.h2);
+  // 廣告只放一個：文章中間那個段落標題的前面（ads.mjs）
+  const adAt = toc.length > 2 ? toc[Math.ceil(toc.length / 2)][1] : -1;
   // 文章自己的分享縮圖（scripts/og-image.mjs guide:{slug} 產生）；還沒產生就用全站的
   const ogFile = `og/guides/${a.slug}/${lang}.png`;
   const ogImage = existsSync(ogFile) ? `${SITE}/${ogFile}?v=${OG_VERSION}` : null;
@@ -718,7 +721,7 @@ function articlePage(a, lang) {
           <div class="panel prose">
             ${heroBox(a, ' article-hero')}
             ${t.lead.map((p) => `<p class="lead">${inline(p, lang)}</p>`).join('')}
-            ${t.blocks.map((b, i) => articleBlock(s, lang, ui, b, i, a)).join('\n            ')}
+            ${t.blocks.map((b, i) => (i === adAt ? adSlot(lang, 'guide') : '') + articleBlock(s, lang, ui, b, i, a)).join('\n            ')}
           </div>
         </article>
       </main>

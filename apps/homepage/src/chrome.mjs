@@ -10,6 +10,7 @@ import { LANGS, LANG_NAMES, gameInLang } from './locales.mjs';
 import { ARTICLES } from './guides.mjs';
 import { LUCKY } from './lucky-draw.mjs';
 import { GIFT } from './gift-exchange.mjs';
+import { adSlot } from './ads.mjs';
 
 // tools 是「桌遊助手」總覽（阿瓦隆＋小工具，2026-10-22），下面三頁是小工具
 export const PAGES = {
@@ -262,9 +263,10 @@ function relatedGuides(lang, id) {
 
 export function relatedGames(s, lang, id) {
   const keys = relatedKeys(id, lang).filter((k) => s.games[k]);
-  if (!keys.length) return '';
+  const ad = adSlot(lang, 'rules'); // 玩法頁唯一的廣告（ads.mjs）
+  if (!keys.length) return ad;
   const links = keys.map((k) => `<a class="game" href="${relatedUrl(lang, k)}"><h3>${esc(s.games[k][0])}</h3><p>${esc(s.games[k][1])}</p></a>`).join('');
-  return `<section class="related-games">
+  return `${ad}<section class="related-games">
         <h2>${esc(RELATED_HEADING[lang] || RELATED_HEADING.en)}</h2>
         <div class="game-grid" data-games="${keys.join(',')}">${links}</div>${relatedGuides(lang, id)}${id.startsWith('yearend-') ? `
         <p style="margin:28px 0 0"><a class="link" href="${luckyPath(lang)}">${esc(luckyTitle(lang))}</a></p>` : ''}${id.startsWith('gift-') && GIFT[lang] ? `

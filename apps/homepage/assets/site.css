@@ -790,3 +790,13 @@ a.feature-link .xd-trees { right: auto; left: 30px; } /* 按鈕移到右下角�
   .related-games .game-grid::-webkit-scrollbar { display: none; }
   .related-games .game-grid > * { flex: 0 0 min(280px, 78vw); scroll-snap-align: start; }
 }
+
+/*
+ * 廣告版位（src/ads.mjs，2026-12-31）：玩法頁和攻略文章各一個，遊戲進行中不放。
+ * 先留高度，廣告載入時內容不會往下跳；沒有廣告可放就整塊收起來。上下留寬一點，免得誤點到旁邊的按鈕。
+ */
+.ad-slot { width: min(760px, calc(100% - 32px)); margin: 56px auto 40px; min-height: 300px; text-align: center; }
+.guide-article .ad-slot { width: 100%; margin: 48px 0; }
+.ad-label { display: block; margin-bottom: 8px; font-size: 12px; line-height: 1.4; color: var(--muted); }
+.ad-slot.is-preview .adsbygoogle { height: 280px; border: 2px dashed var(--edge-n); border-radius: var(--r-xs); }
+.ad-slot[hidden], .ad-slot:has(.adsbygoogle[data-ad-status="unfilled"]) { display: none; }
