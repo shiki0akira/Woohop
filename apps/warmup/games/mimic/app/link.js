@@ -218,6 +218,7 @@ window.MimicLink = function (api) {
     $('ask-file').hidden = true;
     api.resetIdea($('ask-idea-draw'));
     $('ask-name').value = read('mimic_name', '');
+    if (HAS_RANDOM) $('ask-public').checked = false; // 公開要自己勾，不記上次的
     setMade(null);
     api.showScreen('ask');
   }
@@ -643,6 +644,7 @@ window.MimicLink = function (api) {
     var btn = this;
     var name = $('ask-name').value.trim();
     var pick = made;
+    var open = HAS_RANDOM && $('ask-public').checked;
     if (!name) {
       $('ask-error').textContent = L.needMyName;
       $('ask-error').hidden = false;
@@ -664,10 +666,23 @@ window.MimicLink = function (api) {
       track('mimic_link_created', { source: pick.source === 'file' && file && file.video ? 'video' : pick.source, sec: Math.round(pick.sec * 10) / 10, picture: image ? 'frame' : 'no' });
       links[d.code] = { key: d.key, exp: d.expiresAt };
       write('mimic_links', links);
-      if (api.screen() !== 'ask') return; // 上傳到一半按返回：題目還在，只是不跳畫面
-      q = next;
-      history.replaceState(history.state, '', '?q=' + d.code);
-      showMine(true);
+      // 上傳到一半按返回：題目還在，只是不跳畫面
+      var go = function (error) {
+        if (api.screen() !== 'ask') return;
+        q = next;
+        history.replaceState(history.state, '', '?q=' + d.code);
+        showMine(true);
+        if (error) $('open-msg').textContent = why(error);
+      };
+      if (!open) return go();
+      // 題目已經做好了，公開失敗也要帶他過去，在題目頁再勾一次就好
+      return call('q/' + d.code + '/open', { key: d.key, on: '1' }).then(function (o) {
+        next.open = o.open;
+        next.expiresAt = o.expiresAt;
+        keepExp(d.code, o.expiresAt);
+        track('mimic_link_public', { on: 'yes', at: 'create' });
+        go();
+      }, go);
     }).catch(function (e) {
       $('ask-error').textContent = why(e);
       $('ask-error').hidden = false;
@@ -839,7 +854,8 @@ window.MimicLink = function (api) {
     if (!HAS_RANDOM) return;
     $('open-check').checked = q.open === 'ok';
     $('open-check').disabled = q.open === 'pulled';
-    $('open-msg').textContent = q.open === 'ok' ? L.openOk : q.open === 'pulled' ? L.openPulled : L.openHint;
+    // 沒勾的時候前面加上「放進題庫：」，不然看起來像現在就是公開的
+    $('open-msg').textContent = q.open === 'ok' ? '' : q.open === 'pulled' ? L.openPulled : L.openLabel + (/^(zh|ja)/.test(LANG) ? '：' : ': ') + L.openHint + (q.board.some(function (r) { return r.audio; }) ? L.openClears : ''); // 之前朋友的錄音只同意給拿到連結的人聽
     $('link-mine-text').textContent = q.open === 'ok' ? L.openKeep : untilText();
   }
   function setOpen(on) {
@@ -853,19 +869,12 @@ window.MimicLink = function (api) {
     });
   }
   if (HAS_RANDOM) {
+    // 勾了直接生效，不跳 popup（老闆 12/31）
     $('open-check').addEventListener('change', function () {
-      if (this.checked) {
-        this.checked = false; // 按了「公開」才算
-        openModal('open-modal', 'open-error');
-        return;
-      }
-      setOpen(false).catch(function (e) { if (q) { showOpen(); $('open-msg').textContent = why(e); } });
-    });
-    $('open-cancel').addEventListener('click', function () { $('open-modal').close(); });
-    $('open-go').addEventListener('click', function () {
       var btn = this;
+      var now = q;
       btn.disabled = true;
-      setOpen(true).then(function () { $('open-modal').close(); }, function (e) { $('open-error').textContent = why(e); }).then(function () { btn.disabled = false; });
+      setOpen(btn.checked).catch(function (e) { if (q === now) { showOpen(); $('open-msg').textContent = why(e); } }).then(function () { btn.disabled = Boolean(q && q.open === 'pulled'); });
     });
   }
   function refresh() {
@@ -1154,7 +1163,7 @@ window.MimicLink = function (api) {
     past: function () { past(); played(); },
     // 按返回：有視窗開著就只關視窗
     closeModal: function () {
-      var open = ['replay-modal', 'mail-modal', 'story-modal', 'report-modal', 'remove-modal', 'open-modal'].map($).filter(function (d) { return d && d.open; })[0];
+      var open = ['replay-modal', 'mail-modal', 'story-modal', 'report-modal', 'remove-modal'].map($).filter(function (d) { return d && d.open; })[0];
       if (!open) return false;
       if (!closeReplay()) open.close();
       return true;

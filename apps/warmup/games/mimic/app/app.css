@@ -170,7 +170,9 @@ button.score-row:focus-visible { outline: 3px solid var(--focus); outline-offset
 .mode-tabs:has(.seg-item:nth-child(3)) .seg-item { padding: 0 4px; font-size: 15px; white-space: nowrap; }
 .ask-entry > .rand-note { grid-column: 1 / -1; }
 #rand-note { margin: 0; text-align: center; }
-.open-card .hint { margin: 4px 0 0; }
+.mine-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 16px; }
+.mine-head h2 { margin: 0; }
+#open-msg:empty { display: none; }
 .mode-tabs + .lead-slot { margin-top: 20px; }
 #view-setup:not([data-mode="friends"]) #ask-entry,
 #view-setup:not([data-mode="random"]) #rand-entry,

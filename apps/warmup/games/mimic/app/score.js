@@ -110,18 +110,42 @@
       var hz = loud ? pitch(x, f * HOP) : 0, st = hz ? 12 * Math.log2(hz / 100) : null;
       semi.push(st); if (st !== null) voiced.push(st);
     }
+    var heard = voiced.length;
+    semi = tidy(semi);
+    voiced = semi.filter(function (v) { return v !== null; });
     // 用平均當基準：救護車這種兩個音交替的，中位數會忽高忽低
     var mid = voiced.length ? voiced.reduce(function (p, q) { return p + q; }, 0) / voiced.length : 0;
     // 有聲音的地方，幾成抓得到音高；太少就是哈氣、放屁這種沒有高低的聲音
     var on = sounding(env).filter(Boolean).length / N;
-    return { noisy: voiced.length / N < 0.38 * on, peak: peak, from: a * HOP / SR, sec: len * HOP / SR, env: env, ceps: ceps, voiced: voiced.length / N,
+    return { noisy: heard / N < 0.38 * on, clear: heard / N > 0.6 * on, peak: peak, from: a * HOP / SR, sec: len * HOP / SR, env: env, ceps: ceps, voiced: voiced.length / N,
       semi: semi.map(function (v) { return v === null ? null : v - mid; }) };
+  }
+
+  /*
+   * 抓錯的音高拿掉（低八度、抓到背景音樂）：很短、又跳離前後 7 個半音以上的一小段。
+   * 烏薩奇那題的頭尾被抓成低兩個八度，學得像的人音調也拿 0 分（2026-12-31）。
+   * 拿掉太多就不是抓錯，是聲音本來就這樣（打呼），整個不動。
+   */
+  function tidy(semi) {
+    var at = [], out = semi.slice(), gone = 0;
+    semi.forEach(function (x, i) { if (x !== null) at.push(i); });
+    var v = at.map(function (i) { return semi[i]; }).sort(function (p, q) { return p - q; }), mid = v[v.length >> 1];
+    if (v.length < 10) return semi;
+    // 中間抓不到的空格跳過去看，只有真的跳很遠才切段
+    for (var s0 = 0, j = 1; j <= at.length; j += 1) if (j === at.length || Math.abs(semi[at[j]] - semi[at[j - 1]]) > 7) {
+      var far = Math.abs(semi[at[s0]] - mid), len = j - s0;
+      if ((len <= 3 && far > 7) || (len < 10 && far > 14)) { for (var i = s0; i < j; i += 1) out[at[i]] = null; gone += len; }
+      s0 = j;
+    }
+    return gone > v.length * 0.25 ? semi : out;
   }
 
   function dEnv(A, B, i, j) { return Math.abs(A.env[i] - B.env[j]); }
   function dPitch(A, B, i, j) {
     var p = A.semi[i], q = B.semi[j];
     if (p === null && q === null) return 0;
+    // 原音有聲音、只是抓不到音高（旁邊有音樂、沙啞），不知道對不對就不扣，回 -1 不算進平均
+    if (p === null && A.clear && A.env[i] >= 0.15) return -1;
     if (p === null || q === null) return 5;
     return Math.min(9, Math.abs(p - q));
   }
@@ -139,19 +163,20 @@
     for (i = 0; i < N; i += 1) {
       D.push(new Float32Array(N).fill(Infinity)); from.push(new Int8Array(N));
       for (j = Math.max(0, i - BAND); j <= Math.min(N - 1, i + BAND); j += 1) {
-        var c = dEnv(A, B, i, j) * 2 + dPitch(A, B, i, j) / 6 + dTone(A, B, i, j) / 4;
+        var c = dEnv(A, B, i, j) * 2 + Math.max(0, dPitch(A, B, i, j)) / 6 + dTone(A, B, i, j) / 4;
         if (!i && !j) { D[i][j] = c; continue; }
         var x = i && j ? D[i - 1][j - 1] : Infinity, y = i ? D[i - 1][j] + 0.15 : Infinity, z = j ? D[i][j - 1] + 0.15 : Infinity;
         var m = Math.min(x, y, z); D[i][j] = m + c; from[i][j] = m === x ? 0 : m === y ? 1 : 2;
       }
     }
-    var e = 0, p = 0, t = 0, n = 0;
+    var e = 0, p = 0, t = 0, n = 0, pn = 0, dp;
     for (i = j = N - 1; ;) {
-      e += dEnv(A, B, i, j); p += dPitch(A, B, i, j); t += dTone(A, B, i, j); n += 1;
+      dp = dPitch(A, B, i, j); if (dp >= 0) { p += dp; pn += 1; }
+      e += dEnv(A, B, i, j); t += dTone(A, B, i, j); n += 1;
       if (!i && !j) break;
       var w = from[i][j]; if (w !== 2) i -= 1; if (w !== 1) j -= 1;
     }
-    return { env: e / n, pitch: p / n, tone: t / n };
+    return { env: e / n, pitch: pn ? p / pn : 0, tone: t / n };
   }
   // 哪些地方有聲音：太短的停頓、太短的碎音不算（公布的線 stage.js 也用這個，看到的斷點才會跟分數一致）
   function sounding(env) {

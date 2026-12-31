@@ -116,3 +116,18 @@ test('短停頓沒有斷崖', () => {
   got.forEach((v) => assert.ok(v >= .7, `節奏 ${got.map((x) => x.toFixed(2))}`));
   assert.ok(rhythm(0) <= .5, `沒停還有 ${rhythm(0)}`);
 });
+
+// 烏薩奇那題（2026-12-31）：原音結尾混到背景音樂的低音，學得像的人音調也拿 0 分
+test('原音結尾混到一小段低音，不拖垮音調', () => {
+  const tune = (tail) => {
+    const x = new Float32Array(Math.floor(2.5 * 32000)); let ph = 0;
+    for (let i = 0; i < x.length; i += 1) {
+      const t = i / x.length, low = tail && t > 0.94;
+      ph += 6.2832 * (low ? 110 : 500 * 2 ** (Math.sin(t * 9) * 0.5)) / 32000;
+      x[i] = 0.3 * (Math.sin(ph) + 0.4 * Math.sin(2 * ph));
+    }
+    return x;
+  };
+  const r = globalThis.MimicScore.score(tune(true), tune(false), 32000, 32000);
+  assert.ok(r.parts.pitch > 0.8, `音調只有 ${r.parts.pitch}`);
+});

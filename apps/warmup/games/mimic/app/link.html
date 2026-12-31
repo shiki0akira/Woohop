@@ -82,7 +82,12 @@
           <!-- 只填暱稱（老闆 12/29）：圖片到下一頁再換，影片會自動用一張畫面 -->
           <label class="field-label" for="ask-name">{{nameLabel}}</label>
           <input class="input" id="ask-name" type="text" maxlength="12" autocomplete="nickname" placeholder="{{namePlaceholder}}" required>
-          <p class="hint">{{rights}}</p>
+<!--[random]-->          <!-- 出題時就決定，不跳 popup（老闆 12/31） -->
+          <div>
+            <label class="switch"><input type="checkbox" role="switch" id="ask-public"><span class="track" aria-hidden="true"></span><span>{{openLabel}}</span></label>
+            <p class="hint">{{openHint}}</p>
+          </div>
+<!--[/random]-->          <p class="hint">{{rights}}</p>
           <button class="btn btn-lg btn-solid btn-block" id="ask-create" type="button">{{create}}</button>
           <p class="form-error" id="ask-error" role="alert" hidden></p>
         </section>
@@ -98,9 +103,14 @@
         <div id="link-mine" hidden>
           <section class="panel link-card">
             <div>
-              <h2 id="link-mine-title"></h2>
+              <!-- 要不要放進題庫：放在標題右邊，隨時可以改（老闆 12/31） -->
+              <div class="mine-head">
+                <h2 id="link-mine-title"></h2>
+<!--[random]-->                <label class="switch"><input type="checkbox" role="switch" id="open-check" aria-describedby="open-msg"><span class="track" aria-hidden="true"></span><span>{{openLabel}}</span></label>
+<!--[/random]-->              </div>
               <p class="hint" id="link-mine-text"></p>
-            </div>
+<!--[random]-->              <p class="hint" id="open-msg" aria-live="polite"></p>
+<!--[/random]-->            </div>
             <!-- 沒放圖片就是預設插圖（朋友看到的也是這張），做好後還能換（老闆 12/29） -->
             <div class="link-pic">
               <img class="ask-pic" id="link-pic" alt="{{picAlt}}" hidden>
@@ -124,11 +134,7 @@
             <p class="hint link-msg" id="link-msg" aria-live="polite"></p>
             <p class="link-foot"><button class="link" id="link-try" type="button">{{tryMine}}</button></p>
           </section>
-<!--[random]-->          <section class="panel open-card">
-            <label class="check"><input type="checkbox" id="open-check"> <span>{{openLabel}}</span></label>
-            <p class="hint" id="open-msg" aria-live="polite">{{openHint}}</p>
-          </section>
-<!--[/random]-->          <section class="panel" id="mine-board"></section>
+          <section class="panel" id="mine-board"></section>
           <button class="btn btn-lg btn-secondary btn-block" id="link-again" type="button">{{makeAnother}}</button>
           <p class="link-foot is-rows"><button class="link" id="mine-mail" type="button">{{mailMaker}}</button><button class="link" id="link-remove" type="button">{{remove}}</button></p>
         </div>
@@ -165,18 +171,7 @@
 <!--[random]-->        <p class="hint rand-note in-listen in-score" id="rand-note" hidden>{{randNote}}</p>
 <!--[/random]-->        <p class="link-foot is-rows in-listen in-score" id="link-report" hidden><button class="link" id="more-mail" type="button" hidden>{{mailFriend}}</button><button class="link" id="report-open" type="button">{{report}}</button></p>
 <!-- @linkModals -->
-<!--[random]-->    <dialog class="modal" id="open-modal">
-      <div class="m-body">
-        <h2>{{openTitle}}</h2>
-        <p>{{openText}}</p>
-        <p class="hint" id="open-error" aria-live="polite"></p>
-      </div>
-      <div class="m-actions">
-        <button class="btn btn-secondary" id="open-cancel" type="button">{{cancel}}</button>
-        <button class="btn btn-solid" id="open-go" type="button">{{openGo}}</button>
-      </div>
-    </dialog>
-<!--[/random]-->    <!-- 點排行榜上的人：兩條線、分數、四項（跟公布分數同一塊） -->
+    <!-- 點排行榜上的人：兩條線、分數、四項（跟公布分數同一塊） -->
     <dialog class="modal" id="replay-modal" aria-labelledby="replay-say">
       <div class="m-body stage-card">
         <p class="stage-say" id="replay-say"></p>
