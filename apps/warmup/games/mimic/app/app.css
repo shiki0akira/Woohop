@@ -245,15 +245,15 @@ svg.past-art { padding: 3px; }
 .send-menu button { min-height: 44px; padding: 10px 14px; border: 0; border-radius: var(--r-md); background: none; color: var(--ink); font: inherit; font-weight: 700; text-align: left; cursor: pointer; }
 .send-menu button:hover { background: var(--hover); }
 .send-menu button:focus-visible { outline: 3px solid var(--focus); outline-offset: -2px; }
+.send-ok { position: absolute; top: 50%; left: calc(100% + 14px); color: var(--muted); font-size: 16px; font-weight: 700; line-height: 1.2; white-space: nowrap; transform: translateY(-50%); pointer-events: none; }
+@media (max-width: 560px) { .send-ok { top: calc(100% + 10px); left: 50%; font-size: 14px; transform: translateX(-50%); } .send-box ~ .link-foot { margin-top: 12px; } } /* 手機旁邊放不下，改浮在按鈕下面 */
 .link-msg:empty { display: none; }
 #mine-board .hint, #take-board .hint { margin: 12px 0 0; }
 #take-board .btn { margin-top: 12px; }
 div.score-row { box-sizing: border-box; }
 .score-row.is-me { border-color: var(--mint-edge); background: var(--mint-face); color: var(--mint-text); }
 .score-row .who { min-width: 0; overflow-wrap: anywhere; }
-.panel.mail-card { padding: 2px 20px; }
-.panel.mail-card:has(> .mail-done) { padding: 14px 18px; }
-.mail-body { display: grid; gap: 10px; padding: 0 0 16px; }
+.mail-body { display: grid; gap: 10px; }
 .mail-card .hint { margin: 0; text-align: left; }
 .mail-card .check { font-size: 15px; }
 .mail-card .form-error { margin: 0; }
@@ -263,16 +263,11 @@ div.score-row { box-sizing: border-box; }
 #story-modal .m-actions { padding-top: 14px; }
 #story-modal .hint { margin: 0; }
 #story-modal .m-actions > .btn-solid { grid-column: 1 / -1; }
-.mail-title { display: flex; align-items: center; gap: 12px; min-height: 48px; list-style: none; font-size: 16px; font-weight: 800; cursor: pointer; }
-.mail-title::-webkit-details-marker { display: none; }
-.mail-title::after { content: "+"; margin-left: auto; font-size: 22px; line-height: 1; color: var(--blue-text); }
-.mail-fold[open] > .mail-title::after { content: "−"; }
 .mail-done { margin: 0; font-weight: 800; overflow-wrap: anywhere; }
 .link-foot { margin: 0; text-align: center; }
-#link-report .link { display: block; margin: 0 auto; } /* 寄給自己、檢舉各一行（老闆 12/31） */
-#link-report .link[hidden] { display: none; }
-#take-mail { text-align: left; }
-#take-mail .mail-body { padding: 0; }
+.link-foot.is-rows .link { display: block; margin: 0 auto; } /* 寄給自己、檢舉、刪題各一行（老闆 12/31） */
+.link-foot.is-rows .link[hidden] { display: none; }
+#take-mail { text-align: left; } #mail-modal .m-actions > .btn { grid-column: 1 / -1; }
 #view-play:not([data-phase="score"]) #more-mail { display: none; }
 .story-tools { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
 .link-foot .link { min-height: 44px; padding: 0 12px; border: 0; background: none; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }

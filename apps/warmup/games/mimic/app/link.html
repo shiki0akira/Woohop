@@ -117,6 +117,7 @@
                 <button id="link-copy" type="button">{{copy}}</button>
                 <button id="link-send" type="button">{{sendMore}}</button>
               </div>
+              <span class="send-ok" id="send-ok" role="status"></span>
             </div>
             <!-- 網址平常不顯示（老闆 12/29），複製不了才露出來讓他自己長按 -->
             <input class="input" id="link-url" type="text" readonly aria-label="{{linkLabel}}" hidden>
@@ -128,9 +129,8 @@
             <p class="hint" id="open-msg" aria-live="polite">{{openHint}}</p>
           </section>
 <!--[/random]-->          <section class="panel" id="mine-board"></section>
-          <section class="panel mail-card" id="mine-mail"></section>
           <button class="btn btn-lg btn-secondary btn-block" id="link-again" type="button">{{makeAnother}}</button>
-          <p class="link-foot"><button class="link" id="link-remove" type="button">{{remove}}</button></p>
+          <p class="link-foot is-rows"><button class="link" id="mine-mail" type="button">{{mailMaker}}</button><button class="link" id="link-remove" type="button">{{remove}}</button></p>
         </div>
       </div>
 <!-- @linkName -->
@@ -163,7 +163,7 @@
           </div>
         </div>
 <!--[random]-->        <p class="hint rand-note in-listen in-score" id="rand-note" hidden>{{randNote}}</p>
-<!--[/random]-->        <p class="link-foot in-listen in-score" id="link-report" hidden><button class="link" id="more-mail" type="button" hidden>{{mailFriend}}</button><button class="link" id="report-open" type="button">{{report}}</button></p>
+<!--[/random]-->        <p class="link-foot is-rows in-listen in-score" id="link-report" hidden><button class="link" id="more-mail" type="button" hidden>{{mailFriend}}</button><button class="link" id="report-open" type="button">{{report}}</button></p>
 <!-- @linkModals -->
 <!--[random]-->    <dialog class="modal" id="open-modal">
       <div class="m-body">
@@ -215,7 +215,7 @@
         <button class="btn btn-secondary" id="story-close" type="button">{{storyClose}}</button>
       </div>
     </dialog>
-    <!-- 分數頁的「把我的模仿寄給自己」（老闆 12/31：用 popup） -->
+    <!-- 寄給自己：分數頁和出題的人的題目頁共用（老闆 12/31：用 popup），標題由 link.js 換 -->
     <dialog class="modal" id="mail-modal" aria-labelledby="mail-title">
       <div class="m-body">
         <h2 id="mail-title">{{mailFriend}}</h2>

@@ -167,7 +167,7 @@ window.MimicLink = function (api) {
       navigator.share({ text: text + '\n' + url }).then(function () { done('share'); }).catch(function (e) { if (e && e.name !== 'AbortError') byCopy(); });
     } else byCopy();
     function byCopy() {
-      copy(text + '\n' + url).then(function () { msg.textContent = L.copied; done('copy'); }, function () { if (from === 'maker') $('link-url').hidden = false; msg.textContent = from === 'maker' ? L.copyFailed : L.failed; });
+      copy(text + '\n' + url).then(function () { if (from === 'maker') copied(true); else msg.textContent = L.copied; done('copy'); }, function () { if (from === 'maker') $('link-url').hidden = false; msg.textContent = from === 'maker' ? L.copyFailed : L.failed; });
     }
   }
 
@@ -732,13 +732,10 @@ window.MimicLink = function (api) {
     root.hidden = Boolean(mine().mailed);
     root.textContent = '';
     if (root.hidden) return;
-    var id = role + '-email';
-    // 選填的，平常只占一行，點了才展開（老闆 12/29 嫌太大）
-    var fold = api.make('details', 'mail-fold');
-    var title = api.make('summary', 'mail-title', role === 'maker' ? L.mailMaker : L.mailFriend);
+    $('mail-title').textContent = role === 'maker' ? L.mailMaker : L.mailFriend;
     var body = api.make('div', 'mail-body');
     var input = api.make('input', 'input');
-    input.id = id;
+    input.id = 'mail-email';
     input.type = 'email';
     input.setAttribute('aria-label', 'Email');
     input.autocomplete = 'email';
@@ -755,8 +752,7 @@ window.MimicLink = function (api) {
     error.setAttribute('role', 'alert');
     error.hidden = true;
     body.append(api.make('p', 'hint', L.mailHint), row, check, error);
-    fold.append(title, body);
-    root.appendChild(role === 'maker' ? fold : body); // 分數頁的放在 popup 裡，不用再收合
+    root.appendChild(body);
     btn.addEventListener('click', function () {
       var email = input.value.trim();
       error.hidden = true;
@@ -770,7 +766,7 @@ window.MimicLink = function (api) {
         var done = api.make('p', 'mail-done', fill(L.mailDone, { email: email }));
         done.setAttribute('role', 'status');
         root.appendChild(done);
-        if (role === 'friend') $('more-mail').hidden = true;
+        $(role === 'friend' ? 'more-mail' : 'mine-mail').hidden = true;
       }).catch(function (e) {
         btn.disabled = false;
         error.textContent = e.message === 'already' ? L.mailAlready : e.message === 'email' ? L.mailInvalid : why(e);
@@ -833,7 +829,9 @@ window.MimicLink = function (api) {
     $('link-msg').textContent = '';
     showOpen();
     board($('mine-board'));
-    mailCard($('mine-mail'), 'maker', function () { return { key: mine().key }; });
+    copied(false);
+    mailCard($('take-mail'), 'maker', function () { return { key: mine().key }; });
+    $('mine-mail').hidden = $('take-mail').hidden;
     api.showScreen('link');
   }
   // 放進大家的題庫：勾了先問一次有沒有權利公開
@@ -886,10 +884,18 @@ window.MimicLink = function (api) {
 
   $('link-url').addEventListener('focus', function () { this.select(); });
   $('link-copy').addEventListener('click', function () {
-    copy($('link-url').value).then(function () { $('link-msg').textContent = L.copied; track('mimic_link_shared', { method: 'copy', from: 'maker' }); }, function () { $('link-url').hidden = false; $('link-msg').textContent = L.copyFailed; });
+    $('link-msg').textContent = '';
+    copy($('link-url').value).then(function () { copied(true); track('mimic_link_shared', { method: 'copy', from: 'maker' }); }, function () { $('link-url').hidden = false; $('link-msg').textContent = L.copyFailed; });
   });
   $('link-send').addEventListener('click', function () { send(L.sendText, $('link-msg'), 'maker'); });
   $('link-send').hidden = !navigator.share; // 電腦瀏覽器沒有分享選單的話，只留 IG 和複製
+  // 複製好了：浮在按鈕旁邊，2 秒後消掉，不佔位置、不推動按鈕（老闆 12/31）
+  var okTimer = 0;
+  function copied(on) {
+    clearTimeout(okTimer);
+    $('send-ok').textContent = on ? L.copied : '';
+    if (on) okTimer = setTimeout(function () { copied(false); }, 2000);
+  }
   function sendMenu(open) {
     $('send-menu').hidden = !open;
     $('send-open').setAttribute('aria-expanded', String(open));
@@ -1027,11 +1033,13 @@ window.MimicLink = function (api) {
   $('more-again').textContent = api.T.tryAgain;
   $('more-again').addEventListener('click', function () { $('next').click(); });
   $('story-link').addEventListener('click', function () { send(fill(L.sendMoreText, { p: last ? last.points : 0 }), $('story-msg'), 'friend'); });
-  $('more-mail').addEventListener('click', function () {
+  function openMail() {
     api.hush();
     $('mail-modal').showModal();
-    $('friend-email').focus();
-  });
+    $('mail-email').focus();
+  }
+  $('more-mail').addEventListener('click', openMail);
+  $('mine-mail').addEventListener('click', openMail);
   $('mail-close').addEventListener('click', function () { $('mail-modal').close(); });
 
   // ---------- 限動圖 ----------
