@@ -7,7 +7,7 @@
  * 遊戲進行中、活動大螢幕不放（老闆定），隱私權政策也這樣寫了。自動廣告在後台保持關閉。
  * 歐洲的同意視窗由 AdSense 的程式自己跳出來（後台「隱私權與訊息」），那則訊息發布之後才能填 SLOTS 上線。
  *
- * 格式固定用 horizontal（矮橫式），不要改回 auto，會變成 280 高的大方塊。
+ * 格式用 auto、不限尺寸（12/31 試過限定橫式，沒看到廣告）。full-width-responsive 要是 false，不然手機上廣告會撐出卡片外框。
  * 只在正式網域載入廣告程式；本機和 workers.dev 顯示虛線框看位置，不會產生無效曝光。
  * 本機看版位：ADS_PREVIEW=1 再建置。
  */
@@ -28,5 +28,5 @@ export function adSlot(lang, kind) {
   if (!slot) return '';
   if (!/^\d+$/.test(slot)) throw new Error('ads.mjs 的 SLOTS 只能填數字：' + kind);
   const label = LABEL[lang] || LABEL.en;
-  return `<aside class="ad-slot ad-${kind}" aria-label="${label}"><span class="ad-label">${label}</span><ins class="adsbygoogle" style="display:block" data-ad-client="${CLIENT}" data-ad-slot="${slot}" data-ad-format="horizontal" data-full-width-responsive="false"></ins><script>${LOADER}</script></aside>`;
+  return `<aside class="ad-slot ad-${kind}" aria-label="${label}"><span class="ad-label">${label}</span><ins class="adsbygoogle" style="display:block" data-ad-client="${CLIENT}" data-ad-slot="${slot}" data-ad-format="auto" data-full-width-responsive="false"></ins><script>${LOADER}</script></aside>`;
 }
