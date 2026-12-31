@@ -90,7 +90,7 @@ export default function SiteFooter() {
         </div>
       </div>
       <div className="footer-bottom">
-        <span>© 2026 Woohop</span>
+        <span>© {new Date().getFullYear()} Woohop</span>
         <div className="footer-controls">
           <ThemeSwitch />
           <div className="nav-more lang-wrap up">

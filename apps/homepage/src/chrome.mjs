@@ -115,7 +115,7 @@ export function footer(s, lang, page, langHref = (l) => local(l, page)) {
           <div class="footer-col"><h4>${esc(s.footerAbout)}</h4><a class="link" href="${local(lang, 'about')}">${esc(s.aboutUs)}</a><a class="link" href="${local(lang, 'terms')}">${esc(s.terms)}</a><a class="link" href="${local(lang, 'privacy')}">${esc(s.privacy)}</a></div>
         </div>
         <div class="footer-bottom">
-          <span>© 2026 Woohop</span>
+          <span>© <span data-year>${new Date().getFullYear()}</span> Woohop</span>
           <div class="footer-controls">
           ${themeSwitch(s)}
           <div class="nav-more lang-wrap up">

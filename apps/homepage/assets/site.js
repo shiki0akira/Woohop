@@ -408,6 +408,8 @@
 
   /* ================= NEW 標籤（帶領指南卡片）：data-new-until 那天之前才顯示，用瀏覽器當下的日期判斷 ================= */
   const today = new Date().toISOString().slice(0, 10);
+  // 頁尾的版權年份：跟著當年走，跨年不用重新部署
+  document.querySelectorAll('[data-year]').forEach(el => { el.textContent = new Date().getFullYear(); });
   document.querySelectorAll('[data-new-until]').forEach(el => { el.hidden = today > el.dataset.newUntil; });
 
   /* ================= 玩法頁的「你可能也會喜歡」：爬蟲版的純文字連結換成遊戲卡（chrome.mjs 的 relatedGames） ================= */
