@@ -503,7 +503,6 @@ function luckyFeature(s, lang) {
                 <span class="btn btn-lg g-coral">${esc(t.cta)}</span>
               </div>
             </div>
-            <svg class="w-row" viewBox="0 0 354 48" aria-hidden="true" data-w-row="#EE7B6A"></svg>
           </a>`;
 }
 
