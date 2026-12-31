@@ -4,8 +4,8 @@
   "compatibility_date": "2025-11-01",
 
   /*
-   * 所有暖場遊戲（games/*）合在一個**只有靜態資源的 Worker，沒有 `main`**：
-   * 這些遊戲都沒有房間、沒有後端，手機只在主持人手上。
+   * 所有暖場遊戲（games/*）合在一個 Worker，幾乎全是靜態檔。
+   * `main` 只處理聲音模仿的題目連結（分享出去的小圖換成那一題的圖片），其他網址不經過程式。
    * `dist` 是 scripts/build.js 產生的（dist/bomb/、dist/bamboo/⋯），不進版控。
    */
   // 正式網域直接送到這個 Worker，不經過首頁。有 routes 時 workers_dev 會預設關掉，
@@ -51,8 +51,12 @@
     { "pattern": "www.vibeweb100.com/werewolf", "zone_name": "vibeweb100.com" },
     { "pattern": "www.vibeweb100.com/werewolf/*", "zone_name": "vibeweb100.com" }
   ],
+  "main": "src/worker.js",
+  "services": [{ "binding": "MIMIC", "service": "woohop-mimic-share" }],
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": ["/mimic/zh-TW/", "/mimic/zh-CN/", "/mimic/en/", "/mimic/ja/", "/mimic/ko/", "/mimic/de/", "/mimic/fr/", "/mimic/es/"],
     // /bamboo/ → dist/bamboo/index.html（語言轉址頁）、/bamboo/zh-TW/ → dist/bamboo/zh-TW/index.html
     "html_handling": "auto-trailing-slash",
     // 找不到回真 404，不回 index.html（ARCHITECTURE.md 3.1：整個網域只有首頁那張 404）

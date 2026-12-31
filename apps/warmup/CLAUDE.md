@@ -1,6 +1,6 @@
 # 暖場遊戲（apps/warmup）
 
-一支手機或不用手機的暖場遊戲，全部放在這個專案：一次建置、部署成同一個 assets-only Worker（`woohop-warmup`）。2026-10-23 由原本各自獨立的 `apps/bomb`、`bamboo`、`stairs`、`orchard` 合併而來（`docs/roadmap.md` 的方案 A），網址不變。
+一支手機或不用手機的暖場遊戲，全部放在這個專案：一次建置、部署成同一個 Worker（`woohop-warmup`），幾乎全是靜態檔。2026-10-23 由原本各自獨立的 `apps/bomb`、`bamboo`、`stairs`、`orchard` 合併而來（`docs/roadmap.md` 的方案 A），網址不變。
 
 | 遊戲 | 資料夾 | 網址 |
 |---|---|---|
@@ -28,6 +28,7 @@
 
 ## 結構
 
+- `src/worker.js`：只有 `/mimic/{lang}/` 會經過（`run_worker_first`），把聲音模仿題目連結（`?q=`）的分享小圖和標題換成那一題的；資料跟 `apps/mimic-share` 拿，拿不到就送原本的頁面。其他網址都是靜態檔
 - `scripts/build.js`：**所有遊戲共用的建置流程**。每個遊戲 × 8 語言 × 遊戲頁／玩法頁產生靜態 HTML，加上語言轉址頁、sitemap，輸出到 `dist/{遊戲}/`
 - `shared/`：所有遊戲共用的 `redirect.html`（沒帶語言的轉址頁）、`header.js`（手動送 page_view）、`partials/`（head／導覽列／頁尾）
 - `games/{遊戲}/`：
