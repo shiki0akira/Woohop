@@ -9,7 +9,7 @@ export const TERMS = {
     seoTitle: '服務條款｜Woohop',
     seoDesc: '使用 Woohop 免費團康、破冰遊戲與桌遊小工具的條款：使用規範、活動安全、智慧財產與免責聲明。',
     h1: '服務條款',
-    updated: '最後更新：2026 年 10 月 22 日',
+    updated: '最後更新：2026 年 12 月 31 日',
     lead: '歡迎使用 Woohop（www.vibeweb100.com）。使用本網站的遊戲與小工具，即表示你同意以下條款；如果不同意，請停止使用。',
     sections: [
       ['服務內容', [
@@ -17,6 +17,7 @@ export const TERMS = {
       ]],
       ['使用規範', [
         '你在遊戲裡輸入的暱稱、答案等內容，由你自己負責。請不要輸入違法、騷擾、歧視、仇恨，或侵害他人權利與個人資料的內容。',
+        '你上傳的聲音、圖片等內容，必須是你自己的，或你有權使用；裡面有別人的聲音或照片，要先取得他的同意。你可以隨時刪除自己出的題目。上傳代表你同意我們為了提供這個遊戲而儲存、播放和顯示這些內容，你選擇公開的內容，其他玩家也看得到、聽得到。玩家公開的內容不代表 Woohop 的立場，我們不會事先審查；收到檢舉或發現違規，我們可能下架或刪除。',
         '請不要干擾或濫用服務，例如用程式大量建立房間、攻擊伺服器，或試圖存取不屬於你的資料。我們可能在必要時刪除房間或限制使用。',
       ]],
       ['活動時的安全', [
@@ -46,7 +47,7 @@ export const TERMS = {
     seoTitle: 'Terms of service | Woohop',
     seoDesc: 'Terms for using Woohop’s free group games, icebreakers and board game tools: acceptable use, safety during activities, intellectual property and disclaimers.',
     h1: 'Terms of service',
-    updated: 'Last updated: October 22, 2026',
+    updated: 'Last updated: December 31, 2026',
     lead: 'Welcome to Woohop (www.vibeweb100.com). By using the games and tools on this site, you agree to the terms below. If you don’t agree, please stop using the site.',
     sections: [
       ['The service', [
@@ -54,6 +55,7 @@ export const TERMS = {
       ]],
       ['Acceptable use', [
         'You are responsible for what you type in games, such as nicknames and answers. Please don’t enter anything illegal, harassing, discriminatory or hateful, or anything that violates other people’s rights or personal data.',
+        'Anything you upload, such as sounds and pictures, must be yours or something you have the right to use, and anyone whose voice or photo is in it must have agreed. You can delete the sounds you made at any time. By uploading, you allow us to store, play and display the content in order to run the game; other players can see and hear anything you choose to make public. Public content comes from players and doesn’t represent Woohop’s views. We don’t review it in advance, but we may take it down or delete it if it’s reported or breaks these rules.',
         'Please don’t disrupt or abuse the service — for example by creating large numbers of rooms with scripts, attacking our servers, or trying to access data that isn’t yours. We may delete rooms or restrict use when necessary.',
       ]],
       ['Safety during activities', [
@@ -83,7 +85,7 @@ export const TERMS = {
     seoTitle: 'Nutzungsbedingungen | Woohop',
     seoDesc: 'Bedingungen für die Nutzung der kostenlosen Gruppenspiele, Eisbrecher und Brettspiel-Tools von Woohop: Nutzungsregeln, Sicherheit, geistiges Eigentum und Haftungsausschluss.',
     h1: 'Nutzungsbedingungen',
-    updated: 'Zuletzt aktualisiert: 22. Oktober 2026',
+    updated: 'Zuletzt aktualisiert: 31. Dezember 2026',
     lead: 'Willkommen bei Woohop (www.vibeweb100.com). Wenn du die Spiele und Tools auf dieser Seite nutzt, stimmst du den folgenden Bedingungen zu. Falls du nicht einverstanden bist, nutze die Seite bitte nicht weiter.',
     sections: [
       ['Das Angebot', [
@@ -91,6 +93,7 @@ export const TERMS = {
       ]],
       ['Nutzungsregeln', [
         'Für das, was du in Spielen eingibst – etwa Spitznamen und Antworten –, bist du selbst verantwortlich. Bitte gib nichts Rechtswidriges, Belästigendes, Diskriminierendes oder Hasserfülltes ein und nichts, was die Rechte oder personenbezogenen Daten anderer verletzt.',
+        'Was du hochlädst, etwa Geräusche und Bilder, muss dir gehören oder du musst es verwenden dürfen. Wer darin zu hören oder zu sehen ist, muss vorher zugestimmt haben. Deine eigenen Geräusche kannst du jederzeit löschen. Mit dem Hochladen erlaubst du uns, die Inhalte für den Betrieb des Spiels zu speichern, abzuspielen und anzuzeigen; was du öffentlich freigibst, können andere sehen und hören. Öffentliche Inhalte stammen von Spielern und geben nicht die Meinung von Woohop wieder. Wir prüfen sie nicht vorab, können sie aber nach einer Meldung oder bei Verstößen entfernen oder löschen.',
         'Bitte störe oder missbrauche den Dienst nicht – etwa indem du per Skript massenhaft Räume erstellst, unsere Server angreifst oder versuchst, auf fremde Daten zuzugreifen. Wenn nötig, können wir Räume löschen oder die Nutzung einschränken.',
       ]],
       ['Sicherheit bei Aktivitäten', [
@@ -120,7 +123,7 @@ export const TERMS = {
     seoTitle: 'Conditions d’utilisation | Woohop',
     seoDesc: 'Conditions d’utilisation des jeux de groupe, brise-glace et outils pour jeux de société gratuits de Woohop : règles d’usage, sécurité, propriété intellectuelle et limitation de responsabilité.',
     h1: 'Conditions d’utilisation',
-    updated: 'Dernière mise à jour : 22 octobre 2026',
+    updated: 'Dernière mise à jour : 31 décembre 2026',
     lead: 'Bienvenue sur Woohop (www.vibeweb100.com). En utilisant les jeux et outils de ce site, vous acceptez les conditions ci-dessous. Si vous ne les acceptez pas, veuillez cesser d’utiliser le site.',
     sections: [
       ['Le service', [
@@ -128,6 +131,7 @@ export const TERMS = {
       ]],
       ['Règles d’utilisation', [
         'Vous êtes responsable de ce que vous saisissez dans les jeux, comme les pseudos et les réponses. N’y mettez rien d’illégal, de harcelant, de discriminatoire ou de haineux, ni rien qui porte atteinte aux droits ou aux données personnelles d’autrui.',
+        'Ce que vous mettez en ligne, comme des sons et des images, doit vous appartenir ou vous devez avoir le droit de l’utiliser, et les personnes dont la voix ou la photo y figure doivent avoir donné leur accord. Vous pouvez supprimer à tout moment les sons que vous avez créés. En les envoyant, vous nous autorisez à stocker, lire et afficher ces contenus pour faire fonctionner le jeu ; ce que vous rendez public est visible et audible par les autres joueurs. Les contenus publics viennent des joueurs et ne reflètent pas l’avis de Woohop. Nous ne les vérifions pas à l’avance, mais nous pouvons les retirer ou les supprimer en cas de signalement ou d’infraction.',
         'Ne perturbez pas et n’abusez pas du service – par exemple en créant des salles en masse avec un script, en attaquant nos serveurs ou en tentant d’accéder à des données qui ne sont pas les vôtres. Nous pouvons supprimer des salles ou limiter l’utilisation si nécessaire.',
       ]],
       ['Sécurité pendant les activités', [
@@ -157,7 +161,7 @@ export const TERMS = {
     seoTitle: '利用規約｜Woohop',
     seoDesc: 'Woohopの無料レクリエーション・アイスブレイクゲームとボードゲームツールの利用規約。利用ルール、活動中の安全、知的財産、免責事項について。',
     h1: '利用規約',
-    updated: '最終更新日：2026年10月22日',
+    updated: '最終更新日：2026年12月31日',
     lead: 'Woohop（www.vibeweb100.com）をご利用いただきありがとうございます。このサイトのゲームやツールを使うことで、以下の規約に同意したものとみなします。同意いただけない場合は、利用をおやめください。',
     sections: [
       ['サービスの内容', [
@@ -165,6 +169,7 @@ export const TERMS = {
       ]],
       ['利用のルール', [
         'ゲームで入力するニックネームや回答などの内容は、ご自身の責任で入力してください。違法なもの、嫌がらせ、差別、ヘイト、他人の権利や個人情報を侵害する内容は入力しないでください。',
+        'アップロードする音や画像などは、ご自身のもの、または使う権利のあるものに限ります。ほかの人の声や写真が含まれる場合は、事前に本人の同意を得てください。自分が作ったお題はいつでも削除できます。アップロードすると、ゲームを提供するために私たちがその内容を保存、再生、表示することに同意したものとみなします。公開を選んだ内容は、ほかのプレイヤーも見たり聞いたりできます。公開された内容はプレイヤーによるもので、Woohopの見解ではありません。事前の審査は行いませんが、通報や違反があった場合は公開を取りやめたり、削除したりすることがあります。',
         'プログラムで大量にルームを作る、サーバーを攻撃する、他人のデータにアクセスしようとするなど、サービスを妨害・悪用する行為はおやめください。必要に応じてルームを削除したり、利用を制限したりすることがあります。',
       ]],
       ['活動中の安全', [
@@ -194,7 +199,7 @@ export const TERMS = {
     seoTitle: '이용약관 | Woohop',
     seoDesc: 'Woohop의 무료 레크리에이션·아이스브레이킹 게임과 보드게임 도구 이용약관: 이용 규칙, 활동 중 안전, 지식재산권, 면책 사항.',
     h1: '이용약관',
-    updated: '최종 업데이트: 2026년 10월 22일',
+    updated: '최종 업데이트: 2026년 12월 31일',
     lead: 'Woohop(www.vibeweb100.com)을 이용해 주셔서 감사합니다. 이 사이트의 게임과 도구를 이용하면 아래 약관에 동의하는 것으로 봅니다. 동의하지 않으시면 이용을 중단해 주세요.',
     sections: [
       ['서비스 내용', [
@@ -202,6 +207,7 @@ export const TERMS = {
       ]],
       ['이용 규칙', [
         '게임에서 입력하는 닉네임과 답 같은 내용은 본인이 책임져야 합니다. 불법적이거나 괴롭힘, 차별, 혐오에 해당하는 내용, 다른 사람의 권리나 개인정보를 침해하는 내용은 입력하지 마세요.',
+        '업로드하는 소리와 그림 등은 본인의 것이거나 사용할 권리가 있는 것이어야 합니다. 다른 사람의 목소리나 사진이 들어 있다면 먼저 동의를 받아야 합니다. 본인이 낸 문제는 언제든 삭제할 수 있습니다. 업로드하면 게임을 제공하기 위해 저희가 그 내용을 저장, 재생, 표시하는 데 동의하는 것으로 봅니다. 공개하기로 선택한 내용은 다른 플레이어도 보고 들을 수 있습니다. 공개된 내용은 플레이어가 만든 것으로 Woohop의 입장과는 관계없습니다. 미리 심사하지는 않지만, 신고나 위반이 있으면 내리거나 삭제할 수 있습니다.',
         '프로그램으로 방을 대량으로 만들거나, 서버를 공격하거나, 본인 것이 아닌 데이터에 접근하려는 등 서비스를 방해하거나 악용하지 마세요. 필요하면 방을 삭제하거나 이용을 제한할 수 있습니다.',
       ]],
       ['활동 중 안전', [
@@ -231,7 +237,7 @@ export const TERMS = {
     seoTitle: 'Términos de uso | Woohop',
     seoDesc: 'Términos para usar los juegos grupales, rompehielos y herramientas para juegos de mesa gratuitos de Woohop: normas de uso, seguridad, propiedad intelectual y exención de responsabilidad.',
     h1: 'Términos de uso',
-    updated: 'Última actualización: 22 de octubre de 2026',
+    updated: 'Última actualización: 31 de diciembre de 2026',
     lead: 'Te damos la bienvenida a Woohop (www.vibeweb100.com). Al usar los juegos y herramientas de este sitio, aceptas los términos siguientes. Si no estás de acuerdo, deja de usar el sitio.',
     sections: [
       ['El servicio', [
@@ -239,6 +245,7 @@ export const TERMS = {
       ]],
       ['Normas de uso', [
         'Eres responsable de lo que escribes en los juegos, como apodos y respuestas. No introduzcas nada ilegal, acosador, discriminatorio u ofensivo, ni nada que vulnere los derechos o los datos personales de otras personas.',
+        'Lo que subes, como sonidos e imágenes, debe ser tuyo o debes tener derecho a usarlo, y las personas cuya voz o foto aparezca deben haber dado su permiso. Puedes borrar en cualquier momento los sonidos que has creado. Al subirlos, nos permites guardar, reproducir y mostrar ese contenido para que el juego funcione; lo que decidas hacer público lo podrán ver y oír otros jugadores. El contenido público es de los jugadores y no representa la opinión de Woohop. No lo revisamos de antemano, pero podemos retirarlo o borrarlo si lo denuncian o incumple estas normas.',
         'No interrumpas ni abuses del servicio: por ejemplo, creando salas en masa con programas, atacando nuestros servidores o intentando acceder a datos que no son tuyos. Si es necesario, podemos borrar salas o limitar el uso.',
       ]],
       ['Seguridad durante las actividades', [
@@ -268,7 +275,7 @@ export const TERMS = {
     seoTitle: '服务条款｜Woohop',
     seoDesc: '使用 Woohop 免费团建、破冰游戏与桌游小工具的条款：使用规范、活动安全、知识产权与免责声明。',
     h1: '服务条款',
-    updated: '最后更新：2026 年 10 月 22 日',
+    updated: '最后更新：2026 年 12 月 31 日',
     lead: '欢迎使用 Woohop（www.vibeweb100.com）。使用本网站的游戏和小工具，即表示你同意以下条款；如果不同意，请停止使用。',
     sections: [
       ['服务内容', [
@@ -276,6 +283,7 @@ export const TERMS = {
       ]],
       ['使用规范', [
         '你在游戏中输入的昵称、答案等内容，由你自己负责。请不要输入违法、骚扰、歧视、仇恨，或侵犯他人权利和个人信息的内容。',
+        '你上传的声音、图片等内容，必须是你自己的，或你有权使用；里面有别人的声音或照片，要先取得对方同意。你可以随时删除自己出的题目。上传代表你同意我们为了提供这个游戏而存储、播放和显示这些内容，你选择公开的内容，其他玩家也看得到、听得到。玩家公开的内容不代表 Woohop 的立场，我们不会事先审查；收到举报或发现违规，我们可能下架或删除。',
         '请不要干扰或滥用服务，例如用程序大量创建房间、攻击服务器，或试图访问不属于你的数据。必要时我们可能删除房间或限制使用。',
       ]],
       ['活动中的安全', [

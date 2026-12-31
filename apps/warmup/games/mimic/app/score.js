@@ -165,18 +165,20 @@
     return on;
   }
   /*
-   * 停頓對不對：一邊有停、另一邊在附近沒跟著停的，算漏掉。回傳 { miss: 漏掉幾成的停頓, len: 漏掉的長度佔全長多少 }。
+   * 停頓對不對：一邊有停、另一邊在附近沒跟著停的，算漏掉。
+   * 停得不夠久照比例算、很短的停頓扣得輕：以前差 0.01 秒，節奏就從 100 掉到 15（2026-12-31）。回傳 { miss: 漏掉幾成的停頓, len: 漏掉的長度佔全長多少 }。
    * 對齊（align）容許快慢，會把沒停的地方繞過去，所以要另外算（2026-12-28 老闆：嗶嗶嗶連成一條線還拿 90 分）
    */
   function pauses(A, B) {
     var a = sounding(A.env), b = sounding(B.env), all = 0, miss = 0, len = 0;
-    [[a, b], [b, a]].forEach(function (p) {
+    [[a, b, B.env], [b, a, A.env]].forEach(function (p) {
       for (var s0 = 0, j = 1; j <= N; j += 1) if (j === N || p[0][j] !== p[0][s0]) {
         if (!p[0][s0]) {
           var quiet = 0;
-          for (var q = Math.max(0, s0 - 8); q < Math.min(N, j + 8); q += 1) if (!p[1][q]) quiet += 1;
+          for (var q = Math.max(0, s0 - 8); q < Math.min(N, j + 8); q += 1) if (!p[1][q] || p[2][q] < 0.15) quiet += 1; // 太短的停頓 sounding 會接起來，這裡要算進去
           all += 1;
-          if (quiet < (j - s0) * 0.35) { miss += 1; len += (j - s0) / N; }
+          var lost = Math.max(0, 1 - quiet / ((j - s0) * 0.35)) * Math.min(1, (j - s0 - 3) / 5);
+          miss += lost; len += lost * (j - s0) / N;
         }
         s0 = j;
       }
@@ -200,7 +202,7 @@
     var B = cached(mine, rate);
     if (B.peak < 0.006 || B.sec < 0.12) return { ok: false };
     var A = cached(ref, refRate || rate), d = align(A, B), ratio = Math.min(A.sec, B.sec) / Math.max(A.sec, B.sec);
-    var parts = { rhythm: lin(d.env, 0.05, 0.34), pitch: lin(d.pitch, 0.4, 4.2), tone: lin(d.tone, 0.8, 3.4), length: lin(1 - ratio, 0.12, 0.65) };
+    var parts = { rhythm: lin(d.env, 0.05, 0.34), pitch: lin(d.pitch, 0.4, 4.2), tone: lin(d.tone, 0.8, 4.4), length: ratio };
     var gap = pauses(A, B);
     parts.rhythm *= 1 - 0.85 * gap.miss;
     parts.pitch *= 1 - Math.min(1, 1.2 * gap.len);
@@ -208,7 +210,12 @@
     if (noisy) parts.pitch = null;
     // 圖上的線只畫音調，所以音調占最多，分數才會接近眼睛看到的（2026-12-28 老闆同意）
     var raw = noisy ? 0.5 * parts.rhythm + 0.3 * parts.tone + 0.2 * parts.length : 0.27 * parts.rhythm + 0.45 * parts.pitch + 0.16 * parts.tone + 0.12 * parts.length;
-    return { ok: true, total: Math.round(100 * Math.max(0, Math.min(1, (raw - 0.2) / 0.72))), raw: raw, noisy: noisy, parts: parts, dist: d, ref: A, mine: B };
+    // 長度是百分比（老闆 12/31：原音 60 秒、只錄 30 秒就是 50），總分也不會超過它。
+    // 只算進 12% 的話，走向學對、長度差一倍還有 95 分以上
+    // 其他三項全對才碰得到上限，不然長度一樣的人會卡在同分，分不出誰比較像
+    var share = noisy ? 0.2 : 0.12, rest = (raw - share * ratio) / (1 - share);
+    var total = Math.min(ratio * (0.8 + 0.2 * rest), Math.max(0, (raw - 0.2) / 0.72));
+    return { ok: true, total: Math.round(100 * total), raw: raw, noisy: noisy, parts: parts, dist: d, ref: A, mine: B };
   }
   root.MimicScore = { score: score, features: features, sounding: sounding };
 })(typeof window === 'undefined' ? globalThis : window);

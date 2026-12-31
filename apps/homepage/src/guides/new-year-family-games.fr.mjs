@@ -106,7 +106,7 @@ export default {
       "h3": "Envoyer un défi au groupe familial"
     },
     {
-      "p": "Quelqu’un n’a pas pu venir ? On peut quand même jouer ensemble. Dans Imite le son, passez sur « Défier des amis » en haut, appuyez sur « Créer un défi », enregistrez la phrase de mamie et envoyez le lien au groupe familial. Chacun l’imite sur son téléphone et les notes vont dans le même classement. Seules les personnes qui ont le lien peuvent le voir, et tout est supprimé automatiquement après 30 jours."
+      "p": "Quelqu’un n’a pas pu venir ? On peut quand même jouer ensemble. Dans Imite le son, passez sur « Défier » en haut, appuyez sur « Créer un défi », enregistrez la phrase de mamie et envoyez le lien au groupe familial. Chacun l’imite sur son téléphone et les notes vont dans le même classement. Seules les personnes qui ont le lien peuvent le voir, et tout est supprimé automatiquement après 30 jours."
     },
     {
       "h2": "« Bonne année » à l’envers : Défi à l’envers"
@@ -249,7 +249,7 @@ export default {
         ],
         [
           "La famille qui habite loin peut-elle participer ?",
-          "Oui, avec « Défier des amis » dans Imite le son. Enregistrez une phrase, envoyez le lien au groupe familial, et chacun joue sur son téléphone avec un classement commun."
+          "Oui, avec « Défier » dans Imite le son. Enregistrez une phrase, envoyez le lien au groupe familial, et chacun joue sur son téléphone avec un classement commun."
         ],
         [
           "Est-ce gratuit ? Faut-il une appli ?",

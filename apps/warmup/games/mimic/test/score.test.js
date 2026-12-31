@@ -50,6 +50,8 @@ const other = {
 };
 const rows = { '低聲音的人': human(.8, 1.12), '高聲音的人': human(1.7, .9) };
 const { score } = globalThis.MimicScore;
+// 像不像：節奏、音調、音色，不含長度。比「學錯題」時用：長度照百分比扣，剛好一樣長的別題可能贏過短了 10% 的對的題
+const like = (r) => r.raw - (r.noisy ? .2 : .12) * r.parts.length;
 
 for (const q of LIST) {
   test(q.id, () => {
@@ -58,10 +60,11 @@ for (const q of LIST) {
     for (const [who, set] of Object.entries(rows)) {
       const own = score(ref, set[q.id], sr).total;
       assert.ok(own >= 55, `${who}學對了只有 ${own} 分`);
+      const right = like(score(ref, set[q.id], sr));
       for (const other of LIST) {
         if (other.id === q.id) continue;
-        const wrong = score(ref, set[other.id], sr).total;
-        assert.ok(wrong < own, `${who}學成${other.id}（${wrong}）不該贏過學對的（${own}）`);
+        const wrong = like(score(ref, set[other.id], sr));
+        assert.ok(wrong < right, `${who}學成${other.id}（${wrong}）不該贏過學對的（${right}）`);
       }
       for (const [name, x] of Object.entries(other)) {
         const r = score(ref, x, sr);
@@ -93,4 +96,23 @@ test('沒有高低音的題目', () => {
   assert.equal(breath.parts.pitch, null);
   assert.ok(breath.total >= 80 && throat.total >= 55, `學對的只有 ${breath.total}、${throat.total} 分`);
   assert.ok(flat.total < throat.total, `一直嗚（${flat.total}）贏過學對的（${throat.total}）`);
+});
+
+// 老闆 12/31：長度用百分比，走向都對也不能超過它
+test('長度照百分比', () => {
+  const up = (sec) => V(sec, t => 200 + 150 * t / sec, t => edge(t, sec, .02, .02));
+  for (const [sec, want] of [[1, 50], [2, 100], [4, 50], [1.6, 80]]) {
+    const r = score(up(2), up(sec), sr);
+    assert.ok(Math.abs(r.parts.length * 100 - want) <= 3, `${sec} 秒的長度是 ${r.parts.length}`);
+    assert.ok(r.total <= Math.round(r.parts.length * 100), `${sec} 秒總分 ${r.total}`);
+  }
+});
+
+// 停頓長短差一點點，節奏不能突然掉下去；完全沒停還是要重扣
+test('短停頓沒有斷崖', () => {
+  const two = (gap) => V(1 + gap, () => 200, t => notes([[0, .5], [.5 + gap, .5]], .01, .01)(t));
+  const rhythm = (mine) => score(two(.1), two(mine), sr).parts.rhythm;
+  const got = [.05, .06, .07, .08, .1, .13].map(rhythm);
+  got.forEach((v) => assert.ok(v >= .7, `節奏 ${got.map((x) => x.toFixed(2))}`));
+  assert.ok(rhythm(0) <= .5, `沒停還有 ${rhythm(0)}`);
 });

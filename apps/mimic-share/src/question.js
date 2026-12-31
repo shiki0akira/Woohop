@@ -1,6 +1,6 @@
 /*
  * 一題一個 Durable Object：題目的錄音、每個人的分數與模仿、還沒寄出去的信。
- * 建立後 30 天 alarm 把整題刪掉。信寄不出去（Gmail 當天額度用完）留在 outbox，每小時再試，寄出就刪掉 Email。
+ * 建立後 30 天 alarm 把整題刪掉（放進大家的題庫的不設期限）。信寄不出去（Gmail 當天額度用完）留在 outbox，每小時再試，寄出就刪掉 Email。
  */
 import { DurableObject } from 'cloudflare:workers';
 import { EmailMessage } from 'cloudflare:email';
@@ -9,6 +9,7 @@ import { collectEmail, reportMail, sendMail } from './mail.js';
 
 const DAY = 24 * 60 * 60 * 1000;
 const HOUR = 60 * 60 * 1000;
+const FOREVER = Date.UTC(2099, 11, 31);
 
 export class MimicQuestion extends DurableObject {
   constructor(ctx, env) {
@@ -38,7 +39,36 @@ export class MimicQuestion extends DurableObject {
     return true;
   }
 
+  // 大家的題庫：open 是 ok（抽得到、不設期限）或 pulled（被檢舉下架，不能再放回去），沒公開就沒有這個欄位
+  pool() { return this.env.POOL.get(this.env.POOL.idFromName('pool')); }
+
+  // 公開的不設期限；拿出來、被下架的從那天起再留 30 天
+  async keepUntil(meta, time) {
+    meta.expiresAt = time;
+    await this.ctx.storage.put('meta', meta);
+    const mailing = this.sql.exec('SELECT COUNT(*) AS n FROM outbox').one().n;
+    if (!mailing) await this.ctx.storage.setAlarm(time); // 有信在等的話，alarm() 寄完會自己排
+  }
+
+  async setOpen(meta, form) {
+    if (form.get('key') !== meta.key) return json({ error: 'forbidden' }, 403);
+    if (form.get('on') === '1' && !meta.open) {
+      meta.open = 'ok';
+      // 公開之前學的人只同意給拿到連結的朋友聽、30 天刪掉，所以他們的錄音現在就刪，分數留著
+      this.sql.exec("DELETE FROM audio WHERE id <> 'question'");
+      await this.keepUntil(meta, FOREVER);
+      await this.pool().add(meta.code, meta.lang);
+    } else if (form.get('on') !== '1' && meta.open === 'ok') {
+      await this.pool().drop(meta.code);
+      delete meta.open;
+      await this.keepUntil(meta, Date.now() + KEEP_DAYS * DAY);
+    }
+    return json({ open: meta.open || '', expiresAt: meta.expiresAt });
+  }
+
   async wipe() {
+    const meta = await this.ctx.storage.get('meta');
+    if (meta && meta.open === 'ok') await this.pool().drop(meta.code);
     await this.ctx.storage.deleteAlarm();
     await this.ctx.storage.deleteAll();
   }
@@ -47,14 +77,22 @@ export class MimicQuestion extends DurableObject {
     const [, action, id] = new URL(request.url).pathname.split('/');
     const meta = await this.ctx.storage.get('meta');
     if (!meta || meta.expiresAt < Date.now()) return json({ error: 'gone' }, 404);
-    if (action === 'info') return json({ code: meta.code, lang: meta.lang, name: meta.name, pic: Boolean(meta.pic), picV: meta.picV || 0, expiresAt: meta.expiresAt, board: this.board(request.headers.get('x-token')) });
+    if (action === 'info') {
+      return json({
+        code: meta.code, lang: meta.lang, name: meta.name, pic: Boolean(meta.pic), picV: meta.picV || 0, expiresAt: meta.expiresAt,
+        isPublic: meta.open === 'ok', // 學的人要知道錄音會給誰聽
+        open: request.headers.get('x-key') === meta.key ? meta.open || '' : undefined, // 有沒有被下架只給出題的人看
+        board: this.board(request.headers.get('x-token')),
+      });
+    }
     if (action === 'audio') return this.audio(id || 'question');
     if (action === 'pic') return this.pic(meta);
 
     let form;
     try { form = await request.formData(); } catch { return json({ error: 'bad_request' }, 400); }
+    if (action === 'open') return this.setOpen(meta, form);
     if (action === 'repic') return this.repic(meta, form);
-    if (action === 'take') return this.take(form);
+    if (action === 'take') return this.take(form, meta.open === 'ok');
     if (action === 'mail') return this.mail(meta, form, request.headers.get('origin'));
     if (action === 'report') return this.report(meta, form);
     if (action === 'delete') {
@@ -97,7 +135,7 @@ export class MimicQuestion extends DurableObject {
   }
 
   // 同一個人（token）再挑戰：留最高分和那一次的錄音；暱稱、要不要讓大家聽照最新的
-  async take(form) {
+  async take(form, isPublic) {
     const name = cleanName(form.get('name'));
     const points = cleanPoints(form.get('points'));
     if (!name) return json({ error: 'name' }, 400);
@@ -111,7 +149,13 @@ export class MimicQuestion extends DurableObject {
     let id = old && old.id;
     const better = !old || points > old.points;
     if (!old) {
-      if (this.sql.exec('SELECT COUNT(*) AS n FROM takes').one().n >= MAX_TAKES) return json({ error: 'full' }, 409);
+      if (this.sql.exec('SELECT COUNT(*) AS n FROM takes').one().n >= MAX_TAKES) {
+        if (!isPublic) return json({ error: 'full' }, 409);
+        // 公開的題目不設期限，滿了就讓出最後一名
+        const out = this.sql.exec('SELECT id FROM takes ORDER BY points, created DESC LIMIT 1').one().id;
+        this.sql.exec('DELETE FROM audio WHERE id = ?', out);
+        this.sql.exec('DELETE FROM takes WHERE id = ?', out);
+      }
       id = randomText(8);
       token = randomText(24);
       this.sql.exec('INSERT INTO takes (id, token, name, points, created) VALUES (?, ?, ?, ?, ?)', id, token, name, points, Date.now());
@@ -181,9 +225,15 @@ export class MimicQuestion extends DurableObject {
 
   async report(meta, form) {
     meta.reports += 1;
-    await this.ctx.storage.put('meta', meta);
+    // 公開的題目一被檢舉就下架，不再放回去（老闆 12/31）；連結還打得開，要整題刪掉用信裡的連結
+    const pulled = meta.open === 'ok';
+    if (pulled) {
+      await this.pool().drop(meta.code);
+      meta.open = 'pulled';
+      await this.keepUntil(meta, Date.now() + KEEP_DAYS * DAY);
+    } else await this.ctx.storage.put('meta', meta);
     // 第一次就通知，之後隔幾次才再寄，免得有人一直按把信箱塞滿
-    if ([1, 5, 20].includes(meta.reports)) {
+    if (pulled || [1, 5, 20].includes(meta.reports)) {
       const reason = String(form.get('reason') || '').trim().slice(0, 300);
       const { from, to, raw } = reportMail(meta, reason);
       if (this.env.MAIL) {

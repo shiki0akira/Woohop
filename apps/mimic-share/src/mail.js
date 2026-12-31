@@ -46,7 +46,7 @@ export function compose(meta, mail) {
   const kind = mail.kind;
   const share = `${mail.base}/mimic/${meta.lang}/?q=${meta.code}`;
   const body = [
-    `<p style="line-height:1.7">${esc(t(`${kind}Body`))}</p>`,
+    `<p style="line-height:1.7">${esc(t(meta.open === 'ok' && m[`${kind}BodyOpen`] ? `${kind}BodyOpen` : `${kind}Body`))}</p>`,
     // 出題的人的按鈕帶著他的密語，換手機打開也看得到排行榜、刪得掉題目
     button(kind === 'maker' ? `${share}&k=${meta.key}` : share, t(`${kind}Button`)),
     kind === 'maker' ? `<p style="line-height:1.7">${esc(m.makerShare)}<br><span style="word-break:break-all">${esc(share)}</span></p>` : '',
@@ -86,24 +86,29 @@ export function toBase64(buffer) {
   return btoa(s);
 }
 
-// 檢舉信（寄給我們自己）
-export function reportMail(meta, reason) {
+// ---------- 寄給我們自己的信（檢舉），走 Email Routing ----------
+
+function ownMail(sender, subject, lines) {
   const from = 'feedback@vibeweb100.com';
   const to = 'woohop.app@gmail.com';
   const b64 = (s) => toBase64(new TextEncoder().encode(s));
-  const text = [
+  const raw = [
+    `From: =?UTF-8?B?${b64(sender)}?= <${from}>`, `To: <${to}>`, `Subject: =?UTF-8?B?${b64(subject)}?=`,
+    `Date: ${new Date().toUTCString()}`, `Message-ID: <${crypto.randomUUID()}@vibeweb100.com>`, 'MIME-Version: 1.0',
+    'Content-Type: text/plain; charset=UTF-8', 'Content-Transfer-Encoding: base64', '', b64(lines.join('\r\n')).replace(/.{76}/g, '$&\r\n'),
+  ].join('\r\n');
+  return { from, to, raw };
+}
+
+export function reportMail(meta, reason) {
+  return ownMail('Woohop 檢舉', `[Woohop 檢舉] 聲音模仿 ${meta.code}`, [
     `有人檢舉聲音模仿的題目（第 ${meta.reports} 次）`, '',
     `題目：${SITE}/mimic/${meta.lang}/?q=${meta.code}`,
     `出題的人：${meta.name}`,
     `圖片：${meta.pic ? '有' : '沒有'}`,
-    `原因：${reason || '（沒寫）'}`, '',
+    `原因：${reason || '（沒寫）'}`,
+    ...(meta.open === 'pulled' ? ['這一題已經自動從大家的題庫下架，不會再被抽到；原本的連結還打得開。'] : []), '',
     '要刪掉這一題，打開這個連結再按一次確認：',
     `${SITE}/mimic/api/remove?q=${meta.code}&k=${meta.removeKey}`,
-  ].join('\r\n');
-  const raw = [
-    `From: =?UTF-8?B?${b64('Woohop 檢舉')}?= <${from}>`, `To: <${to}>`, `Subject: =?UTF-8?B?${b64(`[Woohop 檢舉] 聲音模仿 ${meta.code}`)}?=`,
-    `Date: ${new Date().toUTCString()}`, `Message-ID: <${crypto.randomUUID()}@vibeweb100.com>`, 'MIME-Version: 1.0',
-    'Content-Type: text/plain; charset=UTF-8', 'Content-Transfer-Encoding: base64', '', b64(text).replace(/.{76}/g, '$&\r\n'),
-  ].join('\r\n');
-  return { from, to, raw };
+  ]);
 }

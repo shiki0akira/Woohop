@@ -10,8 +10,8 @@
   "routes": [{ "pattern": "www.vibeweb100.com/mimic/api/*", "zone_name": "vibeweb100.com" }],
 
   // 一題一個 Durable Object，錄音直接存在它的 SQLite（不用 R2，老闆不想綁卡）
-  "durable_objects": { "bindings": [{ "name": "QUESTION", "class_name": "MimicQuestion" }] },
-  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["MimicQuestion"] }],
+  "durable_objects": { "bindings": [{ "name": "QUESTION", "class_name": "MimicQuestion" }, { "name": "POOL", "class_name": "MimicPool" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["MimicQuestion"] }, { "tag": "v2", "new_sqlite_classes": ["MimicPool"] }],
 
   // LIMIT_NEW：出題、寄信、檢舉。LIMIT_TAKE：送分數、換圖片，過年一家人同一個 Wi-Fi 會一起送，放寬
   "ratelimits": [

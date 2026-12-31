@@ -88,7 +88,8 @@ export const ABOUT = {
         ]],
         ['聲音模仿大賽的錄音與 Email', [
           '一般玩法的錄音只在你的裝置上處理，不會上傳。只有使用「出題傳給朋友」時，會把下面這些存在我們的伺服器：你出的題目（錄音，或你從音檔、影片選的那 5 秒聲音）、你放的題目圖片或影片裡的一張畫面、暱稱、分數，以及你同意讓大家聽的模仿錄音。影片本身不會上傳，圖片上傳前會先在你的裝置縮小，並去掉拍攝地點等資訊。',
-          '有題目連結的人才看得到題目和排行榜，我們不會公開列出。**30 天後整題自動刪除**，出題的人也可以自己提前刪掉。題目有問題可以按頁面上的「檢舉這一題」。',
+          '沒有放進大家的題庫的題目，有連結的人才看得到題目和排行榜，我們不會公開列出。**30 天後整題自動刪除**，出題的人也可以自己提前刪掉。題目有問題可以按頁面上的「檢舉這一題」。',
+          '出題的人可以自己選擇把題目「放進大家的題庫」。這時任何人都可能隨機玩到這一題，看到題目的聲音、圖片、暱稱和排行榜，也聽得到挑戰者同意公開的模仿錄音。**公開的題目不設期限，會一直保留**，直到出題的人拿出來（再保留 30 天後刪除）或刪掉。公開之前朋友留下的錄音會先刪除，只留暱稱和分數。題目被檢舉就會下架。挑戰者想收回錄音，可以取消勾選後再玩一次，或寫信到 {mail}。',
           '你自願留下的 Email，用來把音檔寄給你自己。信件由 Google（Gmail 與 Apps Script）寄出，音檔會附在信裡；Email 會另外記在我們的 Google 試算表，題目刪除後也會保留。只有勾選「也願意收到 Woohop 新遊戲的消息」的人，才會收到新遊戲的通知。想刪除你的 Email，請寫信到 {mail}。',
         ]],
         ['瀏覽器儲存與 Cookie', [
@@ -190,7 +191,8 @@ export const ABOUT = {
         ]],
         ['Sound Mimic Challenge: recordings and emails', [
           'In the regular game, recordings are processed only on your device and never uploaded. Only when you use “Send friends a sound” do we store the following on our server: the sound you set (your recording, or the 5 seconds you picked from an audio or video file), its picture or one frame from the video, nicknames, scores, and any take you agree to let others hear. The video itself is never uploaded, and pictures are shrunk on your device first, which also removes details such as where they were taken.',
-          'Only people with the link can see a sound and its leaderboard; we don’t list them publicly. **Everything is deleted automatically after 30 days**, and the person who made it can delete it sooner. If something is wrong, use “Report this sound” on the page.',
+          'Unless a sound has been made public, only people with the link can see it and its leaderboard; we don’t list it publicly. **Everything is deleted automatically after 30 days**, and the person who made it can delete it sooner. If something is wrong, use “Report this sound” on the page.',
+          'The person who made a sound can choose to add it to the public sounds. Anyone may then get it at random, see its audio, picture, nicknames and leaderboard, and hear the recordings that players agreed to share. **Public sounds have no time limit and stay up** until the person who made them takes them out (they are then deleted after another 30 days) or deletes them. Recordings friends left before a sound was made public are deleted first; only nicknames and scores remain. A reported sound is taken out of the public sounds. To take back a recording, untick the box and play again, or email {mail}.',
           'If you choose to leave an email, we use it to send the audio to you. Emails are sent through Google (Gmail and Apps Script) with the audio attached. Your email is also recorded in our Google Sheet and is kept after the sound is deleted; only people who tick “Also send me news about new Woohop games” get news about new games. To have your email deleted, write to {mail}.',
         ]],
         ['Browser storage and cookies', [
@@ -292,7 +294,8 @@ export const ABOUT = {
         ]],
         ['Geräusche nachmachen: Aufnahmen und E-Mail', [
           'Beim normalen Spiel werden Aufnahmen nur auf deinem Gerät verarbeitet und nicht hochgeladen. Nur wenn du „Freunden ein Geräusch schicken“ nutzt, speichern wir auf unserem Server: das vorgegebene Geräusch (deine Aufnahme oder die 5 Sekunden, die du aus einer Audio- oder Videodatei gewählt hast), das Bild dazu oder ein Standbild aus dem Video, Spitznamen, Punkte und Aufnahmen, die du für alle freigibst. Das Video selbst wird nicht hochgeladen. Bilder werden vorher auf deinem Gerät verkleinert, dabei fallen Angaben wie der Aufnahmeort weg.',
-          'Nur wer den Link hat, sieht das Geräusch und die Rangliste; wir listen sie nirgends öffentlich auf. **Nach 30 Tagen wird alles automatisch gelöscht**, und wer das Geräusch vorgegeben hat, kann es auch früher löschen. Stimmt etwas nicht, nutze „Geräusch melden“ auf der Seite.',
+          'Solange ein Geräusch nicht für alle freigegeben ist, sieht nur, wer den Link hat, das Geräusch und die Rangliste; wir listen sie nirgends öffentlich auf. **Nach 30 Tagen wird alles automatisch gelöscht**, und wer das Geräusch vorgegeben hat, kann es auch früher löschen. Stimmt etwas nicht, nutze „Geräusch melden“ auf der Seite.',
+          'Wer ein Geräusch vorgibt, kann es für alle freigeben. Dann kann es jeder zufällig bekommen, sieht Ton, Bild, Spitznamen und Rangliste und hört die Aufnahmen, deren Freigabe die Mitspielenden zugestimmt haben. **Freigegebene Geräusche haben kein Ablaufdatum und bleiben online**, bis sie zurückgezogen (dann nach weiteren 30 Tagen gelöscht) oder gelöscht werden. Aufnahmen, die Freunde vor der Freigabe hinterlassen haben, werden vorher gelöscht; nur Spitznamen und Punkte bleiben. Gemeldete Geräusche sind nicht mehr für alle freigegeben. Um eine Aufnahme zurückzunehmen, entferne das Häkchen und spiel noch einmal oder schreib an {mail}.',
           'Wenn du freiwillig eine E-Mail-Adresse angibst, schicken wir dir damit deine Aufnahme. Die Mails werden über Google (Gmail und Apps Script) mit der Aufnahme im Anhang verschickt. Deine Adresse wird außerdem in unserer Google-Tabelle gespeichert und bleibt auch nach dem Löschen des Geräuschs erhalten; Neuigkeiten zu neuen Spielen bekommt nur, wer „Auch Neuigkeiten zu neuen Woohop-Spielen erhalten“ angehakt hat. Möchtest du deine E-Mail-Adresse löschen lassen, schreib an {mail}.',
         ]],
         ['Browserspeicher und Cookies', [
@@ -394,7 +397,8 @@ export const ABOUT = {
         ]],
         ['Imite le son : enregistrements et e-mail', [
           'Dans le jeu normal, les enregistrements sont traités uniquement sur votre appareil et ne sont pas envoyés. Seulement si vous utilisez « Envoie un son à tes amis », nous conservons sur notre serveur : le son proposé (votre enregistrement ou les 5 secondes choisies dans un audio ou une vidéo), son image ou une image tirée de la vidéo, les pseudos, les scores et les imitations que vous acceptez de faire écouter. La vidéo elle-même n’est jamais envoyée. Les images sont d’abord réduites sur votre appareil, ce qui retire aussi des informations comme le lieu de la prise de vue.',
-          'Seules les personnes qui ont le lien voient le son et son classement ; nous ne les affichons dans aucune liste publique. **Tout est supprimé automatiquement au bout de 30 jours**, et la personne qui a créé le son peut le supprimer avant. En cas de problème, utilisez « Signaler ce son » sur la page.',
+          'Tant qu’un son n’est pas rendu public, seules les personnes qui ont le lien voient le son et son classement ; nous ne les affichons dans aucune liste publique. **Tout est supprimé automatiquement au bout de 30 jours**, et la personne qui a créé le son peut le supprimer avant. En cas de problème, utilisez « Signaler ce son » sur la page.',
+          'La personne qui a créé un son peut choisir de l’ajouter aux sons publics. Tout le monde peut alors tomber dessus au hasard, voir le son, l’image, les pseudos et le classement, et écouter les imitations que les joueurs ont accepté de partager. **Les sons publics n’ont pas de date limite et restent en ligne** jusqu’à ce que leur auteur les retire (ils sont alors supprimés après 30 jours de plus) ou les supprime. Les enregistrements laissés par des amis avant la publication sont d’abord supprimés ; seuls les pseudos et les scores restent. Un son signalé est retiré des sons publics. Pour retirer un enregistrement, décochez la case et rejouez, ou écrivez à {mail}.',
           'Si vous laissez volontairement un e-mail, nous l’utilisons pour vous envoyer l’audio. Les e-mails sont envoyés via Google (Gmail et Apps Script), avec l’audio en pièce jointe. Votre adresse est aussi enregistrée dans notre feuille Google Sheets et conservée après la suppression du son ; seules les personnes qui cochent « Recevoir aussi les nouveautés des jeux Woohop » reçoivent nos nouveautés. Pour faire supprimer votre e-mail, écrivez à {mail}.',
         ]],
         ['Stockage du navigateur et cookies', [
@@ -496,7 +500,8 @@ export const ABOUT = {
         ]],
         ['声真似ゲームの録音とメールアドレス', [
           'ふつうに遊ぶ場合、録音はあなたの端末の中だけで処理し、アップロードしません。「友だちに出題」を使ったときだけ、お題の音（録音、または音声・動画から選んだ5秒）、お題の画像または動画の1コマ、ニックネーム、点数、みんなに聞かせることに同意した声真似の録音をサーバーに保存します。動画そのものはアップロードしません。画像はアップロード前に端末の中で縮小し、撮影場所などの情報を取り除きます。',
-          'お題とランキングを見られるのはリンクを知っている人だけで、私たちが一覧として公開することはありません。**30日後にお題ごと自動で削除**され、出題した人が先に削除することもできます。問題のあるお題は、ページの「このお題を通報」からお知らせください。',
+          '「みんなのお題」に入れていないお題とランキングを見られるのはリンクを知っている人だけで、私たちが一覧として公開することはありません。**30日後にお題ごと自動で削除**され、出題した人が先に削除することもできます。問題のあるお題は、ページの「このお題を通報」からお知らせください。',
+          '出題した人は、お題を「みんなのお題」に入れることができます。その場合、だれにでもランダムで出題され、お題の音、画像、ニックネーム、ランキングが見えるほか、挑戦した人が公開に同意した録音も聞けます。**公開したお題に保存期限はなく**、出題した人が取り下げる（その後さらに30日で削除）か削除するまで残ります。公開前に友だちが残した録音は先に削除し、ニックネームと点数だけを残します。通報されたお題は「みんなのお題」から外します。録音を取り消したい場合は、チェックを外してもう一度挑戦するか、{mail} までご連絡ください。',
           '任意で入力したメールアドレスは、音声ファイルをあなた自身に送るために使います。メールは Google（Gmail と Apps Script）から音声ファイルを添付して送信されます。メールアドレスは Google スプレッドシートにも記録され、お題の削除後も残ります。新しいゲームのお知らせは「Woohop の新しいゲームのお知らせも受け取る」にチェックした方にだけ送ります。メールアドレスの削除を希望する場合は {mail} までご連絡ください。',
         ]],
         ['ブラウザの保存領域とCookie', [
@@ -598,7 +603,8 @@ export const ABOUT = {
         ]],
         ['소리 따라하기 게임의 녹음과 이메일', [
           '일반 플레이의 녹음은 여러분의 기기 안에서만 처리되며 업로드되지 않습니다. 「친구에게 문제 보내기」를 쓸 때만 문제 소리(녹음 또는 오디오·동영상에서 고른 5초), 문제 그림이나 동영상의 한 장면, 닉네임, 점수, 그리고 모두에게 들려주는 데 동의한 녹음을 저희 서버에 저장합니다. 동영상 자체는 업로드되지 않으며, 그림은 업로드 전에 기기에서 크기를 줄이고 촬영 위치 등의 정보를 제거합니다.',
-          '문제와 순위는 링크를 아는 사람만 볼 수 있으며, 저희가 목록으로 공개하지 않습니다. **30일 뒤 문제 전체가 자동으로 삭제되며**, 문제를 낸 사람이 먼저 삭제할 수도 있습니다. 문제가 있는 내용은 페이지의 「이 문제 신고」로 알려 주세요.',
+          '모두의 문제에 넣지 않은 문제와 순위는 링크를 아는 사람만 볼 수 있으며, 저희가 목록으로 공개하지 않습니다. **30일 뒤 문제 전체가 자동으로 삭제되며**, 문제를 낸 사람이 먼저 삭제할 수도 있습니다. 문제가 있는 내용은 페이지의 「이 문제 신고」로 알려 주세요.',
+          '문제를 낸 사람은 문제를 「모두의 문제」에 넣을 수 있습니다. 그러면 누구나 랜덤으로 이 문제를 만나 소리, 그림, 닉네임, 순위를 볼 수 있고, 도전한 사람이 공개에 동의한 녹음도 들을 수 있습니다. **공개한 문제는 보관 기한이 없으며**, 문제를 낸 사람이 빼거나(그 뒤 30일 후 삭제) 삭제할 때까지 남습니다. 공개 전에 친구가 남긴 녹음은 먼저 삭제하고 닉네임과 점수만 남깁니다. 신고된 문제는 모두의 문제에서 내립니다. 녹음을 취소하려면 체크를 풀고 다시 도전하거나 {mail}으로 메일을 보내 주세요.',
           '선택해서 남긴 이메일은 음성 파일을 본인에게 보내는 데 씁니다. 메일은 Google(Gmail과 Apps Script)을 통해 음성 파일을 첨부해 발송됩니다. 이메일은 저희 Google 스프레드시트에도 기록되며 문제가 삭제된 뒤에도 남습니다. 새 게임 소식은 「Woohop 새 게임 소식도 받을게요」에 체크한 분에게만 보냅니다. 이메일 삭제를 원하면 {mail}로 연락해 주세요.',
         ]],
         ['브라우저 저장소와 쿠키', [
@@ -700,7 +706,8 @@ export const ABOUT = {
         ]],
         ['Imita el sonido: grabaciones y correo', [
           'En el juego normal, las grabaciones se procesan solo en tu dispositivo y no se suben. Solo si usas «Manda un sonido a tus amigos» guardamos en nuestro servidor: el sonido del reto (tu grabación o los 5 segundos que elegiste de un audio o vídeo), su imagen o un fotograma del vídeo, los apodos, los puntos y las imitaciones que aceptes compartir. El vídeo en sí no se sube. Las imágenes se reducen antes en tu dispositivo, lo que también elimina datos como el lugar donde se hicieron.',
-          'Solo quien tenga el enlace puede ver el sonido y su clasificación; no los mostramos en ninguna lista pública. **Todo se borra automáticamente a los 30 días**, y quien creó el sonido puede borrarlo antes. Si algo no está bien, usa «Denunciar este sonido» en la página.',
+          'Mientras un sonido no se haga público, solo quien tenga el enlace puede ver el sonido y su clasificación; no los mostramos en ninguna lista pública. **Todo se borra automáticamente a los 30 días**, y quien creó el sonido puede borrarlo antes. Si algo no está bien, usa «Denunciar este sonido» en la página.',
+          'Quien crea un sonido puede añadirlo a los sonidos públicos. Entonces le puede tocar a cualquiera, que verá el sonido, la imagen, los apodos y la clasificación, y podrá oír las imitaciones que los jugadores aceptaron compartir. **Los sonidos públicos no tienen fecha límite y se quedan publicados** hasta que su autor los quita (se borran 30 días después) o los borra. Antes de publicarlo se borran las grabaciones que habían dejado los amigos; solo quedan los apodos y los puntos. Si alguien denuncia un sonido, lo retiramos de los públicos. Para retirar una grabación, desmarca la casilla y vuelve a jugar, o escribe a {mail}.',
           'Si dejas un correo de forma voluntaria, lo usamos para enviarte el audio. Los correos se envían a través de Google (Gmail y Apps Script) con el audio adjunto. Tu correo también queda registrado en nuestra hoja de Google Sheets y se conserva después de borrar el sonido; solo quien marque «Recibir también novedades de juegos de Woohop» recibe avisos de juegos nuevos. Para borrar tu correo, escribe a {mail}.',
         ]],
         ['Almacenamiento del navegador y cookies', [
@@ -802,7 +809,8 @@ export const ABOUT = {
         ]],
         ['声音模仿大赛的录音与 Email', [
           '一般玩法的录音只在你的设备上处理，不会上传。只有使用“出题发给朋友”时，会把下面这些存在我们的服务器：你出的题目（录音，或你从音频、视频选的那 5 秒声音）、你放的题目图片或视频里的一张画面、昵称、分数，以及你同意让大家听的模仿录音。视频本身不会上传，图片上传前会先在你的设备缩小，并去掉拍摄地点等信息。',
-          '有题目链接的人才看得到题目和排行榜，我们不会公开列出。**30 天后整题自动删除**，出题的人也可以自己提前删掉。题目有问题可以点页面上的“举报这一题”。',
+          '没有放进大家的题库的题目，有链接的人才看得到题目和排行榜，我们不会公开列出。**30 天后整题自动删除**，出题的人也可以自己提前删掉。题目有问题可以点页面上的“举报这一题”。',
+          '出题的人可以自己选择把题目“放进大家的题库”。这时任何人都可能随机玩到这一题，看到题目的声音、图片、昵称和排行榜，也听得到挑战者同意公开的模仿录音。**公开的题目不设期限，会一直保留**，直到出题的人拿出来（再保留 30 天后删除）或删掉。公开之前朋友留下的录音会先删除，只留昵称和分数。题目被举报就会下架。挑战者想收回录音，可以取消勾选后再玩一次，或发邮件到 {mail}。',
           '你自愿留下的 Email，用来把音频寄给你自己。邮件由 Google（Gmail 与 Apps Script）发出，音频会附在邮件里；Email 会另外记在我们的 Google 表格，题目删除后也会保留。只有勾选“也愿意收到 Woohop 新游戏的消息”的人，才会收到新游戏的通知。想删除你的 Email，请写信到 {mail}。',
         ]],
         ['浏览器存储与 Cookie', [

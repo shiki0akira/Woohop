@@ -106,7 +106,7 @@ export default {
       "h3": "Ein Rätsel für die Familiengruppe"
     },
     {
-      "p": "Jemand konnte nicht kommen? Mitspielen geht trotzdem. Wechselt bei Geräusche nachmachen oben auf „Freunde fordern“, tippt auf „Geräusch vorgeben“, nehmt Omas Satz auf und schickt den Link in die Familiengruppe. Alle machen ihn am eigenen Handy nach und landen in derselben Rangliste. Sehen können das nur Leute mit dem Link, und nach 30 Tagen wird alles automatisch gelöscht."
+      "p": "Jemand konnte nicht kommen? Mitspielen geht trotzdem. Wechselt bei Geräusche nachmachen oben auf „Vorgeben“, tippt auf „Geräusch vorgeben“, nehmt Omas Satz auf und schickt den Link in die Familiengruppe. Alle machen ihn am eigenen Handy nach und landen in derselben Rangliste. Sehen können das nur Leute mit dem Link, und nach 30 Tagen wird alles automatisch gelöscht."
     },
     {
       "h2": "„Frohes neues Jahr“ rückwärts: Rückwärts-Challenge"
@@ -249,7 +249,7 @@ export default {
         ],
         [
           "Kann auch mitspielen, wer weit weg wohnt?",
-          "Ja, mit „Freunde fordern“ bei Geräusche nachmachen. Satz aufnehmen, Link in die Familiengruppe schicken, und alle spielen am eigenen Handy mit gemeinsamer Rangliste."
+          "Ja, mit „Vorgeben“ bei Geräusche nachmachen. Satz aufnehmen, Link in die Familiengruppe schicken, und alle spielen am eigenen Handy mit gemeinsamer Rangliste."
         ],
         [
           "Kostet das etwas? Braucht man eine App?",

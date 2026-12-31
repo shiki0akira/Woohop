@@ -66,5 +66,43 @@ ok('刪題連結密碼不對', !new TextDecoder().decode(await (await fetch(`${b
 ok('別人不能刪', (await call(`q/${code}/delete`, { key: 'x' })).status === 403);
 ok('出題的人刪題', (await call(`q/${code}/delete`, { key })).status === 200);
 ok('刪掉就打不開', (await call(`q/${code}`)).status === 404 && (await call(`q/${code}/audio`)).status === 404);
+// ---------- 大家的題庫 ----------
+const pub = (await call('q', { lang: 'zh-TW', name: '阿明', wav: wav(1, 300), pic: new Blob([jpg], { type: 'image/jpeg' }) })).data;
+const early = await call(`q/${pub.code}/take`, { name: '早來的', points: 50, share: 1, wav: wav(1, 200) });
+const mineOf = async () => (await call(`q/${pub.code}`, null, { 'x-key': pub.key })).data;
+// 題庫裡可能有別題：一直抽到沒有為止，看這一題在不在裡面
+const inPool = async () => {
+  const seen = [];
+  for (let i = 0; i < 50; i += 1) {
+    const { data } = await call(`random?lang=zh-TW&not=${seen.join()}`);
+    if (!data.code) return false;
+    if (data.code === pub.code) return true;
+    seen.push(data.code);
+  }
+  return false;
+};
+ok('別人不能公開', (await call(`q/${pub.code}/open`, { key: 'x', on: 1 })).status === 403 && !(await inPool()));
+const opened = (await call(`q/${pub.code}/open`, { key: pub.key, on: 1 })).data;
+ok('公開就抽得到、不設期限', opened.open === 'ok' && opened.expiresAt > Date.now() + 1e12 && (await inPool()));
+const seen = (await call(`q/${pub.code}`)).data;
+ok('別人看得出是公開的，看不到狀態', seen.isPublic === true && !('open' in seen));
+ok('公開前的錄音刪掉、分數留著', early.data.board[0].audio === true && seen.board[0].audio === false && seen.board[0].points === 50);
+ok('公開後的錄音可以聽', (await call(`q/${pub.code}/take`, { name: '後來的', points: 70, share: 1, wav: wav(1, 200) })).data.board[0].audio === true);
+const closed = (await call(`q/${pub.code}/open`, { key: pub.key, on: 0 })).data;
+ok('自己拿出來，變回 30 天', closed.open === '' && closed.expiresAt < Date.now() + 31 * 864e5 && !(await inPool()));
+if (base.includes('localhost')) {
+  await call(`q/${pub.code}/open`, { key: pub.key, on: 1 });
+  await call(`q/${pub.code}/report`, { reason: '測試' });
+  const pulled = await mineOf();
+  ok('一檢舉就下架，連結還打得開', pulled.open === 'pulled' && pulled.expiresAt < Date.now() + 31 * 864e5 && !(await inPool()));
+  ok('下架後不能再放回去', (await call(`q/${pub.code}/open`, { key: pub.key, on: 1 })).data.open === 'pulled' && !(await inPool()));
+}
+await call(`q/${pub.code}/delete`, { key: pub.key });
+const gone = (await call('q', { lang: 'zh-TW', name: '阿明', wav: wav(1, 300) })).data;
+Object.assign(pub, gone);
+await call(`q/${pub.code}/open`, { key: pub.key, on: 1 });
+const before = await inPool();
+await call(`q/${pub.code}/delete`, { key: pub.key });
+ok('刪題就抽不到', before && !(await inPool()));
 ok('沒有的題目', (await call('q/ZZZZZZZZ')).status === 404);
 process.exit(bad ? 1 : 0);

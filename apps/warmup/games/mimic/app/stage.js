@@ -3,6 +3,7 @@
  *   draw(canvas, 評分結果, 原音畫到哪 0～1, 模仿畫到哪 0～1)  一個人玩：有碰到跑道是綠色、偏出去是紅色
  *   drawAll(canvas, 每個人的線, 原音畫到哪 0～1)              多人：一人一條、一人一色，全部疊在一起（老闆 12/28 要的）
  *     每條 { r 評分結果, color, n 幾號, to 畫到哪 0～1, on 要不要粗線＋號碼球 }，on 的畫在最上面
+ * 左右是真實時間（老闆 12/31）：錄得短，線就提早結束；錄得長，就超出跑道。以前兩條都拉成一樣寬，長度 23 分還整條疊滿。
  * 線只看音高的走向；節奏、音色、長度算在分數裡、不畫。題目沒有高低音（r.noisy，像哈氣貓）時，改畫大小聲的起伏。
  */
 (function () {
@@ -40,7 +41,7 @@
     if (r.shape) return r.shape;
     var line = r.noisy ? loudness : smooth, A = line(r.ref), B = line(r.mine), top = 5;
     A.concat(B).forEach(function (v) { if (v !== null) top = Math.max(top, Math.abs(v)); });
-    r.shape = { A: A, B: B, top: top, hit: null };
+    r.shape = { A: A, B: B, top: top, hit: null, size: '' };
     return r.shape;
   }
   function draw(c, r, a, b) { paintStage(c, r, a, b, null); }
@@ -51,14 +52,20 @@
     var q = shape(r), n = q.A.length, pad = TRACK / 2 + 10;
     // 多人共用同一個比例，跑道才不會換人就變形
     var top = lines ? Math.max.apply(null, lines.map(function (l) { return shape(l.r).top; })) : q.top, sc = (h / 2 - pad) / top;
-    var X = function (i) { return pad + (w - 2 * pad) * i / (n - 1); }, Y = function (v) { return h / 2 - v * sc; };
-    if (!q.hit) {
+    // 最長的那條佔滿，其他照秒數等比例
+    var span = Math.max.apply(null, [r.ref.sec].concat(lines ? lines.map(function (l) { return l.r.mine.sec; }) : r.mine.sec));
+    var across = function (sec) { return function (i) { return pad + (w - 2 * pad) * (sec / span) * i / (n - 1); }; };
+    var XA = across(r.ref.sec), XB = across(r.mine.sec), Y = function (v) { return h / 2 - v * sc; };
+    if (!q.hit || q.size !== w + 'x' + h) {
+      q.size = w + 'x' + h;
       // 綠或紅照眼睛看到的：線有沒有碰到跑道；太短的變色併掉，才不會花花的
-      q.hit = q.B.map(function (v, i) { return v !== null && q.A[i] !== null && Math.abs(v - q.A[i]) * sc <= (TRACK + LINE) / 2; });
+      q.hit = q.B.map(function (v, i) {
+        return v !== null && q.A.some(function (u, j) { return u !== null && Math.hypot(XB(i) - XA(j), (v - u) * sc) <= (TRACK + LINE) / 2; });
+      });
       for (var s0 = 0, j = 1; j <= n; j += 1) if (j === n || q.hit[j] !== q.hit[s0]) { if (j - s0 < 6 && s0) for (var z = s0; z < j; z += 1) q.hit[z] = q.hit[s0 - 1]; s0 = j; }
     }
     // 依條件切成一段一段，每段一筆畫完，邊緣才乾淨
-    var trace = function (v, till, group, paint) {
+    var trace = function (v, X, till, group, paint) {
       var end = (n - 1) * till, i = 0, head = null;
       while (i <= end) {
         if (v[i] === null) { i += 1; continue; }
@@ -73,21 +80,21 @@
     };
     var pen = function (color, width) { return function (k) { g.strokeStyle = typeof color === 'function' ? color(k) : color; g.lineWidth = width; g.stroke(); }; };
     var one = function () { return 0; }, css = getComputedStyle(document.documentElement), ink = css.getPropertyValue('--outline').trim() || '#2a2a35';
-    if (a > 0) { trace(q.A, a, one, pen(ink, TRACK + 4)); trace(q.A, a, one, pen('#d0daf9', TRACK)); }
+    if (a > 0) { trace(q.A, XA, a, one, pen(ink, TRACK + 4)); trace(q.A, XA, a, one, pen('#d0daf9', TRACK)); }
     if (b > 0) {
-      trace(q.B, b, one, pen(ink, LINE + 4));
-      var head = trace(q.B, b, function (i) { return q.hit[i]; }, pen(function (k) { return k ? '#4FB59A' : '#EE7B6A'; }, LINE));
+      trace(q.B, XB, b, one, pen(ink, LINE + 4));
+      var head = trace(q.B, XB, b, function (i) { return q.hit[i]; }, pen(function (k) { return k ? '#4FB59A' : '#EE7B6A'; }, LINE));
       if (head && b < 1) { g.beginPath(); g.arc(head[0], head[1], 11, 0, 7); g.fillStyle = '#FFC628'; g.fill(); g.strokeStyle = ink; g.lineWidth = 2.5; g.stroke(); }
     }
     if (!lines) return;
     lines.slice().sort(function (p, s) { return (p.on ? 1 : 0) - (s.on ? 1 : 0); }).forEach(function (l) {
       if (!(l.to > 0)) return;
-      var B = shape(l.r).B, size = l.on ? LINE : 5;
+      var B = shape(l.r).B, X = across(l.r.mine.sec), size = l.on ? LINE : 5;
       // 5 個人以上線會擠成一團：有人被點到時，其他人的線不描邊、變淡
       var faint = !l.on && lines.length > 4 && lines.some(function (o) { return o.on && o.to > 0; });
-      if (!faint) trace(B, l.to, one, pen(ink, size + (l.on ? 4 : 3)));
+      if (!faint) trace(B, X, l.to, one, pen(ink, size + (l.on ? 4 : 3)));
       g.globalAlpha = faint ? 0.55 : 1;
-      var end = trace(B, l.to, one, pen(l.color, faint ? 4 : size));
+      var end = trace(B, X, l.to, one, pen(l.color, faint ? 4 : size));
       g.globalAlpha = 1;
       if (!end || !l.on) return;
       g.beginPath(); g.arc(end[0], end[1], 13, 0, 7); g.fillStyle = l.color; g.fill(); g.strokeStyle = ink; g.lineWidth = 2.5; g.stroke();

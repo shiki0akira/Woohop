@@ -17,6 +17,7 @@ window.MimicLink = function (api) {
   var $ = api.$;
   var fill = api.fill;
   var track = api.track;
+  var HAS_RANDOM = Boolean(L.tabRandom); // 玩別人的題：文案寫好的語言才有
   var MAX_SEC = 5;
   var MIN_SEC = 0.3;
   var VIEW_SEC = 8; // 聲音線一次看幾秒：5 秒的框剛好占一大半，手指拖得準
@@ -36,6 +37,15 @@ window.MimicLink = function (api) {
   function mine() { return (q && links[q.code]) || {}; }
   function remember(data) {
     links[q.code] = Object.assign({ exp: q.expiresAt }, links[q.code], data);
+    write('mimic_links', links);
+  }
+
+  // 公開、拿出來會改期限。made 是出題的時間，本來從期限往回算 30 天，改期限前要先記下來
+  function keepExp(code, exp) {
+    var item = links[code];
+    if (!item || item.exp === exp) return;
+    if (!item.made) item.made = item.exp - 30 * 864e5;
+    item.exp = exp;
     write('mimic_links', links);
   }
 
@@ -76,12 +86,57 @@ window.MimicLink = function (api) {
     api.playAt(buf, api.audio().currentTime + 0.05, from, sec);
   }
   // openExternalBrowser=1 是 LINE 的規定：在群組點開會改用手機自己的瀏覽器，LINE 裡面的瀏覽器常常拿不到麥克風
-  // 先播題目、停一下、再播學的，比較才聽得出像不像（老闆 12/29）
-  function playPair(ref, buf) {
+
+  // ---------- 點排行榜上的人：看他公布分數的那一塊（老闆 12/31）。先播題目、停一下、再播他學的 ----------
+
+  var replay = null; // { ref, buf, r 評分結果, raf }
+  // 分數用排行榜上的；線和四項從錄音重算，評分方式以後改了也不會跟名次打架
+  function openReplay(row, ref, buf) {
     if (api.busyRecording()) return;
-    play(ref);
-    api.playAt(buf, api.audio().currentTime + 0.05 + ref.duration + 0.5);
+    var r = window.MimicScore.score(ref.getChannelData(0), buf.getChannelData(0), buf.sampleRate, ref.sampleRate);
+    if (!r.ok) throw new Error('quiet');
+    closeReplay();
+    replay = { ref: ref, buf: buf, r: r, raf: 0, name: row.name };
+    $('replay-label').textContent = r.noisy ? api.T.stageLabelLoud : api.T.stageLabel;
+    $('replay-note').hidden = r.noisy;
+    $('replay-num').textContent = row.points;
+    $('replay-word').textContent = api.wordFor(row.points);
+    api.showParts({ r: r }, $('replay-parts'));
+    $('replay-modal').showModal();
+    track('mimic_board_replayed');
+    playReplay();
   }
+  function playReplay() {
+    var now = replay;
+    var A = now.r.ref;
+    var B = now.r.mine;
+    cancelAnimationFrame(now.raf);
+    play(now.ref, A.from, A.sec); // 會先停掉上一次播的
+    var from = api.audio().currentTime + 0.05;
+    var then = from + A.sec + 0.5;
+    api.playAt(now.buf, then, B.from, B.sec);
+    api.pop($('replay-num'));
+    (function step() {
+      if (replay !== now) return;
+      var t = api.audio().currentTime;
+      var part = function (at, sec) { return Math.max(0, Math.min(1, (t - at) / sec)); };
+      $('replay-say').textContent = t < then - 0.25 ? api.T.showOriginal : fill(api.T.showPlayer, { who: now.name });
+      window.MimicStage.draw($('replay-stage'), now.r, part(from, A.sec), part(then, B.sec));
+      if (t < then + B.sec) now.raf = requestAnimationFrame(step);
+    })();
+  }
+  function closeReplay() {
+    if (!replay) return false;
+    cancelAnimationFrame(replay.raf);
+    replay = null;
+    api.hush();
+    if ($('replay-modal').open) $('replay-modal').close();
+    return true;
+  }
+  $('replay-again').addEventListener('click', playReplay);
+  $('replay-close').addEventListener('click', closeReplay);
+  $('replay-modal').addEventListener('close', closeReplay); // 按 Esc 關的
+  window.addEventListener('resize', function () { if (replay) window.MimicStage.draw($('replay-stage'), replay.r, 1, 1); });
   function sound() {
     var now = q;
     if (now.buf) return Promise.resolve(now.buf);
@@ -182,13 +237,26 @@ window.MimicLink = function (api) {
     input.addEventListener('change', function () {
       showTab(input.value);
       if (input.value === 'friends') track('mimic_link_tab');
+      if (input.value === 'random') track('mimic_random_tab');
+      tabUrl();
     });
   });
 
+  // 分頁記在網址上，重新整理留在同一頁（老闆 12/31）。只在開場改：玩到一半的那筆網址是題目的
+  function tabUrl() {
+    if (api.screen() !== 'setup') return;
+    var url = new URL(location.href);
+    var tab = $('view-setup').dataset.mode;
+    url.searchParams.delete('q');
+    if (tab === 'friends' || tab === 'random') url.searchParams.set('tab', tab); else url.searchParams.delete('tab');
+    if (url.href !== location.href) history.replaceState(history.state, '', url);
+  }
+  window.addEventListener('popstate', tabUrl); // 從遊戲裡回到開場
+  function madeAt(c) { return links[c].made || links[c].exp - 30 * 864e5; }
   var PAST = 5; // 先列最新的幾題，其他的按了才列
   function past(all) {
     var codes = Object.keys(links).filter(function (c) { return links[c].key && links[c].exp > Date.now(); })
-      .sort(function (a, b) { return links[b].exp - links[a].exp; });
+      .sort(function (a, b) { return madeAt(b) - madeAt(a); });
     var list = $('past-list');
     list.textContent = '';
     $('ask-past').hidden = !codes.length;
@@ -197,7 +265,21 @@ window.MimicLink = function (api) {
     $('past-all').textContent = fill(L.pastAll, { n: codes.length });
     codes.slice(0, all ? codes.length : PAST).forEach(function (code) { list.appendChild(pastRow(code)); });
   }
+  // 挑戰過的題目（自己出的不列）：最近玩的在前
+  function played(all) {
+    if (!HAS_RANDOM) return;
+    var codes = Object.keys(links).filter(function (c) { return links[c].token && !links[c].key && links[c].exp > Date.now(); })
+      .sort(function (a, b) { return (links[b].at || 0) - (links[a].at || 0); });
+    var list = $('played-list');
+    list.textContent = '';
+    $('rand-past').hidden = !codes.length;
+    $('played-all').hidden = Boolean(all) || codes.length <= PAST;
+    $('played-all').textContent = fill(L.pastAll, { n: codes.length });
+    codes.slice(0, all ? codes.length : PAST).forEach(function (code) { list.appendChild(pastRow(code)); });
+  }
+  if (HAS_RANDOM) $('played-all').addEventListener('click', function () { played(true); });
   function pastRow(code) {
+    var isMine = Boolean(links[code].key);
     var li = api.make('li');
     var row = api.make('button', 'score-row past-row');
     row.type = 'button';
@@ -207,9 +289,10 @@ window.MimicLink = function (api) {
     art.setAttribute('class', 'past-art');
     art.innerHTML = api.recArt();
     var who = api.make('span', 'who');
-    var made = new Date(links[code].exp - 30 * 864e5);
+    var made = new Date(links[code].made || links[code].exp - 30 * 864e5);
     var state = api.make('small', '', ' ');
-    who.append(api.make('span', '', made.toLocaleString(LANG, { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })), state);
+    var label = isMine ? made.toLocaleString(LANG, { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }) : links[code].by ? fill(L.titleOf, { name: links[code].by }) : '…';
+    who.append(api.make('span', '', label), state);
     var go = api.make('span', 'past-go', '›');
     go.setAttribute('aria-hidden', 'true');
     row.append(art, who, go);
@@ -218,9 +301,14 @@ window.MimicLink = function (api) {
       history.pushState({ mimic: 'game' }, '', '?q=' + code);
       load(code);
     });
-    call('q/' + code).then(function (d) {
-      state.textContent = d.board.length ? fill(L.pastScores, { n: d.board.length, p: d.board[0].points }) : L.pastNone;
-      if (links[code] && d.board.length > (links[code].seen || 0)) {
+    call('q/' + code, null, { 'x-token': links[code].token || '' }).then(function (d) {
+      keepExp(code, d.expiresAt);
+      if (!isMine) {
+        who.firstChild.textContent = fill(L.titleOf, { name: d.name });
+        var me = d.board.filter(function (r) { return r.me; })[0];
+        state.textContent = me ? fill(L.playedScore, { p: me.points, n: d.board.length, r: me.rank }) : '';
+      } else state.textContent = d.board.length ? fill(L.pastScores, { n: d.board.length, p: d.board[0].points }) : L.pastNone;
+      if (isMine && links[code] && d.board.length > (links[code].seen || 0)) {
         var dot = api.make('span', 'new-dot');
         dot.setAttribute('role', 'img');
         dot.setAttribute('aria-label', L.pastNew);
@@ -236,11 +324,49 @@ window.MimicLink = function (api) {
       if (e.message !== 'gone') return; // 沒網路：日期照列，點進去會說打不開
       delete links[code]; // 被刪掉的題目不要再列
       write('mimic_links', links);
-      past();
+      if (isMine) past(); else played();
     });
     return li;
   }
   $('past-all').addEventListener('click', function () { past(true); });
+
+  // ---------- 玩別人的題：從大家的題庫隨機抽 ----------
+
+  var drawn = []; // 這次打開網頁抽過的，先不重複
+  function draw() {
+    api.leaveGame();
+    showTab('random');
+    q = null;
+    note(L.loading);
+    var played = Object.keys(links).filter(function (c) { return links[c].token || links[c].key; });
+    var none = false;
+    var last = drawn[drawn.length - 1];
+    var ask = function (skip) { return call('random?lang=' + LANG + '&not=' + skip.join(',')); };
+    ask(drawn.concat(played)).catch(function (e) {
+      // 沒玩、只是跳過的題目可以再出現，但不要馬上又是同一題
+      var skipped = drawn.some(function (c) { return played.indexOf(c) < 0 && c !== last; });
+      if (e.message !== 'none' || !skipped) throw e;
+      drawn = [last];
+      return ask(played.concat(last));
+    }).catch(function (e) {
+      if (e.message !== 'none') throw e;
+      none = true;
+    }).then(function (d) {
+      if (api.screen() !== 'link') return; // 等到一半按返回
+      if (none) { note(L.randNoneTitle, L.randNoneText, L.makeOne, toAsk); return; }
+      drawn.push(d.code);
+      track('mimic_random_drawn');
+      history.replaceState(history.state, '', '?q=' + d.code);
+      load(d.code, true);
+    }).catch(function () {
+      if (api.screen() === 'link') note(L.failTitle, L.failText, L.retry, draw);
+    });
+  }
+  if (HAS_RANDOM) {
+    $('rand-art').innerHTML = api.recArt();
+    $('rand-go').addEventListener('click', function () { api.audio(); api.pushGameState(); draw(); });
+    $('rand-skip').addEventListener('click', draw);
+  }
 
   $('ask-open').addEventListener('click', function () { api.pushGameState(); showAsk(); });
   $('ask-idea-draw').addEventListener('click', api.drawIdea);
@@ -590,7 +716,7 @@ window.MimicLink = function (api) {
           (r.buf ? Promise.resolve(r.buf) : wavBuffer(BASE + '/api/q/' + q.code + '/audio/' + r.id)).then(function (buf) {
             r.buf = buf;
             if (!root.offsetParent) return null;
-            return sound().then(function (ref) { if (root.offsetParent) playPair(ref, buf); });
+            return sound().then(function (ref) { if (root.offsetParent) openReplay(r, ref, buf); });
           }).catch(function () { hint.textContent = L.playFailed; });
         });
       }
@@ -630,7 +756,7 @@ window.MimicLink = function (api) {
     error.hidden = true;
     body.append(api.make('p', 'hint', L.mailHint), row, check, error);
     fold.append(title, body);
-    root.appendChild(fold);
+    root.appendChild(role === 'maker' ? fold : body); // 分數頁的放在 popup 裡，不用再收合
     btn.addEventListener('click', function () {
       var email = input.value.trim();
       error.hidden = true;
@@ -644,6 +770,7 @@ window.MimicLink = function (api) {
         var done = api.make('p', 'mail-done', fill(L.mailDone, { email: email }));
         done.setAttribute('role', 'status');
         root.appendChild(done);
+        if (role === 'friend') $('more-mail').hidden = true;
       }).catch(function (e) {
         btn.disabled = false;
         error.textContent = e.message === 'already' ? L.mailAlready : e.message === 'email' ? L.mailInvalid : why(e);
@@ -691,29 +818,65 @@ window.MimicLink = function (api) {
       if (q === now) msg.textContent = e.message === 'bad_pic' ? L.picFailed : why(e);
     }).then(function () { $('link-pic-pick').disabled = false; });
   });
+  function untilText() { return fill(L.madeText, { date: new Date(q.expiresAt).toLocaleDateString(LANG, { month: 'short', day: 'numeric' }) }); }
   function showMine(fresh) {
     api.leaveGame();
     showTab('friends');
     $('link-note').hidden = true;
     $('link-mine').hidden = false;
     $('link-mine-title').textContent = fresh ? L.madeTitle : L.mineTitle;
-    var until = new Date(q.expiresAt);
-    $('link-mine-text').textContent = fill(L.madeText, { date: until.toLocaleDateString(LANG, { month: 'short', day: 'numeric' }) });
+    $('link-mine-text').textContent = untilText();
     showPic();
     $('link-pic-msg').textContent = '';
     $('link-url').value = questionUrl(q.code);
     $('link-url').hidden = true;
     $('link-msg').textContent = '';
+    showOpen();
     board($('mine-board'));
     mailCard($('mine-mail'), 'maker', function () { return { key: mine().key }; });
     api.showScreen('link');
   }
+  // 放進大家的題庫：勾了先問一次有沒有權利公開
+  function showOpen() {
+    if (!HAS_RANDOM) return;
+    $('open-check').checked = q.open === 'ok';
+    $('open-check').disabled = q.open === 'pulled';
+    $('open-msg').textContent = q.open === 'ok' ? L.openOk : q.open === 'pulled' ? L.openPulled : L.openHint;
+    $('link-mine-text').textContent = q.open === 'ok' ? L.openKeep : untilText();
+  }
+  function setOpen(on) {
+    var now = q;
+    return call('q/' + now.code + '/open', { key: mine().key, on: on ? '1' : '0' }).then(function (d) {
+      now.open = d.open;
+      now.expiresAt = d.expiresAt;
+      keepExp(now.code, d.expiresAt);
+      track('mimic_link_public', { on: on ? 'yes' : 'no' });
+      if (q === now) showOpen();
+    });
+  }
+  if (HAS_RANDOM) {
+    $('open-check').addEventListener('change', function () {
+      if (this.checked) {
+        this.checked = false; // 按了「公開」才算
+        openModal('open-modal', 'open-error');
+        return;
+      }
+      setOpen(false).catch(function (e) { if (q) { showOpen(); $('open-msg').textContent = why(e); } });
+    });
+    $('open-cancel').addEventListener('click', function () { $('open-modal').close(); });
+    $('open-go').addEventListener('click', function () {
+      var btn = this;
+      btn.disabled = true;
+      setOpen(true).then(function () { $('open-modal').close(); }, function (e) { $('open-error').textContent = why(e); }).then(function () { btn.disabled = false; });
+    });
+  }
   function refresh() {
     if (!q || api.screen() !== 'link' || $('link-mine').hidden) return;
     var code = q.code;
-    call('q/' + code, null, { 'x-token': mine().token || '' }).then(function (d) {
+    call('q/' + code, null, { 'x-token': mine().token || '', 'x-key': mine().key || '' }).then(function (d) {
       if (!q || q.code !== code || api.screen() !== 'link') return;
       q.board = d.board;
+      if (q.open !== d.open) { q.open = d.open; q.expiresAt = d.expiresAt; keepExp(code, d.expiresAt); showOpen(); }
       board($('mine-board'));
     }).catch(function () { /* 下次再更新 */ });
   }
@@ -726,6 +889,19 @@ window.MimicLink = function (api) {
     copy($('link-url').value).then(function () { $('link-msg').textContent = L.copied; track('mimic_link_shared', { method: 'copy', from: 'maker' }); }, function () { $('link-url').hidden = false; $('link-msg').textContent = L.copyFailed; });
   });
   $('link-send').addEventListener('click', function () { send(L.sendText, $('link-msg'), 'maker'); });
+  $('link-send').hidden = !navigator.share; // 電腦瀏覽器沒有分享選單的話，只留 IG 和複製
+  function sendMenu(open) {
+    $('send-menu').hidden = !open;
+    $('send-open').setAttribute('aria-expanded', String(open));
+  }
+  $('send-open').addEventListener('click', function () { sendMenu($('send-menu').hidden); });
+  $('send-menu').addEventListener('click', function () { sendMenu(false); });
+  document.addEventListener('click', function (e) { if (!$('send-box').contains(e.target)) sendMenu(false); });
+  $('send-box').addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape' || $('send-menu').hidden) return;
+    sendMenu(false);
+    $('send-open').focus();
+  });
   function withSound(done) {
     api.audio();
     var now = q;
@@ -742,27 +918,27 @@ window.MimicLink = function (api) {
 
   // ---------- 朋友打開題目 ----------
 
-  function load(code) {
+  function load(code, random) {
     q = null;
     note(L.loading);
     var token = (links[code] || {}).token || '';
-    call('q/' + code, null, { 'x-token': token }).then(function (d) {
-      q = { code: d.code, name: d.name, expiresAt: d.expiresAt, board: d.board, buf: null, pic: d.pic ? picUrl(d.code, d.picV) : '' };
+    call('q/' + code, null, { 'x-token': token, 'x-key': (links[code] || {}).key || '' }).then(function (d) {
+      q = { code: d.code, name: d.name, expiresAt: d.expiresAt, board: d.board, buf: null, pic: d.pic ? picUrl(d.code, d.picV) : '', open: d.open, isPublic: d.isPublic, random: Boolean(random) };
       if (mine().key) {
-        remember({ exp: d.expiresAt }); // 從信裡打開時先記的是估計值
+        keepExp(code, d.expiresAt); // 從信裡打開時先記的是估計值
         track('mimic_link_opened', { role: 'maker', players: d.board.length });
         showMine(false);
         return null;
       }
       return wavBuffer(BASE + '/api/q/' + code + '/audio').then(function (buf) {
         q.buf = buf;
-        track('mimic_link_opened', { role: 'friend', players: d.board.length });
+        track('mimic_link_opened', { role: random ? 'random' : 'friend', players: d.board.length });
         startTry();
       });
     }).catch(function (e) {
       if (api.screen() !== 'link') return;
       if (e.message === 'gone') note(L.goneTitle, L.goneText, L.makeOne, toAsk);
-      else note(L.failTitle, L.failText, L.retry, function () { load(code); });
+      else note(L.failTitle, L.failText, L.retry, function () { load(code, random); });
     });
   }
   function startTry() {
@@ -775,6 +951,14 @@ window.MimicLink = function (api) {
     $('take-board').hidden = false;
     $('link-more').hidden = false;
     $('link-name').hidden = false;
+    // 公開的題目：錄音會給不認識的人聽，預設不勾
+    $('take-share').checked = !q.isPublic;
+    $('take-share-hint').textContent = q.isPublic && HAS_RANDOM ? L.sharePublicHint : L.shareTakeHint;
+    $('more-ask').textContent = q.random ? L.randNext : L.makeOne;
+    if (HAS_RANDOM) {
+      $('rand-skip').hidden = !q.random;
+      $('rand-note').hidden = !q.random;
+    }
     $('take-error').hidden = true;
     // IG、FB、Threads 裡面的瀏覽器可能不給麥克風
     $('link-inapp').hidden = !/Instagram|FBAN|FBAV|Barcelona/i.test(navigator.userAgent);
@@ -817,21 +1001,19 @@ window.MimicLink = function (api) {
     var now = q;
     var root = $('take-board');
     board(root, { text: L.boardSaving });
-    $('take-mail').hidden = true;
     $('more-mail').hidden = true;
     // 排隊送：連按兩次「再學一次」時，第二次要帶到第一次拿到的 token，才不會變成兩個人
     saving = saving.then(function () {
       return call('q/' + now.code + '/take', { name: name, points: take.points, share: share ? '1' : '0', token: (links[now.code] || {}).token, wav: share ? takeWav(take) : null });
     }).then(function (d) {
       now.board = d.board;
-      links[now.code] = Object.assign({ exp: now.expiresAt }, links[now.code], { token: d.token, name: name });
+      links[now.code] = Object.assign({ exp: now.expiresAt }, links[now.code], { token: d.token, name: name, by: now.name, at: Date.now() });
       write('mimic_links', links);
       track('mimic_link_scored', { points: take.points, players: d.board.length, share: share ? 'yes' : 'no' });
       if (q !== now) return;
       board(root);
       mailCard($('take-mail'), 'friend', function () { return { token: mine().token, points: take.points, wav: takeWav(take) }; });
       $('more-mail').hidden = $('take-mail').hidden || Boolean(mine().key); // 出題的人自己的信在題目頁寄
-      $('take-mail').hidden = true; // 按了「寄給自己」才打開
     }).catch(function (e) {
       if (q !== now) return;
       if (e.message === 'full') board(root, { text: L.boardFull });
@@ -841,16 +1023,16 @@ window.MimicLink = function (api) {
   }
   function takeWav(take) { return api.wavOf([[take.buf, { from: take.r.mine.from, sec: Math.min(take.r.mine.sec, MAX_SEC + 0.3) }]]); }
 
-  $('more-ask').addEventListener('click', toAsk);
+  $('more-ask').addEventListener('click', function () { if (q.random) draw(); else toAsk(); });
   $('more-again').textContent = api.T.tryAgain;
   $('more-again').addEventListener('click', function () { $('next').click(); });
   $('story-link').addEventListener('click', function () { send(fill(L.sendMoreText, { p: last ? last.points : 0 }), $('story-msg'), 'friend'); });
   $('more-mail').addEventListener('click', function () {
-    $('more-mail').hidden = true;
-    $('take-mail').hidden = false;
-    $('take-mail').querySelector('details').open = true;
+    api.hush();
+    $('mail-modal').showModal();
     $('friend-email').focus();
   });
+  $('mail-close').addEventListener('click', function () { $('mail-modal').close(); });
 
   // ---------- 限動圖 ----------
 
@@ -943,6 +1125,7 @@ window.MimicLink = function (api) {
       var code = (params.get('q') || '').toUpperCase();
       if (!/^[A-Z0-9]{8}$/.test(code)) {
         if (params.get('tab') === 'friends') showTab('friends');
+        if (params.get('tab') === 'random' && HAS_RANDOM) showTab('random');
         return false;
       }
       var meta = document.querySelector('meta[name="robots"]') || document.head.appendChild(document.createElement('meta'));
@@ -960,16 +1143,26 @@ window.MimicLink = function (api) {
       load(code);
       return true;
     },
-    past: function () { past(); },
+    past: function () { past(); played(); },
+    // 按返回：有視窗開著就只關視窗
+    closeModal: function () {
+      var open = ['replay-modal', 'mail-modal', 'story-modal', 'report-modal', 'remove-modal', 'open-modal'].map($).filter(function (d) { return d && d.open; })[0];
+      if (!open) return false;
+      if (!closeReplay()) open.close();
+      return true;
+    },
+    url: function () { return q ? '?q=' + q.code : cleanUrl(); },
     recorded: recorded,
     named: named,
     recording: hideGo,
     // 回到開場、或開始一般的玩法：這一題的區塊收起來
     clear: function () {
+      closeReplay();
+      if ($('mail-modal').open) $('mail-modal').close();
       q = null;
       rec.reset();
       dropFile();
-      ['link-seen', 'link-report', 'take-board', 'link-more', 'link-name', 'take-go'].forEach(function (id) { $(id).hidden = true; });
+      ['link-seen', 'link-report', 'take-board', 'link-more', 'link-name', 'take-go', 'rand-skip', 'rand-note'].forEach(function (id) { if ($(id)) $(id).hidden = true; });
       $('take-board').classList.remove('in-listen');
     },
     busy: function () { return api.screen() === 'ask' && (Boolean(made) || rec.isRecording()); },

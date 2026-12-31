@@ -106,7 +106,7 @@ export default {
       "h3": "Send one to the family group chat"
     },
     {
-      "p": "Someone couldn’t make it home? They can still play. In the Sound Mimic Challenge, switch to “Challenge friends” at the top, tap “Make a challenge”, record Grandma’s line and send the link to the family chat. Everyone copies it on their own phone and the scores go on one leaderboard. Only people with the link can see it, and it’s deleted automatically after 30 days."
+      "p": "Someone couldn’t make it home? They can still play. In the Sound Mimic Challenge, switch to “Challenge” at the top, tap “Make a challenge”, record Grandma’s line and send the link to the family chat. Everyone copies it on their own phone and the scores go on one leaderboard. Only people with the link can see it, and it’s deleted automatically after 30 days."
     },
     {
       "h2": "“Happy New Year” backwards: Reverse Audio Challenge"
@@ -249,7 +249,7 @@ export default {
         ],
         [
           "Can family who live far away join in?",
-          "Yes, with “Challenge friends” in the Sound Mimic Challenge. Record a line, send the link to the family chat, and everyone plays on their own phone with one shared leaderboard."
+          "Yes, with “Challenge” in the Sound Mimic Challenge. Record a line, send the link to the family chat, and everyone plays on their own phone with one shared leaderboard."
         ],
         [
           "Is it free? Do we need an app?",

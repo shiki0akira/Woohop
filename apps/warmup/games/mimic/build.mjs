@@ -4,7 +4,7 @@
 
 import { readFileSync } from 'node:fs';
 import './app/sounds.js';
-import { LINK } from './app/link-strings.js';
+import { LINK, RANDOM } from './app/link-strings.js';
 
 // 出題傳給朋友的畫面（app/link.html）：切成幾段放進 template，沒有文案的語言整段不放
 const LINK_PARTS = Object.fromEntries(
@@ -52,10 +52,13 @@ export function gameBar() {
 }
 
 export function tokens({ lang, strings, escapeHtml, toScriptJson }) {
-  const link = LINK[lang];
-  const linkPart = (html) => (link ? html.replace(/\{\{(\w+)\}\}/g, (all, k) => {
-    if (!link[k]) throw new Error(`link.html 用了 {{${k}}}，link-strings.js 沒有`);
-    return escapeHtml(link[k]);
+  const link = LINK[lang] && { ...LINK[lang], ...RANDOM[lang] };
+  // <!--[random]--> 到 <!--[/random]-->：玩別人的題，只有寫好文案的語言才放
+  const random = (html) => html.replace(/<!--\[random\]-->([\s\S]*?)<!--\[\/random\]-->\n?/g, RANDOM[lang] ? '$1' : '');
+  const linkPart = (html) => (link ? random(html).replace(/\{\{(\w+)\}\}/g, (all, k) => {
+    const text = link[k] || strings[k]; // 公布分數那塊的字跟主畫面共用
+    if (!text) throw new Error(`link.html 用了 {{${k}}}，link-strings.js 沒有`);
+    return escapeHtml(text);
   }) : '');
   const ids = globalThis.MimicSounds.LIST.filter(({ langs }) => !langs || langs.includes(lang)).map(({ id }) => id);
   const chips = (names) => `<ul class="chips">${names.map((n) => `<li>${escapeHtml(n)}</li>`).join('')}</ul>`;

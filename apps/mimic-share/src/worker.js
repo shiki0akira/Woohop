@@ -10,14 +10,18 @@
  *   POST /mimic/api/q/:code/report       檢舉（reason）
  *   POST /mimic/api/q/:code/delete       出題的人刪題（key）
  *   GET/POST /mimic/api/remove?q=&k=     檢舉信裡的刪題連結（k 是每題自己的刪除碼）
- * 題目只有拿到連結的人打得開，沒有清單、沒有公開題庫，30 天後整題刪掉。
+ *   POST /mimic/api/q/:code/open         出題的人放進（on=1）或拿出（on=0）大家的題庫（key）→ { open, expiresAt }
+ *   GET  /mimic/api/random?lang=&not=    從大家的題庫抽一題，not 是玩過的代碼（逗號隔開）→ { code } 或 { error: 'none' }
+ * 題目預設只有拿到連結的人打得開；出題的人勾了「放進大家的題庫」才抽得到，被檢舉就下架。
+ * 30 天後整題刪掉，公開的不設期限。
  */
 import { MimicQuestion } from './question.js';
+import { MimicPool } from './pool.js';
 import { cleanName, isJpeg, isOurWav, LANGS, MAX_PIC, MAX_WAV, randomText } from './rules.js';
 
-export { MimicQuestion };
+export { MimicPool, MimicQuestion };
 
-const PATH = /^\/mimic\/api\/q\/([A-Z0-9]{8})(?:\/(audio|pic|repic|take|mail|report|delete)(?:\/([A-Z0-9]{8}))?)?$/;
+const PATH = /^\/mimic\/api\/q\/([A-Z0-9]{8})(?:\/(audio|pic|repic|open|take|mail|report|delete)(?:\/([A-Z0-9]{8}))?)?$/;
 const LOCAL = /^https?:\/\/(localhost|127\.0\.0\.1|192\.168\.\d+\.\d+|10\.\d+\.\d+\.\d+|172\.(1[6-9]|2\d|3[01])\.\d+\.\d+)(:\d+)?$/;
 
 export default {
@@ -41,12 +45,18 @@ export default {
       return create(request, env);
     }
 
+    if (url.pathname === '/mimic/api/random' && !post) {
+      const skip = (url.searchParams.get('not') || '').split(',').filter((c) => /^[A-Z0-9]{8}$/.test(c)).slice(0, 200);
+      const code = await pool(env).pick(url.searchParams.get('lang') || '', skip);
+      return code ? json({ code }) : json({ error: 'none' }, 404);
+    }
+
     const match = PATH.exec(url.pathname);
     if (!match) return json({ error: 'not_found' }, 404);
     const [, code, action = 'info', id] = match;
-    if (post !== ['repic', 'take', 'mail', 'report', 'delete'].includes(action) || (id && action !== 'audio')) return json({ error: 'method' }, 405);
-    if (['repic', 'mail', 'report', 'take'].includes(action)) {
-      const limit = action === 'take' || action === 'repic' ? env.LIMIT_TAKE : env.LIMIT_NEW;
+    if (post !== ['repic', 'open', 'take', 'mail', 'report', 'delete'].includes(action) || (id && action !== 'audio')) return json({ error: 'method' }, 405);
+    if (['repic', 'open', 'mail', 'report', 'take'].includes(action)) {
+      const limit = ['take', 'repic', 'open'].includes(action) ? env.LIMIT_TAKE : env.LIMIT_NEW;
       if (!(await limit.limit({ key: ip })).success) return json({ error: 'rate' }, 429);
     }
     const stub = env.QUESTION.get(env.QUESTION.idFromName(code));
@@ -85,6 +95,8 @@ async function removePage(url, post, env) {
   if (post) return (await stub.remove(key)) ? page(`${code} 已經刪掉了`, '') : page('這一題不存在或已經刪掉', '');
   return page(`刪掉題目 ${code}？`, '<p>題目、排行榜和大家的錄音都會刪掉，不能復原。</p><form method="post"><button>刪掉這一題</button></form>');
 }
+
+function pool(env) { return env.POOL.get(env.POOL.idFromName('pool')); }
 
 function page(title, body) {
   return new Response(

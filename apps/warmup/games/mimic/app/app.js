@@ -454,6 +454,7 @@
     $('solo-best').textContent = '';
     $('key-solo').hidden = !game.solo;
     $('stage-label').textContent = game.takes[game.order[0]].r.noisy ? T.stageLabelLoud : T.stageLabel;
+    $('stage-note').hidden = game.takes[game.order[0]].r.noisy; // 不比音調的題目，這句用不到
     var chips = $('key-players');
     chips.textContent = '';
     if (!game.solo) game.order.slice().sort().forEach(function (i) {
@@ -488,8 +489,8 @@
   }
 
   // 線只畫音調，四項各幾分列在圖下面（沒有高低音的題目少一項）；沒給就收起來
-  function showParts(take) {
-    var box = $('parts');
+  function showParts(take, into) {
+    var box = into || $('parts');
     box.textContent = '';
     box.hidden = !take;
     if (!take) return;
@@ -1014,6 +1015,10 @@
 
   var modal = $('leave-modal');
   function goBack(fromPop) {
+    if (Link && Link.closeModal()) { // 有視窗開著：返回只關視窗
+      if (fromPop) history.pushState(history.state, '', Link.url());
+      return;
+    }
     if (modal.open) {
       modal.close();
       if (fromPop) pushGameState();
@@ -1157,7 +1162,7 @@
       audio: audio, hush: hush, playAt: playAt, wavOf: wavOf,
       showScreen: showScreen, screen: function () { return screen; }, pushGameState: pushGameState, leaveGame: leaveGame,
       busyRecording: function () { return rec.isRecording() || Boolean(Link && Link.isRecording()); },
-      show: startShow,
+      show: startShow, showParts: showParts, wordFor: wordFor, pop: pop,
       startLink: function (link, buf) {
         refs.link = buf;
         startGame(true, { id: 'link' }, null, false, link);

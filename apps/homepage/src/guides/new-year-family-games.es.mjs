@@ -106,7 +106,7 @@ export default {
       "h3": "Mandad un reto al grupo de la familia"
     },
     {
-      "p": "¿Alguien no ha podido venir? También puede jugar. En Imita el sonido, cambiad arriba a «Retar a amigos», pulsad «Crear un reto», grabad la frase de la abuela y mandad el enlace al grupo de la familia. Cada uno la imita en su móvil y las notas van a la misma clasificación. Solo lo ve quien tiene el enlace, y se borra automáticamente a los 30 días."
+      "p": "¿Alguien no ha podido venir? También puede jugar. En Imita el sonido, cambiad arriba a «Retar», pulsad «Crear un reto», grabad la frase de la abuela y mandad el enlace al grupo de la familia. Cada uno la imita en su móvil y las notas van a la misma clasificación. Solo lo ve quien tiene el enlace, y se borra automáticamente a los 30 días."
     },
     {
       "h2": "«Feliz año nuevo» al revés: Reto al revés"
@@ -249,7 +249,7 @@ export default {
         ],
         [
           "¿Puede participar la familia que vive lejos?",
-          "Sí, con «Retar a amigos» en Imita el sonido. Grabad una frase, mandad el enlace al grupo de la familia y cada uno juega en su móvil con una clasificación común."
+          "Sí, con «Retar» en Imita el sonido. Grabad una frase, mandad el enlace al grupo de la familia y cada uno juega en su móvil con una clasificación común."
         ],
         [
           "¿Es gratis? ¿Hace falta una app?",

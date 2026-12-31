@@ -4,12 +4,29 @@
 -->
 <!-- @linkTabs -->
         <!-- 兩種玩法的分頁（老闆 12/29：放最下面沒人找得到）。切到 friends 時現場玩的設定和開始鍵收起來，寫在 app.css -->
-        <div class="seg seg-2 mode-tabs" role="radiogroup" aria-label="{{tabsLabel}}">
+        <div class="seg seg-2 mode-tabs" id="mode-tabs" role="radiogroup" aria-label="{{tabsLabel}}">
           <label class="seg-item"><input type="radio" name="mode" value="here" checked>{{tabHere}}</label>
           <label class="seg-item"><input type="radio" name="mode" value="friends">{{tabFriends}}<span class="new-dot" id="tab-dot" role="img" aria-label="{{pastNew}}" hidden></span></label>
-        </div>
+<!--[random]-->          <label class="seg-item"><input type="radio" name="mode" value="random">{{tabRandom}}</label>
+<!--[/random]-->        </div>
 <!-- @linkEntry -->
-        <section class="panel ask-entry" id="ask-entry">
+<!--[random]-->        <!-- 玩別人的題：從大家的題庫隨機抽（老闆 12/31），要出題的人自己公開的才抽得到 -->
+        <section class="panel ask-entry" id="rand-entry">
+          <svg class="ask-art" id="rand-art" viewBox="0 0 160 124" aria-hidden="true"></svg>
+          <div>
+            <h2>{{randTitle}}</h2>
+            <p class="hint">{{randText}}</p>
+          </div>
+          <button class="btn btn-lg btn-solid btn-block" id="rand-go" type="button">{{randButton}}</button>
+          <p class="hint rand-note">{{randNote}}</p>
+          <!-- 挑戰過的題目（老闆 12/31）：隨機抽到的沒有連結，不列出來就找不回來。朋友傳來的也列 -->
+          <div class="past" id="rand-past" hidden>
+            <h3>{{playedTitle}}</h3>
+            <ul class="score-list" id="played-list"></ul>
+            <p class="link-foot"><button class="link" id="played-all" type="button" hidden></button></p>
+          </div>
+        </section>
+<!--[/random]-->        <section class="panel ask-entry" id="ask-entry">
           <svg class="ask-art" id="ask-art" viewBox="0 0 160 124" aria-hidden="true"></svg>
           <div>
             <h2>{{entryTitle}}</h2>
@@ -92,17 +109,25 @@
               <input id="link-pic-input" type="file" accept="image/*" hidden>
             </div>
             <p class="hint link-msg" id="link-pic-msg" aria-live="polite"></p>
-            <button class="btn btn-lg btn-solid btn-block" id="link-send" type="button"><svg aria-hidden="true"><use href="#i-share"/></svg><span>{{send}}</span></button>
-            <div class="link-two">
-              <button class="btn btn-secondary" id="link-story" type="button">{{storyButton}}</button>
-              <button class="btn btn-secondary" id="link-copy" type="button"><svg aria-hidden="true"><use href="#i-copy"/></svg><span>{{copy}}</span></button>
+            <!-- 一顆按鈕打開選單，不要三顆大按鈕（老闆 12/31） -->
+            <div class="send-box" id="send-box">
+              <button class="btn btn-solid" id="send-open" type="button" aria-expanded="false" aria-controls="send-menu"><svg aria-hidden="true"><use href="#i-share"/></svg><span>{{send}}</span><svg class="send-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+              <div class="send-menu" id="send-menu" hidden>
+                <button id="link-story" type="button">{{storyButton}}</button>
+                <button id="link-copy" type="button">{{copy}}</button>
+                <button id="link-send" type="button">{{sendMore}}</button>
+              </div>
             </div>
             <!-- 網址平常不顯示（老闆 12/29），複製不了才露出來讓他自己長按 -->
             <input class="input" id="link-url" type="text" readonly aria-label="{{linkLabel}}" hidden>
             <p class="hint link-msg" id="link-msg" aria-live="polite"></p>
             <p class="link-foot"><button class="link" id="link-try" type="button">{{tryMine}}</button></p>
           </section>
-          <section class="panel" id="mine-board"></section>
+<!--[random]-->          <section class="panel open-card">
+            <label class="check"><input type="checkbox" id="open-check"> <span>{{openLabel}}</span></label>
+            <p class="hint" id="open-msg" aria-live="polite">{{openHint}}</p>
+          </section>
+<!--[/random]-->          <section class="panel" id="mine-board"></section>
           <section class="panel mail-card" id="mine-mail"></section>
           <button class="btn btn-lg btn-secondary btn-block" id="link-again" type="button">{{makeAnother}}</button>
           <p class="link-foot"><button class="link" id="link-remove" type="button">{{remove}}</button></p>
@@ -116,12 +141,13 @@
           <p class="form-error" id="take-error" role="alert" hidden>{{needName}}</p>
           <div>
             <label class="check"><input type="checkbox" id="take-share" checked> <span>{{shareTake}}</span></label>
-            <p class="hint">{{shareTakeHint}}</p>
+            <p class="hint" id="take-share-hint">{{shareTakeHint}}</p>
           </div>
           <p class="hint" id="link-inapp" hidden>{{inApp}}</p>
         </section>
 <!-- @linkSeen -->
-        <button class="btn btn-lg btn-secondary btn-block in-listen" id="link-seen" type="button" hidden>{{seeBoard}}</button>
+<!--[random]-->        <button class="btn btn-lg btn-secondary btn-block in-listen" id="rand-skip" type="button" hidden>{{randSkip}}</button>
+<!--[/random]-->        <button class="btn btn-lg btn-secondary btn-block in-listen" id="link-seen" type="button" hidden>{{seeBoard}}</button>
 <!-- @linkGo -->
         <button class="btn btn-lg btn-solid btn-block in-turn" id="take-go" type="button" hidden>{{seeScore}}</button>
 <!-- @linkBoard -->
@@ -135,10 +161,43 @@
             <button class="btn btn-secondary" id="more-again" type="button"></button>
             <button class="btn btn-secondary" id="more-story" type="button"><svg aria-hidden="true"><use href="#i-share"/></svg><span>{{shareScore}}</span></button>
           </div>
-          <section class="panel mail-card" id="take-mail" hidden></section>
         </div>
-        <p class="link-foot in-listen in-score" id="link-report" hidden><button class="link" id="more-mail" type="button" hidden>{{mailFriend}}</button><button class="link" id="report-open" type="button">{{report}}</button></p>
+<!--[random]-->        <p class="hint rand-note in-listen in-score" id="rand-note" hidden>{{randNote}}</p>
+<!--[/random]-->        <p class="link-foot in-listen in-score" id="link-report" hidden><button class="link" id="more-mail" type="button" hidden>{{mailFriend}}</button><button class="link" id="report-open" type="button">{{report}}</button></p>
 <!-- @linkModals -->
+<!--[random]-->    <dialog class="modal" id="open-modal">
+      <div class="m-body">
+        <h2>{{openTitle}}</h2>
+        <p>{{openText}}</p>
+        <p>{{openRights}}</p>
+        <p class="hint" id="open-error" aria-live="polite"></p>
+      </div>
+      <div class="m-actions">
+        <button class="btn btn-secondary" id="open-cancel" type="button">{{cancel}}</button>
+        <button class="btn btn-solid" id="open-go" type="button">{{openGo}}</button>
+      </div>
+    </dialog>
+<!--[/random]-->    <!-- 點排行榜上的人：兩條線、分數、四項（跟公布分數同一塊） -->
+    <dialog class="modal" id="replay-modal" aria-labelledby="replay-say">
+      <div class="m-body stage-card">
+        <p class="stage-say" id="replay-say"></p>
+        <p class="stage-label" id="replay-label"></p>
+        <canvas class="stage-canvas" id="replay-stage" role="img" aria-label="{{stageAlt}}"></canvas>
+        <div class="stage-key" aria-hidden="true">
+          <span><i class="k-orig"></i>{{keyOriginal}}</span><span><i class="k-hit"></i>{{keyHit}}</span><span><i class="k-miss"></i>{{keyMiss}}</span>
+        </div>
+        <p class="hint stage-note" id="replay-note">{{stageNote}}</p>
+        <div class="solo-score">
+          <p class="big" id="replay-num"></p>
+          <p class="word" id="replay-word"></p>
+        </div>
+        <div class="parts" id="replay-parts"></div>
+      </div>
+      <div class="m-actions">
+        <button class="btn btn-secondary" id="replay-close" type="button">{{storyClose}}</button>
+        <button class="btn btn-solid" id="replay-again" type="button">{{replayAgain}}</button>
+      </div>
+    </dialog>
     <dialog class="modal" id="story-modal">
       <div class="m-body">
         <h2 id="story-title">{{storyTitle}}</h2>
@@ -154,6 +213,16 @@
         <button class="btn btn-solid" id="story-share" type="button">{{storyShare}}</button>
         <a class="btn btn-secondary" id="story-save" download="woohop.jpg">{{storySave}}</a>
         <button class="btn btn-secondary" id="story-close" type="button">{{storyClose}}</button>
+      </div>
+    </dialog>
+    <!-- 分數頁的「把我的模仿寄給自己」（老闆 12/31：用 popup） -->
+    <dialog class="modal" id="mail-modal" aria-labelledby="mail-title">
+      <div class="m-body">
+        <h2 id="mail-title">{{mailFriend}}</h2>
+        <div class="mail-card" id="take-mail"></div>
+      </div>
+      <div class="m-actions">
+        <button class="btn btn-secondary" id="mail-close" type="button">{{storyClose}}</button>
       </div>
     </dialog>
     <dialog class="modal" id="report-modal">

@@ -92,6 +92,7 @@
 #key-players .badge-n { width: 26px; height: 26px; font-size: 14px; }
 .stage-key { align-items: center; }
 .stage-key i { display: inline-block; box-sizing: border-box; width: 22px; height: 10px; margin-right: 6px; border: 2px solid var(--outline); border-radius: 9px; }
+.stage-card .stage-note { margin: 0; text-align: center; }
 .k-orig { background: #d0daf9; } .k-hit { background: #4FB59A; } .k-miss { background: #EE7B6A; }
 
 .solo-score { display: grid; gap: 8px; text-align: center; }
@@ -162,10 +163,18 @@ button.score-row:focus-visible { outline: 3px solid var(--focus); outline-offset
 
 /* ---------- 出題傳給朋友（link.js、link.html） ---------- */
 .ask-entry { display: grid; grid-template-columns: 84px 1fr; align-items: center; gap: 12px 14px; }
+/* 深色時分頁的底色跟頁面背景幾乎一樣，補上跟卡片一樣的框（老闆 12/31） */
+:root[data-theme="dark"] .mode-tabs { background: var(--surface); box-shadow: 0 0 0 2px var(--edge-n); }
 .mode-tabs .seg-item { height: 48px; gap: 6px; font-size: 16px; }
+.mode-tabs:has(.seg-item:nth-child(3)) { grid-template-columns: repeat(3, 1fr); }
+.mode-tabs:has(.seg-item:nth-child(3)) .seg-item { padding: 0 4px; font-size: 15px; white-space: nowrap; }
+.ask-entry > .rand-note { grid-column: 1 / -1; }
+#rand-note { margin: 0; text-align: center; }
+.open-card .hint { margin: 4px 0 0; }
 .mode-tabs + .lead-slot { margin-top: 20px; }
-#view-setup:not([data-mode="friends"]) .ask-entry,
-#view-setup[data-mode="friends"] > :is(.lead-slot, .setup-panel, .btn-start) { display: none; }
+#view-setup:not([data-mode="friends"]) #ask-entry,
+#view-setup:not([data-mode="random"]) #rand-entry,
+#view-setup:is([data-mode="friends"], [data-mode="random"]) > :is(.lead-slot, .setup-panel, .btn-start) { display: none; }
 .new-dot { display: inline-block; flex: none; width: 10px; height: 10px; margin-left: 6px; border-radius: 50%; background: #e5484d; }
 .new-dot[hidden] { display: none; }
 .mode-tabs .new-dot { margin: 0; }
@@ -226,6 +235,16 @@ svg.past-art { padding: 3px; }
 .link-two > .btn { flex: 1 1 calc(50% - 4px); }
 .link-card .link-two > .btn { flex-basis: auto; }
 :root:lang(ja) body { font-family: "Nunito", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", "Meiryo", system-ui, sans-serif; } /* 繁中字型缺的日文漢字（録、変）會粗細不一 */
+#replay-modal .stage-say { color: var(--ink); }
+#replay-modal .word { color: var(--ink); }
+#replay-modal .parts { width: 100%; }
+.send-box { position: relative; justify-self: center; }
+.send-caret { fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.send-menu { position: absolute; top: calc(100% + 10px); left: 50%; z-index: 5; display: grid; gap: 2px; min-width: 100%; width: max-content; max-width: 80vw; box-sizing: border-box; padding: 8px; border: 2px solid var(--edge-n); border-radius: var(--r-lg); background: var(--surface); box-shadow: var(--raise-n), var(--shadow); transform: translateX(-50%); }
+.send-menu[hidden], .send-menu [hidden] { display: none; }
+.send-menu button { min-height: 44px; padding: 10px 14px; border: 0; border-radius: var(--r-md); background: none; color: var(--ink); font: inherit; font-weight: 700; text-align: left; cursor: pointer; }
+.send-menu button:hover { background: var(--hover); }
+.send-menu button:focus-visible { outline: 3px solid var(--focus); outline-offset: -2px; }
 .link-msg:empty { display: none; }
 #mine-board .hint, #take-board .hint { margin: 12px 0 0; }
 #take-board .btn { margin-top: 12px; }
@@ -250,6 +269,10 @@ div.score-row { box-sizing: border-box; }
 .mail-fold[open] > .mail-title::after { content: "−"; }
 .mail-done { margin: 0; font-weight: 800; overflow-wrap: anywhere; }
 .link-foot { margin: 0; text-align: center; }
+#link-report .link { display: block; margin: 0 auto; } /* 寄給自己、檢舉各一行（老闆 12/31） */
+#link-report .link[hidden] { display: none; }
+#take-mail { text-align: left; }
+#take-mail .mail-body { padding: 0; }
 #view-play:not([data-phase="score"]) #more-mail { display: none; }
 .story-tools { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
 .link-foot .link { min-height: 44px; padding: 0 12px; border: 0; background: none; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
