@@ -131,3 +131,11 @@ test('原音結尾混到一小段低音，不拖垮音調', () => {
   const r = globalThis.MimicScore.score(tune(true), tune(false), 32000, 32000);
   assert.ok(r.parts.pitch > 0.8, `音調只有 ${r.parts.pitch}`);
 });
+
+// 老闆 2027-01-01：音色太容易高分，學錯聲音也有六成多；但警車這種人聲發不出來的，認真學不能是 0 分
+test('音色：學錯的不能高，難的題目不會變 0', () => {
+  const tone = (id, who, as) => score(LIST.find((q) => q.id === id).make(sr), rows[who][as], sr).parts.tone;
+  for (const who of Object.keys(rows)) for (const id of ['police', 'ambulance', 'mosquito']) if (LIST.some((q) => q.id === id)) assert.ok(tone(id, who, id) > .03, `${who} ${id}`);
+  const wrong = LIST.flatMap((q) => LIST.filter((o) => o.id !== q.id).map((o) => tone(q.id, '低聲音的人', o.id))).sort((a, b) => a - b);
+  assert.ok(wrong[wrong.length >> 1] < .5, `學錯的中位數 ${wrong[wrong.length >> 1]}`);
+});

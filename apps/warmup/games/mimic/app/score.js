@@ -227,7 +227,8 @@
     var B = cached(mine, rate);
     if (B.peak < 0.006 || B.sec < 0.12) return { ok: false };
     var A = cached(ref, refRate || rate), d = align(A, B), ratio = Math.min(A.sec, B.sec) / Math.max(A.sec, B.sec);
-    var parts = { rhythm: lin(d.env, 0.05, 0.34), pitch: lin(d.pitch, 0.4, 4.2), tone: lin(d.tone, 0.8, 4.4), length: ratio };
+    var parts = { rhythm: lin(d.env, 0.05, 0.34), pitch: lin(d.pitch, 0.4, 4.2), tone: Math.pow(lin(d.tone, 0.8, 4.4), 1.7), length: ratio };
+    // 音色的次方：學錯別的聲音本來也有 64 分，往下壓到一半以下；0 分的門檻不動，警車、蚊子這種人聲發不出來的才不會又變 0（2027-01-01）
     var gap = pauses(A, B);
     parts.rhythm *= 1 - 0.85 * gap.miss;
     parts.pitch *= 1 - Math.min(1, 1.2 * gap.len);
