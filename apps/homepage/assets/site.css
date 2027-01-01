@@ -799,15 +799,17 @@ a.feature-link .xd-trees { right: auto; left: 30px; } /* 按鈕移到右下角�
 }
 
 /*
- * 廣告版位（src/ads.mjs，2026-12-31）：玩法頁和攻略文章各一個，遊戲進行中不放。
+ * 廣告版位（src/ads.mjs，2026-12-31）：玩法頁、攻略文章、遊戲裡的說明規則畫面各一個，遊戲進行中不放。
  * 先留高度，廣告載入時內容不會往下跳；沒有廣告可放就整塊收起來。上下留寬一點，免得誤點到旁邊的按鈕。
  */
 /* 圓角白底、沒有框線（老闆 12/31：粗框線太顯眼），尺寸不限（老闆 12/31：限定橫式後都沒看到廣告，改回 auto）。先留 280 高，載入時內容不會往下跳。
    不加框線、遊戲卡的厚底和 hover，並保留「廣告」標示：AdSense 不准廣告看起來像網站內容 */
 .ad-slot { box-sizing: border-box; width: min(760px, calc(100% - 32px)); margin: 48px auto 24px; padding: 8px 0 14px; border-radius: var(--r-lg); background: var(--surface); }
 .guide-article .ad-slot { width: 100%; margin: 40px 0; }
+/* 遊戲裡的說明規則畫面：離開始鈕 150px 以上，免得誤點（AdSense 對遊戲操作鈕的建議距離） */
+.ad-slot.ad-play { width: 100%; margin-top: 112px; }
 /* 手機：頁面內距扣掉之後放不下 320 的橫幅（Google 會不給廣告），框往兩邊撐到 328 */
-@media (max-width: 520px) { .ad-slot, .guide-article .ad-slot { --ad-w: min(328px, 100vw - 8px); width: var(--ad-w); margin-inline: calc(50% - var(--ad-w) / 2); } }
+@media (max-width: 520px) { .ad-slot, .guide-article .ad-slot, .ad-slot.ad-play { --ad-w: min(328px, 100vw - 8px); width: var(--ad-w); margin-inline: calc(50% - var(--ad-w) / 2); } }
 .ad-label { display: block; margin: 0 16px 8px; font-size: 12px; line-height: 1.4; color: var(--muted); }
 .ad-slot .adsbygoogle { width: 100%; min-height: 280px; text-align: center; }
 .ad-slot.is-preview .adsbygoogle { box-sizing: border-box; border: 2px dashed var(--edge-n); border-radius: var(--r-xs); }

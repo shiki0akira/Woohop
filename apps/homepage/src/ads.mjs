@@ -1,6 +1,8 @@
 /*
  * 廣告版位（Google AdSense，2026-12-31 試放）。全站只有這一份：
  *   rules  玩法頁：說明結束、「你可能也會喜歡」上面（chrome.mjs 的 relatedGames 帶進去，所有遊戲的 rules.html 都有）
+ *   play   暖場遊戲裡的「說明規則」畫面最下面，離開始鈕 150px 以上（apps/warmup/scripts/build.js 插進去；2027-01-01 老闆要的）。
+ *          那個畫面一開始是藏著的，等它出現、快捲到了才載入；一次造訪只載入一次
  *   guide  攻略文章：文章中間的段落標題前面（prerender.js 的 articlePage）
  *
  * SLOTS 填 AdSense 後台「廣告單元」的 data-ad-slot 數字（公開資訊，不是密碼）；空字串＝不輸出任何東西。
@@ -12,7 +14,8 @@
  * 本機看版位：ADS_PREVIEW=1 再建置。
  */
 const CLIENT = 'ca-pub-7964755440751319';
-const SLOTS = { rules: '4085077326', guide: '5294217210' };
+// play＝AdSense 後台的「說明規則」單元（2027-01-01 開）
+const SLOTS = { rules: '4085077326', play: '8339252767', guide: '5294217210' };
 
 const LABEL = {
   'zh-TW': '廣告', en: 'Advertisement', de: 'Anzeige', fr: 'Publicité',
@@ -22,11 +25,14 @@ const LABEL = {
 // 載不到（擋廣告）就把整塊收起來；沒有廣告可放時由 site.css 依 data-ad-status 收起來
 const LOADER = `(function(){var b=document.currentScript.parentNode;if(!/^www\\.vibeweb100\\.com$/.test(location.hostname)){b.classList.add('is-preview');return}var s=document.createElement('script');s.async=true;s.crossOrigin='anonymous';s.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${CLIENT}';s.onerror=function(){b.hidden=true};document.head.appendChild(s);(window.adsbygoogle=window.adsbygoogle||[]).push({})})()`;
 
+// 說明規則畫面：display:none 的時候量不到寬度，不能一開頁就載入
+const LAZY_LOADER = LOADER.replace(/var s=document\.createElement.*$/, (load) => `var go=function(){${load.replace(/\}\)\(\)$/, '')}};if(!window.IntersectionObserver)return;var o=new IntersectionObserver(function(e){if(e.some(function(x){return x.isIntersecting})){o.disconnect();go()}},{rootMargin:'300px'});o.observe(b)})()`);
+
 export function adSlot(lang, kind) {
   if (!(kind in SLOTS)) throw new Error('ads.mjs 沒有這個版位：' + kind);
   const slot = SLOTS[kind] || (process.env.ADS_PREVIEW ? '0' : '');
   if (!slot) return '';
   if (!/^\d+$/.test(slot)) throw new Error('ads.mjs 的 SLOTS 只能填數字：' + kind);
   const label = LABEL[lang] || LABEL.en;
-  return `<aside class="ad-slot ad-${kind}" aria-label="${label}"><span class="ad-label">${label}</span><ins class="adsbygoogle" style="display:block" data-ad-client="${CLIENT}" data-ad-slot="${slot}" data-ad-format="auto" data-full-width-responsive="false"></ins><script>${LOADER}</script></aside>`;
+  return `<aside class="ad-slot ad-${kind}" aria-label="${label}"><span class="ad-label">${label}</span><ins class="adsbygoogle" style="display:block" data-ad-client="${CLIENT}" data-ad-slot="${slot}" data-ad-format="auto" data-full-width-responsive="false"></ins><script>${kind === 'play' ? LAZY_LOADER : LOADER}</script></aside>`;
 }

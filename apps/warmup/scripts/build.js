@@ -29,6 +29,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { SLOT, checkSlot } from '../../homepage/src/slot-prompts.mjs';
 // 懲罰扭蛋機的題庫：遊戲結束時跟拉霸隨機出一種（Leader.penalty）
 import { FORFEITS, checkForfeits } from '../../homepage/src/forfeit-bank.mjs';
+import { adSlot } from '../../homepage/src/ads.mjs';
 // Woohop 全站共用的導覽列、頁尾與樣式：唯一來源在首頁（apps/homepage），build 時直接拿來用，
 // 改首頁那份就是全站一起改。樣式與程式複製進 dist/{遊戲}/woohop/，跟遊戲一起部署（不跨網域引用）
 import { STRINGS as SITE_STRINGS } from '../../homepage/src/locales.mjs';
@@ -52,6 +53,7 @@ const RAW_TOKENS = new Set([
   'stringsJson',
   'slotJson',
   'langsJson',
+  'adPlayHtml',
   'rulesFactsList',
   'rulesHowList',
   'rulesLeadList',
@@ -139,6 +141,12 @@ async function buildGame(id, partials, cleanOwn) {
   for (const page of PAGES) {
     const template = await readFile(join(app, page.template), 'utf8');
     let withPartials = injectPartials(template, partials);
+    // 說明規則畫面最下面的廣告（ads.mjs 的 play）：接在「開始」鈕後面，每個遊戲都一樣
+    if (!page.dir) {
+      let found = 0;
+      withPartials = withPartials.replace(/<button[^>]*id="rules-next"[^>]*>.*?<\/button>/, (m) => { found++; return m + '{{adPlayHtml}}'; });
+      if (!found) throw new Error(`${id} 的 template.html 找不到 rules-next，說明規則畫面放不了廣告`);
+    }
     // 有懲罰的遊戲（template 有 slotJson）才載入扭蛋機
     if (template.includes('{{slotJson}}')) {
       withPartials = withPartials
@@ -292,6 +300,7 @@ function tokensFor(ctx, game, lang, page, pagePath, assetVersion) {
       .map(([k, v]) => `<li><span>${escapeHtml(k)}</span><b>${escapeHtml(v)}</b></li>`)
       .join('\n        '),
     sayLabel: SITE_STRINGS[lang].sayLabel,
+    adPlayHtml: adSlot(lang, 'play'),
     rulesHowList: listHtml(strings.rulesHowSteps),
     rulesLeadList: listHtml(strings.rulesLeadSteps),
     // 各遊戲自己的 token（題庫、名稱庫⋯），也可以蓋掉上面的預設值
