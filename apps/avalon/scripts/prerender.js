@@ -35,10 +35,9 @@ const esc = (s) =>
 const pageUrl = (lang, page) => `${SITE}/${GAME_SLUG}/${lang}${page ? `/${page}` : ''}`;
 const routePath = (lang, page) => `/${GAME_SLUG}/${lang}${page ? `/${page}` : ''}`;
 
-function render(lang, page, d, appHtml) {
+function render(lang, page, seo, appHtml) {
   const url = pageUrl(lang, page);
-  const title = d.seo.title;
-  const description = d.seo.description;
+  const { title, description } = seo;
 
   const alternates = LANGS.map(
     (l) => `    <link rel="alternate" hreflang="${l}" href="${pageUrl(l, page)}" />`,
@@ -50,10 +49,10 @@ function render(lang, page, d, appHtml) {
     .replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(title)}</title>`)
     .replace(/(<meta name="description" content=")[^"]*(")/, `$1${esc(description)}$2`)
     .replace(/(<link rel="canonical" href=")[^"]*(")/, `$1${url}$2`)
-    .replace(/(<meta property="og:title" content=")[^"]*(")/, `$1${esc(d.seo.ogTitle || title)}$2`)
+    .replace(/(<meta property="og:title" content=")[^"]*(")/, `$1${esc(seo.ogTitle || title)}$2`)
     .replace(
       /(<meta property="og:description" content=")[^"]*(")/,
-      `$1${esc(d.seo.ogDescription || description)}$2`,
+      `$1${esc(seo.ogDescription || description)}$2`,
     )
     .replace(/(<meta property="og:url" content=")[^"]*(")/, `$1${url}$2`)
     .replace(/(<meta property="og:image" content=")[^"]*(")/, `$1${SITE}/${GAME_SLUG}/og/${lang}.png?v=2$2`)
@@ -71,6 +70,7 @@ const vite = await createServer({
 
 try {
   const { renderPage } = await vite.ssrLoadModule('/src/entry-server.jsx');
+  const { pageSeo } = await vite.ssrLoadModule('/src/i18n.js');
 
   let count = 0;
   for (const lang of LANGS) {
@@ -84,7 +84,7 @@ try {
       }
       const outDir = path.join(distAvalon, lang, page);
       mkdirSync(outDir, { recursive: true });
-      writeFileSync(path.join(outDir, 'index.html'), render(lang, page, d, appHtml));
+      writeFileSync(path.join(outDir, 'index.html'), render(lang, page, pageSeo(d, page ? `/${page}` : ''), appHtml));
       count += 1;
     }
   }

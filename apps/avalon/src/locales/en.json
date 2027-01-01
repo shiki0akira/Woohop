@@ -31,7 +31,116 @@
   },
   "rules": {
     "title": "Rules",
-    "description": "Avalon is a hidden-role deduction game where good tries to complete quests and evil tries to stop them."
+    "description": "Avalon is a hidden-role deduction game where good tries to complete quests and evil tries to stop them.",
+    "seoTitle": "Avalon Rules Explained | Roles & Setup for 5–10 Players, Quest Sizes",
+    "seoDescription": "How to play The Resistance: Avalon: good and evil setup for 5, 6, 7, 8, 9 and 10 players, team size for every quest, all roles explained, voting, the assassination and the Lady of the Lake.",
+    "heading": "Avalon rules and roles",
+    "intro": "The Resistance: Avalon is a hidden-role board game. Good needs three successful quests while evil hides among them. Even then, evil still wins if the Assassin correctly names Merlin.",
+    "facts": [
+      [
+        "Players",
+        "5–10"
+      ],
+      [
+        "Time",
+        "About 30 minutes"
+      ],
+      [
+        "You need",
+        "The Avalon board game and one phone"
+      ]
+    ],
+    "setupHeading": "Avalon setup by player count",
+    "setupNote": "Take the role cards for your player count, shuffle them and deal one to each player. This is also the voice narrator’s recommended setup, and you can swap roles before you start.",
+    "setupCols": [
+      "Players",
+      "Good",
+      "Evil"
+    ],
+    "loyal": "Servant",
+    "minion": "Minion",
+    "rolesHeading": "Avalon roles explained",
+    "roleList": [
+      [
+        "merlin",
+        "Knows who is evil, except Mordred. Has to steer good the right way without being spotted by the Assassin."
+      ],
+      [
+        "percival",
+        "Sees Merlin and Morgana, but can’t tell which one is the real Merlin."
+      ],
+      [
+        "loyal",
+        "No special power. Finds evil through discussion, votes and quest results."
+      ],
+      [
+        "assassin",
+        "After good completes three quests, names the player they think is Merlin. A correct guess wins the game for evil."
+      ],
+      [
+        "morgana",
+        "Looks exactly like Merlin to Percival, so can pose as Merlin to mislead them."
+      ],
+      [
+        "mordred",
+        "Hidden from Merlin, which makes it easy to slip onto good’s teams."
+      ],
+      [
+        "oberon",
+        "Doesn’t know the other evil players, and they don’t know Oberon. Merlin does see Oberon."
+      ],
+      [
+        "minion",
+        "No special power. Knows the other evil players, except Oberon."
+      ]
+    ],
+    "flowHeading": "How to play Avalon",
+    "flow": [
+      "Everyone looks at their own role card and keeps it secret. All players close their eyes and follow the narration to learn what their role is allowed to know.",
+      "Pick a first leader at random. The leader chooses a team of the size the quest needs, and may include themselves.",
+      "After discussion, everyone votes on the team at the same time. If more than half approve, the team goes on the quest. If not (a tie counts as a no), the player to the left becomes leader and picks a new team.",
+      "If five teams in a row are rejected for the same quest, evil wins immediately.",
+      "Each team member secretly plays one quest card. Good must play Success; evil may play Success or Fail. Shuffle and reveal: one Fail is enough to fail the quest.",
+      "The player to the left becomes leader for the next quest. Three failed quests and evil wins. Three successful quests and the game moves to the assassination.",
+      "Assassination: evil may discuss, then the Assassin names one player as Merlin. If they’re right, evil wins. If they’re wrong, good wins."
+    ],
+    "questHeading": "Avalon quest team sizes",
+    "questNote": "The number of players to send on each quest. An asterisk (*) marks quest 4 with 7 or more players, which needs two Fail cards to fail.",
+    "questCols": [
+      "Players",
+      "Q1",
+      "Q2",
+      "Q3",
+      "Q4",
+      "Q5"
+    ],
+    "leadHeading": "Tips for hosting",
+    "leadSay": "In a moment, close your eyes and hold out a fist. When you hear your role, open your eyes or raise your thumb as you’re told. Until you hear “open your eyes”, no peeking and no talking.",
+    "leadList": [
+      "Set the player count and roles in the voice narrator and tap “Start game”. Your phone reads the whole host script, so the host can play too.",
+      "Put the phone in the middle of the table and turn the volume up. Slow the voice down for a first game.",
+      "Before eyes close, check that everyone has seen their card and knows when to open their eyes.",
+      "With new players, stick to the recommended setup and leave out the Lady of the Lake."
+    ],
+    "faqHeading": "FAQ",
+    "faq": [
+      [
+        "How does the Lady of the Lake work?",
+        "It’s an optional rule, best with 7 or more players. The player to the right of the first leader starts with the token. After quests 2, 3 and 4, the holder picks a player, secretly checks whether they are good or evil, and passes them the token. Anyone who has held it can’t be checked. The holder may tell the truth or lie about what they saw."
+      ],
+      [
+        "Can a good player play a Fail card?",
+        "No. Good players must always play Success. Only evil has a choice, and may play Success to avoid suspicion."
+      ],
+      [
+        "Do you need a moderator to play Avalon?",
+        "No. The host only reads the opening script while eyes are closed. Let the voice narrator read it and everyone can play."
+      ],
+      [
+        "If the Assassin finds Merlin, do the three successful quests still count?",
+        "No. Evil wins even if good has completed three quests. That’s why Merlin can’t be too obvious about who is evil."
+      ]
+    ]
   },
   "voice": {
     "speak": "Play narration",

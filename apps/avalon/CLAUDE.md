@@ -17,6 +17,8 @@
 - 元件：人數 `.stepper`、角色 `.chip`（梅林、刺客、莫甘娜鎖住）、好人／壞人 `.badge`、開始 `.btn-lg.btn-solid`、語速 `.seg`、旁白台詞 `.prompt-card`（照著念）
 - 開發伺服器（`npm run dev`）直接開 `/avalon/de` 這類非中文網址時，頁面文字可能停在中文（React 開發模式的 StrictMode 會讓 effect 跑兩次）；正式 build（`npm run build` 後的 dist）是對的，判斷前先用 build 版確認
 
+- 玩法頁最下面有廣告（`AdSlot.jsx`，編號用首頁 `ads.mjs` 的 `rules`），語音主持畫面不放
+
 ## 網址結構
 
 `/avalon/{lang}/...`，遊戲代號在前、語言在後（例如 `/avalon/zh-TW/game`）。這個順序是全系列的規則，不要改回語言在前。

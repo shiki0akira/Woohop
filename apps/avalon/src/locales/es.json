@@ -31,7 +31,116 @@
   },
   "rules": {
     "title": "Reglas",
-    "description": "Avalon es un juego de roles ocultos."
+    "description": "Avalon es un juego de roles ocultos.",
+    "seoTitle": "Reglas de Avalon y personajes | De 5 a 10 jugadores, tabla de misiones",
+    "seoDescription": "Cómo se juega a Avalon, el juego de mesa: personajes para 5 a 10 jugadores, cuántos van a cada misión, qué hacen Merlín, Morgana y los demás, votaciones, asesinato y la Dama del Lago.",
+    "heading": "Reglas de Avalon y personajes",
+    "intro": "La Resistencia: Avalon es un juego de mesa de roles ocultos. Los buenos necesitan completar tres misiones y los malos se infiltran para sabotearlas. Aun con tres éxitos, ganan los malos si el Asesino descubre a Merlín.",
+    "facts": [
+      [
+        "Jugadores",
+        "De 5 a 10"
+      ],
+      [
+        "Duración",
+        "Unos 30 minutos"
+      ],
+      [
+        "Necesitan",
+        "El juego de mesa Avalon y un teléfono"
+      ]
+    ],
+    "setupHeading": "Personajes según el número de jugadores",
+    "setupNote": "Tomen las cartas que corresponden a su número de jugadores, barájenlas y repartan una a cada persona. Es la misma configuración que recomienda el narrador de voz, y pueden cambiar personajes antes de empezar.",
+    "setupCols": [
+      "Jugadores",
+      "Buenos",
+      "Malos"
+    ],
+    "loyal": "Leal",
+    "minion": "Esbirro",
+    "rolesHeading": "Personajes de Avalon",
+    "roleList": [
+      [
+        "merlin",
+        "Sabe quiénes son los malos, excepto Mordred. Tiene que guiar a los buenos sin que el Asesino lo descubra."
+      ],
+      [
+        "percival",
+        "Ve a Merlín y a Morgana, pero no sabe cuál es el verdadero Merlín."
+      ],
+      [
+        "loyal",
+        "No tiene poderes. Busca a los malos con las conversaciones, los votos y el resultado de las misiones."
+      ],
+      [
+        "assassin",
+        "Cuando los buenos completan tres misiones, señala a quien cree que es Merlín. Si acierta, ganan los malos."
+      ],
+      [
+        "morgana",
+        "Para Percival se ve igual que Merlín, así que puede hacerse pasar por él."
+      ],
+      [
+        "mordred",
+        "Merlín no lo ve, por eso le resulta fácil colarse en los equipos de los buenos."
+      ],
+      [
+        "oberon",
+        "No sabe quiénes son los otros malos, y ellos tampoco saben quién es él. Merlín sí lo ve."
+      ],
+      [
+        "minion",
+        "No tiene poderes. Conoce a los demás malos, excepto a Oberón."
+      ]
+    ],
+    "flowHeading": "Cómo se juega a Avalon",
+    "flow": [
+      "Cada persona mira su carta en secreto. Todos cierran los ojos y siguen la narración para saber lo que su personaje puede conocer.",
+      "Elijan al azar quién será el primer líder. El líder forma un equipo del tamaño que pide la misión y puede incluirse.",
+      "Después de hablarlo, todos votan a la vez a favor o en contra del equipo. Si más de la mitad aprueba, el equipo va a la misión. Si no (el empate también cuenta como rechazo), la persona de la izquierda pasa a ser líder y propone otro equipo.",
+      "Si se rechazan cinco equipos seguidos en la misma misión, ganan los malos de inmediato.",
+      "Cada miembro del equipo juega una carta en secreto. Los buenos deben jugar Éxito; los malos pueden jugar Éxito o Fracaso. Se barajan y se muestran: con un solo Fracaso, la misión fracasa.",
+      "La persona de la izquierda es la nueva líder y empieza la siguiente misión. Con tres misiones fracasadas ganan los malos; con tres misiones exitosas se pasa al asesinato.",
+      "Asesinato: los malos pueden hablarlo y el Asesino señala a una persona como Merlín. Si acierta, ganan los malos; si falla, ganan los buenos."
+    ],
+    "questHeading": "Cuántos jugadores van a cada misión",
+    "questNote": "Es el número de personas que van a cada misión. El asterisco (*) marca la misión 4 con 7 o más jugadores: hacen falta dos Fracasos para que fracase.",
+    "questCols": [
+      "Jugadores",
+      "M1",
+      "M2",
+      "M3",
+      "M4",
+      "M5"
+    ],
+    "leadHeading": "Consejos para dirigir la partida",
+    "leadSay": "Ahora todos van a cerrar los ojos y a extender un puño. Cuando oigan su personaje, abran los ojos o levanten el pulgar, según se les indique. Hasta que se les pida abrir los ojos, nada de espiar ni de hablar.",
+    "leadList": [
+      "En el narrador de voz, elijan el número de jugadores y los personajes y toquen «Iniciar partida». El teléfono lee todo el guion, así que quien dirige también puede jugar.",
+      "Pongan el teléfono en el centro de la mesa con el volumen alto. En la primera partida conviene una voz más lenta.",
+      "Antes de cerrar los ojos, comprueben que todos vieron su carta y saben cuándo abrirlos.",
+      "Si hay gente nueva, usen la configuración recomendada y dejen la Dama del Lago para otra ocasión."
+    ],
+    "faqHeading": "Preguntas frecuentes",
+    "faq": [
+      [
+        "¿Cómo funciona la Dama del Lago?",
+        "Es una regla opcional, recomendada a partir de 7 jugadores. Empieza con la ficha la persona a la derecha del primer líder. Después de las misiones 2, 3 y 4, quien la tiene elige a alguien, mira en secreto si es bueno o malo y le pasa la ficha. Quien ya la tuvo no puede ser investigado. Se puede decir la verdad o mentir sobre lo que se vio."
+      ],
+      [
+        "¿Un jugador bueno puede jugar Fracaso?",
+        "No, los buenos siempre deben jugar Éxito. Solo los malos pueden elegir, y a veces juegan Éxito para no levantar sospechas."
+      ],
+      [
+        "¿Hace falta un moderador para jugar a Avalon?",
+        "No. El moderador solo lee el guion del principio, mientras todos tienen los ojos cerrados. Si lo lee el narrador de voz, todos pueden jugar."
+      ],
+      [
+        "Si descubren a Merlín, ¿cuentan las tres misiones completadas?",
+        "No, ganan los malos de todos modos. Por eso Merlín no puede dejar demasiado claro que sabe quiénes son los malos."
+      ]
+    ]
   },
   "voice": {
     "speak": "Reproducir narración",
@@ -53,7 +162,11 @@
       "percivalSee": "Percival, abre los ojos. Merlín y Morgana, levanten el pulgar para que Percival los vea.",
       "percivalClose": "Percival, cierra los ojos. Merlín y Morgana, bajen el pulgar.",
       "openEyes": "Todos, abran los ojos. Comienza el juego."
-    }
+    },
+    "speed": "Velocidad de la voz",
+    "pause": "Pausar",
+    "resume": "Continuar",
+    "restart": "Empezar de nuevo"
   },
   "roles": {
     "merlin": "Merlín",

@@ -31,7 +31,116 @@
   },
   "rules": {
     "title": "Règles",
-    "description": "Avalon est un jeu à rôles cachés."
+    "description": "Avalon est un jeu à rôles cachés.",
+    "seoTitle": "Avalon : règles du jeu et rôles | 5 à 10 joueurs, taille des équipes",
+    "seoDescription": "Les règles du jeu de société Avalon en une page : répartition des rôles de 5 à 10 joueurs, nombre de joueurs par quête, pouvoirs de Merlin, Morgane et des autres, votes, assassinat et Dame du Lac.",
+    "heading": "Avalon : règles du jeu et rôles",
+    "intro": "Avalon est un jeu de société à rôles cachés. Le Bien doit réussir trois quêtes pendant que le Mal, infiltré, les sabote. Et même après trois réussites, le Mal l’emporte si l’Assassin démasque Merlin.",
+    "facts": [
+      [
+        "Joueurs",
+        "5 à 10"
+      ],
+      [
+        "Durée",
+        "Environ 30 minutes"
+      ],
+      [
+        "Matériel",
+        "Le jeu Avalon et un téléphone"
+      ]
+    ],
+    "setupHeading": "Répartition des rôles selon le nombre de joueurs",
+    "setupNote": "Prenez les cartes correspondant à votre nombre de joueurs, mélangez-les et distribuez-en une à chacun. C’est aussi la configuration conseillée du narrateur vocal ; vous pouvez changer les rôles avant de commencer.",
+    "setupCols": [
+      "Joueurs",
+      "Bien",
+      "Mal"
+    ],
+    "loyal": "Fidèle",
+    "minion": "Sbire",
+    "rolesHeading": "Les rôles d’Avalon",
+    "roleList": [
+      [
+        "merlin",
+        "Connaît les joueurs du Mal, sauf Mordred. Doit guider le Bien sans se faire repérer par l’Assassin."
+      ],
+      [
+        "percival",
+        "Voit Merlin et Morgane, mais ne sait pas lequel est le vrai Merlin."
+      ],
+      [
+        "loyal",
+        "Aucun pouvoir. Cherche le Mal grâce aux discussions, aux votes et aux résultats des quêtes."
+      ],
+      [
+        "assassin",
+        "Après trois quêtes réussies, désigne le joueur qu’il pense être Merlin. S’il a raison, le Mal gagne."
+      ],
+      [
+        "morgana",
+        "Apparaît comme Merlin aux yeux de Percival et peut donc se faire passer pour lui."
+      ],
+      [
+        "mordred",
+        "Invisible pour Merlin, il se glisse facilement dans les équipes du Bien."
+      ],
+      [
+        "oberon",
+        "Ne connaît pas les autres joueurs du Mal, et eux non plus ne le connaissent pas. Merlin, lui, le voit."
+      ],
+      [
+        "minion",
+        "Aucun pouvoir. Connaît les autres joueurs du Mal, sauf Oberon."
+      ]
+    ],
+    "flowHeading": "Comment jouer à Avalon",
+    "flow": [
+      "Chacun regarde sa carte en secret. Tout le monde ferme les yeux et suit la narration pour découvrir ce que son rôle a le droit de savoir.",
+      "Choisissez un premier chef au hasard. Il compose une équipe de la taille demandée par la quête et peut en faire partie.",
+      "Après discussion, tous votent en même temps pour ou contre l’équipe. Si plus de la moitié est pour, l’équipe part en quête. Sinon (égalité comprise), le joueur à gauche devient chef et propose une nouvelle équipe.",
+      "Si cinq équipes de suite sont refusées pour une même quête, le Mal gagne aussitôt.",
+      "Chaque membre de l’équipe joue une carte en secret. Le Bien doit jouer Réussite ; le Mal peut jouer Réussite ou Échec. Mélangez et révélez : un seul Échec suffit à faire échouer la quête.",
+      "Le joueur à gauche devient chef pour la quête suivante. Trois quêtes échouées : le Mal gagne. Trois quêtes réussies : place à l’assassinat.",
+      "Assassinat : le Mal peut se concerter, puis l’Assassin désigne un joueur comme étant Merlin. S’il a raison, le Mal gagne ; sinon, c’est le Bien."
+    ],
+    "questHeading": "Nombre de joueurs par quête",
+    "questNote": "Voici combien de joueurs partent à chaque quête. L’astérisque (*) signale la quête 4 à partir de 7 joueurs : il faut deux Échecs pour qu’elle échoue.",
+    "questCols": [
+      "Joueurs",
+      "Q1",
+      "Q2",
+      "Q3",
+      "Q4",
+      "Q5"
+    ],
+    "leadHeading": "Conseils pour animer",
+    "leadSay": "Dans un instant, vous allez tous fermer les yeux et tendre le poing. Quand vous entendez votre rôle, ouvrez les yeux ou levez le pouce, comme indiqué. Tant qu’on ne vous dit pas d’ouvrir les yeux, on ne triche pas et on ne parle pas.",
+    "leadList": [
+      "Dans le narrateur vocal, choisissez le nombre de joueurs et les rôles, puis touchez « Démarrer ». Le téléphone lit tout le texte : l’animateur peut jouer aussi.",
+      "Posez le téléphone au centre de la table et montez le son. Pour une première partie, ralentissez la voix.",
+      "Avant de fermer les yeux, vérifiez que chacun a vu sa carte et sait quand les ouvrir.",
+      "Avec des débutants, gardez la configuration conseillée et laissez la Dame du Lac de côté."
+    ],
+    "faqHeading": "Questions fréquentes",
+    "faq": [
+      [
+        "Comment fonctionne la Dame du Lac ?",
+        "C’est une règle optionnelle, conseillée à partir de 7 joueurs. Le joueur à droite du premier chef commence avec le jeton. Après les quêtes 2, 3 et 4, celui qui l’a choisit un joueur, regarde en secret s’il est du Bien ou du Mal, puis lui donne le jeton. Un joueur qui l’a déjà eu ne peut plus être examiné. On peut dire la vérité ou mentir sur ce qu’on a vu."
+      ],
+      [
+        "Un joueur du Bien peut-il jouer un Échec ?",
+        "Non, le Bien joue toujours Réussite. Seul le Mal a le choix, et il joue parfois Réussite pour ne pas éveiller les soupçons."
+      ],
+      [
+        "Faut-il un meneur de jeu pour Avalon ?",
+        "Non. Le meneur ne fait que lire le texte du début, quand tout le monde a les yeux fermés. Laissez le narrateur vocal s’en charger et tout le monde peut jouer."
+      ],
+      [
+        "Si Merlin est démasqué, les trois quêtes réussies comptent-elles ?",
+        "Non, le Mal gagne quand même. Merlin doit donc éviter de montrer trop clairement qu’il sait qui est du côté du Mal."
+      ]
+    ]
   },
   "voice": {
     "speak": "Lancer la narration",
@@ -53,7 +162,11 @@
       "percivalSee": "Percival, ouvre les yeux. Merlin et Morgane, levez le pouce pour que Percival vous voie.",
       "percivalClose": "Percival, ferme les yeux. Merlin et Morgane, baissez le pouce.",
       "openEyes": "Tout le monde, ouvrez les yeux. La partie commence."
-    }
+    },
+    "speed": "Vitesse de lecture",
+    "pause": "Pause",
+    "resume": "Reprendre",
+    "restart": "Recommencer"
   },
   "roles": {
     "merlin": "Merlin",

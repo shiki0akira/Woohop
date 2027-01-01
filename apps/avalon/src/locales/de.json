@@ -31,7 +31,116 @@
   },
   "rules": {
     "title": "Regeln",
-    "description": "Avalon ist ein Deduktionsspiel mit versteckten Rollen, bei dem das Gute versucht, Quests zu erfüllen, und das Böse versucht, sie zu verhindern."
+    "description": "Avalon ist ein Deduktionsspiel mit versteckten Rollen, bei dem das Gute versucht, Quests zu erfüllen, und das Böse versucht, sie zu verhindern.",
+    "seoTitle": "Avalon Regeln & Rollen | Anleitung für 5–10 Spieler mit Quest-Tabelle",
+    "seoDescription": "Avalon Spielregeln kurz erklärt: Rollenverteilung für 5 bis 10 Spieler, Teamgröße pro Quest, alle Rollen von Merlin bis Morgana, Abstimmung, Attentat und die Herrin vom See.",
+    "heading": "Avalon: Regeln und Rollen",
+    "intro": "Avalon ist ein Brettspiel mit geheimen Rollen. Die Guten brauchen drei erfolgreiche Quests, die Bösen mischen sich unter sie und sabotieren. Selbst nach drei Erfolgen gewinnen die Bösen noch, wenn der Assassin Merlin erkennt.",
+    "facts": [
+      [
+        "Spieler",
+        "5–10"
+      ],
+      [
+        "Dauer",
+        "Etwa 30 Minuten"
+      ],
+      [
+        "Ihr braucht",
+        "Das Brettspiel Avalon und ein Handy"
+      ]
+    ],
+    "setupHeading": "Rollenverteilung nach Spielerzahl",
+    "setupNote": "Nehmt die Rollenkarten für eure Spielerzahl, mischt sie und gebt jeder Person eine. Das ist auch die empfohlene Aufstellung im Sprachassistenten. Vor dem Start könnt ihr Rollen tauschen.",
+    "setupCols": [
+      "Spieler",
+      "Gut",
+      "Böse"
+    ],
+    "loyal": "Treue",
+    "minion": "Scherge",
+    "rolesHeading": "Alle Avalon-Rollen erklärt",
+    "roleList": [
+      [
+        "merlin",
+        "Kennt die Bösen, nur Mordred nicht. Muss die Guten in die richtige Richtung lenken, ohne dem Assassin aufzufallen."
+      ],
+      [
+        "percival",
+        "Sieht Merlin und Morgana, weiß aber nicht, wer der echte Merlin ist."
+      ],
+      [
+        "loyal",
+        "Ohne besondere Fähigkeit. Findet die Bösen durch Gespräche, Abstimmungen und Questergebnisse."
+      ],
+      [
+        "assassin",
+        "Benennt nach drei erfolgreichen Quests die Person, die er für Merlin hält. Liegt er richtig, gewinnen die Bösen."
+      ],
+      [
+        "morgana",
+        "Sieht für Percival genauso aus wie Merlin und kann sich als Merlin ausgeben."
+      ],
+      [
+        "mordred",
+        "Bleibt Merlin verborgen und kommt deshalb leicht in die Teams der Guten."
+      ],
+      [
+        "oberon",
+        "Kennt die anderen Bösen nicht, und sie kennen Oberon nicht. Merlin sieht Oberon aber."
+      ],
+      [
+        "minion",
+        "Ohne besondere Fähigkeit. Kennt die anderen Bösen, nur Oberon nicht."
+      ]
+    ],
+    "flowHeading": "So wird Avalon gespielt",
+    "flow": [
+      "Alle sehen sich geheim ihre Rollenkarte an. Dann schließen alle die Augen und folgen der Ansage, um zu erfahren, was ihre Rolle wissen darf.",
+      "Bestimmt zufällig, wer das erste Team anführt. Diese Person stellt ein Team in der passenden Größe zusammen und darf sich selbst dazunehmen.",
+      "Nach der Diskussion stimmen alle gleichzeitig ab. Stimmt mehr als die Hälfte zu, geht das Team auf die Quest. Sonst (auch bei Gleichstand) übernimmt die Person links davon die Führung und stellt ein neues Team zusammen.",
+      "Werden bei derselben Quest fünf Teams hintereinander abgelehnt, gewinnen sofort die Bösen.",
+      "Jedes Teammitglied spielt verdeckt eine Questkarte. Gute müssen „Erfolg“ spielen, Böse dürfen „Erfolg“ oder „Fehlschlag“ wählen. Karten mischen und aufdecken: Ein Fehlschlag genügt, und die Quest ist gescheitert.",
+      "Die Führung geht nach links, dann folgt die nächste Quest. Nach drei gescheiterten Quests gewinnen die Bösen, nach drei erfolgreichen kommt es zum Attentat.",
+      "Attentat: Die Bösen dürfen sich beraten, dann benennt der Assassin eine Person als Merlin. Stimmt es, gewinnen die Bösen, sonst die Guten."
+    ],
+    "questHeading": "Teamgröße pro Quest",
+    "questNote": "So viele Personen gehen auf die jeweilige Quest. Der Stern (*) markiert Quest 4 ab 7 Spielern: Sie scheitert erst bei zwei Fehlschlägen.",
+    "questCols": [
+      "Spieler",
+      "Q1",
+      "Q2",
+      "Q3",
+      "Q4",
+      "Q5"
+    ],
+    "leadHeading": "Tipps für die Spielleitung",
+    "leadSay": "Gleich schließt ihr alle die Augen und streckt eine Faust nach vorne. Wenn ihr eure Rolle hört, öffnet die Augen oder hebt den Daumen, so wie es angesagt wird. Bis alle die Augen öffnen sollen, wird nicht geschummelt und nicht geredet.",
+    "leadList": [
+      "Wählt im Sprachassistenten Spielerzahl und Rollen und tippt auf „Spiel starten“. Das Handy liest den ganzen Text vor, so kann auch die Spielleitung mitspielen.",
+      "Legt das Handy in die Tischmitte und stellt es laut. Für die erste Runde könnt ihr langsamer sprechen lassen.",
+      "Prüft vorher, ob alle ihre Karte gesehen haben und wissen, wann sie die Augen öffnen.",
+      "Sind Neulinge dabei, bleibt bei der empfohlenen Aufstellung und lasst die Herrin vom See weg."
+    ],
+    "faqHeading": "Häufige Fragen",
+    "faq": [
+      [
+        "Wie funktioniert die Herrin vom See?",
+        "Das ist eine Zusatzregel, am besten ab 7 Spielern. Die Person rechts von der ersten Teamführung beginnt mit dem Plättchen. Nach Quest 2, 3 und 4 wählt, wer es hat, eine Person, sieht geheim nach, ob sie gut oder böse ist, und gibt ihr das Plättchen. Wer es schon hatte, darf nicht mehr überprüft werden. Über das Ergebnis darf man die Wahrheit sagen oder lügen."
+      ],
+      [
+        "Dürfen Gute einen Fehlschlag spielen?",
+        "Nein, Gute müssen immer „Erfolg“ spielen. Nur Böse haben die Wahl und spielen manchmal „Erfolg“, um nicht aufzufallen."
+      ],
+      [
+        "Braucht man für Avalon eine Spielleitung?",
+        "Nein. Die Spielleitung liest nur am Anfang den Text vor, während alle die Augen geschlossen haben. Das übernimmt der Sprachassistent, und alle können mitspielen."
+      ],
+      [
+        "Zählen die drei Erfolge noch, wenn Merlin erkannt wird?",
+        "Nein. Errät der Assassin Merlin, gewinnen die Bösen trotz drei erfolgreicher Quests. Merlin darf sich also nicht zu deutlich anmerken lassen, wer böse ist."
+      ]
+    ]
   },
   "voice": {
     "speak": "Erzählung abspielen",

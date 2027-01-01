@@ -31,6 +31,20 @@ export const ROLE_CONFIGS = {
   },
 };
 
+// 每個任務要派的人數（官方規則）；7 人以上的第 4 個任務要 2 張失敗才算失敗
+export const QUEST_SIZES = {
+  '5': [2, 3, 2, 3, 3],
+  '6': [2, 3, 4, 3, 4],
+  '7': [2, 3, 3, 4, 4],
+  '8': [3, 4, 4, 5, 5],
+  '9': [3, 4, 4, 5, 5],
+  '10': [3, 4, 4, 5, 5],
+};
+export const needsTwoFails = (players, questIndex) => Number(players) >= 7 && questIndex === 3;
+
+// 好人的特殊角色，其餘都是壞人（玩法頁的配置表用）
+export const GOOD_ROLES = ['merlin', 'percival', 'loyal'];
+
 export const ROLE_ORDER = [
   'merlin',
   'percival',

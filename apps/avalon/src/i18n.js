@@ -43,9 +43,12 @@ const resources = Object.fromEntries(
   Object.entries(localeData).map(([lang, data]) => [lang, { translation: data }]),
 );
 
+// 一開始就用網址上的語言，不要先用中文再切換：不然外語頁面會先閃一下中文，有時還會停在中文
+const urlLang = typeof window === 'undefined' ? '' : window.location.pathname.split('/')[2];
+
 i18n.use(initReactI18next).init({
   resources,
-  lng: defaultLang,
+  lng: supportedLangs.includes(urlLang) ? urlLang : defaultLang,
   fallbackLng: defaultLang,
   interpolation: { escapeValue: false },
   returnObjects: true,
@@ -77,8 +80,16 @@ export function buildCanonical(lang, pathname) {
   return `${window.location.origin}/${gameSlug}/${lang}${getPathSuffix(pathname)}`.replace(/\/$/, '');
 }
 
+// 玩法頁有自己的標題與描述（搜「阿瓦隆規則」的人），其他頁共用 seo。prerender.js 也用這支
+export function pageSeo(data, suffix) {
+  const { rules } = data;
+  return suffix.startsWith('/rules') && rules.seoTitle
+    ? { title: rules.seoTitle, description: rules.seoDescription }
+    : data.seo;
+}
+
 export function applySeo(lang, pathname) {
-  const { title, description, ogTitle, ogDescription } = localeData[lang].seo;
+  const { title, description, ogTitle, ogDescription } = pageSeo(localeData[lang], getPathSuffix(pathname));
   const canonical = buildCanonical(lang, pathname);
   document.title = title;
 

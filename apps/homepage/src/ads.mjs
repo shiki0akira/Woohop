@@ -28,6 +28,11 @@ const LOADER = `(function(){var b=document.currentScript.parentNode;if(!/^www\\.
 // 說明規則畫面：display:none 的時候量不到寬度，不能一開頁就載入
 const LAZY_LOADER = LOADER.replace(/var s=document\.createElement.*$/, (load) => `var go=function(){${load.replace(/\}\)\(\)$/, '')}};if(!window.IntersectionObserver)return;var o=new IntersectionObserver(function(e){if(e.some(function(x){return x.isIntersecting})){o.disconnect();go()}},{rootMargin:'300px'});o.observe(b)})()`);
 
+// 給阿瓦隆（React）用的同一份設定，見 apps/avalon/src/components/AdSlot.jsx。會跑在瀏覽器裡，不能碰 process
+export function adUnit(lang, kind) {
+  return { client: CLIENT, slot: SLOTS[kind], label: LABEL[lang] || LABEL.en, src: `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${CLIENT}` };
+}
+
 export function adSlot(lang, kind) {
   if (!(kind in SLOTS)) throw new Error('ads.mjs 沒有這個版位：' + kind);
   const slot = SLOTS[kind] || (process.env.ADS_PREVIEW ? '0' : '');
