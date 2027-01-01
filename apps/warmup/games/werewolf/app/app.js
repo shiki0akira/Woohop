@@ -465,6 +465,8 @@
     const seer = byRole('seer');
     if (seer.out) {
       await step({ lines: ['seerOpen'], kind: 'fake', role: roleName('seer') }); guardRun(my);
+      // 結果那句也要照念，少了這句大家就知道預言家出局了（老闆 2027-01-01 發現）
+      await step({ lines: ['seerResult'], kind: 'fake', role: roleName('seer') }); guardRun(my);
     } else {
       // 查驗結果：點了就整個畫面蓋上、只剩結果，手機可以直接拿給預言家看，看不到別人的身分（老闆 12/15）；
       // 收起來之後旁白卡下面留一顆「再給預言家看一次」
