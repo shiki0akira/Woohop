@@ -805,6 +805,7 @@ const toolPage = (key) => (lang) => {
             <ol>${it.how.map((step) => `<li>${esc(step)}</li>`).join('')}</ol>
           </div>
         </section>
+        ${adSlot(lang, 'tools')}
 ${it.examplesHeading && tool.choices ? `        <section class="tool-how tool-examples">
           <div class="panel prose">
             <h2>${esc(it.examplesHeading)}</h2>

@@ -3,6 +3,7 @@
  *   rules  玩法頁：說明結束、「你可能也會喜歡」上面（chrome.mjs 的 relatedGames 帶進去，所有遊戲的 rules.html 都有）
  *   play   暖場遊戲裡的「說明規則」畫面最下面，離開始鈕 150px 以上（apps/warmup/scripts/build.js 插進去；2027-01-01 老闆要的）。
  *          那個畫面一開始是藏著的，等它出現、快捲到了才載入；一次造訪只載入一次
+ *   tools  桌遊助手的每個小工具頁：「怎麼用」下面（prerender.js 的 toolPage），跟工具的按鈕隔一段文字；快捲到才載入
  *   guide  攻略文章：文章中間的段落標題前面（prerender.js 的 articlePage）
  *
  * SLOTS 填 AdSense 後台「廣告單元」的 data-ad-slot 數字（公開資訊，不是密碼）；空字串＝不輸出任何東西。
@@ -15,7 +16,7 @@
  */
 const CLIENT = 'ca-pub-7964755440751319';
 // play＝AdSense 後台的「說明規則」單元（2027-01-01 開）
-const SLOTS = { rules: '4085077326', play: '8339252767', guide: '5294217210' };
+const SLOTS = { rules: '4085077326', play: '8339252767', tools: '5843640889', guide: '5294217210' };
 
 const LABEL = {
   'zh-TW': '廣告', en: 'Advertisement', de: 'Anzeige', fr: 'Publicité',
@@ -39,5 +40,5 @@ export function adSlot(lang, kind) {
   if (!slot) return '';
   if (!/^\d+$/.test(slot)) throw new Error('ads.mjs 的 SLOTS 只能填數字：' + kind);
   const label = LABEL[lang] || LABEL.en;
-  return `<aside class="ad-slot ad-${kind}" aria-label="${label}"><span class="ad-label">${label}</span><ins class="adsbygoogle" style="display:block" data-ad-client="${CLIENT}" data-ad-slot="${slot}" data-ad-format="auto" data-full-width-responsive="false"></ins><script>${kind === 'play' ? LAZY_LOADER : LOADER}</script></aside>`;
+  return `<aside class="ad-slot ad-${kind}" aria-label="${label}"><span class="ad-label">${label}</span><ins class="adsbygoogle" style="display:block" data-ad-client="${CLIENT}" data-ad-slot="${slot}" data-ad-format="auto" data-full-width-responsive="false"></ins><script>${kind === 'play' || kind === 'tools' ? LAZY_LOADER : LOADER}</script></aside>`;
 }

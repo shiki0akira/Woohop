@@ -806,13 +806,14 @@ a.feature-link .xd-trees { right: auto; left: 30px; } /* 按鈕移到右下角�
    不加框線、遊戲卡的厚底和 hover，並保留「廣告」標示：AdSense 不准廣告看起來像網站內容 */
 .ad-slot { box-sizing: border-box; width: min(760px, calc(100% - 32px)); margin: 48px auto 24px; padding: 8px 0 14px; border-radius: var(--r-lg); background: var(--surface); }
 .guide-article .ad-slot { width: 100%; margin: 40px 0; }
+.tool-page .ad-slot { width: min(760px, 100%); margin-block: 0 40px; }
 /* 遊戲裡的說明規則畫面：離開始鈕 150px 以上，免得誤點（AdSense 對遊戲操作鈕的建議距離） */
 .ad-slot.ad-play { width: 100%; margin-top: 112px; }
 /* 手機：頁面內距扣掉之後放不下 320 的橫幅（Google 會不給廣告），框往兩邊撐到 328 */
-@media (max-width: 520px) { .ad-slot, .guide-article .ad-slot, .ad-slot.ad-play { --ad-w: min(328px, 100vw - 8px); width: var(--ad-w); margin-inline: calc(50% - var(--ad-w) / 2); } }
+@media (max-width: 520px) { .ad-slot, .guide-article .ad-slot, .ad-slot.ad-play, .tool-page .ad-slot { --ad-w: min(328px, 100vw - 8px); width: var(--ad-w); margin-inline: calc(50% - var(--ad-w) / 2); } }
 .ad-label { display: block; margin: 0 16px 8px; font-size: 12px; line-height: 1.4; color: var(--muted); }
 .ad-slot .adsbygoogle { width: 100%; min-height: 280px; text-align: center; }
-/* 說明規則畫面：廣告來了就不留最低高度，框跟著廣告縮，少一點空白（老闆 2027-01-01）；下面沒有內容，不怕跳動 */
-.ad-play .adsbygoogle[data-ad-status="filled"] { min-height: 0; }
+/* 說明規則畫面、桌遊助手：廣告來了就不留最低高度，框跟著廣告縮，少一點空白（老闆 2027-01-01）；都是快捲到才載入，不太會跳動 */
+:is(.ad-play, .ad-tools) .adsbygoogle[data-ad-status="filled"] { min-height: 0; }
 .ad-slot.is-preview .adsbygoogle { box-sizing: border-box; border: 2px dashed var(--edge-n); border-radius: var(--r-xs); }
 .ad-slot[hidden], .ad-slot:has(.adsbygoogle[data-ad-status="unfilled"]) { display: none; }
